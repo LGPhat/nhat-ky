@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Nhật Ký Tình Yêu • Phát & Vy</title>
+  <meta name="theme-color" content="#FAF6F2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Phát & Vy" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6F2',
+            surface: '#FFFFFF',
+            ink: '#262124',
+            sub: '#756A70',
+            line: '#EDE4DC',
+            berry: '#D96B82',
+            berryDark: '#C1556D',
+            blush: '#FCEEF1'
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { background-color: #FAF6F2; color: #262124; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hero-warm {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(252, 238, 241, 0.36), transparent 46%),
+        linear-gradient(150deg, #E896A8 0%, #D96B82 55%, #B85169 100%);
+    }
+    @keyframes softIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .soft-in { animation: softIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen selection:bg-blush">
+
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-md"></div>
+
+  <!-- MÀN HÌNH TẢI KHỞI TẠO -->
+  <div id="bootLoading" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper">
+    <div class="text-center space-y-2">
+      <div class="w-8 h-8 mx-auto rounded-full border-2 border-berry border-t-transparent animate-spin"></div>
+      <p class="text-xs text-sub">Đang kết nối dữ liệu nhật ký...</p>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 0: THIẾT LẬP BAN ĐẦU -->
+  <div id="setupScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
+    <div class="w-full max-w-xl bg-surface rounded-3xl border border-line p-6 sm:p-7 soft-in">
+      <div class="flex items-start justify-between gap-3 mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-berry font-semibold">Bước khởi tạo đầu tiên</p>
+          <h1 class="font-serif text-2xl font-medium text-ink mt-0.5">Thiết lập góc của hai đứa</h1>
+          <p class="text-xs text-sub mt-1">Chọn ảnh avatar, tên, ngày bắt đầu yêu và mã PIN 4 số để bắt đầu chạy chính thức.</p>
+        </div>
+        <button id="setupHasAccountBtn" onclick="openLockFromSetup()" class="hidden text-xs px-3 py-1.5 rounded-full bg-paper border border-line text-sub hover:text-ink shrink-0">
+          Đã có PIN
+        </button>
+      </div>
+
+      <form onsubmit="handleCompleteSetup(event)" class="space-y-4 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="cursor-pointer bg-paper rounded-2xl p-3.5 border border-line hover:border-berry transition flex flex-col items-center text-center">
+            <div id="setupAv1Preview" class="w-16 h-16 rounded-full bg-blush text-berry flex items-center justify-center overflow-hidden font-serif text-xl font-medium mb-2">
+              <span id="setupAv1Letter">P</span>
+            </div>
+            <span class="text-xs font-medium text-ink">Avatar người 1</span>
+            <span class="text-[11px] text-sub mt-0.5">Chạm để chọn ảnh</span>
+            <input id="setupAv1File" type="file" accept="image/*" onchange="previewSetupAvatar(1, this)" class="hidden" />
+          </label>
+
+          <label class="cursor-pointer bg-paper rounded-2xl p-3.5 border border-line hover:border-berry transition flex flex-col items-center text-center">
+            <div id="setupAv2Preview" class="w-16 h-16 rounded-full bg-blush text-berry flex items-center justify-center overflow-hidden font-serif text-xl font-medium mb-2">
+              <span id="setupAv2Letter">V</span>
+            </div>
+            <span class="text-xs font-medium text-ink">Avatar người 2</span>
+            <span class="text-[11px] text-sub mt-0.5">Chạm để chọn ảnh</span>
+            <input id="setupAv2File" type="file" accept="image/*" onchange="previewSetupAvatar(2, this)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-sub mb-1">Tên người 1</label>
+            <input id="setupName1" type="text" required oninput="syncAvatarLetters()" placeholder="VD: Phát" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+          <div>
+            <label class="block text-xs text-sub mb-1">Tên người 2</label>
+            <input id="setupName2" type="text" required oninput="syncAvatarLetters()" placeholder="VD: Vy" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-sub mb-1">Ngày bắt đầu yêu nhau</label>
+            <input id="setupStartDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+          <div>
+            <label class="block text-xs text-sub mb-1">Mã PIN mở khóa (4 chữ số)</label>
+            <input id="setupPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="VD: 1011" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry tracking-[0.25em] font-semibold" />
+          </div>
+        </div>
+
+        <p id="setupError" class="text-xs text-red-500 min-h-[18px]"></p>
+
+        <button id="setupSubmitBtn" type="submit" class="w-full py-3 rounded-2xl bg-berry text-white font-medium text-sm hover:bg-berryDark transition">
+          Lưu & Bắt đầu chạy chính thức
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 1: KHÓA PIN -->
+  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
+    <div class="w-full max-w-2xl bg-surface rounded-3xl border border-line overflow-hidden grid grid-cols-1 md:grid-cols-12 soft-in">
+      <div class="md:col-span-6 p-6 sm:p-7 hero-warm text-white flex flex-col justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-white/80 font-medium">Nhật ký riêng tư</p>
+          <h1 id="lockCoupleTitle" class="font-serif text-3xl font-medium mt-2 leading-tight">Phát & Vy</h1>
+          <p class="text-xs text-white/85 mt-2.5 leading-relaxed">
+            Góc nhỏ lưu giữ hành trình bên nhau, dòng thời gian kỷ niệm, album ảnh và những dự định sắp tới.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
+          <span id="lockStartText">Google Sheets API</span>
+          <button onclick="openSetupFromLock()" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Thiết lập lại</button>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 p-6 sm:p-7 flex flex-col justify-center">
+        <div class="mb-4">
+          <h2 class="font-serif text-xl font-medium text-ink">Mở khóa nhật ký</h2>
+          <p class="text-xs text-sub mt-0.5">Nhập mã PIN 4 số hoặc gõ trực tiếp trên bàn phím</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 mb-2">
+          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
+          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
+          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
+          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
+        </div>
+        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-2"></p>
+
+        <div class="grid grid-cols-3 gap-2 text-base font-medium">
+          <button onclick="pressPin('1')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">1</button>
+          <button onclick="pressPin('2')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">2</button>
+          <button onclick="pressPin('3')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">3</button>
+          <button onclick="pressPin('4')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">4</button>
+          <button onclick="pressPin('5')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">5</button>
+          <button onclick="pressPin('6')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">6</button>
+          <button onclick="pressPin('7')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">7</button>
+          <button onclick="pressPin('8')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">8</button>
+          <button onclick="pressPin('9')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">9</button>
+          <button onclick="clearPin()" class="h-11 rounded-2xl text-xs text-sub hover:bg-paper transition">Xóa</button>
+          <button onclick="pressPin('0')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">0</button>
+          <button onclick="backspacePin()" class="h-11 rounded-2xl text-sm text-sub hover:bg-paper transition">⌫</button>
+        </div>
+        <p id="pinLoading" class="hidden text-xs text-berry mt-3 text-center font-medium">Đang tải dữ liệu từ Sheet...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ỨNG DỤNG CHÍNH -->
+  <div id="appShell" class="hidden max-w-2xl mx-auto pb-28 px-4 pt-4">
+    <header class="flex items-center justify-between mb-4">
+      <div class="flex items-baseline gap-2">
+        <span id="headerCouple" class="font-serif text-lg font-medium text-ink">Phát & Vy</span>
+        <span class="text-xs text-sub">• nhật ký nhỏ</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="refreshData(true)" title="Đồng bộ dữ liệu" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
+          <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+        <button onclick="lockApp()" title="Khóa" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: TRANG CHỦ -->
+    <section id="tab-home" class="tab-view space-y-3.5 soft-in">
+      <div class="relative rounded-3xl overflow-hidden border border-line min-h-[300px] flex flex-col justify-end hero-warm">
+        <img id="heroCoverImg" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
+
+        <div class="relative z-10 p-6 text-white text-center">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <div class="flex flex-col items-center">
+              <div id="avatar1Box" class="w-12 h-12 rounded-full border border-white/80 overflow-hidden bg-white/20 flex items-center justify-center font-serif text-base"></div>
+              <span id="name1Text" class="text-[11px] mt-1 text-white/90">Phát</span>
+            </div>
+            <span class="text-blush text-sm -mt-4">♥</span>
+            <div class="flex flex-col items-center">
+              <div id="avatar2Box" class="w-12 h-12 rounded-full border border-white/80 overflow-hidden bg-white/20 flex items-center justify-center font-serif text-base"></div>
+              <span id="name2Text" class="text-[11px] mt-1 text-white/90">Vy</span>
+            </div>
+          </div>
+
+          <button onclick="toggleCounterMode()" class="block mx-auto focus:outline-none">
+            <div id="counterMain" class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">0 ngày</div>
+            <p id="counterSub" class="text-xs text-white/80 mt-1">Chạm để đổi cách đếm năm • tháng • ngày</p>
+          </button>
+        </div>
+      </div>
+
+      <div id="nextEventCard" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] text-berry font-medium">Mốc sắp tới</p>
+          <p id="nextEventTitle" class="text-sm font-medium text-ink truncate"></p>
+          <p id="nextEventDateText" class="text-xs text-sub"></p>
+        </div>
+        <div class="text-right shrink-0">
+          <span id="nextEventDays" class="font-serif text-2xl font-medium text-ink">--</span>
+          <span class="block text-[11px] text-sub">ngày nữa</span>
+        </div>
+      </div>
+
+      <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3 cursor-pointer hover:border-berry/60 transition">
+        <div class="min-w-0">
+          <p class="text-[11px] text-berry font-medium">Thư hẹn ngày mở</p>
+          <p id="nextLetterTitle" class="text-sm font-medium text-ink truncate"></p>
+          <p id="nextLetterMeta" class="text-xs text-sub truncate"></p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <span id="nextLetterDays" class="font-serif text-2xl font-medium text-ink">--</span>
+            <span id="nextLetterUnit" class="block text-[11px] text-sub">ngày nữa</span>
+          </div>
+          <span id="nextLetterBadge" class="px-3 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium">Xem thư</span>
+        </div>
+      </div>
+
+      <div id="onThisDayBox" class="hidden bg-blush/70 rounded-2xl p-4 border border-berry/20">
+        <p class="text-xs font-semibold text-berryDark mb-2">Ngày này năm xưa</p>
+        <div id="onThisDayList" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-surface rounded-2xl p-4 border border-line">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-medium text-sub">Lời nhắn cho hôm nay</span>
+          <button onclick="openNoteEditor()" class="text-xs text-berry hover:text-berryDark font-medium">Sửa lời nhắn</button>
+        </div>
+        <p id="dailyNoteDisplay" class="font-serif italic text-[15px] text-ink leading-relaxed"></p>
+        <div id="dailyNoteEditor" class="hidden mt-2.5 space-y-2">
+          <textarea id="dailyNoteInput" rows="2" class="w-full text-sm p-3 rounded-xl border border-line bg-paper focus:outline-none focus:border-berry"></textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeNoteEditor()" class="px-3 py-1.5 text-xs rounded-xl text-sub hover:bg-paper">Hủy</button>
+            <button id="saveNoteBtn" onclick="saveDailyNote()" class="px-3.5 py-1.5 text-xs font-medium rounded-xl bg-berry text-white hover:bg-berryDark">Lưu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <button onclick="switchTab('timeline')" class="bg-surface rounded-2xl py-3 px-2 border border-line hover:border-berry/50 transition">
+          <div id="statMemories" class="font-serif text-lg font-medium text-ink">0</div>
+          <div class="text-[11px] text-sub">Kỷ niệm</div>
+        </button>
+        <button onclick="switchTab('album')" class="bg-surface rounded-2xl py-3 px-2 border border-line hover:border-berry/50 transition">
+          <div id="statPhotos" class="font-serif text-lg font-medium text-ink">0</div>
+          <div class="text-[11px] text-sub">Ảnh</div>
+        </button>
+        <button onclick="switchTab('more')" class="bg-surface rounded-2xl py-3 px-2 border border-line hover:border-berry/50 transition">
+          <div id="statBucket" class="font-serif text-lg font-medium text-ink">0/0</div>
+          <div class="text-[11px] text-sub">Cùng làm</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: TIMELINE -->
+    <section id="tab-timeline" class="tab-view hidden space-y-3.5 soft-in">
+      <div class="space-y-2">
+        <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="Tìm kỷ niệm hoặc địa điểm..." class="w-full px-4 py-2.5 text-sm bg-surface rounded-2xl border border-line focus:outline-none focus:border-berry" />
+        <div id="timelineFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+      <div id="timelineList" class="relative pl-5 border-l border-line space-y-4 ml-1.5"></div>
+    </section>
+
+    <!-- TAB 3: ALBUM -->
+    <section id="tab-album" class="tab-view hidden space-y-3.5 soft-in">
+      <div class="flex bg-surface p-1 rounded-2xl border border-line">
+        <button id="albumModeAll" onclick="setAlbumMode('all')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-berry text-white transition">Tất cả ảnh</button>
+        <button id="albumModeGroup" onclick="setAlbumMode('group')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub transition">Theo sự kiện</button>
+      </div>
+      <div id="albumContainer"></div>
+    </section>
+
+    <!-- TAB 4: THƯ HẸN NGÀY MỞ -->
+    <section id="tab-letters" class="tab-view hidden space-y-4 soft-in">
+      <div class="bg-surface rounded-3xl p-5 border border-line">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-serif text-base font-medium text-ink">Thư hẹn ngày mở</h2>
+            <p class="text-xs text-sub">Gửi lời nhắn cho tương lai — chỉ mở được khi tới ngày hẹn</p>
+          </div>
+          <button onclick="openLetterModal()" class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark transition">+ Viết thư</button>
+        </div>
+
+        <div id="lettersList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: THÊM -->
+    <section id="tab-more" class="tab-view hidden space-y-4 soft-in">
+      <div class="bg-surface rounded-3xl p-5 border border-line">
+        <div class="flex items-baseline justify-between mb-2">
+          <h2 class="font-serif text-base font-medium text-ink">Điều muốn làm cùng nhau</h2>
+          <span id="bucketProgressText" class="text-xs text-sub">0/0</span>
+        </div>
+        <div class="w-full h-1.5 bg-paper rounded-full overflow-hidden mb-4">
+          <div id="bucketProgressBar" class="h-full bg-berry rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <form onsubmit="handleAddBucket(event)" class="flex gap-2 mb-3.5">
+          <input id="bucketInput" type="text" required placeholder="Thêm mục mới vào Bucket List..." class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          <button id="bucketAddBtn" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-berry text-white hover:bg-berryDark">Thêm</button>
+        </form>
+
+        <div id="bucketListContainer" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-surface rounded-3xl p-5 border border-line">
+        <h2 class="font-serif text-base font-medium text-ink mb-3.5">Thông tin hai đứa</h2>
+        <form onsubmit="handleSaveSettings(event)" class="space-y-3 text-sm">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs text-sub mb-1">Tên 1</label>
+              <input id="cfgName1" type="text" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            </div>
+            <div>
+              <label class="block text-xs text-sub mb-1">Tên 2</label>
+              <input id="cfgName2" type="text" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-sub mb-1">Ngày bắt đầu yêu</label>
+            <input id="cfgStartDate" type="date" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs text-sub mb-1">Mốc sắp tới</label>
+              <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            </div>
+            <div>
+              <label class="block text-xs text-sub mb-1">Ngày mốc sắp tới</label>
+              <input id="cfgNextDate" type="date" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="block text-xs text-sub mb-1">Ảnh bìa trang chủ</label>
+              <input id="cfgCoverFile" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-sub mb-1">Avatar 1</label>
+                <input id="cfgAvatar1File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
+              </div>
+              <div>
+                <label class="block text-xs text-sub mb-1">Avatar 2</label>
+                <input id="cfgAvatar2File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
+              </div>
+            </div>
+          </div>
+
+          <button id="saveSettingsBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium text-sm hover:bg-berryDark transition">Lưu thay đổi</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottomNav" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md z-40 bg-surface/95 backdrop-blur rounded-full border border-line px-2 py-1.5 shadow-sm">
+    <div class="grid grid-cols-6 items-center text-center">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center py-1 text-berry">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium">Trang chủ</span>
+      </button>
+
+      <button onclick="switchTab('timeline')" data-nav="timeline" class="nav-btn flex flex-col items-center py-1 text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium">Timeline</span>
+      </button>
+
+      <div class="flex justify-center">
+        <button onclick="openAddModal()" title="Thêm mới" class="w-10 h-10 rounded-full bg-berry text-white flex items-center justify-center hover:bg-berryDark transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+      </div>
+
+      <button onclick="switchTab('album')" data-nav="album" class="nav-btn flex flex-col items-center py-1 text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium">Album</span>
+      </button>
+
+      <button onclick="switchTab('letters')" data-nav="letters" class="nav-btn flex flex-col items-center py-1 text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium">Thư</span>
+      </button>
+
+      <button onclick="switchTab('more')" data-nav="more" class="nav-btn flex flex-col items-center py-1 text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium">Thêm</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL THÊM KỶ NIỆM / ẢNH -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in">
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 class="font-serif text-lg font-medium text-ink">Thêm dữ liệu mới</h3>
+        <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs">✕</button>
+      </div>
+
+      <div class="flex bg-paper p-1 rounded-2xl mb-4">
+        <button id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-surface text-berry">Kỷ niệm</button>
+        <button id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Ảnh Album</button>
+      </div>
+
+      <form id="memoryForm" onsubmit="handleAddMemory(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-sub mb-1">Ngày</label>
+            <input id="memDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+          <div>
+            <label class="block text-xs text-sub mb-1">Nhãn</label>
+            <select id="memTag" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+              <option value="Kỷ niệm">Kỷ niệm</option>
+              <option value="Đi chơi">Đi chơi</option>
+              <option value="Ăn uống">Ăn uống</option>
+              <option value="Đời thường">Đời thường</option>
+              <option value="Du lịch">Du lịch</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-sub mb-1">Tiêu đề</label>
+          <input id="memTitle" type="text" required placeholder="Nhập tiêu đề kỷ niệm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-sub mb-1">Địa điểm</label>
+          <input id="memLocation" type="text" placeholder="Nhập địa điểm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-sub mb-1">Nội dung</label>
+          <textarea id="memContent" rows="3" placeholder="Viết nội dung kỷ niệm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs text-sub mb-1">Chọn ảnh từ máy</label>
+          <input id="memFiles" type="file" accept="image/*" multiple class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-sub">
+          <input id="memSyncAlbum" type="checkbox" checked class="accent-berry" />
+          Đưa ảnh vào Album chung
+        </label>
+
+        <button id="memSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Lưu kỷ niệm</button>
+      </form>
+
+      <form id="photoForm" onsubmit="handleAddPhoto(event)" class="hidden space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-sub mb-1">Chọn ảnh</label>
+          <input id="photoFiles" type="file" accept="image/*" multiple required class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-sub mb-1">Ngày chụp</label>
+            <input id="photoDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+          <div>
+            <label class="block text-xs text-sub mb-1">Gắn sự kiện</label>
+            <select id="photoMemoryId" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+              <option value="">Ảnh lẻ</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-sub mb-1">Chú thích</label>
+          <input id="photoCaption" type="text" placeholder="Chú thích ảnh..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+        </div>
+        <button id="photoSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Tải lên Album</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL VIẾT THƯ HẸN NGÀY MỞ -->
+  <div id="letterWriteModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in">
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 class="font-serif text-lg font-medium text-ink">Viết thư hẹn ngày mở</h3>
+        <button onclick="closeLetterWriteModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs">✕</button>
+      </div>
+
+      <form onsubmit="handleAddLetter(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-sub mb-1">Người gửi</label>
+            <select id="ltrSender" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+              <option id="ltrSenderOpt1" value="Phát">Phát</option>
+              <option id="ltrSenderOpt2" value="Vy">Vy</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-sub mb-1">Ngày được phép mở thư</label>
+            <input id="ltrUnlockDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-sub mb-1">Tiêu đề lá thư</label>
+          <input id="ltrTitle" type="text" required placeholder="VD: Gửi em vào dịp kỷ niệm sắp tới" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-sub mb-1">Nội dung thư</label>
+          <textarea id="ltrContent" rows="5" required placeholder="Viết những điều muốn gửi gắm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry"></textarea>
+        </div>
+
+        <button id="ltrSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Niêm phong & Lưu thư</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ĐỌC THƯ ĐÃ TỚI NGÀY MỞ -->
+  <div id="letterReadModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
+      <div id="letterReadContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CHI TIẾT KỶ NIỆM -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/95 flex flex-col justify-between p-4 text-white">
+    <div class="flex items-center justify-between">
+      <span id="lbCounter" class="text-xs text-white/75"></span>
+      <div class="flex items-center gap-2">
+        <button id="lbEditBtn" onclick="openLightboxEdit()" class="hidden text-xs px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">Sửa</button>
+        <button id="lbDeleteBtn" onclick="deleteCurrentLightboxPhoto()" class="hidden text-xs px-3 py-1.5 rounded-full bg-red-500/85 hover:bg-red-500">Xóa ảnh</button>
+        <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">✕</button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center my-3 overflow-hidden">
+      <button onclick="stepLightbox(-1)" class="absolute left-1 z-10 w-10 h-10 rounded-full bg-black/45 flex items-center justify-center text-lg">‹</button>
+      <img id="lbImage" src="" alt="" class="max-h-[70vh] max-w-full object-contain rounded-xl select-none" />
+      <button onclick="stepLightbox(1)" class="absolute right-1 z-10 w-10 h-10 rounded-full bg-black/45 flex items-center justify-center text-lg">›</button>
+    </div>
+
+    <div id="lbInfoView" class="text-center pb-2">
+      <p id="lbCaption" class="text-sm font-medium"></p>
+      <p id="lbDate" class="text-xs text-white/60 mt-0.5"></p>
+    </div>
+
+    <form id="lbEditForm" onsubmit="handleUpdateLightboxPhoto(event)" class="hidden max-w-md w-full mx-auto bg-white/10 backdrop-blur rounded-2xl p-3.5 space-y-2.5 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div>
+          <label class="block text-[11px] text-white/70 mb-1">Ngày chụp</label>
+          <input id="lbEditDate" type="date" required class="w-full px-2.5 py-1.5 rounded-xl bg-black/50 border border-white/20 text-white focus:outline-none focus:border-berry" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] text-white/70 mb-1">Chú thích</label>
+          <input id="lbEditCaption" type="text" placeholder="Nhập chú thích ảnh..." class="w-full px-2.5 py-1.5 rounded-xl bg-black/50 border border-white/20 text-white focus:outline-none focus:border-berry" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeLightboxEdit()" class="px-3 py-1.5 rounded-xl bg-white/10 text-white/80 hover:bg-white/20">Hủy</button>
+        <button id="lbEditSaveBtn" type="submit" class="px-3.5 py-1.5 rounded-xl bg-berry text-white font-medium hover:bg-berryDark">Lưu thay đổi</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+    const CACHE_KEY = 'phat_vy_love_full_cache_v1';
+    const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
+
+    let currentPin = '';
+    let enteredPin = '';
+    let counterDetailed = false;
+    let currentTab = 'home';
+    let selectedFilter = 'Tất cả';
+    let albumMode = 'all';
+    let nextHomeLetterId = '';
+
+    let setupAv1Compressed = '';
+    let setupAv2Compressed = '';
+    let bootstrapMeta = { isSetup: false, name_1: 'Phát', name_2: 'Vy', start_date: '' };
+
+    let appData = {
+      config: {},
+      memories: [],
+      album: [],
+      bucketList: [],
+      letters: []
+    };
+
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function assertApiUrl_() {
+      if (!API_URL || API_URL.includes('YOUR_DEPLOYMENT_ID')) {
+        throw new Error('Chưa cấu hình API_URL của Google Apps Script trong index.html.');
+      }
+    }
+
+    async function apiGet(params = {}) {
+      assertApiUrl_();
+      const url = new URL(API_URL);
+      Object.keys(params).forEach((k) => {
+        if (params[k] !== undefined && params[k] !== null) {
+          url.searchParams.set(k, String(params[k]));
+        }
+      });
+      const res = await fetch(url.toString(), { method: 'GET' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function apiPost(payload = {}) {
+      assertApiUrl_();
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    function applyServerData(res) {
+      appData = {
+        config: res.config || {},
+        memories: res.memories || [],
+        album: res.album || [],
+        bucketList: res.bucketList || [],
+        letters: res.letters || []
+      };
+      saveCache();
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseLocalDate(isoStr) {
+      if (!isoStr) return null;
+      const parts = String(isoStr).split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatVNDate(isoStr) {
+      const d = parseLocalDate(isoStr);
+      if (!d) return isoStr || '';
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    function compressImage(file, maxSize = 1280, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Không đọc được ảnh'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('File ảnh không hợp lệ'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSize || h > maxSize) {
+              if (w > h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showSetupScreen(allowBackToLock = false) {
+      document.getElementById('bootLoading').classList.add('hidden');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+
+      document.getElementById('setupName1').value = appData.config.name_1 || bootstrapMeta.name_1 || 'Phát';
+      document.getElementById('setupName2').value = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
+      document.getElementById('setupStartDate').value = appData.config.start_date || bootstrapMeta.start_date || todayISO();
+      document.getElementById('setupPin').value = '';
+      document.getElementById('setupError').textContent = '';
+
+      if (appData.config.avatar_1) {
+        document.getElementById('setupAv1Preview').innerHTML = `<img src="${esc(appData.config.avatar_1)}" class="w-full h-full object-cover" />`;
+      }
+      if (appData.config.avatar_2) {
+        document.getElementById('setupAv2Preview').innerHTML = `<img src="${esc(appData.config.avatar_2)}" class="w-full h-full object-cover" />`;
+      }
+
+      document.getElementById('setupHasAccountBtn').classList.toggle('hidden', !allowBackToLock);
+      syncAvatarLetters();
+    }
+
+    function openLockFromSetup() {
+      document.getElementById('setupScreen').classList.add('hidden');
+      showLockScreen();
+    }
+
+    function openSetupFromLock() {
+      showSetupScreen(true);
+    }
+
+    function syncAvatarLetters() {
+      const n1 = (document.getElementById('setupName1').value || 'P').trim().charAt(0).toUpperCase() || 'P';
+      const n2 = (document.getElementById('setupName2').value || 'V').trim().charAt(0).toUpperCase() || 'V';
+      const l1 = document.getElementById('setupAv1Letter');
+      const l2 = document.getElementById('setupAv2Letter');
+      if (l1) l1.textContent = n1;
+      if (l2) l2.textContent = n2;
+    }
+
+    async function previewSetupAvatar(slot, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file, 500, 0.82);
+        if (slot === 1) {
+          setupAv1Compressed = compressed;
+          document.getElementById('setupAv1Preview').innerHTML = `<img src="${compressed}" class="w-full h-full object-cover" />`;
+        } else {
+          setupAv2Compressed = compressed;
+          document.getElementById('setupAv2Preview').innerHTML = `<img src="${compressed}" class="w-full h-full object-cover" />`;
+        }
+      } catch (err) {
+        showToast('Lỗi chọn ảnh: ' + err.message);
+      }
+    }
+
+    async function handleCompleteSetup(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('setupError');
+      errEl.textContent = '';
+
+      const name1 = document.getElementById('setupName1').value.trim();
+      const name2 = document.getElementById('setupName2').value.trim();
+      const startDate = document.getElementById('setupStartDate').value;
+      const pin = document.getElementById('setupPin').value.trim();
+
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = 'Vui lòng nhập đúng 4 chữ số cho mã PIN.';
+        return;
+      }
+
+      const btn = document.getElementById('setupSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu & khởi động...';
+
+      try {
+        const res = await apiPost({
+          action: 'completeSetup',
+          setupPin: pin,
+          name_1: name1,
+          name_2: name2,
+          start_date: startDate,
+          avatar_1_data: setupAv1Compressed,
+          avatar_2_data: setupAv2Compressed,
+          avatar_1_url: setupAv1Compressed ? '' : (appData.config.avatar_1 || ''),
+          avatar_2_url: setupAv2Compressed ? '' : (appData.config.avatar_2 || '')
+        });
+
+        if (!res.ok) {
+          errEl.textContent = res.error || 'Không thể lưu thiết lập';
+          return;
+        }
+
+        currentPin = pin;
+        sessionStorage.setItem(PIN_SESSION_KEY, pin);
+        setupAv1Compressed = '';
+        setupAv2Compressed = '';
+        applyServerData(res);
+        document.getElementById('setupScreen').classList.add('hidden');
+        enterApp();
+        showToast('Đã thiết lập và bắt đầu chạy chính thức!');
+      } catch (err) {
+        errEl.textContent = err.message || 'Lỗi kết nối';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu & Bắt đầu chạy chính thức';
+      }
+    }
+
+    function showLockScreen() {
+      document.getElementById('bootLoading').classList.add('hidden');
+      const n1 = appData.config.name_1 || bootstrapMeta.name_1 || 'Phát';
+      const n2 = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
+      const sd = appData.config.start_date || bootstrapMeta.start_date || '';
+      document.getElementById('lockCoupleTitle').textContent = `${n1} & ${n2}`;
+      document.getElementById('lockStartText').textContent = sd ? `Bắt đầu: ${formatVNDate(sd)}` : 'Google Sheets API';
+
+      enteredPin = '';
+      renderPinCells();
+      document.getElementById('lockScreen').classList.remove('hidden');
+    }
+
+    function renderPinCells() {
+      document.querySelectorAll('.pin-cell').forEach((cell, idx) => {
+        const ch = enteredPin[idx] || '';
+        cell.textContent = ch ? '•' : '';
+        cell.classList.toggle('border-berry', Boolean(ch));
+        cell.classList.toggle('bg-blush/50', Boolean(ch));
+      });
+    }
+
+    function pressPin(digit) {
+      if (enteredPin.length >= 4) return;
+      document.getElementById('pinError').textContent = '';
+      enteredPin += digit;
+      renderPinCells();
+      if (enteredPin.length === 4) submitPin(enteredPin);
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinCells();
+    }
+
+    function clearPin() {
+      enteredPin = '';
+      document.getElementById('pinError').textContent = '';
+      renderPinCells();
+    }
+
+    async function submitPin(pin) {
+      document.getElementById('pinLoading').classList.remove('hidden');
+      try {
+        const res = await apiGet({ action: 'getAppData', pin: pin });
+        if (!res.ok) {
+          document.getElementById('pinError').textContent = res.error || 'Sai mã PIN';
+          enteredPin = '';
+          renderPinCells();
+          return;
+        }
+        currentPin = pin;
+        sessionStorage.setItem(PIN_SESSION_KEY, pin);
+        applyServerData(res);
+        enterApp();
+      } catch (err) {
+        document.getElementById('pinError').textContent = err.message || 'Lỗi kết nối';
+        enteredPin = '';
+        renderPinCells();
+      } finally {
+        document.getElementById('pinLoading').classList.add('hidden');
+      }
+    }
+
+    function saveCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(appData)); } catch (e) {}
+    }
+
+    function enterApp() {
+      document.getElementById('bootLoading').classList.add('hidden');
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      renderAll();
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem(PIN_SESSION_KEY);
+      currentPin = '';
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      showLockScreen();
+    }
+
+    async function refreshData(showFeedback = false) {
+      if (!currentPin) return;
+      const icon = document.getElementById('syncIcon');
+      icon.classList.add('animate-spin');
+      try {
+        const res = await apiGet({ action: 'getAppData', pin: currentPin });
+        if (res.ok) {
+          applyServerData(res);
+          renderAll();
+          if (showFeedback) showToast('Đã đồng bộ dữ liệu từ Sheet');
+        }
+      } catch (err) {
+        if (showFeedback) showToast('Lỗi đồng bộ: ' + err.message);
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('memDate').value = todayISO();
+      document.getElementById('photoDate').value = todayISO();
+      document.getElementById('setupStartDate').value = todayISO();
+
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try { appData = { ...appData, ...JSON.parse(cached) }; } catch (e) {}
+      }
+
+      try {
+        const boot = await apiGet({ action: 'bootstrap' });
+        if (boot && boot.ok) {
+          bootstrapMeta = boot;
+          if (!boot.isSetup) {
+            sessionStorage.removeItem(PIN_SESSION_KEY);
+            localStorage.removeItem(CACHE_KEY);
+            showSetupScreen(false);
+            return;
+          }
+        }
+      } catch (e) {
+        showSetupScreen(true);
+        return;
+      }
+
+      const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
+      if (savedPin) {
+        currentPin = savedPin;
+        if (cached && appData.config && appData.config.start_date) {
+          enterApp();
+          refreshData(false);
+          return;
+        }
+        submitPin(savedPin);
+        return;
+      }
+
+      showLockScreen();
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.classList.toggle('text-berry', active);
+        btn.classList.toggle('text-sub', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      renderHome();
+      renderTimeline();
+      renderAlbum();
+      renderLetters();
+      renderBucketList();
+      fillSettingsForm();
+      fillPhotoMemoryOptions();
+    }
+
+    function renderHome() {
+      const cfg = appData.config || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      document.getElementById('headerCouple').textContent = `${n1} & ${n2}`;
+      document.getElementById('name1Text').textContent = n1;
+      document.getElementById('name2Text').textContent = n2;
+
+      renderAvatar('avatar1Box', cfg.avatar_1, n1);
+      renderAvatar('avatar2Box', cfg.avatar_2, n2);
+
+      const coverImg = document.getElementById('heroCoverImg');
+      if (cfg.cover_url) {
+        coverImg.src = cfg.cover_url;
+        coverImg.classList.remove('hidden');
+      } else {
+        coverImg.classList.add('hidden');
+      }
+
+      renderLoveCounter(cfg.start_date);
+      renderNextEvent(cfg);
+      renderNextLetter();
+      renderOnThisDay();
+
+      document.getElementById('dailyNoteDisplay').textContent =
+        cfg.daily_note || 'Chưa có lời nhắn — bấm "Sửa lời nhắn" để ghi lưu vào Sheet.';
+
+      const doneCount = appData.bucketList.filter(i => i.done).length;
+      document.getElementById('statMemories').textContent = appData.memories.length;
+      document.getElementById('statPhotos').textContent = appData.album.length;
+      document.getElementById('statBucket').textContent = `${doneCount}/${appData.bucketList.length}`;
+    }
+
+    function renderAvatar(elId, url, name) {
+      const box = document.getElementById(elId);
+      if (url) {
+        box.innerHTML = `<img src="${esc(url)}" alt="${esc(name)}" class="w-full h-full object-cover" />`;
+      } else {
+        box.textContent = (name || '?').trim().charAt(0).toUpperCase();
+      }
+    }
+
+    function renderLoveCounter(startIso) {
+      const start = parseLocalDate(startIso);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (!start) {
+        document.getElementById('counterMain').textContent = '0 ngày';
+        document.getElementById('counterSub').textContent = 'Cài ngày bắt đầu yêu trong tab Thêm';
+        return;
+      }
+
+      const diffDays = Math.max(0, Math.floor((today - start) / 86400000));
+      if (!counterDetailed) {
+        document.getElementById('counterMain').textContent = `${diffDays.toLocaleString('vi-VN')} ngày`;
+      } else {
+        let years = today.getFullYear() - start.getFullYear();
+        let months = today.getMonth() - start.getMonth();
+        let days = today.getDate() - start.getDate();
+        if (days < 0) {
+          months--;
+          days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        }
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+        document.getElementById('counterMain').textContent = `${years} năm • ${months} tháng • ${days} ngày`;
+      }
+      document.getElementById('counterSub').textContent = `Từ ${formatVNDate(startIso)} • Chạm để đổi kiểu đếm`;
+    }
+
+    function toggleCounterMode() {
+      counterDetailed = !counterDetailed;
+      renderLoveCounter((appData.config || {}).start_date);
+    }
+
+    function renderNextEvent(cfg) {
+      const card = document.getElementById('nextEventCard');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = parseLocalDate(cfg.next_event_date);
+
+      if (!target) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      card.classList.remove('hidden');
+      document.getElementById('nextEventTitle').textContent = cfg.next_event_title || 'Mốc sắp tới';
+      document.getElementById('nextEventDateText').textContent = formatVNDate(cfg.next_event_date);
+      const left = Math.ceil((target - today) / 86400000);
+      document.getElementById('nextEventDays').textContent = left > 0 ? left : (left === 0 ? 'Hôm nay' : 'Đã qua');
+    }
+
+    function renderNextLetter() {
+      const card = document.getElementById('nextLetterCard');
+      if (!card) return;
+
+      const letters = Array.isArray(appData.letters) ? appData.letters : [];
+      if (letters.length === 0) {
+        nextHomeLetterId = '';
+        card.classList.add('hidden');
+        return;
+      }
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const upcoming = letters
+        .filter((ltr) => {
+          const dt = parseLocalDate(ltr.unlock_date);
+          return dt && dt >= today;
+        })
+        .sort((a, b) => String(a.unlock_date || '').localeCompare(String(b.unlock_date || '')));
+
+      const targetLetter = upcoming[0] || [...letters].sort((a, b) => String(b.unlock_date || '').localeCompare(String(a.unlock_date || '')))[0];
+      if (!targetLetter) {
+        nextHomeLetterId = '';
+        card.classList.add('hidden');
+        return;
+      }
+
+      nextHomeLetterId = targetLetter.id;
+      const targetDate = parseLocalDate(targetLetter.unlock_date);
+      const diffDays = targetDate ? Math.ceil((targetDate - today) / 86400000) : 0;
+      const unlocked = isLetterUnlocked(targetLetter.unlock_date);
+
+      card.classList.remove('hidden');
+      document.getElementById('nextLetterTitle').textContent = targetLetter.title || 'Thư hẹn ngày mở';
+      document.getElementById('nextLetterMeta').textContent = `Từ ${targetLetter.sender || 'Hai đứa'} • Mở ${formatVNDate(targetLetter.unlock_date)}`;
+
+      const daysEl = document.getElementById('nextLetterDays');
+      const unitEl = document.getElementById('nextLetterUnit');
+      const badgeEl = document.getElementById('nextLetterBadge');
+
+      if (diffDays > 0) {
+        daysEl.textContent = diffDays;
+        unitEl.textContent = 'ngày nữa';
+        badgeEl.textContent = 'Đang khóa';
+        badgeEl.className = 'px-3 py-1.5 rounded-xl bg-paper border border-line text-sub text-xs font-medium';
+      } else if (diffDays === 0) {
+        daysEl.textContent = 'Hôm nay';
+        unitEl.textContent = 'mở được';
+        badgeEl.textContent = 'Mở thư';
+        badgeEl.className = 'px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium';
+      } else {
+        daysEl.textContent = 'Đã mở';
+        unitEl.textContent = unlocked ? 'chạm để đọc' : 'sẵn sàng';
+        badgeEl.textContent = 'Mở thư';
+        badgeEl.className = 'px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium';
+      }
+    }
+
+    function handleNextLetterClick() {
+      if (!nextHomeLetterId) {
+        switchTab('letters');
+        return;
+      }
+      const ltr = (appData.letters || []).find((item) => item.id === nextHomeLetterId);
+      if (ltr && isLetterUnlocked(ltr.unlock_date)) {
+        openLetterRead(ltr.id);
+        return;
+      }
+      switchTab('letters');
+    }
+
+    function renderOnThisDay() {
+      const box = document.getElementById('onThisDayBox');
+      const list = document.getElementById('onThisDayList');
+      const now = new Date();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      const y = now.getFullYear();
+
+      const matches = appData.memories.filter(mem => {
+        const dt = parseLocalDate(mem.date);
+        return dt && dt.getDate() === d && (dt.getMonth() + 1) === m && dt.getFullYear() < y;
+      });
+
+      if (matches.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.classList.remove('hidden');
+      list.innerHTML = matches.map(mem => {
+        const yearsAgo = y - parseLocalDate(mem.date).getFullYear();
+        return `
+          <button onclick="openMemoryDetail('${esc(mem.id)}')" class="w-full text-left bg-surface rounded-xl p-2.5 flex items-center gap-3 border border-line hover:border-berry transition">
+            ${mem.cover_url ? `<img src="${esc(mem.cover_url)}" class="w-11 h-11 rounded-lg object-cover shrink-0" />` : ''}
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium text-berry">${yearsAgo} năm trước (${formatVNDate(mem.date)})</p>
+              <p class="text-sm font-medium text-ink truncate">${esc(mem.title)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openNoteEditor() {
+      document.getElementById('dailyNoteInput').value = (appData.config || {}).daily_note || '';
+      document.getElementById('dailyNoteDisplay').classList.add('hidden');
+      document.getElementById('dailyNoteEditor').classList.remove('hidden');
+    }
+
+    function closeNoteEditor() {
+      document.getElementById('dailyNoteEditor').classList.add('hidden');
+      document.getElementById('dailyNoteDisplay').classList.remove('hidden');
+    }
+
+    async function saveDailyNote() {
+      const note = document.getElementById('dailyNoteInput').value.trim();
+      const btn = document.getElementById('saveNoteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+      try {
+        const res = await apiPost({ action: 'updateConfig', pin: currentPin, updates: { daily_note: note } });
+        if (res.ok) {
+          appData.config = res.config;
+          saveCache();
+          renderHome();
+          closeNoteEditor();
+          showToast('Đã lưu vào Sheet');
+        }
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu';
+      }
+    }
+
+    function renderTimeline() {
+      const tags = ['Tất cả', ...new Set(appData.memories.map(m => m.tag).filter(Boolean))];
+      const years = [...new Set(appData.memories.map(m => String(m.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+      const options = [...tags, ...years];
+
+      document.getElementById('timelineFilters').innerHTML = options.map(opt => {
+        const active = selectedFilter === opt;
+        return `<button onclick="setTimelineFilter('${esc(opt)}')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${active ? 'bg-berry text-white' : 'bg-surface text-sub border border-line'}">${esc(opt)}</button>`;
+      }).join('');
+
+      const q = (document.getElementById('timelineSearch').value || '').trim().toLowerCase();
+      const filtered = appData.memories.filter(m => {
+        const matchFilter = selectedFilter === 'Tất cả' || m.tag === selectedFilter || String(m.date || '').startsWith(selectedFilter);
+        const matchQuery = !q ||
+          String(m.title || '').toLowerCase().includes(q) ||
+          String(m.content || '').toLowerCase().includes(q) ||
+          String(m.location || '').toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      const container = document.getElementById('timelineList');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-surface rounded-2xl p-6 text-center border border-line -ml-5 space-y-2.5">
+            <p class="text-sm text-sub">Chưa có kỷ niệm nào trên Timeline.</p>
+            <button onclick="openAddModal('memory')" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark">+ Thêm kỷ niệm mới</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(mem => {
+        const extras = (mem.gallery_urls || '').split(',').map(s => s.trim()).filter(Boolean);
+        return `
+          <article onclick="openMemoryDetail('${esc(mem.id)}')" class="relative bg-surface rounded-2xl p-4 border border-line hover:border-berry/60 transition cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-berry ring-4 ring-paper absolute -left-[25px] top-5"></span>
+            <div class="flex items-center flex-wrap gap-2 text-[11px] text-sub mb-1">
+              <span class="font-medium text-berry">${formatVNDate(mem.date)}</span>
+              ${mem.tag ? `<span class="px-2 py-0.5 rounded-full bg-blush text-berryDark">${esc(mem.tag)}</span>` : ''}
+              ${mem.location ? `<span>${esc(mem.location)}</span>` : ''}
+            </div>
+            <h3 class="font-serif text-base font-medium text-ink mb-2">${esc(mem.title)}</h3>
+            ${mem.cover_url ? `
+              <div class="relative rounded-xl overflow-hidden mb-2.5 aspect-[16/10] bg-paper">
+                <img src="${esc(mem.cover_url)}" loading="lazy" alt="${esc(mem.title)}" class="w-full h-full object-cover" />
+                ${extras.length > 0 ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white text-[11px]">+${extras.length}</span>` : ''}
+              </div>
+            ` : ''}
+            ${mem.content ? `<p class="text-sm text-sub line-clamp-3 leading-relaxed">${esc(mem.content)}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setTimelineFilter(val) {
+      selectedFilter = val;
+      renderTimeline();
+    }
+
+    function openMemoryDetail(id) {
+      const mem = appData.memories.find(m => m.id === id);
+      if (!mem) return;
+
+      const imgs = [];
+      if (mem.cover_url) imgs.push(mem.cover_url);
+      (mem.gallery_urls || '').split(',').map(s => s.trim()).filter(Boolean).forEach(u => {
+        if (!imgs.includes(u)) imgs.push(u);
+      });
+
+      const imgsJson = esc(JSON.stringify(imgs.map(u => ({ url: u, caption: mem.title, date: mem.date }))));
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="p-5 space-y-3.5">
+          <div id="detailViewMode" class="space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-sub mb-1">
+                  <span class="font-medium text-berry">${formatVNDate(mem.date)}</span>
+                  ${mem.tag ? `<span class="px-2 py-0.5 rounded-full bg-blush text-berryDark">${esc(mem.tag)}</span>` : ''}
+                </div>
+                <h3 class="font-serif text-xl font-medium text-ink">${esc(mem.title)}</h3>
+                ${mem.location ? `<p class="text-xs text-sub mt-0.5">${esc(mem.location)}</p>` : ''}
+              </div>
+              <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs shrink-0">✕</button>
+            </div>
+
+            ${imgs.length > 0 ? `
+              <div class="grid ${imgs.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
+                ${imgs.map((url, idx) => `
+                  <img src="${esc(url)}" onclick='openLightboxFromJson(${imgsJson}, ${idx})' class="w-full ${imgs.length === 1 ? 'max-h-80' : 'h-40'} object-cover rounded-2xl cursor-pointer" />
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <p class="text-sm text-ink leading-relaxed whitespace-pre-line">${esc(mem.content || '')}</p>
+
+            <div class="pt-3 border-t border-line flex justify-between items-center gap-2">
+              <button onclick="handleDeleteMemory('${esc(mem.id)}')" class="text-xs text-red-500 hover:underline">Xóa kỷ niệm</button>
+              <div class="flex items-center gap-2">
+                <button onclick="openEditMemoryForm()" class="px-3.5 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium hover:bg-berry hover:text-white transition">Sửa</button>
+                <button onclick="closeDetailModal()" class="px-4 py-1.5 rounded-xl bg-paper text-ink text-xs font-medium">Đóng</button>
+              </div>
+            </div>
+          </div>
+
+          <form id="detailEditMode" onsubmit="handleUpdateMemory(event, '${esc(mem.id)}')" class="hidden space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-medium text-ink">Sửa kỷ niệm</h3>
+              <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs">✕</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-sub mb-1">Ngày</label>
+                <input id="editMemDate" type="date" value="${esc(mem.date)}" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              </div>
+              <div>
+                <label class="block text-xs text-sub mb-1">Nhãn</label>
+                <select id="editMemTag" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+                  ${['Kỷ niệm', 'Đi chơi', 'Ăn uống', 'Đời thường', 'Du lịch'].map(t =>
+                    `<option value="${esc(t)}" ${mem.tag === t ? 'selected' : ''}>${esc(t)}</option>`
+                  ).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-sub mb-1">Tiêu đề</label>
+              <input id="editMemTitle" type="text" value="${esc(mem.title)}" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-sub mb-1">Địa điểm</label>
+              <input id="editMemLocation" type="text" value="${esc(mem.location)}" placeholder="Nhập địa điểm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-sub mb-1">Nội dung</label>
+              <textarea id="editMemContent" rows="4" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">${esc(mem.content)}</textarea>
+            </div>
+
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" onclick="cancelEditMemory()" class="px-3.5 py-2 rounded-xl bg-paper text-sub text-xs font-medium">Hủy</button>
+              <button id="editMemSaveBtn" type="submit" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark transition">Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function openEditMemoryForm() {
+      document.getElementById('detailViewMode').classList.add('hidden');
+      document.getElementById('detailEditMode').classList.remove('hidden');
+    }
+
+    function cancelEditMemory() {
+      document.getElementById('detailEditMode').classList.add('hidden');
+      document.getElementById('detailViewMode').classList.remove('hidden');
+    }
+
+    async function handleUpdateMemory(e, id) {
+      e.preventDefault();
+      const btn = document.getElementById('editMemSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+
+      try {
+        const payload = {
+          id: id,
+          date: document.getElementById('editMemDate').value,
+          tag: document.getElementById('editMemTag').value,
+          title: document.getElementById('editMemTitle').value.trim(),
+          location: document.getElementById('editMemLocation').value.trim(),
+          content: document.getElementById('editMemContent').value.trim()
+        };
+
+        const res = await apiPost({ action: 'updateMemory', pin: currentPin, payload: payload });
+        if (!res.ok) throw new Error(res.error || 'Không thể cập nhật kỷ niệm');
+
+        const idx = appData.memories.findIndex(m => m.id === id);
+        if (idx !== -1) {
+          appData.memories[idx] = { ...appData.memories[idx], ...(res.memory || payload) };
+          appData.memories.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        }
+
+        saveCache();
+        closeDetailModal();
+        renderAll();
+        showToast('Đã cập nhật kỷ niệm trên Sheet');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu thay đổi';
+      }
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    async function handleDeleteMemory(id) {
+      if (!confirm('Xóa kỷ niệm này khỏi Sheet?')) return;
+      try {
+        const res = await apiPost({ action: 'deleteMemory', pin: currentPin, id: id });
+        if (res.ok) {
+          appData.memories = appData.memories.filter(m => m.id !== id);
+          saveCache();
+          closeDetailModal();
+          renderAll();
+          showToast('Đã xóa kỷ niệm');
+        }
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      }
+    }
+
+    function setAlbumMode(mode) {
+      albumMode = mode;
+      document.getElementById('albumModeAll').className = mode === 'all'
+        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-berry text-white transition'
+        : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub transition';
+      document.getElementById('albumModeGroup').className = mode === 'group'
+        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-berry text-white transition'
+        : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub transition';
+      renderAlbum();
+    }
+
+    function renderAlbum() {
+      const container = document.getElementById('albumContainer');
+      if (appData.album.length === 0) {
+        container.innerHTML = `
+          <div class="bg-surface rounded-2xl p-6 text-center border border-line space-y-2.5">
+            <p class="text-sm text-sub">Chưa có ảnh nào trong Album.</p>
+            <button onclick="openAddModal('photo')" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark">+ Tải ảnh lên</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (albumMode === 'all') {
+        container.innerHTML = `
+          <div class="columns-2 sm:columns-3 gap-2.5 space-y-2.5">
+            ${appData.album.map((p, idx) => `
+              <div onclick="openAlbumLightbox(${idx})" class="break-inside-avoid rounded-2xl overflow-hidden bg-surface border border-line cursor-pointer">
+                <img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.caption)}" class="w-full h-auto object-cover" />
+                ${p.caption ? `<div class="px-2.5 py-1.5 text-[11px] text-sub truncate">${esc(p.caption)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const memMap = {};
+        appData.memories.forEach(m => { memMap[m.id] = m.title; });
+        const groups = {};
+        appData.album.forEach((p, idx) => {
+          const gName = (p.memory_id && memMap[p.memory_id]) ? memMap[p.memory_id] : 'Ảnh lẻ';
+          if (!groups[gName]) groups[gName] = [];
+          groups[gName].push({ photo: p, globalIdx: idx });
+        });
+
+        container.innerHTML = Object.keys(groups).map(gName => `
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-sm font-medium text-ink">${esc(gName)}</h3>
+              <span class="text-[11px] text-sub">${groups[gName].length} ảnh</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${groups[gName].map(item => `
+                <div onclick="openAlbumLightbox(${item.globalIdx})" class="aspect-square rounded-2xl overflow-hidden bg-surface border border-line cursor-pointer">
+                  <img src="${esc(item.photo.image_url)}" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openAlbumLightbox(index) {
+      lightboxItems = appData.album.map(p => ({ id: p.id, url: p.image_url, caption: p.caption, date: p.date }));
+      lightboxIndex = index;
+      renderLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function openLightboxFromJson(items, index) {
+      lightboxItems = items;
+      lightboxIndex = index;
+      renderLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function renderLightbox() {
+      const item = lightboxItems[lightboxIndex];
+      if (!item) return;
+      document.getElementById('lbImage').src = item.url;
+      document.getElementById('lbCaption').textContent = item.caption || '';
+      document.getElementById('lbDate').textContent = item.date ? formatVNDate(item.date) : '';
+      document.getElementById('lbCounter').textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+
+      const hasAlbumId = Boolean(item.id);
+      document.getElementById('lbDeleteBtn').classList.toggle('hidden', !hasAlbumId);
+      document.getElementById('lbEditBtn').classList.toggle('hidden', !hasAlbumId);
+
+      closeLightboxEdit();
+    }
+
+    function openLightboxEdit() {
+      const item = lightboxItems[lightboxIndex];
+      if (!item || !item.id) return;
+      document.getElementById('lbEditDate').value = item.date || todayISO();
+      document.getElementById('lbEditCaption').value = item.caption || '';
+      document.getElementById('lbInfoView').classList.add('hidden');
+      document.getElementById('lbEditForm').classList.remove('hidden');
+    }
+
+    function closeLightboxEdit() {
+      document.getElementById('lbEditForm').classList.add('hidden');
+      document.getElementById('lbInfoView').classList.remove('hidden');
+    }
+
+    async function handleUpdateLightboxPhoto(e) {
+      e.preventDefault();
+      const item = lightboxItems[lightboxIndex];
+      if (!item || !item.id) return;
+
+      const btn = document.getElementById('lbEditSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+
+      try {
+        const newDate = document.getElementById('lbEditDate').value;
+        const newCaption = document.getElementById('lbEditCaption').value.trim();
+
+        const res = await apiPost({
+          action: 'updatePhoto',
+          pin: currentPin,
+          payload: { id: item.id, date: newDate, caption: newCaption }
+        });
+
+        if (!res.ok) throw new Error(res.error || 'Không thể cập nhật ảnh');
+
+        item.date = newDate;
+        item.caption = newCaption;
+
+        const albumIdx = appData.album.findIndex(p => p.id === item.id);
+        if (albumIdx !== -1) {
+          appData.album[albumIdx].date = newDate;
+          appData.album[albumIdx].caption = newCaption;
+          appData.album.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        }
+
+        saveCache();
+        renderAll();
+        renderLightbox();
+        showToast('Đã cập nhật thông tin ảnh');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu thay đổi';
+      }
+    }
+
+    function stepLightbox(dir) {
+      if (lightboxItems.length <= 1) return;
+      lightboxIndex = (lightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      closeLightboxEdit();
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    async function deleteCurrentLightboxPhoto() {
+      const item = lightboxItems[lightboxIndex];
+      if (!item || !item.id || !confirm('Xóa ảnh này?')) return;
+      try {
+        const res = await apiPost({ action: 'deletePhoto', pin: currentPin, id: item.id });
+        if (res.ok) {
+          appData.album = appData.album.filter(p => p.id !== item.id);
+          saveCache();
+          closeLightbox();
+          renderAll();
+          showToast('Đã xóa ảnh');
+        }
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      }
+    }
+
+    function isLetterUnlocked(unlockIso) {
+      const target = parseLocalDate(unlockIso);
+      if (!target) return true;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return today >= target;
+    }
+
+    function renderLetters() {
+      const box = document.getElementById('lettersList');
+      if (!box) return;
+
+      const letters = appData.letters || [];
+      if (letters.length === 0) {
+        box.innerHTML = '<p class="text-xs text-sub text-center py-4">Chưa có lá thư nào — bấm "+ Viết thư" để hẹn ngày mở.</p>';
+        return;
+      }
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      box.innerHTML = letters.map((ltr) => {
+        const unlocked = isLetterUnlocked(ltr.unlock_date);
+        const target = parseLocalDate(ltr.unlock_date);
+        const daysLeft = target ? Math.max(0, Math.ceil((target - today) / 86400000)) : 0;
+
+        return `
+          <div class="rounded-2xl p-4 border ${unlocked ? 'bg-paper border-berry/40' : 'bg-paper/70 border-line'} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 text-[11px] mb-1">
+                <span class="px-2 py-0.5 rounded-full font-medium ${unlocked ? 'bg-blush text-berryDark' : 'bg-surface text-sub border border-line'}">
+                  ${unlocked ? 'Đã tới ngày mở' : `Còn ${daysLeft} ngày`}
+                </span>
+                <span class="text-sub">Mở ngày ${formatVNDate(ltr.unlock_date)}</span>
+              </div>
+              <h3 class="font-serif text-base font-medium text-ink truncate">${esc(ltr.title)}</h3>
+              <p class="text-xs text-sub mt-0.5">Từ ${esc(ltr.sender || 'Hai đứa')} • Viết ngày ${formatVNDate(ltr.created_at)}</p>
+            </div>
+
+            ${unlocked
+              ? `<button onclick="openLetterRead('${esc(ltr.id)}')" class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark transition">Mở thư</button>`
+              : `<span class="px-3 py-1.5 rounded-xl bg-surface border border-line text-xs text-sub shrink-0">Đang khóa</span>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLetterModal() {
+      const cfg = appData.config || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const opt1 = document.getElementById('ltrSenderOpt1');
+      const opt2 = document.getElementById('ltrSenderOpt2');
+      opt1.value = n1;
+      opt1.textContent = n1;
+      opt2.value = n2;
+      opt2.textContent = n2;
+      document.getElementById('ltrUnlockDate').value = todayISO();
+      document.getElementById('letterWriteModal').classList.remove('hidden');
+    }
+
+    function closeLetterWriteModal() {
+      document.getElementById('letterWriteModal').classList.add('hidden');
+    }
+
+    async function handleAddLetter(e) {
+      e.preventDefault();
+      const btn = document.getElementById('ltrSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu thư...';
+
+      try {
+        const res = await apiPost({
+          action: 'addLetter',
+          pin: currentPin,
+          payload: {
+            sender: document.getElementById('ltrSender').value,
+            unlock_date: document.getElementById('ltrUnlockDate').value,
+            title: document.getElementById('ltrTitle').value.trim(),
+            content: document.getElementById('ltrContent').value.trim()
+          }
+        });
+
+        if (!res.ok) throw new Error(res.error || 'Không thể lưu thư');
+
+        appData.letters = appData.letters || [];
+        appData.letters.push(res.letter);
+        appData.letters.sort((a, b) => String(a.unlock_date || '').localeCompare(String(b.unlock_date || '')));
+        saveCache();
+
+        e.target.reset();
+        closeLetterWriteModal();
+        renderAll();
+        showToast('Đã lưu thư hẹn ngày mở vào Sheet');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Niêm phong & Lưu thư';
+      }
+    }
+
+    function openLetterRead(id) {
+      const ltr = (appData.letters || []).find(item => item.id === id);
+      if (!ltr || !isLetterUnlocked(ltr.unlock_date)) return;
+
+      document.getElementById('letterReadContent').innerHTML = `
+        <div class="p-5 space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs text-berry font-medium">Từ ${esc(ltr.sender || 'Hai đứa')} • Mở ngày ${formatVNDate(ltr.unlock_date)}</p>
+              <h3 class="font-serif text-xl font-medium text-ink mt-0.5">${esc(ltr.title)}</h3>
+              <p class="text-[11px] text-sub mt-0.5">Viết ngày ${formatVNDate(ltr.created_at)}</p>
+            </div>
+            <button onclick="closeLetterReadModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs shrink-0">✕</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-paper border border-line">
+            <p class="font-serif text-[15px] text-ink leading-relaxed whitespace-pre-line">${esc(ltr.content)}</p>
+          </div>
+
+          <div class="pt-2 flex justify-between items-center">
+            <button onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa thư</button>
+            <button onclick="closeLetterReadModal()" class="px-4 py-1.5 rounded-xl bg-paper text-ink text-xs font-medium">Đóng</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('letterReadModal').classList.remove('hidden');
+    }
+
+    function closeLetterReadModal() {
+      document.getElementById('letterReadModal').classList.add('hidden');
+    }
+
+    async function handleDeleteLetter(id) {
+      if (!confirm('Xóa lá thư này?')) return;
+      try {
+        const res = await apiPost({ action: 'deleteLetter', pin: currentPin, id: id });
+        if (res.ok) {
+          appData.letters = (appData.letters || []).filter(item => item.id !== id);
+          saveCache();
+          closeLetterReadModal();
+          renderAll();
+          showToast('Đã xóa thư');
+        }
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      }
+    }
+
+    function openAddModal(mode = 'memory') {
+      switchAddForm(mode);
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function switchAddForm(mode) {
+      const isMem = mode === 'memory';
+      document.getElementById('memoryForm').classList.toggle('hidden', !isMem);
+      document.getElementById('photoForm').classList.toggle('hidden', isMem);
+      document.getElementById('addTabMemoryBtn').className = isMem
+        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-surface text-berry'
+        : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub';
+      document.getElementById('addTabPhotoBtn').className = !isMem
+        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-surface text-berry'
+        : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub';
+    }
+
+    function fillPhotoMemoryOptions() {
+      document.getElementById('photoMemoryId').innerHTML = '<option value="">Ảnh lẻ</option>' +
+        appData.memories.map(m => `<option value="${esc(m.id)}">${esc(m.title)}</option>`).join('');
+    }
+
+    async function uploadFilesSequential(files, onProgress) {
+      const urls = [];
+      for (let i = 0; i < files.length; i++) {
+        if (onProgress) onProgress(i + 1, files.length);
+        const compressed = await compressImage(files[i]);
+        const upRes = await apiPost({
+          action: 'uploadImage',
+          pin: currentPin,
+          dataUrl: compressed,
+          fileName: files[i].name
+        });
+        if (!upRes.ok) throw new Error(upRes.error || 'Tải ảnh thất bại');
+        urls.push(upRes.url);
+      }
+      return urls;
+    }
+
+    async function handleAddMemory(e) {
+      e.preventDefault();
+      const btn = document.getElementById('memSubmitBtn');
+      const files = Array.from(document.getElementById('memFiles').files || []);
+      btn.disabled = true;
+
+      try {
+        let urls = [];
+        if (files.length > 0) {
+          urls = await uploadFilesSequential(files, (curr, total) => {
+            btn.textContent = `Đang tải ảnh ${curr}/${total}...`;
+          });
+        }
+        btn.textContent = 'Đang lưu...';
+        const payload = {
+          date: document.getElementById('memDate').value,
+          tag: document.getElementById('memTag').value,
+          title: document.getElementById('memTitle').value.trim(),
+          location: document.getElementById('memLocation').value.trim(),
+          content: document.getElementById('memContent').value.trim(),
+          cover_url: urls[0] || '',
+          gallery_urls: urls,
+          syncAlbum: document.getElementById('memSyncAlbum').checked
+        };
+        const res = await apiPost({ action: 'addMemory', pin: currentPin, payload: payload });
+        if (!res.ok) throw new Error(res.error || 'Lỗi lưu kỷ niệm');
+
+        appData.memories.unshift(res.memory);
+        appData.memories.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        if (res.addedPhotos && res.addedPhotos.length > 0) {
+          appData.album = [...res.addedPhotos, ...appData.album];
+        }
+        saveCache();
+        document.getElementById('memoryForm').reset();
+        document.getElementById('memDate').value = todayISO();
+        document.getElementById('memSyncAlbum').checked = true;
+        closeAddModal();
+        renderAll();
+        switchTab('timeline');
+        showToast('Đã lưu kỷ niệm vào Sheet');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu kỷ niệm';
+      }
+    }
+
+    async function handleAddPhoto(e) {
+      e.preventDefault();
+      const btn = document.getElementById('photoSubmitBtn');
+      const files = Array.from(document.getElementById('photoFiles').files || []);
+      if (files.length === 0) return;
+      btn.disabled = true;
+
+      try {
+        const urls = await uploadFilesSequential(files, (curr, total) => {
+          btn.textContent = `Đang tải ảnh ${curr}/${total}...`;
+        });
+        const date = document.getElementById('photoDate').value;
+        const caption = document.getElementById('photoCaption').value.trim();
+        const memory_id = document.getElementById('photoMemoryId').value;
+
+        for (const url of urls) {
+          const res = await apiPost({
+            action: 'addPhoto',
+            pin: currentPin,
+            payload: { date, image_url: url, caption, memory_id }
+          });
+          if (res.ok && res.photo) appData.album.unshift(res.photo);
+        }
+        saveCache();
+        document.getElementById('photoForm').reset();
+        document.getElementById('photoDate').value = todayISO();
+        closeAddModal();
+        renderAll();
+        switchTab('album');
+        showToast(`Đã thêm ${urls.length} ảnh vào Sheet`);
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tải lên Album';
+      }
+    }
+
+    function renderBucketList() {
+      const total = appData.bucketList.length;
+      const done = appData.bucketList.filter(i => i.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('bucketProgressText').textContent = `${done}/${total}`;
+      document.getElementById('bucketProgressBar').style.width = `${pct}%`;
+
+      const box = document.getElementById('bucketListContainer');
+      if (total === 0) {
+        box.innerHTML = '<p class="text-xs text-sub text-center py-2">Chưa có mục nào — nhập ở ô phía trên để thêm mới.</p>';
+        return;
+      }
+
+      box.innerHTML = appData.bucketList.map(item => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-paper border border-line">
+          <button onclick="handleToggleBucket('${esc(item.id)}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+            <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 text-[11px] ${item.done ? 'bg-berry text-white' : 'border border-berry bg-surface'}">${item.done ? '✓' : ''}</span>
+            <span class="text-sm ${item.done ? 'line-through text-sub' : 'text-ink'} truncate">${esc(item.title)}</span>
+          </button>
+          <button onclick="handleDeleteBucket('${esc(item.id)}')" class="text-xs text-sub hover:text-red-500 px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function handleAddBucket(e) {
+      e.preventDefault();
+      const input = document.getElementById('bucketInput');
+      const title = input.value.trim();
+      if (!title) return;
+      try {
+        const res = await apiPost({ action: 'addBucketItem', pin: currentPin, title: title });
+        if (res.ok) {
+          appData.bucketList.push(res.item);
+          saveCache();
+          input.value = '';
+          renderAll();
+          showToast('Đã thêm vào Sheet');
+        }
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      }
+    }
+
+    async function handleToggleBucket(id) {
+      const target = appData.bucketList.find(i => i.id === id);
+      if (!target) return;
+      target.done = !target.done;
+      renderAll();
+      try {
+        const res = await apiPost({ action: 'toggleBucketItem', pin: currentPin, id: id });
+        if (res.ok) {
+          target.done = res.done;
+          saveCache();
+          renderAll();
+        }
+      } catch (err) {
+        target.done = !target.done;
+        renderAll();
+      }
+    }
+
+    async function handleDeleteBucket(id) {
+      if (!confirm('Xóa mục này?')) return;
+      try {
+        const res = await apiPost({ action: 'deleteBucketItem', pin: currentPin, id: id });
+        if (res.ok) {
+          appData.bucketList = appData.bucketList.filter(i => i.id !== id);
+          saveCache();
+          renderAll();
+        }
+      } catch (err) {
+        showToast('Lỗi xóa');
+      }
+    }
+
+    function fillSettingsForm() {
+      const cfg = appData.config || {};
+      document.getElementById('cfgName1').value = cfg.name_1 || '';
+      document.getElementById('cfgName2').value = cfg.name_2 || '';
+      document.getElementById('cfgStartDate').value = cfg.start_date || '';
+      document.getElementById('cfgNextTitle').value = cfg.next_event_title || '';
+      document.getElementById('cfgNextDate').value = cfg.next_event_date || '';
+    }
+
+    async function handleSaveSettings(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveSettingsBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+
+      try {
+        const updates = {
+          name_1: document.getElementById('cfgName1').value.trim(),
+          name_2: document.getElementById('cfgName2').value.trim(),
+          start_date: document.getElementById('cfgStartDate').value,
+          next_event_title: document.getElementById('cfgNextTitle').value.trim(),
+          next_event_date: document.getElementById('cfgNextDate').value
+        };
+
+        const coverFile = document.getElementById('cfgCoverFile').files[0];
+        if (coverFile) {
+          btn.textContent = 'Đang tải ảnh bìa...';
+          const up = await apiPost({
+            action: 'uploadImage',
+            pin: currentPin,
+            dataUrl: await compressImage(coverFile, 1440, 0.82),
+            fileName: 'cover.jpg'
+          });
+          if (up.ok) updates.cover_url = up.url;
+        }
+
+        const av1File = document.getElementById('cfgAvatar1File').files[0];
+        if (av1File) {
+          btn.textContent = 'Đang tải avatar 1...';
+          const up = await apiPost({
+            action: 'uploadImage',
+            pin: currentPin,
+            dataUrl: await compressImage(av1File, 500, 0.82),
+            fileName: 'avatar1.jpg'
+          });
+          if (up.ok) updates.avatar_1 = up.url;
+        }
+
+        const av2File = document.getElementById('cfgAvatar2File').files[0];
+        if (av2File) {
+          btn.textContent = 'Đang tải avatar 2...';
+          const up = await apiPost({
+            action: 'uploadImage',
+            pin: currentPin,
+            dataUrl: await compressImage(av2File, 500, 0.82),
+            fileName: 'avatar2.jpg'
+          });
+          if (up.ok) updates.avatar_2 = up.url;
+        }
+
+        const res = await apiPost({ action: 'updateConfig', pin: currentPin, updates: updates });
+        if (!res.ok) throw new Error(res.error || 'Lỗi lưu');
+
+        appData.config = res.config;
+        saveCache();
+        document.getElementById('cfgCoverFile').value = '';
+        document.getElementById('cfgAvatar1File').value = '';
+        document.getElementById('cfgAvatar2File').value = '';
+        renderAll();
+        showToast('Đã lưu thay đổi vào Sheet');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu thay đổi';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (!document.getElementById('lockScreen').classList.contains('hidden')) {
+        if (e.key >= '0' && e.key <= '9') pressPin(e.key);
+        if (e.key === 'Backspace') backspacePin();
+        return;
+      }
+      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker register failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "Nhật Ký Tình Yêu • Phát & Vy",
+  "short_name": "Phát & Vy",
+  "description": "Góc nhật ký riêng tư lưu giữ ngày yêu nhau, timeline kỷ niệm, album ảnh, thư hẹn ngày mở và bucket list của Phát & Vy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F2",
+  "theme_color": "#FAF6F2",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
