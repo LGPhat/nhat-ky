@@ -105,6 +105,353 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .soft-in { animation: softIn 0.2s ease-out; }
+
+    /* ===== HOME MEMORY — COMPLETE SUNSET ROMANCE REFINEMENT ===== */
+    :root {
+      --hm-cream: #fbf4ed;
+      --hm-paper: #fffaf5;
+      --hm-rose: #bd7469;
+      --hm-rose-deep: #98584f;
+      --hm-ink: #4c3834;
+      --hm-muted: #927c73;
+      --hm-border: #edddd2;
+      --hm-shadow: 0 14px 38px rgba(103, 67, 55, .085);
+    }
+    html { background: var(--hm-cream); }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.92), transparent 34rem),
+        radial-gradient(ellipse at 100% 24%, rgba(235,190,169,.20), transparent 30rem),
+        var(--hm-cream) !important;
+      color: var(--hm-ink) !important;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { touch-action: manipulation; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid rgba(189,116,105,.55); outline-offset: 2px;
+    }
+    #appShell { width: min(100%, 760px); padding: 16px 18px 116px; }
+    #appShell > header {
+      position: sticky; top: 0; z-index: 30; margin: -16px -18px 18px;
+      padding: 14px 18px 12px; background: rgba(251,244,237,.84);
+      border-bottom: 1px solid rgba(237,221,210,.72); backdrop-filter: blur(18px);
+    }
+    #headerCouple { color: #67453e !important; letter-spacing: -.035em; }
+    #appShell button:not(.nav-btn):not([class*="text-white"]):not([class*="bg-berry"]) { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    #appShell button:active { transform: scale(.985); }
+    .sunset-home {
+      min-height: 570px !important; border-radius: 30px !important;
+      box-shadow: 0 24px 58px rgba(105,61,54,.22) !important;
+      background: #8b5c55 !important;
+    }
+    .sunset-home > .relative { min-height: 570px !important; padding: 25px !important; }
+    .sunset-fallback {
+      background:
+        radial-gradient(ellipse at 73% 28%, rgba(255,224,183,.96) 0%, rgba(246,169,133,.58) 17%, transparent 43%),
+        radial-gradient(ellipse at 18% 60%, rgba(201,119,111,.55), transparent 42%),
+        linear-gradient(155deg, #665568 0%, #9c6868 34%, #d58b72 61%, #65474b 100%) !important;
+      transform: scale(1.015);
+    }
+    #heroCoverImg { object-position: center 42%; }
+    .sunset-overlay {
+      background: linear-gradient(180deg, rgba(37,30,43,.28) 0%, rgba(49,34,40,.02) 32%, rgba(53,34,35,.12) 55%, rgba(37,25,29,.82) 100%) !important;
+    }
+    .sunset-home h1 { font-size: clamp(29px, 7vw, 39px) !important; line-height: 1.12 !important; letter-spacing: -.045em !important; }
+    #heroCoupleName { font-size: clamp(39px, 10vw, 54px) !important; letter-spacing: -.055em !important; }
+    .sunset-stat {
+      border: 1px solid rgba(231,205,188,.88) !important; border-radius: 22px !important;
+      background: linear-gradient(145deg, #fffdfa, #f9eee5) !important;
+      box-shadow: 0 10px 26px rgba(107,73,60,.065) !important;
+    }
+    .sunset-since {
+      border: 1px solid rgba(255,255,255,.12);
+      background: radial-gradient(circle at 90% 5%, rgba(255,225,189,.25), transparent 38%), linear-gradient(125deg,#88554f,#bd7968 55%,#8c5655) !important;
+      box-shadow: 0 16px 34px rgba(125,75,65,.18) !important;
+    }
+    #tab-home > div:not(.sunset-home) { border-radius: 22px; }
+    #tab-home .rounded-\[24px\], #tab-home .rounded-2xl { box-shadow: 0 8px 24px rgba(111,76,63,.045); }
+    #tab-timeline, #tab-album, #tab-letters, #tab-more { padding-top: 4px; }
+    #tab-timeline input, #tab-more input, #tab-more textarea, #tab-letters input, #tab-letters textarea,
+    #setupScreen input:not([type=file]), #lockScreen input {
+      background: #fffaf6 !important; border-color: var(--hm-border) !important;
+      border-radius: 14px !important; color: var(--hm-ink) !important;
+      box-shadow: inset 0 1px 2px rgba(100,67,55,.025);
+    }
+    #tab-timeline input:focus, #tab-more input:focus, #tab-more textarea:focus,
+    #setupScreen input:focus { border-color: #c58a7d !important; box-shadow: 0 0 0 3px rgba(189,116,105,.11); }
+    #tab-letters > .bg-surface, #tab-more > .bg-surface, #tab-more > div,
+    #tab-album > .flex, #tab-timeline > div {
+      border-color: var(--hm-border) !important;
+    }
+    #tab-letters > .bg-surface, #tab-more > div {
+      background: linear-gradient(145deg, rgba(255,253,250,.98), rgba(250,239,230,.94)) !important;
+      border-radius: 25px !important; box-shadow: var(--hm-shadow);
+    }
+    #tab-album > .flex { background: rgba(255,250,245,.9) !important; border-radius: 18px !important; padding: 5px !important; }
+    #timelineList { border-color: #dfc6b8 !important; }
+    #bottomNav {
+      bottom: max(12px, env(safe-area-inset-bottom)) !important;
+      width: min(calc(100% - 28px), 470px) !important; padding: 8px 10px !important;
+      border: 1px solid rgba(226,203,188,.9) !important;
+      background: rgba(255,250,245,.91) !important;
+      box-shadow: 0 16px 42px rgba(82,53,45,.17) !important;
+      backdrop-filter: blur(22px) saturate(1.25);
+    }
+    #bottomNav .grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    #bottomNav .nav-btn { min-height: 48px; justify-content: center; gap: 2px; color: #9a847a; }
+    #bottomNav .nav-btn.text-berry { color: #ad685e !important; }
+    #bottomNav .nav-btn span { font-size: 9px !important; letter-spacing: -.01em; }
+    #bottomNav button[onclick="openAddModal()"] {
+      width: 46px !important; height: 46px !important; border-radius: 17px !important;
+      background: linear-gradient(145deg,#d18b79,#a95e58) !important;
+      box-shadow: 0 7px 17px rgba(169,94,88,.28);
+    }
+    #setupScreen { background: linear-gradient(145deg,#f9e9e2,#fbf4ed 55%,#f1ddd2) !important; }
+    #setupScreen > div {
+      border: 1px solid rgba(255,255,255,.9) !important; border-radius: 30px !important;
+      background: rgba(255,251,247,.96) !important; box-shadow: 0 24px 70px rgba(105,68,57,.14) !important;
+      padding: clamp(20px,5vw,32px) !important;
+    }
+    #setupScreen h1 { color: #67453e !important; font-size: 29px !important; letter-spacing: -.04em; }
+    #setupScreen label:has(input[type=file]) { background: #fbf0e9 !important; border-color: #ecd8cc !important; border-radius: 20px !important; }
+    #setupSubmitBtn, #tab-more button[type=submit], #tab-letters button, #saveSettingsBtn {
+      background: linear-gradient(135deg,#c98270,#a95e58) !important; border-radius: 15px !important;
+      box-shadow: 0 8px 18px rgba(169,94,88,.17);
+    }
+    #welcomeScreen { background: radial-gradient(circle at 50% 12%,#f4d6c8,#f7e9df 52%,#eee0d8) !important; }
+    #welcomeScreen > div {
+      width: min(100%,420px) !important; min-height: min(760px, calc(100dvh - 28px)) !important;
+      border: 1px solid rgba(255,255,255,.8); border-radius: 34px !important;
+      box-shadow: 0 28px 80px rgba(86,54,48,.2) !important; background: #fffaf6 !important;
+    }
+    #welcomeScreen .welcome-coral {
+      height: clamp(330px, 48dvh, 430px) !important;
+      background:
+        radial-gradient(ellipse at 75% 25%,rgba(255,220,177,.9),transparent 35%),
+        linear-gradient(155deg,#765967 0%,#b87570 43%,#e3a07d 76%,#bd7469 100%) !important;
+    }
+    #welcomeScreen h1 { color: #63443e !important; font-family: 'Newsreader',Georgia,serif; font-size: 34px !important; letter-spacing: -.04em; }
+    #welcomeScreen p { color: #8e776e !important; }
+    #welcomeScreen button span:last-child { background: linear-gradient(135deg,#d18a76,#a95e58) !important; }
+    #lockScreen { background: radial-gradient(ellipse at 50% 0%,#f6e5db,#f7f1eb 58%,#eee5df) !important; }
+    #lockScreen > div {
+      width: min(100%,420px) !important; min-height: min(700px,calc(100dvh - 28px)) !important;
+      border: 1px solid rgba(255,255,255,.92) !important; border-radius: 32px !important;
+      background: rgba(255,251,247,.96) !important; box-shadow: 0 24px 70px rgba(99,66,55,.13) !important;
+    }
+    #lockScreen h2 { color: #67453e !important; }
+    #lockScreen .pin-cell { background: #eadbd1 !important; border: 1px solid #e1c9bb; color: #9f6259 !important; border-radius: 14px !important; }
+    #lockScreen .pin-cell:has(*) { background: #bd796b !important; }
+    #lockScreen button[onclick^="pressPin"] {
+      border: 1px solid #efdfd5; background: #fffaf6; border-radius: 17px;
+      box-shadow: 0 4px 12px rgba(93,62,52,.045); color: #674a42;
+    }
+    #toast { background: #67453e !important; border: 1px solid rgba(255,255,255,.2); }
+    .soft-in { animation: hmSoftIn .32s cubic-bezier(.2,.7,.2,1) both !important; }
+    @keyframes hmSoftIn { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
+    @media (max-width: 420px) {
+      #appShell { padding-left: 13px; padding-right: 13px; }
+      #appShell > header { margin-left: -13px; margin-right: -13px; padding-left: 14px; padding-right: 14px; }
+      .sunset-home, .sunset-home > .relative { min-height: 535px !important; }
+      .sunset-home > .relative { padding: 20px !important; }
+      #heroCoupleName { font-size: 39px !important; }
+      #bottomNav { width: calc(100% - 20px) !important; }
+      #bottomNav .nav-btn span { font-size: 8px !important; }
+    }
+    @media (min-width: 640px) {
+      #appShell { padding-top: 22px; }
+      .sunset-home, .sunset-home > .relative { min-height: 620px !important; }
+      #tab-home { gap: 19px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .soft-in { animation: none !important; }
+    }
+
+
+
+    /* ===== REFERENCE MATCH: WARM EDITORIAL LOVE JOURNAL ===== */
+    :root {
+      --ref-cream: #fbf2e9;
+      --ref-ink: #493632;
+      --ref-muted: #967d73;
+      --ref-border: #ead8ca;
+      --ref-rose: #d66f86;
+    }
+    body { background: #fbf2e9 !important; color: var(--ref-ink) !important; }
+    #appShell {
+      width: min(100%, 796px) !important;
+      padding: 22px 18px 132px !important;
+    }
+    #appShell > header {
+      min-height: 76px;
+      margin: -22px -18px 20px !important;
+      padding: 16px 22px !important;
+      background: rgba(251,244,237,.92) !important;
+      border: 1px solid rgba(232,215,202,.72);
+      border-bottom-color: rgba(232,215,202,.55);
+      backdrop-filter: blur(20px);
+    }
+    #headerCouple {
+      font-family: 'Newsreader', Georgia, serif !important;
+      font-size: clamp(22px, 3.8vw, 31px) !important;
+      font-weight: 600 !important;
+      color: #302624 !important;
+      letter-spacing: -.035em !important;
+    }
+    #appShell > header button {
+      width: clamp(46px, 7.5vw, 64px) !important;
+      height: clamp(46px, 7.5vw, 64px) !important;
+      border-radius: 50% !important;
+      background: rgba(255,255,255,.92) !important;
+      border: 1px solid #e9ded6 !important;
+      box-shadow: 0 2px 8px rgba(78,54,46,.04);
+    }
+    #appShell > header button svg { width: 21px !important; height: 21px !important; }
+    #tab-home { gap: clamp(16px, 2.2vw, 22px) !important; }
+    .sunset-home {
+      min-height: clamp(620px, 111vw, 920px) !important;
+      border-radius: clamp(28px, 6vw, 52px) !important;
+      box-shadow: 0 22px 58px rgba(83,53,48,.16) !important;
+      background: #78545a !important;
+    }
+    .sunset-home > .relative {
+      min-height: clamp(620px, 111vw, 920px) !important;
+      padding: clamp(24px, 4.5vw, 38px) !important;
+    }
+    .sunset-fallback {
+      background:
+        radial-gradient(ellipse at 75% 30%, rgba(255,221,177,.96) 0%, rgba(249,178,139,.52) 18%, transparent 43%),
+        radial-gradient(ellipse at 12% 58%, rgba(203,123,113,.5), transparent 42%),
+        linear-gradient(160deg, #685568 0%, #a16d6d 34%, #d88e75 60%, #5b4145 100%) !important;
+    }
+    .sunset-overlay {
+      background: linear-gradient(180deg, rgba(41,31,43,.28) 0%, rgba(54,36,42,.02) 30%, rgba(57,37,38,.08) 54%, rgba(37,26,30,.82) 100%) !important;
+    }
+    .sunset-home h1 {
+      font-family: 'Newsreader', Georgia, serif !important;
+      font-size: clamp(32px, 5.4vw, 46px) !important;
+      line-height: 1.16 !important;
+      letter-spacing: -.035em !important;
+      font-weight: 400 !important;
+    }
+    .sunset-home > .relative > div:first-child button {
+      width: clamp(54px, 8.5vw, 72px) !important;
+      height: clamp(54px, 8.5vw, 72px) !important;
+      border-radius: 50% !important;
+    }
+    .sunset-home > .relative > div:first-child button svg { width: 25px !important; height: 25px !important; }
+    #heroCoupleName {
+      font-family: 'Newsreader', Georgia, serif !important;
+      font-size: clamp(42px, 7.5vw, 62px) !important;
+      line-height: 1.04 !important;
+      letter-spacing: -.045em !important;
+      font-weight: 500 !important;
+    }
+    #heroCoupleName + p {
+      max-width: 520px !important;
+      font-size: clamp(15px, 2.8vw, 22px) !important;
+      line-height: 1.7 !important;
+      margin-top: 20px !important;
+    }
+    #heartFallbackPair > div { width: clamp(48px, 9vw, 78px) !important; height: clamp(48px, 9vw, 78px) !important; }
+    #heartFallbackPair + span { font-size: clamp(13px, 2.4vw, 19px) !important; }
+    .sunset-stat {
+      min-height: clamp(150px, 28vw, 232px) !important;
+      padding: clamp(17px, 3.5vw, 29px) !important;
+      border-radius: clamp(22px, 4.2vw, 34px) !important;
+      background: linear-gradient(145deg,#fffdfa 0%,#fff8f1 100%) !important;
+      border: 1px solid #ead8ca !important;
+      box-shadow: 0 8px 24px rgba(105,72,58,.045) !important;
+    }
+    .sunset-stat > div:first-child span:first-child { font-size: clamp(11px, 2.1vw, 17px) !important; }
+    .sunset-stat > div:first-child span:last-child { font-size: clamp(18px, 3vw, 25px) !important; }
+    #counterMain, #statMemories { font-size: clamp(36px, 6.5vw, 54px) !important; line-height: 1.12 !important; }
+    #counterSub, #statMemories + div { font-size: clamp(13px, 2.4vw, 18px) !important; margin-top: 12px !important; }
+    .sunset-since {
+      min-height: clamp(150px, 28vw, 230px);
+      display: flex; align-items: center;
+      padding: clamp(22px, 4.5vw, 38px) !important;
+      border-radius: clamp(26px, 5vw, 40px) !important;
+    }
+    .sunset-since p { font-size: clamp(11px, 2vw, 16px) !important; letter-spacing: .2em !important; }
+    #sunsetSinceLabel { font-size: clamp(29px, 5vw, 42px) !important; }
+    .sunset-since .mt-2.flex { font-size: clamp(15px, 2.6vw, 20px) !important; }
+    #bottomNav {
+      width: min(calc(100% - 28px), 748px) !important;
+      bottom: max(14px, env(safe-area-inset-bottom)) !important;
+      padding: 10px 14px !important;
+      min-height: 86px;
+      border-radius: 42px !important;
+      background: rgba(255,251,247,.94) !important;
+      border: 1px solid rgba(226,207,193,.94) !important;
+      box-shadow: 0 12px 36px rgba(78,53,46,.15) !important;
+      backdrop-filter: blur(24px) saturate(1.3);
+    }
+    #bottomNav .nav-btn { min-height: 62px !important; gap: 4px !important; }
+    #bottomNav .nav-btn svg { width: 24px !important; height: 24px !important; }
+    #bottomNav .nav-btn span { font-size: clamp(10px, 1.7vw, 14px) !important; }
+    #bottomNav button[onclick="openAddModal()"] {
+      width: clamp(48px, 8.5vw, 68px) !important;
+      height: clamp(48px, 8.5vw, 68px) !important;
+      border-radius: 50% !important;
+      background: linear-gradient(145deg,#e07891,#c85d79) !important;
+      box-shadow: 0 8px 20px rgba(196,91,119,.28) !important;
+    }
+    @media (max-width: 420px) {
+      #appShell { padding: 14px 13px 112px !important; }
+      #appShell > header { margin: -14px -13px 16px !important; padding: 12px 14px !important; min-height: 62px; }
+      .sunset-home, .sunset-home > .relative { min-height: 620px !important; }
+      .sunset-home > .relative { padding: 21px !important; }
+      .sunset-home h1 { font-size: 31px !important; }
+      #heroCoupleName { font-size: 40px !important; }
+      .sunset-stat { min-height: 150px !important; }
+      #bottomNav { width: calc(100% - 20px) !important; min-height: 76px; padding: 7px 8px !important; }
+      #bottomNav .nav-btn { min-height: 55px !important; }
+      #bottomNav .nav-btn svg { width: 21px !important; height: 21px !important; }
+      #bottomNav .nav-btn span { font-size: 9px !important; }
+    }
+
+
+    /* Reference-matched Home Memory mobile landing screen */
+    #appShell { width:100% !important; max-width:680px !important; padding:0 0 120px !important; }
+    #appShell > header { display:none !important; }
+    #tab-home { display:flex; flex-direction:column; gap:0 !important; padding:0 0 28px; }
+    #tab-home .sunset-home { min-height:760px !important; height:min(116vw,790px) !important; max-height:790px; border-radius:0 0 42px 42px !important; box-shadow:0 28px 55px rgba(48,35,47,.23) !important; background:#9a6e76 !important; }
+    #tab-home .sunset-home > .relative { min-height:100% !important; height:100%; padding:112px 34px 56px !important; }
+    #tab-home .sunset-fallback { background:linear-gradient(180deg,rgba(78,66,91,.48),rgba(49,42,58,.03) 35%,rgba(24,28,42,.48)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=85') center 48%/cover !important; }
+    #heroCoverImg { object-position:center 48% !important; }
+    #tab-home .sunset-overlay { background:linear-gradient(180deg,rgba(66,57,82,.42) 0%,rgba(40,34,50,.03) 35%,rgba(29,29,40,.16) 58%,rgba(28,29,42,.60) 100%) !important; }
+    #tab-home .sunset-grain { display:none; }
+    #tab-home .hm-hero-brand { position:absolute; top:32px; left:34px; right:34px; }
+    #tab-home .sunset-home > .relative > div:nth-child(5) { padding-top:0 !important; padding-bottom:65px !important; }
+    #tab-home .sunset-home h1 { font-size:clamp(30px,6vw,43px) !important; line-height:1.28 !important; letter-spacing:-.035em !important; max-width:430px; }
+    #tab-home .sunset-home p.mt-3 { font-size:19px !important; margin-top:22px !important; }
+    #tab-home .hm-hero-cta { margin-bottom:-85px !important; min-height:70px; font-size:18px; }
+    #tab-home .hm-recent-section { padding:130px 28px 24px; background:#fbfaff; }
+    #tab-home .hm-recent-photo, #tab-home .hm-empty-photo { display:block; aspect-ratio:1/1; overflow:hidden; border-radius:13px; background:#eee8f4; box-shadow:0 4px 12px rgba(47,35,61,.10); }
+    #tab-home .hm-recent-photo img { width:100%; height:100%; object-fit:cover; }
+    #tab-home .hm-empty-photo { display:grid; place-items:center; color:#d78ca8; font-size:34px; }
+    #tab-home .hm-legacy-stats, #tab-home .sunset-since, #tab-home #nextEventCard, #tab-home #nextLetterCard, #tab-home #onThisDayBox, #tab-home > .rounded-\[24px\], #tab-home > .flex.items-center.justify-between, #tab-home > .grid.grid-cols-2.gap-3:not(.hm-legacy-stats) { display:none !important; }
+    #bottomNav { width:calc(100% - 34px) !important; max-width:620px !important; bottom:max(16px,env(safe-area-inset-bottom)) !important; border-radius:26px !important; background:rgba(255,255,255,.94) !important; border:1px solid rgba(230,224,238,.9) !important; box-shadow:0 14px 38px rgba(53,42,67,.16) !important; padding:9px 12px !important; }
+    #bottomNav .grid { grid-template-columns:repeat(6,minmax(0,1fr)) !important; }
+    #bottomNav .nav-btn { min-height:62px !important; color:#777586 !important; gap:3px !important; }
+    #bottomNav .nav-btn[data-nav="home"] { color:#ec3e82 !important; }
+    #bottomNav .nav-btn svg { width:26px !important; height:26px !important; }
+    #bottomNav .nav-btn span { font-size:11px !important; }
+    #bottomNav [data-nav="letters"] { display:none !important; }
+    #bottomNav .grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+    #bottomNav button[onclick="openAddModal()"] { width:58px !important; height:58px !important; border-radius:50% !important; background:#f33f83 !important; box-shadow:0 8px 18px rgba(243,63,131,.28); }
+    @media(max-width:520px) {
+      #tab-home .sunset-home { height: min(118vw,760px) !important; min-height:680px !important; }
+      #tab-home .sunset-home > .relative { padding:105px 26px 52px !important; }
+      #tab-home .hm-hero-brand { left:26px; right:26px; top:28px; }
+      #tab-home .sunset-home h1 { font-size:32px !important; }
+      #tab-home .sunset-home p.mt-3 { font-size:17px !important; }
+      #tab-home .hm-recent-section { padding:122px 20px 22px; }
+      #bottomNav { width:calc(100% - 26px) !important; }
+    }
+
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen selection:bg-blush">
@@ -339,30 +686,23 @@
         <div class="absolute inset-0 pointer-events-none sunset-grain"></div>
 
         <div class="relative z-10 p-5 sm:p-7 min-h-[510px] flex flex-col">
-          <div class="flex items-center justify-between gap-3 text-white">
-            <div>
-              <p class="text-[10px] uppercase tracking-[.24em] text-white/75 font-semibold">OUR LITTLE WORLD</p>
-              <h1 class="font-serif text-[27px] leading-tight tracking-tight drop-shadow-sm">Một chuyện tình,<br><i>ngàn khoảnh khắc.</i></h1>
+          <div class="flex items-center justify-between gap-3 text-white hm-hero-brand">
+            <div class="flex items-center gap-3">
+              <span class="text-[34px] leading-none drop-shadow">💗</span>
+              <span id="heroBrandTitle" class="text-xl font-semibold tracking-tight">Home Memory</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-10 h-10 rounded-full bg-white/15 border border-white/30 text-white backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition">
-                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </button>
-              <button type="button" onclick="switchTab('more')" title="Cài đặt" class="w-10 h-10 rounded-full bg-white/15 border border-white/30 text-white backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition">
-                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 00.34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 00-1.75.5l-.06.06h-3.4l-.04-.08a1.7 1.7 0 00-1.55-1.02 1.7 1.7 0 00-.7.15l-.08.04-2.94-1.7.02-.08a1.7 1.7 0 00-.5-1.75l-.06-.06v-3.4l.08-.04a1.7 1.7 0 001.02-1.55 1.7 1.7 0 00-.15-.7l-.04-.08 1.7-2.94.08.02a1.7 1.7 0 001.75-.5l.06-.06h3.4l.04.08a1.7 1.7 0 001.55 1.02 1.7 1.7 0 00.7-.15l.08-.04 2.94 1.7-.02.08a1.7 1.7 0 00.5 1.75l.06.06V15z"/></svg>
-              </button>
-            </div>
+            <button type="button" onclick="switchTab('more')" title="Cài đặt" class="w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white backdrop-blur-md flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 00.34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 00-1.75.5l-.06.06h-3.4l-.04-.08a1.7 1.7 0 00-1.55-1.02 1.7 1.7 0 00-.7.15l-.08.04-2.94-1.7.02-.08a1.7 1.7 0 00-.5-1.75l-.06-.06v-3.4l.08-.04a1.7 1.7 0 001.02-1.55 1.7 1.7 0 00-.15-.7l-.04-.08 1.7-2.94.08.02a1.7 1.7 0 001.75-.5l.06-.06h3.4l.04.08a1.7 1.7 0 001.55 1.02 1.7 1.7 0 00.7-.15l.08-.04 2.94 1.7-.02.08a1.7 1.7 0 00.5 1.75l.06.06V15z"/></svg>
+            </button>
           </div>
 
           <div class="flex-1 flex flex-col justify-end pb-3 pt-16">
             <div class="mb-4">
-              <span class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/15 px-3 py-1.5 text-[11px] text-white/95 backdrop-blur-md">
-                <span class="text-[#FFD6B0]">♥</span> OUR STORY • SINCE <span id="togetherSinceDate" class="font-semibold">Ngày đầu tiên</span>
-              </span>
+              <span class="hidden" id="togetherSinceDate">Ngày đầu tiên</span>
             </div>
-            <h2 id="heroCoupleName" class="font-serif text-[36px] sm:text-[42px] leading-none text-white font-medium tracking-tight drop-shadow-lg">Phát & Vy</h2>
-            <p class="mt-3 max-w-[290px] text-[13px] leading-relaxed text-white/85">Giữa hàng triệu người, thật may vì chúng ta đã tìm thấy nhau.</p>
-            <div class="mt-5 flex items-center gap-3">
+            <h2 id="heroCoupleName" class="hidden">Phát & Vy</h2>
+            <p class="mt-3 max-w-[320px] text-[17px] leading-relaxed text-white/95">Cùng nhau, mãi mãi...</p>
+            <div class="mt-5 flex items-center gap-3 hidden">
               <div id="heartFallbackPair" class="flex -space-x-3 shrink-0">
                 <div id="avatar1Box" class="w-11 h-11 rounded-full border-2 border-white/90 overflow-hidden bg-[#F7CBD6] text-[#8E3B50] flex items-center justify-center font-serif text-lg"></div>
                 <div id="avatar2Box" class="w-11 h-11 rounded-full border-2 border-white/90 overflow-hidden bg-[#F3B8C8] text-[#7D2F43] flex items-center justify-center font-serif text-lg"></div>
@@ -370,14 +710,24 @@
               <span class="text-xs text-white/85">Hai trái tim · Một hành trình</span>
             </div>
           </div>
-          <div class="flex items-center justify-between border-t border-white/25 pt-4 text-white/90">
-            <span class="text-[10px] tracking-[.18em] uppercase">Forever starts here</span>
-            <span class="text-lg">♡</span>
-          </div>
+          <button type="button" onclick="switchTab('album')" class="hm-hero-cta relative z-20 mx-auto -mb-11 w-[88%] rounded-full bg-white text-slate-900 py-4 px-5 font-semibold text-base shadow-[0_14px_30px_rgba(28,20,35,.24)] flex items-center justify-center gap-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/></svg>
+            Xem kỷ ức của bạn <span class="text-xl">›</span>
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
+      <section class="hm-recent-section">
+        <div class="flex items-center justify-between mb-4 px-1">
+          <h2 class="text-xl font-bold text-slate-900">Kỷ niệm gần đây</h2>
+          <button onclick="switchTab('album')" class="text-sm text-slate-500 font-medium">Xem tất cả ›</button>
+        </div>
+        <div id="homeRecentGrid" class="grid grid-cols-3 gap-3">
+          <div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-2 gap-3 hm-legacy-stats">
         <button type="button" onclick="toggleCounterMode()" class="sunset-stat text-left rounded-[22px] p-4 border border-[#F2D8C9]">
           <div class="flex items-center justify-between mb-3"><span class="text-[11px] text-[#9A7064] font-medium">CHÚNG MÌNH ĐÃ</span><span class="text-[#C77D68] text-lg">♡</span></div>
           <div id="counterMain" class="font-serif text-[31px] leading-none text-[#573D39]">0 ngày</div>
@@ -552,7 +902,7 @@
 
       <button onclick="switchTab('timeline')" data-nav="timeline" class="nav-btn flex flex-col items-center py-1 text-sub">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium">Timeline</span>
+        <span class="text-[10px] mt-0.5 font-medium">Khoảnh khắc</span>
       </button>
 
       <div class="flex justify-center">
@@ -1233,7 +1583,7 @@
       const n2 = cfg.name_2 || 'Vy';
       const couple = `${n1} & ${n2}`;
 
-      document.getElementById('headerCouple').textContent = couple;
+      document.getElementById('headerCouple').textContent = 'Home Memory';
       document.getElementById('heroCoupleName').textContent = couple;
       document.getElementById('name1Text').textContent = n1;
       document.getElementById('name2Text').textContent = n2;
@@ -1255,6 +1605,11 @@
       }
 
       renderLoveCounter(cfg.start_date);
+      const recentGrid = document.getElementById('homeRecentGrid');
+      if (recentGrid) {
+        const recentPhotos = [...(appData.album || [])].sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0,6);
+        recentGrid.innerHTML = recentPhotos.length ? recentPhotos.map((photo, idx) => `<button type="button" onclick="openAlbumLightbox(${(appData.album || []).indexOf(photo)})" class="hm-recent-photo"><img src="${esc(photo.image_url)}" alt="${esc(photo.caption || 'Kỷ niệm')}" loading="lazy" /></button>`).join('') : '<div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div>';
+      }
       renderNextEvent(cfg);
       renderNextLetter();
       renderOnThisDay();
