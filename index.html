@@ -42,10 +42,19 @@
     body { background-color: #FAF6F2; color: #262124; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .hero-warm {
+    .home-blush-bg {
       background:
-        radial-gradient(circle at 82% 22%, rgba(252, 238, 241, 0.36), transparent 46%),
-        linear-gradient(150deg, #E896A8 0%, #D96B82 55%, #B85169 100%);
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(244, 152, 173, 0.24), transparent 48%),
+        linear-gradient(180deg, #FFF5F7 0%, #FDECEF 52%, #FAF6F2 100%);
+    }
+    .together-card-bg {
+      background:
+        radial-gradient(circle at 92% 76%, rgba(255, 194, 209, 0.34), transparent 46%),
+        linear-gradient(135deg, #EC6884 0%, #DC4F70 55%, #C83E60 100%);
+    }
+    .gold-badge {
+      background: linear-gradient(135deg, #DFBE7A 0%, #C7A056 100%);
     }
     .welcome-coral {
       background: linear-gradient(165deg, #FF8D85 0%, #F47A78 52%, #E56876 100%);
@@ -138,7 +147,6 @@
   <!-- MÀN HÌNH CHÀO MỪNG (TRƯỚC KHI NHẬP MÃ PIN) -->
   <div id="welcomeScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#F6E8E6]">
     <div class="w-full max-w-[390px] min-h-[650px] bg-white rounded-[38px] overflow-hidden shadow-[0_24px_60px_rgba(38,33,36,0.14)] flex flex-col justify-between relative soft-in">
-      <!-- Phần trên: nền hồng san hô + họa tiết đường vân uốn lượn + sóng trắng ngăn cách -->
       <div class="relative h-[385px] welcome-coral overflow-hidden shrink-0">
         <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 390 385" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <path d="M-25 48C35 12 95 95 148 56C202 16 245 -12 315 24C362 48 395 25 415 12" stroke="#FFE2DE" stroke-width="1.4"/>
@@ -152,7 +160,6 @@
           <ellipse cx="278" cy="134" rx="84" ry="50" transform="rotate(14 278 134)" stroke="#FFE2DE" stroke-width="1"/>
         </svg>
 
-        <!-- Huy hiệu nhỏ góc trên -->
         <div class="relative z-10 px-6 pt-6 flex items-center justify-between text-white/95">
           <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs">
             <span>♥</span>
@@ -163,13 +170,11 @@
           </button>
         </div>
 
-        <!-- Đường cong lượn sóng mềm mại giống mẫu -->
         <svg class="absolute -bottom-px left-0 w-full h-24 text-white" viewBox="0 0 390 110" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <path d="M0 58C72 14 148 18 214 56C276 92 336 86 390 42V110H0V58Z" fill="currentColor"/>
         </svg>
       </div>
 
-      <!-- Phần dưới: nội dung tình yêu + nút Continue -->
       <div class="px-7 pt-2 pb-8 flex-1 flex flex-col justify-between bg-white">
         <div>
           <h1 id="welcomeTitle" class="text-[28px] leading-tight font-bold text-[#3A3538] tracking-tight">
@@ -267,51 +272,154 @@
   <!-- ỨNG DỤNG CHÍNH -->
   <div id="appShell" class="hidden max-w-2xl mx-auto pb-28 px-4 pt-4">
     <header class="flex items-center justify-between mb-4">
-      <div class="flex items-baseline gap-2">
-        <span id="headerCouple" class="font-serif text-lg font-medium text-ink">Phát & Vy</span>
-        <span class="text-xs text-sub">• nhật ký nhỏ</span>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blush text-berry">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
+        <span id="headerCouple" class="font-serif text-lg font-semibold text-ink">Phát & Vy</span>
+        <span class="text-xs text-sub hidden sm:inline">• góc nhỏ yêu thương</span>
       </div>
       <div class="flex items-center gap-1.5">
         <button onclick="refreshData(true)" title="Đồng bộ dữ liệu" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
           <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
-        <button onclick="lockApp()" title="Khóa" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
+        <button onclick="lockApp()" title="Khóa ứng dụng" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- TAB 1: TRANG CHỦ -->
-    <section id="tab-home" class="tab-view space-y-3.5 soft-in">
-      <div class="relative rounded-3xl overflow-hidden border border-line min-h-[300px] flex flex-col justify-end hero-warm">
-        <img id="heroCoverImg" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
+    <!-- TAB 1: TRANG CHỦ (NÂNG CẤP PHONG CÁCH COUPLE PROFILE + ICON) -->
+    <section id="tab-home" class="tab-view space-y-4 soft-in">
+      <div class="relative rounded-[32px] overflow-hidden border border-[#F4D6DE] home-blush-bg p-5 sm:p-6 shadow-[0_14px_34px_rgba(217,107,130,0.08)]">
+        <!-- Hàng đầu: Tiêu đề + 2 icon thao tác nhanh -->
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h1 class="text-[22px] font-bold text-[#2F2529] tracking-tight leading-tight">Trang chủ</h1>
+            <p class="text-xs text-[#87747B] mt-0.5">Hành trình & kỷ niệm của hai đứa</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-10 h-10 rounded-2xl bg-white/95 border border-[#F2DCE2] text-[#332B2E] hover:border-berry hover:text-berry flex items-center justify-center shadow-xs transition">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </button>
+            <button type="button" onclick="switchTab('more')" title="Cài đặt thông tin hai đứa" class="w-10 h-10 rounded-2xl bg-white/95 border border-[#F2DCE2] text-[#332B2E] hover:border-berry hover:text-berry flex items-center justify-center shadow-xs transition">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-        <div class="relative z-10 p-6 text-white text-center">
-          <div class="inline-flex items-center gap-3 mb-3">
-            <div class="flex flex-col items-center">
-              <div id="avatar1Box" class="w-12 h-12 rounded-full border border-white/80 overflow-hidden bg-white/20 flex items-center justify-center font-serif text-base"></div>
-              <span id="name1Text" class="text-[11px] mt-1 text-white/90">Phát</span>
-            </div>
-            <span class="text-blush text-sm -mt-4">♥</span>
-            <div class="flex flex-col items-center">
-              <div id="avatar2Box" class="w-12 h-12 rounded-full border border-white/80 overflow-hidden bg-white/20 flex items-center justify-center font-serif text-base"></div>
-              <span id="name2Text" class="text-[11px] mt-1 text-white/90">Vy</span>
+        <!-- Khung ảnh trái tim viền vàng ánh kim -->
+        <div class="mt-4 flex flex-col items-center text-center">
+          <div class="relative w-[196px] h-[178px] flex items-center justify-center">
+            <svg class="w-full h-full drop-shadow-[0_10px_22px_rgba(199,160,86,0.28)]" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="coupleHeartClip">
+                  <path d="M110 184C110 184 22 128 22 66C22 39 43 18 70 18C88 18 103 28 110 42C117 28 132 18 150 18C177 18 198 39 198 66C198 128 110 184 110 184Z"/>
+                </clipPath>
+                <linearGradient id="goldHeartBorder" x1="20" y1="15" x2="200" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E7C986"/>
+                  <stop offset="50%" stop-color="#CFA658"/>
+                  <stop offset="100%" stop-color="#E3BE74"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Viền trái tim ánh vàng -->
+              <path d="M110 190C110 190 16 131 16 66C16 36 40 12 70 12C89 12 103 21 110 34C117 21 131 12 150 12C180 12 204 36 204 66C204 131 110 190 110 190Z" fill="url(#goldHeartBorder)"/>
+
+              <!-- Nền dự phòng bên trong trái tim -->
+              <g clip-path="url(#coupleHeartClip)">
+                <rect x="16" y="12" width="188" height="178" fill="#FCE4EA"/>
+              </g>
+            </svg>
+
+            <!-- Ảnh bìa hoặc cặp avatar lồng vào trái tim -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-[180px] h-[164px] relative flex items-center justify-center" style="clip-path: path('M90 158C90 158 14 110 14 56C14 31 33 12 57 12C72 12 84 20 90 32C96 20 108 12 123 12C147 12 166 31 166 56C166 110 90 158 90 158Z');">
+                <img id="heroCoverImg" src="" alt="" class="hidden w-full h-full object-cover" />
+                <div id="heartFallbackPair" class="w-full h-full grid grid-cols-2 bg-[#FCE4EA]">
+                  <div id="avatar1Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-[#F7CBD6] text-[#8E3B50] font-serif text-xl font-semibold border-r border-white/60"></div>
+                  <div id="avatar2Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-[#F3B8C8] text-[#7D2F43] font-serif text-xl font-semibold"></div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <button onclick="toggleCounterMode()" class="block mx-auto focus:outline-none">
-            <div id="counterMain" class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">0 ngày</div>
-            <p id="counterSub" class="text-xs text-white/80 mt-1">Chạm để đổi cách đếm năm • tháng • ngày</p>
+          <h2 id="heroCoupleName" class="mt-2.5 text-[24px] font-bold text-[#2B2226] tracking-tight">Phát & Vy</h2>
+          <div class="mt-1.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full gold-badge text-white text-xs font-semibold shadow-xs">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Đang gắn kết</span>
+          </div>
+        </div>
+
+        <!-- 2 thẻ chỉ số: Ngày bên nhau & Kỷ niệm -->
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button type="button" onclick="toggleCounterMode()" class="text-left rounded-2xl p-4 bg-[#FFF9FA] border border-[#F5DCE2] hover:border-berry/60 transition shadow-2xs">
+            <div class="w-8 h-8 rounded-xl bg-[#FFE5EC] text-[#E05275] flex items-center justify-center mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div id="counterMain" class="text-[22px] font-bold text-[#2B2226] leading-tight">0 ngày</div>
+            <div id="counterSub" class="text-xs text-[#7E6C73] mt-1">Ngày bên nhau</div>
           </button>
+
+          <button type="button" onclick="switchTab('timeline')" class="text-left rounded-2xl p-4 bg-[#F6FBFC] border border-[#DCEEF2] hover:border-[#4BA3B5] transition shadow-2xs">
+            <div class="w-8 h-8 rounded-xl bg-[#E1F3F7] text-[#358FA3] flex items-center justify-center mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div id="statMemories" class="text-[22px] font-bold text-[#2B2226] leading-tight">0</div>
+            <div class="text-xs text-[#6B7E84] mt-1">Kỷ niệm</div>
+          </button>
+        </div>
+
+        <!-- Thẻ gradient hồng đậm TOGETHER SINCE -->
+        <div class="mt-3.5 rounded-[24px] p-5 text-white together-card-bg shadow-[0_12px_26px_rgba(220,79,112,0.28)] relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-semibold tracking-wider uppercase">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>Bắt đầu từ</span>
+            </span>
+
+            <button type="button" onclick="switchTab('more')" title="Chỉnh sửa ngày bắt đầu yêu" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="togetherSinceDate" class="mt-3 text-[24px] font-bold tracking-tight">
+            Chưa cài ngày
+          </div>
+
+          <div class="mt-2 flex items-center gap-2 text-sm font-medium text-white/95">
+            <span id="name1Text">Phát</span>
+            <svg class="w-4 h-4 text-white/85 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+            </svg>
+            <span id="name2Text">Vy</span>
+          </div>
         </div>
       </div>
 
+      <!-- Các thẻ tiện ích bổ sung của Nhật ký -->
       <div id="nextEventCard" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-[11px] text-berry font-medium">Mốc sắp tới</p>
-          <p id="nextEventTitle" class="text-sm font-medium text-ink truncate"></p>
-          <p id="nextEventDateText" class="text-xs text-sub"></p>
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-blush text-berry flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] text-berry font-medium">Mốc sắp tới</p>
+            <p id="nextEventTitle" class="text-sm font-medium text-ink truncate"></p>
+            <p id="nextEventDateText" class="text-xs text-sub"></p>
+          </div>
         </div>
         <div class="text-right shrink-0">
           <span id="nextEventDays" class="font-serif text-2xl font-medium text-ink">--</span>
@@ -320,10 +428,15 @@
       </div>
 
       <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3 cursor-pointer hover:border-berry/60 transition">
-        <div class="min-w-0">
-          <p class="text-[11px] text-berry font-medium">Thư hẹn ngày mở</p>
-          <p id="nextLetterTitle" class="text-sm font-medium text-ink truncate"></p>
-          <p id="nextLetterMeta" class="text-xs text-sub truncate"></p>
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-blush text-berry flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] text-berry font-medium">Thư hẹn ngày mở</p>
+            <p id="nextLetterTitle" class="text-sm font-medium text-ink truncate"></p>
+            <p id="nextLetterMeta" class="text-xs text-sub truncate"></p>
+          </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <div class="text-right">
@@ -341,7 +454,10 @@
 
       <div class="bg-surface rounded-2xl p-4 border border-line">
         <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs font-medium text-sub">Lời nhắn cho hôm nay</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-sub">
+            <svg class="w-3.5 h-3.5 text-berry" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span>Lời nhắn cho hôm nay</span>
+          </span>
           <button onclick="openNoteEditor()" class="text-xs text-berry hover:text-berryDark font-medium">Sửa lời nhắn</button>
         </div>
         <p id="dailyNoteDisplay" class="font-serif italic text-[15px] text-ink leading-relaxed"></p>
@@ -354,18 +470,16 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2.5 text-center">
-        <button onclick="switchTab('timeline')" class="bg-surface rounded-2xl py-3 px-2 border border-line hover:border-berry/50 transition">
-          <div id="statMemories" class="font-serif text-lg font-medium text-ink">0</div>
-          <div class="text-[11px] text-sub">Kỷ niệm</div>
+      <div class="grid grid-cols-2 gap-2.5 text-center">
+        <button onclick="switchTab('album')" class="bg-surface rounded-2xl py-3 px-3 border border-line hover:border-berry/50 transition flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4 text-berry" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span id="statPhotos" class="font-serif text-base font-semibold text-ink">0</span>
+          <span class="text-xs text-sub">Ảnh album</span>
         </button>
-        <button onclick="switchTab('album')" class="bg-surface rounded-2xl py-3 px-2 border border-line hover:border-berry/50 transition">
-          <div id="statPhotos" class="font-serif text-lg font-medium text-ink">0</div>
-          <div class="text-[11px] text-sub">Ảnh</div>
-        </button>
-        <button onclick="switchTab('more')" class="bg-surface rounded-2xl py-3 px-2 border border-line hover:border-berry/50 transition">
-          <div id="statBucket" class="font-serif text-lg font-medium text-ink">0/0</div>
-          <div class="text-[11px] text-sub">Cùng làm</div>
+        <button onclick="switchTab('more')" class="bg-surface rounded-2xl py-3 px-3 border border-line hover:border-berry/50 transition flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4 text-berry" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span id="statBucket" class="font-serif text-base font-semibold text-ink">0/0</span>
+          <span class="text-xs text-sub">Cùng làm</span>
         </button>
       </div>
     </section>
@@ -794,6 +908,16 @@
       return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
+    function formatLongDate(isoStr) {
+      const d = parseLocalDate(isoStr);
+      if (!d) return 'Chưa cài ngày';
+      const months = [
+        'Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6',
+        'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'
+      ];
+      return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
     function compressImage(file, maxSize = 1280, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1154,19 +1278,26 @@
       const cfg = appData.config || {};
       const n1 = cfg.name_1 || 'Phát';
       const n2 = cfg.name_2 || 'Vy';
-      document.getElementById('headerCouple').textContent = `${n1} & ${n2}`;
+      const couple = `${n1} & ${n2}`;
+
+      document.getElementById('headerCouple').textContent = couple;
+      document.getElementById('heroCoupleName').textContent = couple;
       document.getElementById('name1Text').textContent = n1;
       document.getElementById('name2Text').textContent = n2;
+      document.getElementById('togetherSinceDate').textContent = formatLongDate(cfg.start_date);
 
       renderAvatar('avatar1Box', cfg.avatar_1, n1);
       renderAvatar('avatar2Box', cfg.avatar_2, n2);
 
       const coverImg = document.getElementById('heroCoverImg');
+      const fallbackPair = document.getElementById('heartFallbackPair');
       if (cfg.cover_url) {
         coverImg.src = cfg.cover_url;
         coverImg.classList.remove('hidden');
+        fallbackPair.classList.add('hidden');
       } else {
         coverImg.classList.add('hidden');
+        fallbackPair.classList.remove('hidden');
       }
 
       renderLoveCounter(cfg.start_date);
@@ -1199,13 +1330,14 @@
 
       if (!start) {
         document.getElementById('counterMain').textContent = '0 ngày';
-        document.getElementById('counterSub').textContent = 'Cài ngày bắt đầu yêu trong tab Thêm';
+        document.getElementById('counterSub').textContent = 'Ngày bên nhau';
         return;
       }
 
       const diffDays = Math.max(0, Math.floor((today - start) / 86400000));
       if (!counterDetailed) {
-        document.getElementById('counterMain').textContent = `${diffDays.toLocaleString('vi-VN')} ngày`;
+        document.getElementById('counterMain').textContent = diffDays.toLocaleString('vi-VN');
+        document.getElementById('counterSub').textContent = 'Ngày bên nhau';
       } else {
         let years = today.getFullYear() - start.getFullYear();
         let months = today.getMonth() - start.getMonth();
@@ -1218,9 +1350,9 @@
           years--;
           months += 12;
         }
-        document.getElementById('counterMain').textContent = `${years} năm • ${months} tháng • ${days} ngày`;
+        document.getElementById('counterMain').textContent = `${years}y ${months}m ${days}d`;
+        document.getElementById('counterSub').textContent = `${diffDays.toLocaleString('vi-VN')} ngày bên nhau`;
       }
-      document.getElementById('counterSub').textContent = `Từ ${formatVNDate(startIso)} • Chạm để đổi kiểu đếm`;
     }
 
     function toggleCounterMode() {
