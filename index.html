@@ -133,51 +133,69 @@
   </div>
 
   <!-- MÀN HÌNH 1: KHÓA PIN -->
-  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
-    <div class="w-full max-w-2xl bg-surface rounded-3xl border border-line overflow-hidden grid grid-cols-1 md:grid-cols-12 soft-in">
-      <div class="md:col-span-6 p-6 sm:p-7 hero-warm text-white flex flex-col justify-between">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.18em] text-white/80 font-medium">Nhật ký riêng tư</p>
-          <h1 id="lockCoupleTitle" class="font-serif text-3xl font-medium mt-2 leading-tight">Phát & Vy</h1>
-          <p class="text-xs text-white/85 mt-2.5 leading-relaxed">
-            Góc nhỏ lưu giữ hành trình bên nhau, dòng thời gian kỷ niệm, album ảnh và những dự định sắp tới.
-          </p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
-          <span id="lockStartText">Google Sheets API</span>
-          <button onclick="openSetupFromLock()" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Thiết lập lại</button>
-        </div>
+  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#F6F6F8]">
+    <div class="w-full max-w-[390px] min-h-[620px] bg-[#FBFBFD] rounded-[36px] border border-white shadow-[0_20px_50px_rgba(38,33,36,0.08)] p-6 flex flex-col justify-between soft-in">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="openSetupFromLock()" title="Thiết lập lại thông tin & mã PIN" class="w-10 h-10 rounded-full bg-[#EFEFF3] hover:bg-blush text-sub hover:text-berry flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <span id="lockStartText" class="text-[11px] text-sub font-medium">Nhật ký riêng tư</span>
       </div>
 
-      <div class="md:col-span-6 p-6 sm:p-7 flex flex-col justify-center">
-        <div class="mb-4">
-          <h2 class="font-serif text-xl font-medium text-ink">Mở khóa nhật ký</h2>
-          <p class="text-xs text-sub mt-0.5">Nhập mã PIN 4 số hoặc gõ trực tiếp trên bàn phím</p>
+      <div class="flex flex-col items-center text-center my-auto py-4">
+        <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+          <span class="w-4 h-4 rounded-full border-[2.5px] border-[#96C7B9]"></span>
+          <span class="w-4 h-4 rounded-full border-[2.5px] border-berry"></span>
+          <span class="w-4 h-4 rounded-full border-[2.5px] border-[#DFC698]"></span>
+          <span class="w-4 h-4 rounded-full border-[2.5px] border-[#787A88]"></span>
+        </div>
+        <h1 id="lockCoupleTitle" class="text-sm font-semibold tracking-wide text-sub mb-8">Phát & Vy</h1>
+
+        <h2 class="text-[15px] font-semibold text-ink mb-4">Nhập mã PIN mở khóa</h2>
+
+        <div class="flex items-center justify-center gap-2.5 pl-7 mb-2">
+          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
+
+          <button type="button" onclick="togglePinVisibility()" title="Ẩn / Hiện mã PIN" class="w-7 h-7 flex items-center justify-center text-sub hover:text-ink transition">
+            <svg id="pinEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </button>
         </div>
 
-        <div class="grid grid-cols-4 gap-2 mb-2">
-          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
-          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
-          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
-          <div class="pin-cell h-12 rounded-2xl border border-line bg-paper flex items-center justify-center font-serif text-xl font-medium text-ink transition-colors"></div>
-        </div>
-        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-2"></p>
+        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-5"></p>
 
-        <div class="grid grid-cols-3 gap-2 text-base font-medium">
-          <button onclick="pressPin('1')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">1</button>
-          <button onclick="pressPin('2')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">2</button>
-          <button onclick="pressPin('3')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">3</button>
-          <button onclick="pressPin('4')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">4</button>
-          <button onclick="pressPin('5')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">5</button>
-          <button onclick="pressPin('6')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">6</button>
-          <button onclick="pressPin('7')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">7</button>
-          <button onclick="pressPin('8')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">8</button>
-          <button onclick="pressPin('9')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">9</button>
-          <button onclick="clearPin()" class="h-11 rounded-2xl text-xs text-sub hover:bg-paper transition">Xóa</button>
-          <button onclick="pressPin('0')" class="h-11 rounded-2xl bg-paper hover:bg-blush active:bg-blush transition">0</button>
-          <button onclick="backspacePin()" class="h-11 rounded-2xl text-sm text-sub hover:bg-paper transition">⌫</button>
+        <div class="grid grid-cols-3 gap-x-6 gap-y-4">
+          <button type="button" onclick="pressPin('1')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">1</button>
+          <button type="button" onclick="pressPin('2')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">2</button>
+          <button type="button" onclick="pressPin('3')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">3</button>
+
+          <button type="button" onclick="pressPin('4')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">4</button>
+          <button type="button" onclick="pressPin('5')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">5</button>
+          <button type="button" onclick="pressPin('6')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">6</button>
+
+          <button type="button" onclick="pressPin('7')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">7</button>
+          <button type="button" onclick="pressPin('8')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">8</button>
+          <button type="button" onclick="pressPin('9')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">9</button>
+
+          <button type="button" onclick="clearPin()" title="Xóa toàn bộ" class="w-14 h-14 rounded-full bg-white text-berry flex items-center justify-center shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+
+          <button type="button" onclick="pressPin('0')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">0</button>
+
+          <button type="button" onclick="backspacePin()" title="Xóa 1 số" class="w-14 h-14 rounded-full bg-white text-berry text-base font-semibold flex items-center justify-center shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">✕</button>
         </div>
-        <p id="pinLoading" class="hidden text-xs text-berry mt-3 text-center font-medium">Đang tải dữ liệu từ Sheet...</p>
+
+        <p id="pinLoading" class="hidden text-xs text-berry mt-4 text-center font-medium">Đang tải dữ liệu từ Sheet...</p>
+      </div>
+
+      <div class="text-center">
+        <button type="button" onclick="openSetupFromLock()" class="text-[11px] text-sub hover:text-berry transition">Quên PIN? Thiết lập lại</button>
       </div>
     </div>
   </div>
@@ -614,6 +632,7 @@
 
     let currentPin = '';
     let enteredPin = '';
+    let showPinPlain = false;
     let counterDetailed = false;
     let currentTab = 'home';
     let selectedFilter = 'Tất cả';
@@ -860,19 +879,35 @@
       const n2 = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
       const sd = appData.config.start_date || bootstrapMeta.start_date || '';
       document.getElementById('lockCoupleTitle').textContent = `${n1} & ${n2}`;
-      document.getElementById('lockStartText').textContent = sd ? `Bắt đầu: ${formatVNDate(sd)}` : 'Google Sheets API';
+      document.getElementById('lockStartText').textContent = sd ? `Bắt đầu: ${formatVNDate(sd)}` : 'Nhật ký riêng tư';
 
       enteredPin = '';
+      showPinPlain = false;
+      const eye = document.getElementById('pinEyeIcon');
+      if (eye) eye.classList.remove('text-berry');
       renderPinCells();
       document.getElementById('lockScreen').classList.remove('hidden');
+    }
+
+    function togglePinVisibility() {
+      showPinPlain = !showPinPlain;
+      const eye = document.getElementById('pinEyeIcon');
+      if (eye) eye.classList.toggle('text-berry', showPinPlain);
+      renderPinCells();
     }
 
     function renderPinCells() {
       document.querySelectorAll('.pin-cell').forEach((cell, idx) => {
         const ch = enteredPin[idx] || '';
-        cell.textContent = ch ? '•' : '';
-        cell.classList.toggle('border-berry', Boolean(ch));
-        cell.classList.toggle('bg-blush/50', Boolean(ch));
+        if (ch) {
+          cell.textContent = showPinPlain ? ch : '•';
+          cell.classList.remove('bg-[#D5D6E0]');
+          cell.classList.add('bg-[#55586B]', 'scale-105');
+        } else {
+          cell.textContent = '';
+          cell.classList.remove('bg-[#55586B]', 'scale-105');
+          cell.classList.add('bg-[#D5D6E0]');
+        }
       });
     }
 
