@@ -8,536 +8,228 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Phát & Vy" />
+  <meta name="apple-mobile-web-app-title" content="Bông & Ziee" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#FAF6F2',
+            paper: '#FFF6F9',
             surface: '#FFFFFF',
-            ink: '#262124',
-            sub: '#756A70',
-            line: '#EDE4DC',
-            berry: '#D96B82',
-            berryDark: '#C1556D',
-            blush: '#FCEEF1'
+            ink: '#4D3342',
+            sub: '#8E7382',
+            line: '#F2D8E4',
+            berry: '#E26D96',
+            berryDark: '#C8527C',
+            blush: '#FDECF2'
           },
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
-            serif: ['"Newsreader"', 'Georgia', 'serif']
+            sans: ['"Google Sans"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Google Sans"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
-    * { -webkit-tap-highlight-color: transparent; }
-    body { background-color: #FAF6F2; color: #262124; }
+    :root {
+      --pink-bg: #fff5f8;
+      --pink-surface: #fffafd;
+      --pink-soft: #fde8ef;
+      --pink-mid: #f7c8d8;
+      --pink-main: #e879a1;
+      --pink-deep: #c94f7b;
+      --pink-ink: #563747;
+      --pink-muted: #987d8b;
+      --pink-line: #f1d7e2;
+      --pink-shadow: 0 14px 38px rgba(190, 105, 143, .12);
+      --app-font: 'Google Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--pink-bg);
+      overflow-x: hidden;
+      font-family: var(--app-font);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #fff8fa 0%, #fff0f5 48%, #fff8fb 100%);
+      color: var(--pink-ink);
+      font-family: var(--app-font);
+    }
+
+    button, input, textarea, select, h1, h2, h3, h4, p, span, div, label {
+      font-family: inherit;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 207, 224, .42), transparent 28%),
+        radial-gradient(circle at 92% 30%, rgba(247, 218, 235, .52), transparent 30%),
+        radial-gradient(circle at 45% 100%, rgba(255, 222, 232, .45), transparent 35%);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    form, .space-y-3, .space-y-4, .grid {
+      min-width: 0;
+    }
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: #fffafd;
+      border: 1px solid var(--pink-line);
+      border-radius: 15px;
+      color: var(--pink-ink);
+      box-shadow: 0 3px 12px rgba(190, 105, 143, .045);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 3px rgba(232, 121, 161, .14);
+    }
+
+    #appShell {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 18px 16px 124px;
+    }
+
+    #appShell > header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: -18px -16px 18px;
+      padding: 14px 18px;
+      min-height: 66px;
+      background: rgba(255, 249, 252, .88);
+      border-bottom: 1px solid rgba(241, 215, 226, .85);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 6px 22px rgba(190, 105, 143, .06);
+    }
+
+    #headerCouple {
+      color: var(--pink-ink);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    #appShell > header button {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border: 1px solid var(--pink-line);
+      color: var(--pink-deep);
+      box-shadow: 0 4px 12px rgba(190, 105, 143, .08);
+    }
+
     .home-blush-bg {
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72), transparent 44%),
-        radial-gradient(circle at 86% 24%, rgba(244, 152, 173, 0.24), transparent 48%),
-        linear-gradient(180deg, #FFF5F7 0%, #FDECEF 52%, #FAF6F2 100%);
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .82), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(247, 168, 194, .28), transparent 48%),
+        linear-gradient(180deg, #fff6f9 0%, #fdebf1 56%, #fff9fb 100%);
     }
+
+    .gold-badge {
+      background: linear-gradient(135deg, #f3b5c8 0%, #df7d9f 100%);
+    }
+
     .together-card-bg {
       background:
-        radial-gradient(circle at 92% 76%, rgba(255, 194, 209, 0.34), transparent 46%),
-        linear-gradient(135deg, #EC6884 0%, #DC4F70 55%, #C83E60 100%);
+        radial-gradient(circle at 90% 20%, rgba(255, 232, 240, .38), transparent 45%),
+        linear-gradient(135deg, #f29cb8 0%, #e17299 58%, #cf5781 100%);
+      box-shadow: 0 14px 32px rgba(214, 104, 145, .2);
     }
-    .gold-badge {
-      background: linear-gradient(135deg, #DFBE7A 0%, #C7A056 100%);
+
+    .pastel-stat {
+      background: linear-gradient(145deg, #ffffff 0%, #fff4f8 100%);
+      border: 1px solid var(--pink-line);
+      box-shadow: var(--pink-shadow);
     }
+
     .welcome-coral {
-      background: linear-gradient(165deg, #FF8D85 0%, #F47A78 52%, #E56876 100%);
+      background: linear-gradient(165deg, #fca5be 0%, #f183a8 52%, #dc638d 100%);
     }
-    /* HOME MEMORY — SUNSET ROMANCE */
-    body { background: #FBF2EC; color: #493632; }
-    #appShell { max-width: 760px; padding-top: 14px; }
-    .sunset-home { isolation: isolate; background: #7D4D48; }
-    .sunset-fallback {
-      background:
-        radial-gradient(ellipse at 72% 23%, rgba(255,221,174,.92) 0%, rgba(255,177,133,.42) 20%, transparent 48%),
-        linear-gradient(180deg, #6D5365 0%, #B56D69 34%, #E49A78 59%, #5D4449 100%);
-    }
-    .sunset-overlay {
-      background: linear-gradient(180deg, rgba(35,27,43,.30) 0%, rgba(54,35,43,.04) 35%, rgba(39,27,31,.18) 55%, rgba(35,25,29,.78) 100%);
-    }
-    .sunset-grain {
-      opacity: .13;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-      mix-blend-mode: soft-light;
-    }
-    .sunset-stat {
-      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,246,239,.94));
-      box-shadow: 0 9px 25px rgba(112,70,57,.055);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .sunset-stat:active { transform: scale(.98); }
-    .sunset-since {
-      background:
-        radial-gradient(circle at 90% 10%, rgba(255,220,184,.25), transparent 38%),
-        linear-gradient(120deg, #A95F58 0%, #C77D68 48%, #8F5657 100%);
-      box-shadow: 0 14px 30px rgba(153,88,76,.18);
-    }
+
     #bottomNav {
-      background: rgba(255,250,246,.94) !important;
-      border-color: rgba(230,207,194,.9) !important;
-      box-shadow: 0 12px 34px rgba(83,54,45,.13) !important;
+      width: min(calc(100% - 20px), 680px);
+      bottom: max(12px, env(safe-area-inset-bottom));
+      padding: 8px 8px;
+      min-height: 70px;
+      border-radius: 26px;
+      background: rgba(255, 250, 253, .96);
+      border: 1px solid rgba(240, 207, 222, .95);
+      box-shadow: 0 14px 38px rgba(177, 91, 132, .16);
+      backdrop-filter: blur(22px);
     }
-    @media (min-width: 640px) {
-      .sunset-home { min-height: 570px; }
-      .sunset-home > .relative { min-height: 570px; }
+
+    .nav-grid-313 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 54px repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 2px;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+
+    #bottomNav .nav-btn {
+      min-width: 0;
+      padding: 4px 2px;
+      border-radius: 16px;
     }
+
+    #bottomNav .nav-btn.text-berry {
+      color: var(--pink-deep);
+      background: rgba(253, 236, 242, .65);
+    }
+
+    .nav-add-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ee91b0, #d6638b);
+      box-shadow: 0 8px 18px rgba(211, 100, 145, .26);
+    }
+
+    button {
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    button:active {
+      transform: scale(.975);
+    }
+
     @keyframes softIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .soft-in { animation: softIn 0.2s ease-out; }
-
-    /* ===== HOME MEMORY — COMPLETE SUNSET ROMANCE REFINEMENT ===== */
-    :root {
-      --hm-cream: #fbf4ed;
-      --hm-paper: #fffaf5;
-      --hm-rose: #bd7469;
-      --hm-rose-deep: #98584f;
-      --hm-ink: #4c3834;
-      --hm-muted: #927c73;
-      --hm-border: #edddd2;
-      --hm-shadow: 0 14px 38px rgba(103, 67, 55, .085);
-    }
-    html { background: var(--hm-cream); }
-    body {
-      background:
-        radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.92), transparent 34rem),
-        radial-gradient(ellipse at 100% 24%, rgba(235,190,169,.20), transparent 30rem),
-        var(--hm-cream) !important;
-      color: var(--hm-ink) !important;
-      font-family: 'Be Vietnam Pro', sans-serif;
-    }
-    button, input, textarea, select { font: inherit; }
-    button { touch-action: manipulation; }
-    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid rgba(189,116,105,.55); outline-offset: 2px;
-    }
-    #appShell { width: min(100%, 760px); padding: 16px 18px 116px; }
-    #appShell > header {
-      position: sticky; top: 0; z-index: 30; margin: -16px -18px 18px;
-      padding: 14px 18px 12px; background: rgba(251,244,237,.84);
-      border-bottom: 1px solid rgba(237,221,210,.72); backdrop-filter: blur(18px);
-    }
-    #headerCouple { color: #67453e !important; letter-spacing: -.035em; }
-    #appShell button:not(.nav-btn):not([class*="text-white"]):not([class*="bg-berry"]) { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    #appShell button:active { transform: scale(.985); }
-    .sunset-home {
-      min-height: 570px !important; border-radius: 30px !important;
-      box-shadow: 0 24px 58px rgba(105,61,54,.22) !important;
-      background: #8b5c55 !important;
-    }
-    .sunset-home > .relative { min-height: 570px !important; padding: 25px !important; }
-    .sunset-fallback {
-      background:
-        radial-gradient(ellipse at 73% 28%, rgba(255,224,183,.96) 0%, rgba(246,169,133,.58) 17%, transparent 43%),
-        radial-gradient(ellipse at 18% 60%, rgba(201,119,111,.55), transparent 42%),
-        linear-gradient(155deg, #665568 0%, #9c6868 34%, #d58b72 61%, #65474b 100%) !important;
-      transform: scale(1.015);
-    }
-    #heroCoverImg { object-position: center 42%; }
-    .sunset-overlay {
-      background: linear-gradient(180deg, rgba(37,30,43,.28) 0%, rgba(49,34,40,.02) 32%, rgba(53,34,35,.12) 55%, rgba(37,25,29,.82) 100%) !important;
-    }
-    .sunset-home h1 { font-size: clamp(29px, 7vw, 39px) !important; line-height: 1.12 !important; letter-spacing: -.045em !important; }
-    #heroCoupleName { font-size: clamp(39px, 10vw, 54px) !important; letter-spacing: -.055em !important; }
-    .sunset-stat {
-      border: 1px solid rgba(231,205,188,.88) !important; border-radius: 22px !important;
-      background: linear-gradient(145deg, #fffdfa, #f9eee5) !important;
-      box-shadow: 0 10px 26px rgba(107,73,60,.065) !important;
-    }
-    .sunset-since {
-      border: 1px solid rgba(255,255,255,.12);
-      background: radial-gradient(circle at 90% 5%, rgba(255,225,189,.25), transparent 38%), linear-gradient(125deg,#88554f,#bd7968 55%,#8c5655) !important;
-      box-shadow: 0 16px 34px rgba(125,75,65,.18) !important;
-    }
-    #tab-home > div:not(.sunset-home) { border-radius: 22px; }
-    #tab-home .rounded-\[24px\], #tab-home .rounded-2xl { box-shadow: 0 8px 24px rgba(111,76,63,.045); }
-    #tab-timeline, #tab-album, #tab-letters, #tab-more { padding-top: 4px; }
-    #tab-timeline input, #tab-more input, #tab-more textarea, #tab-letters input, #tab-letters textarea,
-    #setupScreen input:not([type=file]), #lockScreen input {
-      background: #fffaf6 !important; border-color: var(--hm-border) !important;
-      border-radius: 14px !important; color: var(--hm-ink) !important;
-      box-shadow: inset 0 1px 2px rgba(100,67,55,.025);
-    }
-    #tab-timeline input:focus, #tab-more input:focus, #tab-more textarea:focus,
-    #setupScreen input:focus { border-color: #c58a7d !important; box-shadow: 0 0 0 3px rgba(189,116,105,.11); }
-    #tab-letters > .bg-surface, #tab-more > .bg-surface, #tab-more > div,
-    #tab-album > .flex, #tab-timeline > div {
-      border-color: var(--hm-border) !important;
-    }
-    #tab-letters > .bg-surface, #tab-more > div {
-      background: linear-gradient(145deg, rgba(255,253,250,.98), rgba(250,239,230,.94)) !important;
-      border-radius: 25px !important; box-shadow: var(--hm-shadow);
-    }
-    #tab-album > .flex { background: rgba(255,250,245,.9) !important; border-radius: 18px !important; padding: 5px !important; }
-    #timelineList { border-color: #dfc6b8 !important; }
-    #bottomNav {
-      bottom: max(12px, env(safe-area-inset-bottom)) !important;
-      width: min(calc(100% - 28px), 470px) !important; padding: 8px 10px !important;
-      border: 1px solid rgba(226,203,188,.9) !important;
-      background: rgba(255,250,245,.91) !important;
-      box-shadow: 0 16px 42px rgba(82,53,45,.17) !important;
-      backdrop-filter: blur(22px) saturate(1.25);
-    }
-    #bottomNav .grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
-    #bottomNav .nav-btn { min-height: 48px; justify-content: center; gap: 2px; color: #9a847a; }
-    #bottomNav .nav-btn.text-berry { color: #ad685e !important; }
-    #bottomNav .nav-btn span { font-size: 9px !important; letter-spacing: -.01em; }
-    #bottomNav button[onclick="openAddModal()"] {
-      width: 46px !important; height: 46px !important; border-radius: 17px !important;
-      background: linear-gradient(145deg,#d18b79,#a95e58) !important;
-      box-shadow: 0 7px 17px rgba(169,94,88,.28);
-    }
-    #setupScreen { background: linear-gradient(145deg,#f9e9e2,#fbf4ed 55%,#f1ddd2) !important; }
-    #setupScreen > div {
-      border: 1px solid rgba(255,255,255,.9) !important; border-radius: 30px !important;
-      background: rgba(255,251,247,.96) !important; box-shadow: 0 24px 70px rgba(105,68,57,.14) !important;
-      padding: clamp(20px,5vw,32px) !important;
-    }
-    #setupScreen h1 { color: #67453e !important; font-size: 29px !important; letter-spacing: -.04em; }
-    #setupScreen label:has(input[type=file]) { background: #fbf0e9 !important; border-color: #ecd8cc !important; border-radius: 20px !important; }
-    #setupSubmitBtn, #tab-more button[type=submit], #tab-letters button, #saveSettingsBtn {
-      background: linear-gradient(135deg,#c98270,#a95e58) !important; border-radius: 15px !important;
-      box-shadow: 0 8px 18px rgba(169,94,88,.17);
-    }
-    #welcomeScreen { background: radial-gradient(circle at 50% 12%,#f4d6c8,#f7e9df 52%,#eee0d8) !important; }
-    #welcomeScreen > div {
-      width: min(100%,420px) !important; min-height: min(760px, calc(100dvh - 28px)) !important;
-      border: 1px solid rgba(255,255,255,.8); border-radius: 34px !important;
-      box-shadow: 0 28px 80px rgba(86,54,48,.2) !important; background: #fffaf6 !important;
-    }
-    #welcomeScreen .welcome-coral {
-      height: clamp(330px, 48dvh, 430px) !important;
-      background:
-        radial-gradient(ellipse at 75% 25%,rgba(255,220,177,.9),transparent 35%),
-        linear-gradient(155deg,#765967 0%,#b87570 43%,#e3a07d 76%,#bd7469 100%) !important;
-    }
-    #welcomeScreen h1 { color: #63443e !important; font-family: 'Newsreader',Georgia,serif; font-size: 34px !important; letter-spacing: -.04em; }
-    #welcomeScreen p { color: #8e776e !important; }
-    #welcomeScreen button span:last-child { background: linear-gradient(135deg,#d18a76,#a95e58) !important; }
-    #lockScreen { background: radial-gradient(ellipse at 50% 0%,#f6e5db,#f7f1eb 58%,#eee5df) !important; }
-    #lockScreen > div {
-      width: min(100%,420px) !important; min-height: min(700px,calc(100dvh - 28px)) !important;
-      border: 1px solid rgba(255,255,255,.92) !important; border-radius: 32px !important;
-      background: rgba(255,251,247,.96) !important; box-shadow: 0 24px 70px rgba(99,66,55,.13) !important;
-    }
-    #lockScreen h2 { color: #67453e !important; }
-    #lockScreen .pin-cell { background: #eadbd1 !important; border: 1px solid #e1c9bb; color: #9f6259 !important; border-radius: 14px !important; }
-    #lockScreen .pin-cell:has(*) { background: #bd796b !important; }
-    #lockScreen button[onclick^="pressPin"] {
-      border: 1px solid #efdfd5; background: #fffaf6; border-radius: 17px;
-      box-shadow: 0 4px 12px rgba(93,62,52,.045); color: #674a42;
-    }
-    #toast { background: #67453e !important; border: 1px solid rgba(255,255,255,.2); }
-    .soft-in { animation: hmSoftIn .32s cubic-bezier(.2,.7,.2,1) both !important; }
-    @keyframes hmSoftIn { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
-    @media (max-width: 420px) {
-      #appShell { padding-left: 13px; padding-right: 13px; }
-      #appShell > header { margin-left: -13px; margin-right: -13px; padding-left: 14px; padding-right: 14px; }
-      .sunset-home, .sunset-home > .relative { min-height: 535px !important; }
-      .sunset-home > .relative { padding: 20px !important; }
-      #heroCoupleName { font-size: 39px !important; }
-      #bottomNav { width: calc(100% - 20px) !important; }
-      #bottomNav .nav-btn span { font-size: 8px !important; }
-    }
-    @media (min-width: 640px) {
-      #appShell { padding-top: 22px; }
-      .sunset-home, .sunset-home > .relative { min-height: 620px !important; }
-      #tab-home { gap: 19px !important; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .soft-in { animation: none !important; }
-    }
-
-
-
-    /* ===== REFERENCE MATCH: WARM EDITORIAL LOVE JOURNAL ===== */
-    :root {
-      --ref-cream: #fbf2e9;
-      --ref-ink: #493632;
-      --ref-muted: #967d73;
-      --ref-border: #ead8ca;
-      --ref-rose: #d66f86;
-    }
-    body { background: #fbf2e9 !important; color: var(--ref-ink) !important; }
-    #appShell {
-      width: min(100%, 796px) !important;
-      padding: 22px 18px 132px !important;
-    }
-    #appShell > header {
-      min-height: 76px;
-      margin: -22px -18px 20px !important;
-      padding: 16px 22px !important;
-      background: rgba(251,244,237,.92) !important;
-      border: 1px solid rgba(232,215,202,.72);
-      border-bottom-color: rgba(232,215,202,.55);
-      backdrop-filter: blur(20px);
-    }
-    #headerCouple {
-      font-family: 'Newsreader', Georgia, serif !important;
-      font-size: clamp(22px, 3.8vw, 31px) !important;
-      font-weight: 600 !important;
-      color: #302624 !important;
-      letter-spacing: -.035em !important;
-    }
-    #appShell > header button {
-      width: clamp(46px, 7.5vw, 64px) !important;
-      height: clamp(46px, 7.5vw, 64px) !important;
-      border-radius: 50% !important;
-      background: rgba(255,255,255,.92) !important;
-      border: 1px solid #e9ded6 !important;
-      box-shadow: 0 2px 8px rgba(78,54,46,.04);
-    }
-    #appShell > header button svg { width: 21px !important; height: 21px !important; }
-    #tab-home { gap: clamp(16px, 2.2vw, 22px) !important; }
-    .sunset-home {
-      min-height: clamp(620px, 111vw, 920px) !important;
-      border-radius: clamp(28px, 6vw, 52px) !important;
-      box-shadow: 0 22px 58px rgba(83,53,48,.16) !important;
-      background: #78545a !important;
-    }
-    .sunset-home > .relative {
-      min-height: clamp(620px, 111vw, 920px) !important;
-      padding: clamp(24px, 4.5vw, 38px) !important;
-    }
-    .sunset-fallback {
-      background:
-        radial-gradient(ellipse at 75% 30%, rgba(255,221,177,.96) 0%, rgba(249,178,139,.52) 18%, transparent 43%),
-        radial-gradient(ellipse at 12% 58%, rgba(203,123,113,.5), transparent 42%),
-        linear-gradient(160deg, #685568 0%, #a16d6d 34%, #d88e75 60%, #5b4145 100%) !important;
-    }
-    .sunset-overlay {
-      background: linear-gradient(180deg, rgba(41,31,43,.28) 0%, rgba(54,36,42,.02) 30%, rgba(57,37,38,.08) 54%, rgba(37,26,30,.82) 100%) !important;
-    }
-    .sunset-home h1 {
-      font-family: 'Newsreader', Georgia, serif !important;
-      font-size: clamp(32px, 5.4vw, 46px) !important;
-      line-height: 1.16 !important;
-      letter-spacing: -.035em !important;
-      font-weight: 400 !important;
-    }
-    .sunset-home > .relative > div:first-child button {
-      width: clamp(54px, 8.5vw, 72px) !important;
-      height: clamp(54px, 8.5vw, 72px) !important;
-      border-radius: 50% !important;
-    }
-    .sunset-home > .relative > div:first-child button svg { width: 25px !important; height: 25px !important; }
-    #heroCoupleName {
-      font-family: 'Newsreader', Georgia, serif !important;
-      font-size: clamp(42px, 7.5vw, 62px) !important;
-      line-height: 1.04 !important;
-      letter-spacing: -.045em !important;
-      font-weight: 500 !important;
-    }
-    #heroCoupleName + p {
-      max-width: 520px !important;
-      font-size: clamp(15px, 2.8vw, 22px) !important;
-      line-height: 1.7 !important;
-      margin-top: 20px !important;
-    }
-    #heartFallbackPair > div { width: clamp(48px, 9vw, 78px) !important; height: clamp(48px, 9vw, 78px) !important; }
-    #heartFallbackPair + span { font-size: clamp(13px, 2.4vw, 19px) !important; }
-    .sunset-stat {
-      min-height: clamp(150px, 28vw, 232px) !important;
-      padding: clamp(17px, 3.5vw, 29px) !important;
-      border-radius: clamp(22px, 4.2vw, 34px) !important;
-      background: linear-gradient(145deg,#fffdfa 0%,#fff8f1 100%) !important;
-      border: 1px solid #ead8ca !important;
-      box-shadow: 0 8px 24px rgba(105,72,58,.045) !important;
-    }
-    .sunset-stat > div:first-child span:first-child { font-size: clamp(11px, 2.1vw, 17px) !important; }
-    .sunset-stat > div:first-child span:last-child { font-size: clamp(18px, 3vw, 25px) !important; }
-    #counterMain, #statMemories { font-size: clamp(36px, 6.5vw, 54px) !important; line-height: 1.12 !important; }
-    #counterSub, #statMemories + div { font-size: clamp(13px, 2.4vw, 18px) !important; margin-top: 12px !important; }
-    .sunset-since {
-      min-height: clamp(150px, 28vw, 230px);
-      display: flex; align-items: center;
-      padding: clamp(22px, 4.5vw, 38px) !important;
-      border-radius: clamp(26px, 5vw, 40px) !important;
-    }
-    .sunset-since p { font-size: clamp(11px, 2vw, 16px) !important; letter-spacing: .2em !important; }
-    #sunsetSinceLabel { font-size: clamp(29px, 5vw, 42px) !important; }
-    .sunset-since .mt-2.flex { font-size: clamp(15px, 2.6vw, 20px) !important; }
-    #bottomNav {
-      width: min(calc(100% - 28px), 748px) !important;
-      bottom: max(14px, env(safe-area-inset-bottom)) !important;
-      padding: 10px 14px !important;
-      min-height: 86px;
-      border-radius: 42px !important;
-      background: rgba(255,251,247,.94) !important;
-      border: 1px solid rgba(226,207,193,.94) !important;
-      box-shadow: 0 12px 36px rgba(78,53,46,.15) !important;
-      backdrop-filter: blur(24px) saturate(1.3);
-    }
-    #bottomNav .nav-btn { min-height: 62px !important; gap: 4px !important; }
-    #bottomNav .nav-btn svg { width: 24px !important; height: 24px !important; }
-    #bottomNav .nav-btn span { font-size: clamp(10px, 1.7vw, 14px) !important; }
-    #bottomNav button[onclick="openAddModal()"] {
-      width: clamp(48px, 8.5vw, 68px) !important;
-      height: clamp(48px, 8.5vw, 68px) !important;
-      border-radius: 50% !important;
-      background: linear-gradient(145deg,#e07891,#c85d79) !important;
-      box-shadow: 0 8px 20px rgba(196,91,119,.28) !important;
-    }
-    @media (max-width: 420px) {
-      #appShell { padding: 14px 13px 112px !important; }
-      #appShell > header { margin: -14px -13px 16px !important; padding: 12px 14px !important; min-height: 62px; }
-      .sunset-home, .sunset-home > .relative { min-height: 620px !important; }
-      .sunset-home > .relative { padding: 21px !important; }
-      .sunset-home h1 { font-size: 31px !important; }
-      #heroCoupleName { font-size: 40px !important; }
-      .sunset-stat { min-height: 150px !important; }
-      #bottomNav { width: calc(100% - 20px) !important; min-height: 76px; padding: 7px 8px !important; }
-      #bottomNav .nav-btn { min-height: 55px !important; }
-      #bottomNav .nav-btn svg { width: 21px !important; height: 21px !important; }
-      #bottomNav .nav-btn span { font-size: 9px !important; }
-    }
-
-
-    /* Reference-matched Home Memory mobile landing screen */
-    #appShell { width:100% !important; max-width:680px !important; padding:0 0 120px !important; }
-    #appShell > header { display:none !important; }
-    #tab-home { display:flex; flex-direction:column; gap:0 !important; padding:0 0 28px; }
-    #tab-home .sunset-home { min-height:760px !important; height:min(116vw,790px) !important; max-height:790px; border-radius:0 0 42px 42px !important; box-shadow:0 28px 55px rgba(48,35,47,.23) !important; background:#9a6e76 !important; }
-    #tab-home .sunset-home > .relative { min-height:100% !important; height:100%; padding:112px 34px 56px !important; }
-    #tab-home .sunset-fallback { background:linear-gradient(180deg,rgba(78,66,91,.48),rgba(49,42,58,.03) 35%,rgba(24,28,42,.48)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=85') center 48%/cover !important; }
-    #heroCoverImg { object-position:center 48% !important; }
-    #tab-home .sunset-overlay { background:linear-gradient(180deg,rgba(66,57,82,.42) 0%,rgba(40,34,50,.03) 35%,rgba(29,29,40,.16) 58%,rgba(28,29,42,.60) 100%) !important; }
-    #tab-home .sunset-grain { display:none; }
-    #tab-home .hm-hero-brand { position:absolute; top:32px; left:34px; right:34px; }
-    #tab-home .sunset-home > .relative > div:nth-child(5) { padding-top:0 !important; padding-bottom:65px !important; }
-    #tab-home .sunset-home h1 { font-size:clamp(30px,6vw,43px) !important; line-height:1.28 !important; letter-spacing:-.035em !important; max-width:430px; }
-    #tab-home .sunset-home p.mt-3 { font-size:19px !important; margin-top:22px !important; }
-    #tab-home .hm-hero-cta { margin-bottom:-85px !important; min-height:70px; font-size:18px; }
-    #tab-home .hm-recent-section { padding:130px 28px 24px; background:#fbfaff; }
-    #tab-home .hm-recent-photo, #tab-home .hm-empty-photo { display:block; aspect-ratio:1/1; overflow:hidden; border-radius:13px; background:#eee8f4; box-shadow:0 4px 12px rgba(47,35,61,.10); }
-    #tab-home .hm-recent-photo img { width:100%; height:100%; object-fit:cover; }
-    #tab-home .hm-empty-photo { display:grid; place-items:center; color:#d78ca8; font-size:34px; }
-    #tab-home .hm-legacy-stats, #tab-home .sunset-since, #tab-home #nextEventCard, #tab-home #nextLetterCard, #tab-home #onThisDayBox, #tab-home > .rounded-\[24px\], #tab-home > .flex.items-center.justify-between, #tab-home > .grid.grid-cols-2.gap-3:not(.hm-legacy-stats) { display:none !important; }
-    #bottomNav { width:calc(100% - 34px) !important; max-width:620px !important; bottom:max(16px,env(safe-area-inset-bottom)) !important; border-radius:26px !important; background:rgba(255,255,255,.94) !important; border:1px solid rgba(230,224,238,.9) !important; box-shadow:0 14px 38px rgba(53,42,67,.16) !important; padding:9px 12px !important; }
-    #bottomNav .grid { grid-template-columns:repeat(6,minmax(0,1fr)) !important; }
-    #bottomNav .nav-btn { min-height:62px !important; color:#777586 !important; gap:3px !important; }
-    #bottomNav .nav-btn[data-nav="home"] { color:#ec3e82 !important; }
-    #bottomNav .nav-btn svg { width:26px !important; height:26px !important; }
-    #bottomNav .nav-btn span { font-size:11px !important; }
-    #bottomNav [data-nav="letters"] { display:none !important; }
-    #bottomNav .grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
-    #bottomNav button[onclick="openAddModal()"] { width:58px !important; height:58px !important; border-radius:50% !important; background:#f33f83 !important; box-shadow:0 8px 18px rgba(243,63,131,.28); }
-    @media(max-width:520px) {
-      #tab-home .sunset-home { height: min(118vw,760px) !important; min-height:680px !important; }
-      #tab-home .sunset-home > .relative { padding:105px 26px 52px !important; }
-      #tab-home .hm-hero-brand { left:26px; right:26px; top:28px; }
-      #tab-home .sunset-home h1 { font-size:32px !important; }
-      #tab-home .sunset-home p.mt-3 { font-size:17px !important; }
-      #tab-home .hm-recent-section { padding:122px 20px 22px; }
-      #bottomNav { width:calc(100% - 26px) !important; }
-    }
-
-
-
-    /* ===== COMPLETE PASTEL PINK REDESIGN ===== */
-    :root{
-      --pink-bg:#fff5f8;--pink-surface:#fffafd;--pink-soft:#fde8ef;
-      --pink-mid:#f7c8d8;--pink-main:#e879a1;--pink-deep:#c94f7b;
-      --pink-ink:#563747;--pink-muted:#987d8b;--pink-line:#f1d7e2;
-      --pink-shadow:0 14px 38px rgba(190,105,143,.12);
-    }
-    html{background:var(--pink-bg)}
-    body{background:linear-gradient(180deg,#fff8fa 0%,#fff0f5 48%,#fff8fb 100%)!important;color:var(--pink-ink)!important;min-height:100vh}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 8% 8%,rgba(255,207,224,.42),transparent 28%),radial-gradient(circle at 92% 30%,rgba(247,218,235,.52),transparent 30%),radial-gradient(circle at 45% 100%,rgba(255,222,232,.45),transparent 35%)}
-    #appShell{width:min(100%,760px)!important;max-width:760px!important;padding:18px 16px 125px!important}
-    #appShell>header{display:flex!important;position:sticky;top:0;z-index:30;margin:-18px -16px 20px!important;padding:14px 18px!important;min-height:68px;background:rgba(255,249,252,.88)!important;border:0!important;border-bottom:1px solid rgba(241,215,226,.8)!important;backdrop-filter:blur(22px);box-shadow:0 6px 22px rgba(190,105,143,.06)}
-    #headerCouple{font-family:'Newsreader',Georgia,serif!important;color:var(--pink-ink)!important;font-size:25px!important;font-weight:600!important}
-    #appShell>header button{width:42px!important;height:42px!important;background:#fff!important;border:1px solid var(--pink-line)!important;color:var(--pink-deep)!important;box-shadow:0 4px 12px rgba(190,105,143,.08)}
-    .tab-view{animation:hmPinkEnter .28s ease both}
-    @keyframes hmPinkEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    #tab-home{gap:20px!important;padding-bottom:14px!important}
-    #tab-home .sunset-home{height:auto!important;min-height:610px!important;max-height:none!important;border-radius:32px!important;overflow:hidden;background:#d88ca8!important;box-shadow:0 20px 46px rgba(183,94,132,.22)!important}
-    #tab-home .sunset-home>.relative{min-height:610px!important;height:auto!important;padding:28px 25px 48px!important}
-    #tab-home .sunset-fallback{background:linear-gradient(180deg,rgba(94,49,73,.30),rgba(105,52,78,.04) 35%,rgba(65,35,57,.64)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=85') center/cover!important}
-    #tab-home .sunset-overlay{background:linear-gradient(180deg,rgba(93,44,72,.32),rgba(79,39,65,.02) 42%,rgba(62,34,54,.62))!important}
-    #tab-home .hm-hero-brand{top:25px!important;left:25px!important;right:25px!important}
-    #tab-home .sunset-home h1{font-family:'Newsreader',Georgia,serif!important;font-size:clamp(34px,7vw,52px)!important;line-height:1.14!important;color:#fff!important;text-shadow:0 2px 18px rgba(57,30,47,.22)}
-    #tab-home .sunset-home p.mt-3{font-size:18px!important;color:#fff8fb!important}
-    #tab-home .hm-hero-cta{margin-bottom:-78px!important;min-height:62px!important;border-radius:22px!important;background:linear-gradient(135deg,#fff,#fff3f7)!important;color:var(--pink-ink)!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 28px rgba(76,37,59,.2)!important;font-size:15px!important}
-    #tab-home .hm-recent-section{padding:105px 5px 12px!important;background:transparent!important}
-    #tab-home .hm-recent-section h2{font-family:'Newsreader',Georgia,serif!important;font-size:25px!important;color:var(--pink-ink)!important}
-    #tab-home .hm-recent-section button{color:var(--pink-deep)!important}
-    #homeRecentGrid{gap:10px!important}
-    #homeRecentGrid .hm-recent-photo,#homeRecentGrid .hm-empty-photo{border-radius:18px!important;box-shadow:0 7px 18px rgba(174,99,135,.13)!important;background:linear-gradient(145deg,#fde5ed,#f8d3e1)!important;border:1px solid #fff}
-    .sunset-stat,.sunset-since,#tab-home .hm-legacy-stats button,#tab-home #nextEventCard,#tab-home #nextLetterCard,#tab-home #onThisDayBox{border-radius:23px!important;border:1px solid var(--pink-line)!important;background:rgba(255,250,252,.94)!important;color:var(--pink-ink)!important;box-shadow:var(--pink-shadow)!important}
-    .sunset-stat *,.sunset-since *{color:var(--pink-ink)!important}
-    .sunset-since{background:linear-gradient(135deg,#f3a9c2,#e77fa5)!important;color:white!important}
-    .sunset-since *{color:white!important}
-    /* Shared panels and cards across every tab */
-    #tab-timeline,#tab-album,#tab-letters,#tab-more{padding:5px 1px 18px!important}
-    #tab-timeline>div,#tab-letters>div,#tab-more>div{border-radius:25px!important}
-    #tab-letters .bg-surface,#tab-more .bg-surface,#tab-album .bg-surface{background:rgba(255,251,253,.96)!important;border:1px solid var(--pink-line)!important;border-radius:25px!important;box-shadow:var(--pink-shadow)!important}
-    #timelineList>*,#albumContainer>*,#lettersList>*,#bucketListContainer>*{border-radius:20px!important}
-    #timelineSearch,#bucketInput,#cfgName1,#cfgName2,#cfgStartDate,#cfgNextTitle,#cfgNextDate,#tab-timeline input,#setupScreen input:not([type=file]),#lockScreen input{background:#fffafd!important;border:1px solid var(--pink-line)!important;border-radius:15px!important;color:var(--pink-ink)!important;box-shadow:0 3px 12px rgba(190,105,143,.045)}
-    input:focus,textarea:focus,select:focus{outline:none!important;border-color:var(--pink-main)!important;box-shadow:0 0 0 3px rgba(232,121,161,.14)!important}
-    textarea,select{background:#fffafd!important;border-color:var(--pink-line)!important;border-radius:15px!important;color:var(--pink-ink)!important}
-    button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-    button:active{transform:scale(.975)}
-    #tab-more button[type=submit],#tab-letters button,#saveSettingsBtn,#setupSubmitBtn,#bucketAddBtn,#albumModeAll.bg-berry{background:linear-gradient(135deg,#ee91b0,#dc6f98)!important;color:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 8px 18px rgba(211,100,145,.2)!important}
-    #tab-more .bg-paper,#tab-more .bg-blush,#tab-letters .bg-blush{background:#fdebf2!important;color:var(--pink-deep)!important}
-    #bottomNav{width:min(calc(100% - 24px),700px)!important;max-width:700px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;padding:8px 10px!important;min-height:76px!important;border-radius:26px!important;background:rgba(255,250,253,.94)!important;border:1px solid rgba(240,207,222,.95)!important;box-shadow:0 14px 38px rgba(177,91,132,.18)!important;backdrop-filter:blur(24px) saturate(1.35)}
-    #bottomNav .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
-    #bottomNav .nav-btn{min-height:58px!important;color:#a58b99!important;gap:3px!important}
-    #bottomNav .nav-btn.text-berry,#bottomNav .nav-btn[data-nav="home"]{color:var(--pink-deep)!important}
-    #bottomNav .nav-btn svg{width:23px!important;height:23px!important}
-    #bottomNav .nav-btn span{font-size:10px!important;font-weight:600!important}
-    #bottomNav button[onclick="openAddModal()"]{width:54px!important;height:54px!important;border-radius:19px!important;background:linear-gradient(145deg,#f18db0,#df5e91)!important;box-shadow:0 9px 20px rgba(218,88,139,.32)!important}
-    /* Setup, welcome and PIN become one visual family */
-    #setupScreen,#welcomeScreen,#lockScreen{background:linear-gradient(145deg,#fff3f7,#fce5ee 55%,#fff8fb)!important}
-    #setupScreen>div,#welcomeScreen>div,#lockScreen>div{background:rgba(255,251,253,.97)!important;border:1px solid #fff!important;border-radius:30px!important;box-shadow:0 24px 70px rgba(181,91,133,.17)!important;color:var(--pink-ink)!important}
-    #setupScreen h1,#welcomeScreen h1,#lockScreen h2{color:var(--pink-ink)!important}
-    #welcomeScreen .welcome-coral{background:linear-gradient(145deg,#f5b8cc,#e98eaf 55%,#d96e99)!important}
-    #welcomeScreen p{color:var(--pink-muted)!important}
-    #welcomeScreen button span:last-child{background:linear-gradient(135deg,#ee91b0,#dc6f98)!important}
-    #lockScreen .pin-cell{background:#fde8f0!important;border:1px solid #f3cddd!important;color:var(--pink-deep)!important;border-radius:14px!important}
-    #lockScreen button[onclick^="pressPin"]{background:#fff8fb!important;border:1px solid var(--pink-line)!important;border-radius:17px!important;color:var(--pink-ink)!important;box-shadow:0 5px 14px rgba(190,105,143,.08)!important}
-    #toast{background:#b94e79!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(185,78,121,.25)!important}
-    @media(max-width:520px){
-      #appShell{padding:12px 13px 115px!important}
-      #appShell>header{margin:-12px -13px 16px!important;padding:11px 14px!important}
-      #tab-home .sunset-home{min-height:590px!important;border-radius:0 0 30px 30px!important}
-      #tab-home .sunset-home>.relative{min-height:590px!important;padding:25px 22px 44px!important}
-      #tab-home .hm-hero-brand{top:23px!important;left:22px!important;right:22px!important}
-      #tab-home .sunset-home h1{font-size:34px!important}
-      #tab-home .hm-recent-section{padding:102px 2px 10px!important}
-      #bottomNav{width:calc(100% - 18px)!important;padding:6px 5px!important;min-height:70px!important}
-      #bottomNav .nav-btn{min-height:54px!important}
-      #bottomNav .nav-btn svg{width:21px!important;height:21px!important}
-      #bottomNav .nav-btn span{font-size:9px!important}
-      #bottomNav button[onclick="openAddModal()"]{width:49px!important;height:49px!important;border-radius:17px!important}
-    }
-    @media(prefers-reduced-motion:reduce){.tab-view{animation:none!important}}
-
+    .soft-in { animation: softIn .24s ease-out; }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen selection:bg-blush">
 
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-md"></div>
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-berryDark text-white text-xs font-medium shadow-md max-w-[90vw] truncate"></div>
 
   <!-- MÀN HÌNH TẢI KHỞI TẠO -->
   <div id="bootLoading" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper">
@@ -548,59 +240,59 @@
   </div>
 
   <!-- MÀN HÌNH 0: THIẾT LẬP BAN ĐẦU -->
-  <div id="setupScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
-    <div class="w-full max-w-xl bg-surface rounded-3xl border border-line p-6 sm:p-7 soft-in">
+  <div id="setupScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-4 bg-paper">
+    <div class="w-full max-w-lg bg-surface rounded-3xl border border-line p-5 sm:p-7 soft-in shadow-sm">
       <div class="flex items-start justify-between gap-3 mb-5">
-        <div>
+        <div class="min-w-0">
           <p class="text-[11px] uppercase tracking-[0.18em] text-berry font-semibold">Bước khởi tạo đầu tiên</p>
-          <h1 class="font-serif text-2xl font-medium text-ink mt-0.5">Thiết lập góc của hai đứa</h1>
-          <p class="text-xs text-sub mt-1">Chọn ảnh avatar, tên, ngày bắt đầu yêu và mã PIN 4 số để bắt đầu chạy chính thức.</p>
+          <h1 class="text-2xl font-semibold text-ink mt-0.5">Thiết lập góc của hai đứa</h1>
+          <p class="text-xs text-sub mt-1">Chọn ảnh avatar, tên, ngày bắt đầu yêu và mã PIN 4 số.</p>
         </div>
-        <button id="setupHasAccountBtn" onclick="openLockFromSetup()" class="hidden text-xs px-3 py-1.5 rounded-full bg-paper border border-line text-sub hover:text-ink shrink-0">
+        <button type="button" id="setupHasAccountBtn" onclick="openLockFromSetup()" class="hidden text-xs px-3 py-1.5 rounded-full bg-blush text-berryDark font-medium shrink-0">
           Đã có PIN
         </button>
       </div>
 
       <form onsubmit="handleCompleteSetup(event)" class="space-y-4 text-sm">
         <div class="grid grid-cols-2 gap-3">
-          <label class="cursor-pointer bg-paper rounded-2xl p-3.5 border border-line hover:border-berry transition flex flex-col items-center text-center">
-            <div id="setupAv1Preview" class="w-16 h-16 rounded-full bg-blush text-berry flex items-center justify-center overflow-hidden font-serif text-xl font-medium mb-2">
+          <label class="cursor-pointer bg-blush/50 rounded-2xl p-3.5 border border-line hover:border-berry transition flex flex-col items-center text-center min-w-0">
+            <div id="setupAv1Preview" class="w-16 h-16 rounded-full bg-blush text-berry flex items-center justify-center overflow-hidden text-xl font-semibold mb-2 shrink-0">
               <span id="setupAv1Letter">P</span>
             </div>
-            <span class="text-xs font-medium text-ink">Avatar người 1</span>
+            <span class="text-xs font-medium text-ink truncate w-full">Avatar người 1</span>
             <span class="text-[11px] text-sub mt-0.5">Chạm để chọn ảnh</span>
             <input id="setupAv1File" type="file" accept="image/*" onchange="previewSetupAvatar(1, this)" class="hidden" />
           </label>
 
-          <label class="cursor-pointer bg-paper rounded-2xl p-3.5 border border-line hover:border-berry transition flex flex-col items-center text-center">
-            <div id="setupAv2Preview" class="w-16 h-16 rounded-full bg-blush text-berry flex items-center justify-center overflow-hidden font-serif text-xl font-medium mb-2">
+          <label class="cursor-pointer bg-blush/50 rounded-2xl p-3.5 border border-line hover:border-berry transition flex flex-col items-center text-center min-w-0">
+            <div id="setupAv2Preview" class="w-16 h-16 rounded-full bg-blush text-berry flex items-center justify-center overflow-hidden text-xl font-semibold mb-2 shrink-0">
               <span id="setupAv2Letter">V</span>
             </div>
-            <span class="text-xs font-medium text-ink">Avatar người 2</span>
+            <span class="text-xs font-medium text-ink truncate w-full">Avatar người 2</span>
             <span class="text-[11px] text-sub mt-0.5">Chạm để chọn ảnh</span>
             <input id="setupAv2File" type="file" accept="image/*" onchange="previewSetupAvatar(2, this)" class="hidden" />
           </label>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Tên người 1</label>
-            <input id="setupName1" type="text" required oninput="syncAvatarLetters()" placeholder="VD: Phát" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="setupName1" type="text" required oninput="syncAvatarLetters()" placeholder="VD: Phát" class="px-3.5 py-2.5 text-sm" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Tên người 2</label>
-            <input id="setupName2" type="text" required oninput="syncAvatarLetters()" placeholder="VD: Vy" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="setupName2" type="text" required oninput="syncAvatarLetters()" placeholder="VD: Vy" class="px-3.5 py-2.5 text-sm" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Ngày bắt đầu yêu nhau</label>
-            <input id="setupStartDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="setupStartDate" type="date" required class="px-3.5 py-2.5 text-sm" />
           </div>
-          <div>
-            <label class="block text-xs text-sub mb-1">Mã PIN mở khóa (4 chữ số)</label>
-            <input id="setupPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="VD: 1011" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry tracking-[0.25em] font-semibold" />
+          <div class="min-w-0">
+            <label class="block text-xs text-sub mb-1">Mã PIN mở khóa (4 số)</label>
+            <input id="setupPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="VD: 1011" class="px-3.5 py-2.5 text-sm tracking-[0.25em] font-semibold" />
           </div>
         </div>
 
@@ -613,54 +305,42 @@
     </div>
   </div>
 
-  <!-- MÀN HÌNH CHÀO MỪNG (TRƯỚC KHI NHẬP MÃ PIN) -->
-  <div id="welcomeScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#F6E8E6]">
-    <div class="w-full max-w-[390px] min-h-[650px] bg-white rounded-[38px] overflow-hidden shadow-[0_24px_60px_rgba(38,33,36,0.14)] flex flex-col justify-between relative soft-in">
-      <div class="relative h-[385px] welcome-coral overflow-hidden shrink-0">
-        <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 390 385" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M-25 48C35 12 95 95 148 56C202 16 245 -12 315 24C362 48 395 25 415 12" stroke="#FFE2DE" stroke-width="1.4"/>
-          <path d="M-30 84C38 42 98 128 156 84C212 42 258 14 328 52C368 74 396 56 418 42" stroke="#FFE2DE" stroke-width="1.2"/>
-          <path d="M-20 124C52 88 108 164 168 118C226 74 275 56 342 92C374 109 398 96 420 82" stroke="#FFE2DE" stroke-width="1.2"/>
-          <path d="M-25 168C44 134 118 202 182 152C242 105 292 98 355 132C382 146 402 135 422 122" stroke="#FFE2DE" stroke-width="1.2"/>
-          <path d="M-20 214C56 184 128 242 196 188C258 138 308 138 368 172C390 184 406 176 425 164" stroke="#FFE2DE" stroke-width="1.1"/>
-          <ellipse cx="92" cy="108" rx="46" ry="26" transform="rotate(-18 92 108)" stroke="#FFE2DE" stroke-width="1.2"/>
-          <ellipse cx="92" cy="108" rx="68" ry="40" transform="rotate(-18 92 108)" stroke="#FFE2DE" stroke-width="1"/>
-          <ellipse cx="278" cy="134" rx="58" ry="34" transform="rotate(14 278 134)" stroke="#FFE2DE" stroke-width="1.2"/>
-          <ellipse cx="278" cy="134" rx="84" ry="50" transform="rotate(14 278 134)" stroke="#FFE2DE" stroke-width="1"/>
-        </svg>
-
-        <div class="relative z-10 px-6 pt-6 flex items-center justify-between text-white/95">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs">
+  <!-- MÀN HÌNH CHÀO MỪNG -->
+  <div id="welcomeScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
+    <div class="w-full max-w-[390px] min-h-[630px] bg-white rounded-[36px] overflow-hidden shadow-[0_24px_60px_rgba(214,104,145,0.16)] border border-line flex flex-col justify-between soft-in">
+      <div class="relative h-[350px] welcome-coral overflow-hidden shrink-0">
+        <div class="relative z-10 px-6 pt-6 flex items-center justify-between text-white">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/20">
             <span>♥</span>
             <span id="welcomeCoupleBadge">Phát & Vy</span>
           </span>
-          <button type="button" onclick="openSetupFromWelcome()" class="text-[11px] font-medium text-white/85 hover:text-white underline-offset-2 hover:underline transition">
+          <button type="button" onclick="openSetupFromWelcome()" class="text-[11px] font-medium text-white/90 hover:text-white underline-offset-2 hover:underline">
             Thiết lập
           </button>
         </div>
 
-        <svg class="absolute -bottom-px left-0 w-full h-24 text-white" viewBox="0 0 390 110" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0 58C72 14 148 18 214 56C276 92 336 86 390 42V110H0V58Z" fill="currentColor"/>
+        <svg class="absolute -bottom-px left-0 w-full h-20 text-white" viewBox="0 0 390 100" fill="none" preserveAspectRatio="none">
+          <path d="M0 52C75 12 150 16 218 50C280 82 338 76 390 36V100H0V52Z" fill="currentColor"/>
         </svg>
       </div>
 
       <div class="px-7 pt-2 pb-8 flex-1 flex flex-col justify-between bg-white">
         <div>
-          <h1 id="welcomeTitle" class="text-[28px] leading-tight font-bold text-[#3A3538] tracking-tight">
+          <h1 id="welcomeTitle" class="text-[28px] leading-tight font-bold text-ink tracking-tight">
             Chào hai đứa
           </h1>
-          <p id="welcomeSubtitle" class="mt-2.5 text-[13px] leading-relaxed text-[#8C8388]">
-            Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở dành riêng cho Phát & Vy.
+          <p id="welcomeSubtitle" class="mt-2.5 text-[13px] leading-relaxed text-sub">
+            Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở.
           </p>
         </div>
 
         <div class="pt-6 flex items-center justify-end">
-          <button type="button" onclick="continueFromWelcome()" class="group inline-flex items-center gap-3 focus:outline-none">
-            <span class="text-[13px] font-semibold text-[#7A7276] group-hover:text-berry transition">
+          <button type="button" onclick="continueFromWelcome()" class="group inline-flex items-center gap-3">
+            <span class="text-[13px] font-semibold text-sub group-hover:text-berry transition">
               Tiếp tục
             </span>
-            <span class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FF847C] text-white shadow-[0_8px_20px_rgba(244,122,120,0.38)] group-hover:bg-berryDark group-active:scale-95 transition">
-              <svg class="w-4 h-4 -ml-2 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-berry text-white shadow-md group-hover:bg-berryDark transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5"/>
               </svg>
             </span>
@@ -670,34 +350,27 @@
     </div>
   </div>
 
-  <!-- MÀN HÌNH 1: KHÓA PIN -->
-  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#F6F6F8]">
-    <div class="w-full max-w-[390px] min-h-[620px] bg-[#FBFBFD] rounded-[36px] border border-white shadow-[0_20px_50px_rgba(38,33,36,0.08)] p-6 flex flex-col justify-between soft-in">
+  <!-- MÀN HÌNH KHÓA PIN -->
+  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
+    <div class="w-full max-w-[390px] min-h-[600px] bg-white rounded-[34px] border border-line shadow-[0_20px_50px_rgba(214,104,145,0.12)] p-6 flex flex-col justify-between soft-in">
       <div class="flex items-center justify-between">
-        <button type="button" onclick="openSetupFromLock()" title="Thiết lập lại thông tin & mã PIN" class="w-10 h-10 rounded-full bg-[#EFEFF3] hover:bg-blush text-sub hover:text-berry flex items-center justify-center transition">
+        <button type="button" onclick="openSetupFromLock()" title="Thiết lập lại" class="w-10 h-10 rounded-full bg-blush text-berryDark flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
         <span id="lockStartText" class="text-[11px] text-sub font-medium">Nhật ký riêng tư</span>
       </div>
 
       <div class="flex flex-col items-center text-center my-auto py-4">
-        <div class="grid grid-cols-2 gap-1.5 mb-2.5">
-          <span class="w-4 h-4 rounded-full border-[2.5px] border-[#96C7B9]"></span>
-          <span class="w-4 h-4 rounded-full border-[2.5px] border-berry"></span>
-          <span class="w-4 h-4 rounded-full border-[2.5px] border-[#DFC698]"></span>
-          <span class="w-4 h-4 rounded-full border-[2.5px] border-[#787A88]"></span>
-        </div>
-        <h1 id="lockCoupleTitle" class="text-sm font-semibold tracking-wide text-sub mb-8">Phát & Vy</h1>
-
+        <h1 id="lockCoupleTitle" class="text-xl font-semibold text-ink mb-6">Phát & Vy</h1>
         <h2 class="text-[15px] font-semibold text-ink mb-4">Nhập mã PIN mở khóa</h2>
 
         <div class="flex items-center justify-center gap-2.5 pl-7 mb-2">
-          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
-          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
-          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
-          <div class="pin-cell w-11 h-11 rounded-xl bg-[#D5D6E0] text-white flex items-center justify-center text-lg font-semibold transition-all duration-150"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
+          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
 
-          <button type="button" onclick="togglePinVisibility()" title="Ẩn / Hiện mã PIN" class="w-7 h-7 flex items-center justify-center text-sub hover:text-ink transition">
+          <button type="button" onclick="togglePinVisibility()" title="Ẩn / Hiện mã PIN" class="w-7 h-7 flex items-center justify-center text-sub hover:text-ink">
             <svg id="pinEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -705,28 +378,21 @@
           </button>
         </div>
 
-        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-5"></p>
+        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-4"></p>
 
-        <div class="grid grid-cols-3 gap-x-6 gap-y-4">
-          <button type="button" onclick="pressPin('1')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">1</button>
-          <button type="button" onclick="pressPin('2')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">2</button>
-          <button type="button" onclick="pressPin('3')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">3</button>
-
-          <button type="button" onclick="pressPin('4')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">4</button>
-          <button type="button" onclick="pressPin('5')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">5</button>
-          <button type="button" onclick="pressPin('6')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">6</button>
-
-          <button type="button" onclick="pressPin('7')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">7</button>
-          <button type="button" onclick="pressPin('8')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">8</button>
-          <button type="button" onclick="pressPin('9')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">9</button>
-
-          <button type="button" onclick="clearPin()" title="Xóa toàn bộ" class="w-14 h-14 rounded-full bg-white text-berry flex items-center justify-center shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          </button>
-
-          <button type="button" onclick="pressPin('0')" class="w-14 h-14 rounded-full bg-white text-ink text-lg font-medium shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">0</button>
-
-          <button type="button" onclick="backspacePin()" title="Xóa 1 số" class="w-14 h-14 rounded-full bg-white text-berry text-base font-semibold flex items-center justify-center shadow-[0_6px_16px_rgba(38,33,36,0.07)] hover:bg-blush/50 active:scale-95 transition">✕</button>
+        <div class="grid grid-cols-3 gap-x-6 gap-y-3.5">
+          <button type="button" onclick="pressPin('1')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">1</button>
+          <button type="button" onclick="pressPin('2')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">2</button>
+          <button type="button" onclick="pressPin('3')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">3</button>
+          <button type="button" onclick="pressPin('4')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">4</button>
+          <button type="button" onclick="pressPin('5')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">5</button>
+          <button type="button" onclick="pressPin('6')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">6</button>
+          <button type="button" onclick="pressPin('7')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">7</button>
+          <button type="button" onclick="pressPin('8')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">8</button>
+          <button type="button" onclick="pressPin('9')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">9</button>
+          <button type="button" onclick="clearPin()" title="Xóa hết" class="w-14 h-14 rounded-full bg-paper border border-line text-berry flex items-center justify-center hover:bg-blush transition">♥</button>
+          <button type="button" onclick="pressPin('0')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">0</button>
+          <button type="button" onclick="backspacePin()" title="Xóa 1 số" class="w-14 h-14 rounded-full bg-paper border border-line text-berry text-base font-semibold hover:bg-blush transition">✕</button>
         </div>
 
         <p id="pinLoading" class="hidden text-xs text-berry mt-4 text-center font-medium">Đang tải dữ liệu từ Sheet...</p>
@@ -739,139 +405,164 @@
   </div>
 
   <!-- ỨNG DỤNG CHÍNH -->
-  <div id="appShell" class="hidden max-w-2xl mx-auto pb-28 px-4 pt-4">
-    <header class="flex items-center justify-between mb-4">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blush text-berry">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </span>
-        <span id="headerCouple" class="font-serif text-lg font-semibold text-ink">Phát & Vy</span>
-        <span class="text-xs text-sub hidden sm:inline">• góc nhỏ yêu thương</span>
+  <div id="appShell" class="hidden">
+    <header class="flex items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blush text-berry shrink-0">♥</span>
+        <span id="headerCouple" class="text-lg font-semibold text-ink truncate">Phát & Vy</span>
       </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="refreshData(true)" title="Đồng bộ dữ liệu" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="refreshData(true)" title="Đồng bộ dữ liệu" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center">
           <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
-        <button onclick="lockApp()" title="Khóa ứng dụng" class="w-9 h-9 rounded-full bg-surface border border-line text-sub hover:text-ink flex items-center justify-center transition">
+        <button onclick="lockApp()" title="Khóa ứng dụng" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- TAB 1: TRANG CHỦ — PHONG CÁCH ẤM ÁP, HOÀNG HÔN -->
-    <section id="tab-home" class="tab-view space-y-5 soft-in">
-      <div class="sunset-home relative overflow-hidden rounded-[30px] min-h-[510px] shadow-[0_22px_55px_rgba(113,55,54,.20)]">
-        <div class="absolute inset-0 sunset-fallback"></div>
-        <img id="heroCoverImg" src="" alt="Ảnh kỷ niệm của hai đứa" class="hidden absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 sunset-overlay"></div>
-        <div class="absolute inset-0 pointer-events-none sunset-grain"></div>
-
-        <div class="relative z-10 p-5 sm:p-7 min-h-[510px] flex flex-col">
-          <div class="flex items-center justify-between gap-3 text-white hm-hero-brand">
-            <div class="flex items-center gap-3">
-              <span class="text-[34px] leading-none drop-shadow">💗</span>
-              <span id="heroBrandTitle" class="text-xl font-semibold tracking-tight">Home Memory</span>
-            </div>
-            <button type="button" onclick="switchTab('more')" title="Cài đặt" class="w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white backdrop-blur-md flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 00.34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 00-1.75.5l-.06.06h-3.4l-.04-.08a1.7 1.7 0 00-1.55-1.02 1.7 1.7 0 00-.7.15l-.08.04-2.94-1.7.02-.08a1.7 1.7 0 00-.5-1.75l-.06-.06v-3.4l.08-.04a1.7 1.7 0 001.02-1.55 1.7 1.7 0 00-.15-.7l-.04-.08 1.7-2.94.08.02a1.7 1.7 0 001.75-.5l.06-.06h3.4l.04.08a1.7 1.7 0 001.55 1.02 1.7 1.7 0 00.7-.15l.08-.04 2.94 1.7-.02.08a1.7 1.7 0 00.5 1.75l.06.06V15z"/></svg>
+    <!-- TAB 1: TRANG CHỦ -->
+    <section id="tab-home" class="tab-view space-y-4 soft-in">
+      <div class="rounded-[30px] border border-line home-blush-bg p-5 sm:p-6 shadow-[0_14px_34px_rgba(217,107,130,0.09)]">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h1 class="text-[24px] font-semibold text-ink leading-tight">Trang chủ</h1>
+            <p class="text-xs text-sub mt-0.5 truncate">Hành trình & kỷ niệm của hai đứa</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-10 h-10 rounded-2xl bg-white border border-line text-berryDark hover:border-berry flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <button type="button" onclick="switchTab('settings')" title="Cài đặt" class="w-10 h-10 rounded-2xl bg-white border border-line text-berryDark hover:border-berry flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </button>
           </div>
+        </div>
 
-          <div class="flex-1 flex flex-col justify-end pb-3 pt-16">
-            <div class="mb-4">
-              <span class="hidden" id="togetherSinceDate">Ngày đầu tiên</span>
-            </div>
-            <h2 id="heroCoupleName" class="hidden">Phát & Vy</h2>
-            <p class="mt-3 max-w-[320px] text-[17px] leading-relaxed text-white/95">Cùng nhau, mãi mãi...</p>
-            <div class="mt-5 flex items-center gap-3 hidden">
-              <div id="heartFallbackPair" class="flex -space-x-3 shrink-0">
-                <div id="avatar1Box" class="w-11 h-11 rounded-full border-2 border-white/90 overflow-hidden bg-[#F7CBD6] text-[#8E3B50] flex items-center justify-center font-serif text-lg"></div>
-                <div id="avatar2Box" class="w-11 h-11 rounded-full border-2 border-white/90 overflow-hidden bg-[#F3B8C8] text-[#7D2F43] flex items-center justify-center font-serif text-lg"></div>
+        <div class="mt-4 flex flex-col items-center text-center">
+          <div class="relative w-[184px] h-[168px] flex items-center justify-center">
+            <svg class="w-full h-full" viewBox="0 0 220 200">
+              <defs>
+                <linearGradient id="pastelHeartBorder" x1="20" y1="15" x2="200" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f7b6cb"/>
+                  <stop offset="50%" stop-color="#e47a9f"/>
+                  <stop offset="100%" stop-color="#f4adc4"/>
+                </linearGradient>
+              </defs>
+              <path d="M110 190C110 190 16 131 16 66C16 36 40 12 70 12C89 12 103 21 110 34C117 21 131 12 150 12C180 12 204 36 204 66C204 131 110 190 110 190Z" fill="url(#pastelHeartBorder)"/>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-[172px] h-[156px] relative flex items-center justify-center" style="clip-path: path('M86 150C86 150 13 105 13 53C13 29 31 11 54 11C69 11 80 19 86 30C92 19 103 11 118 11C141 11 159 29 159 53C159 105 86 150 86 150Z');">
+                <img id="heroCoverImg" src="" alt="" class="hidden w-full h-full object-cover" />
+                <div id="heartFallbackPair" class="w-full h-full grid grid-cols-2 bg-blush">
+                  <div id="avatar1Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-[#fde3ec] text-berryDark text-xl font-semibold border-r border-white"></div>
+                  <div id="avatar2Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-[#fbd3e2] text-berryDark text-xl font-semibold"></div>
+                </div>
               </div>
-              <span class="text-xs text-white/85">Hai trái tim · Một hành trình</span>
             </div>
           </div>
-          <button type="button" onclick="switchTab('album')" class="hm-hero-cta relative z-20 mx-auto -mb-11 w-[88%] rounded-full bg-white text-slate-900 py-4 px-5 font-semibold text-base shadow-[0_14px_30px_rgba(28,20,35,.24)] flex items-center justify-center gap-3">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/></svg>
-            Xem kỷ ức của bạn <span class="text-xl">›</span>
+
+          <h2 id="heroCoupleName" class="mt-2.5 text-[24px] font-bold text-ink tracking-tight">Phát & Vy</h2>
+          <div class="mt-1.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full gold-badge text-white text-xs font-semibold">
+            <span>♥</span>
+            <span>Đang gắn kết</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button type="button" onclick="toggleCounterMode()" class="text-left rounded-2xl p-4 pastel-stat hover:border-berry transition min-w-0">
+            <div id="counterMain" class="text-[22px] font-bold text-ink leading-tight truncate">0 ngày</div>
+            <div id="counterSub" class="text-xs text-sub mt-1 truncate">Ngày bên nhau</div>
+          </button>
+
+          <button type="button" onclick="switchTab('timeline')" class="text-left rounded-2xl p-4 pastel-stat hover:border-berry transition min-w-0">
+            <div id="statMemories" class="text-[22px] font-bold text-ink leading-tight truncate">0</div>
+            <div class="text-xs text-sub mt-1 truncate">Kỷ niệm</div>
           </button>
         </div>
-      </div>
 
-      <section class="hm-recent-section">
-        <div class="flex items-center justify-between mb-4 px-1">
-          <h2 class="text-xl font-bold text-slate-900">Kỷ niệm gần đây</h2>
-          <button onclick="switchTab('album')" class="text-sm text-slate-500 font-medium">Xem tất cả ›</button>
-        </div>
-        <div id="homeRecentGrid" class="grid grid-cols-3 gap-3">
-          <div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div>
-        </div>
-      </section>
-
-      <div class="grid grid-cols-2 gap-3 hm-legacy-stats">
-        <button type="button" onclick="toggleCounterMode()" class="sunset-stat text-left rounded-[22px] p-4 border border-[#F2D8C9]">
-          <div class="flex items-center justify-between mb-3"><span class="text-[11px] text-[#9A7064] font-medium">CHÚNG MÌNH ĐÃ</span><span class="text-[#C77D68] text-lg">♡</span></div>
-          <div id="counterMain" class="font-serif text-[31px] leading-none text-[#573D39]">0 ngày</div>
-          <div id="counterSub" class="text-xs text-[#987A70] mt-2">Ngày bên nhau</div>
-        </button>
-        <button type="button" onclick="switchTab('timeline')" class="sunset-stat rounded-[22px] p-4 border border-[#F2D8C9] text-left">
-          <div class="flex items-center justify-between mb-3"><span class="text-[11px] text-[#9A7064] font-medium">ĐIỀU ĐÁNG NHỚ</span><span class="text-[#C77D68] text-lg">✧</span></div>
-          <div id="statMemories" class="font-serif text-[31px] leading-none text-[#573D39]">0</div>
-          <div class="text-xs text-[#987A70] mt-2">Kỷ niệm đã lưu</div>
-        </button>
-      </div>
-
-      <div class="sunset-since rounded-[24px] p-5 text-white relative overflow-hidden">
-        <div class="absolute -right-5 -top-8 text-[110px] leading-none text-white/10 font-serif">♡</div>
-        <div class="relative">
-          <p class="text-[10px] uppercase tracking-[.2em] text-white/75 font-semibold">THE DAY WE CHOSE EACH OTHER</p>
-          <div class="mt-2 text-[25px] font-serif" id="sunsetSinceLabel">Together, always</div>
-          <div class="mt-2 flex items-center gap-2 text-sm text-white/90">
-            <span id="name1Text">Phát</span><span class="text-[#FFD9B7]">♥</span><span id="name2Text">Vy</span>
+        <div class="mt-3.5 rounded-[24px] p-5 text-white together-card-bg">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 text-[11px] font-semibold tracking-wider uppercase">
+              <span>♥</span>
+              <span>Bắt đầu từ</span>
+            </span>
+            <button type="button" onclick="switchTab('settings')" title="Chỉnh sửa" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            </button>
+          </div>
+          <div id="togetherSinceDate" class="mt-3 text-[22px] font-bold tracking-tight">Chưa cài ngày</div>
+          <div class="mt-2 flex items-center gap-2 text-sm font-medium text-white/95">
+            <span id="name1Text">Phát</span>
+            <span>♥</span>
+            <span id="name2Text">Vy</span>
           </div>
         </div>
       </div>
 
-      <div id="nextEventCard" class="hidden bg-white/85 rounded-2xl px-4 py-3.5 border border-[#F0DCD2] flex items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-xl bg-[#FFF0E8] text-[#C77D68] flex items-center justify-center">✧</div><div class="min-w-0"><p class="text-[11px] text-[#B87562] font-medium">Mốc sắp tới</p><p id="nextEventTitle" class="text-sm font-medium text-[#573D39] truncate"></p><p id="nextEventDateText" class="text-xs text-[#987A70]"></p></div></div>
-        <div class="text-right shrink-0"><span id="nextEventDays" class="font-serif text-2xl text-[#9A5C50]">--</span><span class="block text-[11px] text-[#987A70]">ngày nữa</span></div>
-      </div>
-
-      <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden bg-white/85 rounded-2xl px-4 py-3.5 border border-[#F0DCD2] flex items-center justify-between gap-3 cursor-pointer shadow-sm">
-        <div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-xl bg-[#FFF0E8] text-[#C77D68] flex items-center justify-center">✉</div><div class="min-w-0"><p class="text-[11px] text-[#B87562] font-medium">Thư hẹn ngày mở</p><p id="nextLetterTitle" class="text-sm font-medium text-[#573D39] truncate"></p><p id="nextLetterMeta" class="text-xs text-[#987A70] truncate"></p></div></div>
-        <div class="text-right shrink-0"><span id="nextLetterDays" class="font-serif text-2xl text-[#9A5C50]">--</span><span id="nextLetterUnit" class="block text-[11px] text-[#987A70]">ngày nữa</span><span id="nextLetterBadge" class="hidden">Xem thư</span></div>
-      </div>
-
-      <div id="onThisDayBox" class="hidden rounded-2xl p-4 border border-[#EBD5C9] bg-[#FFF7F1]">
-        <p class="text-xs font-semibold text-[#A96555] mb-2">Ngày này năm xưa</p><div id="onThisDayList" class="space-y-2"></div>
-      </div>
-
-      <div class="rounded-[24px] p-5 border border-[#F0DDD3] bg-white/85 shadow-[0_8px_24px_rgba(105,67,53,.05)]">
-        <div class="flex items-center justify-between mb-2">
-          <span class="inline-flex items-center gap-2 text-xs font-semibold text-[#986D60]"><span class="text-[#C77D68]">♡</span> LỜI NHẮN HÔM NAY</span>
-          <button onclick="openNoteEditor()" class="text-xs text-[#B66D5D] hover:text-[#8E5148] font-semibold">Chỉnh sửa</button>
+      <div id="nextEventCard" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] text-berry font-medium">Mốc sắp tới</p>
+          <p id="nextEventTitle" class="text-sm font-medium text-ink truncate"></p>
+          <p id="nextEventDateText" class="text-xs text-sub"></p>
         </div>
-        <p id="dailyNoteDisplay" class="font-serif italic text-[17px] text-[#634A43] leading-relaxed"></p>
-        <div id="dailyNoteEditor" class="hidden mt-3 space-y-2">
-          <textarea id="dailyNoteInput" rows="2" class="w-full text-sm p-3 rounded-xl border border-[#EBD9D0] bg-[#FFF9F5] focus:outline-none focus:border-[#C77D68]"></textarea>
-          <div class="flex justify-end gap-2"><button onclick="closeNoteEditor()" class="px-3 py-1.5 text-xs rounded-xl text-[#987A70]">Hủy</button><button id="saveNoteBtn" onclick="saveDailyNote()" class="px-3.5 py-1.5 text-xs font-medium rounded-xl bg-[#B96D5D] text-white">Lưu</button></div>
+        <div class="text-right shrink-0">
+          <span id="nextEventDays" class="text-2xl font-semibold text-ink">--</span>
+          <span class="block text-[11px] text-sub">ngày nữa</span>
         </div>
       </div>
 
-      <div class="flex items-center justify-between px-1 pt-1">
-        <div><p class="font-serif text-xl text-[#573D39]">Những điều mình thương</p><p class="text-xs text-[#987A70] mt-0.5">Mỗi bức ảnh là một lần nhớ lại.</p></div>
-        <button onclick="switchTab('album')" class="text-xs font-semibold text-[#B66D5D]">Mở album →</button>
+      <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3 cursor-pointer hover:border-berry transition">
+        <div class="min-w-0">
+          <p class="text-[11px] text-berry font-medium">Thư hẹn ngày mở</p>
+          <p id="nextLetterTitle" class="text-sm font-medium text-ink truncate"></p>
+          <p id="nextLetterMeta" class="text-xs text-sub truncate"></p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="text-right">
+            <span id="nextLetterDays" class="text-xl font-semibold text-ink">--</span>
+            <span id="nextLetterUnit" class="block text-[11px] text-sub">ngày nữa</span>
+          </div>
+          <span id="nextLetterBadge" class="px-3 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium">Xem thư</span>
+        </div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <button onclick="switchTab('album')" class="rounded-2xl py-4 px-3 border border-[#F0DDD3] bg-white/85 flex items-center gap-3 text-left shadow-sm"><span class="w-10 h-10 rounded-xl bg-[#FFF0E8] text-[#B96D5D] flex items-center justify-center text-lg">▧</span><span><b id="statPhotos" class="block font-serif text-lg text-[#573D39]">0</b><span class="text-xs text-[#987A70]">Ảnh trong album</span></span></button>
-        <button onclick="switchTab('more')" class="rounded-2xl py-4 px-3 border border-[#F0DDD3] bg-white/85 flex items-center gap-3 text-left shadow-sm"><span class="w-10 h-10 rounded-xl bg-[#FFF0E8] text-[#B96D5D] flex items-center justify-center text-lg">✧</span><span><b id="statBucket" class="block font-serif text-lg text-[#573D39]">0/0</b><span class="text-xs text-[#987A70]">Điều muốn làm</span></span></button>
+
+      <div id="onThisDayBox" class="hidden bg-blush/80 rounded-2xl p-4 border border-line">
+        <p class="text-xs font-semibold text-berryDark mb-2">Ngày này năm xưa</p>
+        <div id="onThisDayList" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-surface rounded-2xl p-4 border border-line">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-medium text-sub">Lời nhắn cho hôm nay</span>
+          <button type="button" onclick="openNoteEditor()" class="text-xs text-berry hover:text-berryDark font-medium">Sửa lời nhắn</button>
+        </div>
+        <p id="dailyNoteDisplay" class="italic text-[15px] text-ink leading-relaxed break-words"></p>
+        <div id="dailyNoteEditor" class="hidden mt-2.5 space-y-2">
+          <textarea id="dailyNoteInput" rows="2" class="text-sm p-3"></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeNoteEditor()" class="px-3 py-1.5 text-xs rounded-xl text-sub hover:bg-paper">Hủy</button>
+            <button type="button" id="saveNoteBtn" onclick="saveDailyNote()" class="px-3.5 py-1.5 text-xs font-medium rounded-xl bg-berry text-white hover:bg-berryDark">Lưu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-center">
+        <button type="button" onclick="switchTab('album')" class="bg-surface rounded-2xl py-3 px-3 border border-line hover:border-berry transition flex items-center justify-center gap-2 min-w-0">
+          <span id="statPhotos" class="text-base font-semibold text-ink">0</span>
+          <span class="text-xs text-sub truncate">Ảnh album</span>
+        </button>
+        <button type="button" onclick="switchTab('bucket')" class="bg-surface rounded-2xl py-3 px-3 border border-line hover:border-berry transition flex items-center justify-center gap-2 min-w-0">
+          <span id="statBucket" class="text-base font-semibold text-ink">0/0</span>
+          <span class="text-xs text-sub truncate">Cùng làm</span>
+        </button>
       </div>
     </section>
 
     <!-- TAB 2: TIMELINE -->
     <section id="tab-timeline" class="tab-view hidden space-y-3.5 soft-in">
       <div class="space-y-2">
-        <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="Tìm kỷ niệm hoặc địa điểm..." class="w-full px-4 py-2.5 text-sm bg-surface rounded-2xl border border-line focus:outline-none focus:border-berry" />
+        <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="Tìm kỷ niệm hoặc địa điểm..." class="px-4 py-2.5 text-sm" />
         <div id="timelineFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
       <div id="timelineList" class="relative pl-5 border-l border-line space-y-4 ml-1.5"></div>
@@ -879,9 +570,9 @@
 
     <!-- TAB 3: ALBUM -->
     <section id="tab-album" class="tab-view hidden space-y-3.5 soft-in">
-      <div class="flex bg-surface p-1 rounded-2xl border border-line">
-        <button id="albumModeAll" onclick="setAlbumMode('all')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-berry text-white transition">Tất cả ảnh</button>
-        <button id="albumModeGroup" onclick="setAlbumMode('group')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub transition">Theo sự kiện</button>
+      <div class="flex bg-surface p-1 rounded-2xl border border-line gap-1">
+        <button type="button" id="albumModeAll" onclick="setAlbumMode('all')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-berry text-white transition">Tất cả ảnh</button>
+        <button type="button" id="albumModeGroup" onclick="setAlbumMode('group')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub transition">Theo sự kiện</button>
       </div>
       <div id="albumContainer"></div>
     </section>
@@ -889,78 +580,83 @@
     <!-- TAB 4: THƯ HẸN NGÀY MỞ -->
     <section id="tab-letters" class="tab-view hidden space-y-4 soft-in">
       <div class="bg-surface rounded-3xl p-5 border border-line">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="font-serif text-base font-medium text-ink">Thư hẹn ngày mở</h2>
-            <p class="text-xs text-sub">Gửi lời nhắn cho tương lai — chỉ mở được khi tới ngày hẹn</p>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="min-w-0">
+            <h2 class="text-base font-semibold text-ink">Thư hẹn ngày mở</h2>
+            <p class="text-xs text-sub">Gửi lời nhắn cho tương lai</p>
           </div>
-          <button onclick="openLetterModal()" class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark transition">+ Viết thư</button>
+          <button type="button" onclick="openLetterModal()" class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark shrink-0">+ Viết thư</button>
         </div>
-
         <div id="lettersList" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- TAB 5: THÊM -->
-    <section id="tab-more" class="tab-view hidden space-y-4 soft-in">
-      <div class="bg-surface rounded-3xl p-5 border border-line">
+    <!-- TAB 5: BUCKET LIST (TÁCH RIÊNG) -->
+    <section id="tab-bucket" class="tab-view hidden space-y-4 soft-in">
+      <div id="bucketSection" class="bg-surface rounded-3xl p-5 border border-line">
         <div class="flex items-baseline justify-between mb-2">
-          <h2 class="font-serif text-base font-medium text-ink">Điều muốn làm cùng nhau</h2>
-          <span id="bucketProgressText" class="text-xs text-sub">0/0</span>
+          <div>
+            <h2 class="text-base font-semibold text-ink">Điều muốn làm cùng nhau</h2>
+            <p class="text-xs text-sub">Danh sách trải nghiệm của hai đứa</p>
+          </div>
+          <span id="bucketProgressText" class="text-xs font-medium text-berryDark bg-blush px-2.5 py-1 rounded-full">0/0</span>
         </div>
-        <div class="w-full h-1.5 bg-paper rounded-full overflow-hidden mb-4">
+        <div class="w-full h-1.5 bg-blush rounded-full overflow-hidden mb-4">
           <div id="bucketProgressBar" class="h-full bg-berry rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <form onsubmit="handleAddBucket(event)" class="flex gap-2 mb-3.5">
-          <input id="bucketInput" type="text" required placeholder="Thêm mục mới vào Bucket List..." class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
-          <button id="bucketAddBtn" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-berry text-white hover:bg-berryDark">Thêm</button>
+        <form onsubmit="handleAddBucket(event)" class="flex items-center gap-2 mb-3.5">
+          <input id="bucketInput" type="text" required placeholder="Thêm mục mới vào Bucket List..." class="flex-1 min-w-0 px-3.5 py-2 text-sm" />
+          <button id="bucketAddBtn" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-berry text-white hover:bg-berryDark shrink-0">Thêm</button>
         </form>
 
         <div id="bucketListContainer" class="space-y-2"></div>
       </div>
+    </section>
 
-      <div class="bg-surface rounded-3xl p-5 border border-line">
-        <h2 class="font-serif text-base font-medium text-ink mb-3.5">Thông tin hai đứa</h2>
+    <!-- TAB 6: CÀI ĐẶT (TÁCH RIÊNG) -->
+    <section id="tab-settings" class="tab-view hidden space-y-4 soft-in">
+      <div id="settingsSection" class="bg-surface rounded-3xl p-5 border border-line">
+        <h2 class="text-base font-semibold text-ink mb-3.5">Thông tin hai đứa</h2>
         <form onsubmit="handleSaveSettings(event)" class="space-y-3 text-sm">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Tên 1</label>
-              <input id="cfgName1" type="text" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              <input id="cfgName1" type="text" class="px-3 py-2 text-sm" />
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Tên 2</label>
-              <input id="cfgName2" type="text" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              <input id="cfgName2" type="text" class="px-3 py-2 text-sm" />
             </div>
           </div>
 
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Ngày bắt đầu yêu</label>
-            <input id="cfgStartDate" type="date" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="cfgStartDate" type="date" class="px-3 py-2 text-sm" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Mốc sắp tới</label>
-              <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="px-3 py-2 text-sm" />
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Ngày mốc sắp tới</label>
-              <input id="cfgNextDate" type="date" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              <input id="cfgNextDate" type="date" class="px-3 py-2 text-sm" />
             </div>
           </div>
 
-          <div class="space-y-2 pt-1">
-            <div>
+          <div class="space-y-2.5 pt-1">
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Ảnh bìa trang chủ</label>
               <input id="cfgCoverFile" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="min-w-0">
                 <label class="block text-xs text-sub mb-1">Avatar 1</label>
                 <input id="cfgAvatar1File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label class="block text-xs text-sub mb-1">Avatar 2</label>
                 <input id="cfgAvatar2File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
               </div>
@@ -973,38 +669,43 @@
     </section>
   </div>
 
-  <!-- BOTTOM NAV -->
-  <nav id="bottomNav" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md z-40 bg-surface/95 backdrop-blur rounded-full border border-line px-2 py-1.5 shadow-sm">
-    <div class="grid grid-cols-6 items-center text-center">
-      <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center py-1 text-berry">
+  <!-- BOTTOM NAV: 3 TRÁI - THÊM Ở GIỮA - 3 PHẢI -->
+  <nav id="bottomNav" class="hidden fixed left-1/2 -translate-x-1/2 z-40">
+    <div class="nav-grid-313 text-center">
+      <button type="button" onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center text-berry">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium">Trang chủ</span>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Home</span>
       </button>
 
-      <button onclick="switchTab('timeline')" data-nav="timeline" class="nav-btn flex flex-col items-center py-1 text-sub">
+      <button type="button" onclick="switchTab('timeline')" data-nav="timeline" class="nav-btn flex flex-col items-center justify-center text-sub">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium">Khoảnh khắc</span>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Timeline</span>
       </button>
 
-      <div class="flex justify-center">
-        <button onclick="openAddModal()" title="Thêm mới" class="w-10 h-10 rounded-full bg-berry text-white flex items-center justify-center hover:bg-berryDark transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+      <button type="button" onclick="switchTab('album')" data-nav="album" class="nav-btn flex flex-col items-center justify-center text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Album</span>
+      </button>
+
+      <div class="flex items-center justify-center">
+        <button type="button" onclick="openAddModal()" title="Thêm mới" aria-label="Thêm mới" class="nav-add-btn text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
         </button>
       </div>
 
-      <button onclick="switchTab('album')" data-nav="album" class="nav-btn flex flex-col items-center py-1 text-sub">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium">Album</span>
-      </button>
-
-      <button onclick="switchTab('letters')" data-nav="letters" class="nav-btn flex flex-col items-center py-1 text-sub">
+      <button type="button" onclick="switchTab('letters')" data-nav="letters" class="nav-btn flex flex-col items-center justify-center text-sub">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium">Thư</span>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Thư</span>
       </button>
 
-      <button onclick="switchTab('more')" data-nav="more" class="nav-btn flex flex-col items-center py-1 text-sub">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium">Thêm</span>
+      <button type="button" onclick="switchTab('bucket')" data-nav="bucket" class="nav-btn flex flex-col items-center justify-center text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Bucket</span>
+      </button>
+
+      <button type="button" onclick="switchTab('settings')" data-nav="settings" class="nav-btn flex flex-col items-center justify-center text-sub">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Cài đặt</span>
       </button>
     </div>
   </nav>
@@ -1013,24 +714,24 @@
   <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div class="flex items-center justify-between mb-3.5">
-        <h3 class="font-serif text-lg font-medium text-ink">Thêm dữ liệu mới</h3>
-        <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs">✕</button>
+        <h3 class="text-lg font-semibold text-ink">Thêm dữ liệu mới</h3>
+        <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
       </div>
 
-      <div class="flex bg-paper p-1 rounded-2xl mb-4">
-        <button id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-surface text-berry">Kỷ niệm</button>
-        <button id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Ảnh Album</button>
+      <div class="flex bg-paper p-1 rounded-2xl border border-line mb-4 gap-1">
+        <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark">Kỷ niệm</button>
+        <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Ảnh Album</button>
       </div>
 
       <form id="memoryForm" onsubmit="handleAddMemory(event)" class="space-y-3 text-sm">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Ngày</label>
-            <input id="memDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="memDate" type="date" required class="px-3 py-2 text-sm" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Nhãn</label>
-            <select id="memTag" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+            <select id="memTag" class="px-3 py-2 text-sm">
               <option value="Kỷ niệm">Kỷ niệm</option>
               <option value="Đi chơi">Đi chơi</option>
               <option value="Ăn uống">Ăn uống</option>
@@ -1040,91 +741,91 @@
           </div>
         </div>
 
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Tiêu đề</label>
-          <input id="memTitle" type="text" required placeholder="Nhập tiêu đề kỷ niệm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          <input id="memTitle" type="text" required placeholder="Nhập tiêu đề kỷ niệm..." class="px-3 py-2 text-sm" />
         </div>
 
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Địa điểm</label>
-          <input id="memLocation" type="text" placeholder="Nhập địa điểm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          <input id="memLocation" type="text" placeholder="Nhập địa điểm..." class="px-3 py-2 text-sm" />
         </div>
 
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Nội dung</label>
-          <textarea id="memContent" rows="3" placeholder="Viết nội dung kỷ niệm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry"></textarea>
+          <textarea id="memContent" rows="3" placeholder="Viết nội dung kỷ niệm..." class="px-3 py-2 text-sm"></textarea>
         </div>
 
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Chọn ảnh từ máy</label>
           <input id="memFiles" type="file" accept="image/*" multiple class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
         </div>
 
         <label class="flex items-center gap-2 text-xs text-sub">
           <input id="memSyncAlbum" type="checkbox" checked class="accent-berry" />
-          Đưa ảnh vào Album chung
+          <span>Đưa ảnh vào Album chung</span>
         </label>
 
         <button id="memSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Lưu kỷ niệm</button>
       </form>
 
       <form id="photoForm" onsubmit="handleAddPhoto(event)" class="hidden space-y-3 text-sm">
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Chọn ảnh</label>
           <input id="photoFiles" type="file" accept="image/*" multiple required class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Ngày chụp</label>
-            <input id="photoDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="photoDate" type="date" required class="px-3 py-2 text-sm" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Gắn sự kiện</label>
-            <select id="photoMemoryId" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+            <select id="photoMemoryId" class="px-3 py-2 text-sm">
               <option value="">Ảnh lẻ</option>
             </select>
           </div>
         </div>
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Chú thích</label>
-          <input id="photoCaption" type="text" placeholder="Chú thích ảnh..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          <input id="photoCaption" type="text" placeholder="Chú thích ảnh..." class="px-3 py-2 text-sm" />
         </div>
         <button id="photoSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Tải lên Album</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL VIẾT THƯ HẸN NGÀY MỞ -->
+  <!-- MODAL VIẾT THƯ -->
   <div id="letterWriteModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div class="flex items-center justify-between mb-3.5">
-        <h3 class="font-serif text-lg font-medium text-ink">Viết thư hẹn ngày mở</h3>
-        <button onclick="closeLetterWriteModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs">✕</button>
+        <h3 class="text-lg font-semibold text-ink">Viết thư hẹn ngày mở</h3>
+        <button type="button" onclick="closeLetterWriteModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
       </div>
 
       <form onsubmit="handleAddLetter(event)" class="space-y-3 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Người gửi</label>
-            <select id="ltrSender" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+            <select id="ltrSender" class="px-3 py-2 text-sm">
               <option id="ltrSenderOpt1" value="Phát">Phát</option>
               <option id="ltrSenderOpt2" value="Vy">Vy</option>
             </select>
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Ngày được phép mở thư</label>
-            <input id="ltrUnlockDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+            <input id="ltrUnlockDate" type="date" required class="px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Tiêu đề lá thư</label>
-          <input id="ltrTitle" type="text" required placeholder="VD: Gửi em vào dịp kỷ niệm sắp tới" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+          <input id="ltrTitle" type="text" required placeholder="VD: Gửi em vào dịp kỷ niệm" class="px-3 py-2 text-sm" />
         </div>
 
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-sub mb-1">Nội dung thư</label>
-          <textarea id="ltrContent" rows="5" required placeholder="Viết những điều muốn gửi gắm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry"></textarea>
+          <textarea id="ltrContent" rows="5" required placeholder="Viết những điều muốn gửi gắm..." class="px-3 py-2 text-sm"></textarea>
         </div>
 
         <button id="ltrSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Niêm phong & Lưu thư</button>
@@ -1132,7 +833,7 @@
     </div>
   </div>
 
-  <!-- MODAL ĐỌC THƯ ĐÃ TỚI NGÀY MỞ -->
+  <!-- MODAL ĐỌC THƯ -->
   <div id="letterReadModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div id="letterReadContent"></div>
@@ -1151,16 +852,16 @@
     <div class="flex items-center justify-between">
       <span id="lbCounter" class="text-xs text-white/75"></span>
       <div class="flex items-center gap-2">
-        <button id="lbEditBtn" onclick="openLightboxEdit()" class="hidden text-xs px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">Sửa</button>
-        <button id="lbDeleteBtn" onclick="deleteCurrentLightboxPhoto()" class="hidden text-xs px-3 py-1.5 rounded-full bg-red-500/85 hover:bg-red-500">Xóa ảnh</button>
-        <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">✕</button>
+        <button type="button" id="lbEditBtn" onclick="openLightboxEdit()" class="hidden text-xs px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">Sửa</button>
+        <button type="button" id="lbDeleteBtn" onclick="deleteCurrentLightboxPhoto()" class="hidden text-xs px-3 py-1.5 rounded-full bg-red-500/85 hover:bg-red-500">Xóa ảnh</button>
+        <button type="button" onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">✕</button>
       </div>
     </div>
 
     <div class="relative flex-1 flex items-center justify-center my-3 overflow-hidden">
-      <button onclick="stepLightbox(-1)" class="absolute left-1 z-10 w-10 h-10 rounded-full bg-black/45 flex items-center justify-center text-lg">‹</button>
+      <button type="button" onclick="stepLightbox(-1)" class="absolute left-1 z-10 w-10 h-10 rounded-full bg-black/45 flex items-center justify-center text-lg">‹</button>
       <img id="lbImage" src="" alt="" class="max-h-[70vh] max-w-full object-contain rounded-xl select-none" />
-      <button onclick="stepLightbox(1)" class="absolute right-1 z-10 w-10 h-10 rounded-full bg-black/45 flex items-center justify-center text-lg">›</button>
+      <button type="button" onclick="stepLightbox(1)" class="absolute right-1 z-10 w-10 h-10 rounded-full bg-black/45 flex items-center justify-center text-lg">›</button>
     </div>
 
     <div id="lbInfoView" class="text-center pb-2">
@@ -1170,13 +871,13 @@
 
     <form id="lbEditForm" onsubmit="handleUpdateLightboxPhoto(event)" class="hidden max-w-md w-full mx-auto bg-white/10 backdrop-blur rounded-2xl p-3.5 space-y-2.5 text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <div>
+        <div class="min-w-0">
           <label class="block text-[11px] text-white/70 mb-1">Ngày chụp</label>
-          <input id="lbEditDate" type="date" required class="w-full px-2.5 py-1.5 rounded-xl bg-black/50 border border-white/20 text-white focus:outline-none focus:border-berry" />
+          <input id="lbEditDate" type="date" required class="px-2.5 py-1.5 bg-black/50 border-white/20 text-white" />
         </div>
-        <div class="sm:col-span-2">
+        <div class="sm:col-span-2 min-w-0">
           <label class="block text-[11px] text-white/70 mb-1">Chú thích</label>
-          <input id="lbEditCaption" type="text" placeholder="Nhập chú thích ảnh..." class="w-full px-2.5 py-1.5 rounded-xl bg-black/50 border border-white/20 text-white focus:outline-none focus:border-berry" />
+          <input id="lbEditCaption" type="text" placeholder="Nhập chú thích ảnh..." class="px-2.5 py-1.5 bg-black/50 border-white/20 text-white" />
         </div>
       </div>
       <div class="flex justify-end gap-2">
@@ -1197,6 +898,7 @@
     let showPinPlain = false;
     let counterDetailed = false;
     let currentTab = 'home';
+    let currentNavKey = 'home';
     let selectedFilter = 'Tất cả';
     let albumMode = 'all';
     let nextHomeLetterId = '';
@@ -1363,13 +1065,8 @@
       showLockScreen();
     }
 
-    function openSetupFromLock() {
-      showSetupScreen(true);
-    }
-
-    function openSetupFromWelcome() {
-      showSetupScreen(true);
-    }
+    function openSetupFromLock() { showSetupScreen(true); }
+    function openSetupFromWelcome() { showSetupScreen(true); }
 
     function showWelcomeScreen() {
       document.getElementById('bootLoading').classList.add('hidden');
@@ -1503,12 +1200,12 @@
         const ch = enteredPin[idx] || '';
         if (ch) {
           cell.textContent = showPinPlain ? ch : '•';
-          cell.classList.remove('bg-[#D5D6E0]');
-          cell.classList.add('bg-[#55586B]', 'scale-105');
+          cell.classList.remove('bg-blush');
+          cell.classList.add('bg-berry', 'scale-105');
         } else {
           cell.textContent = '';
-          cell.classList.remove('bg-[#55586B]', 'scale-105');
-          cell.classList.add('bg-[#D5D6E0]');
+          cell.classList.remove('bg-berry', 'scale-105');
+          cell.classList.add('bg-blush');
         }
       });
     }
@@ -1567,6 +1264,7 @@
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('bottomNav').classList.remove('hidden');
       renderAll();
+      updateNavActive(currentNavKey);
     }
 
     function lockApp() {
@@ -1586,6 +1284,7 @@
         if (res.ok) {
           applyServerData(res);
           renderAll();
+          updateNavActive(currentNavKey);
           if (showFeedback) showToast('Đã đồng bộ dữ liệu từ Sheet');
         }
       } catch (err) {
@@ -1636,16 +1335,26 @@
       showWelcomeScreen();
     });
 
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
+    function updateNavActive(activeKey) {
+      currentNavKey = activeKey;
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.nav === tab;
+        const active = btn.dataset.nav === activeKey;
         btn.classList.toggle('text-berry', active);
         btn.classList.toggle('text-sub', !active);
       });
+    }
+
+    function switchTab(tab, navKey = tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
+      const targetTab = document.getElementById('tab-' + tab);
+      if (targetTab) targetTab.classList.remove('hidden');
+      updateNavActive(navKey);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMoreSection(section) {
+      switchTab(section === 'bucket' ? 'bucket' : 'settings', section);
     }
 
     function renderAll() {
@@ -1664,12 +1373,11 @@
       const n2 = cfg.name_2 || 'Vy';
       const couple = `${n1} & ${n2}`;
 
-      document.getElementById('headerCouple').textContent = 'Home Memory';
+      document.getElementById('headerCouple').textContent = couple;
       document.getElementById('heroCoupleName').textContent = couple;
       document.getElementById('name1Text').textContent = n1;
       document.getElementById('name2Text').textContent = n2;
       document.getElementById('togetherSinceDate').textContent = formatLongDate(cfg.start_date);
-      document.getElementById('sunsetSinceLabel').textContent = cfg.start_date ? formatLongDate(cfg.start_date) : 'Together, always';
 
       renderAvatar('avatar1Box', cfg.avatar_1, n1);
       renderAvatar('avatar2Box', cfg.avatar_2, n2);
@@ -1686,17 +1394,12 @@
       }
 
       renderLoveCounter(cfg.start_date);
-      const recentGrid = document.getElementById('homeRecentGrid');
-      if (recentGrid) {
-        const recentPhotos = [...(appData.album || [])].sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0,6);
-        recentGrid.innerHTML = recentPhotos.length ? recentPhotos.map((photo, idx) => `<button type="button" onclick="openAlbumLightbox(${(appData.album || []).indexOf(photo)})" class="hm-recent-photo"><img src="${esc(photo.image_url)}" alt="${esc(photo.caption || 'Kỷ niệm')}" loading="lazy" /></button>`).join('') : '<div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div><div class="hm-empty-photo">♡</div>';
-      }
       renderNextEvent(cfg);
       renderNextLetter();
       renderOnThisDay();
 
       document.getElementById('dailyNoteDisplay').textContent =
-        cfg.daily_note || 'Chưa có lời nhắn — bấm "Sửa lời nhắn" để ghi lưu vào Sheet.';
+        cfg.daily_note || 'Chưa có lời nhắn — bấm "Sửa lời nhắn" để lưu vào Sheet.';
 
       const doneCount = appData.bucketList.filter(i => i.done).length;
       document.getElementById('statMemories').textContent = appData.memories.length;
@@ -1862,7 +1565,7 @@
       list.innerHTML = matches.map(mem => {
         const yearsAgo = y - parseLocalDate(mem.date).getFullYear();
         return `
-          <button onclick="openMemoryDetail('${esc(mem.id)}')" class="w-full text-left bg-surface rounded-xl p-2.5 flex items-center gap-3 border border-line hover:border-berry transition">
+          <button type="button" onclick="openMemoryDetail('${esc(mem.id)}')" class="w-full text-left bg-surface rounded-xl p-2.5 flex items-center gap-3 border border-line hover:border-berry transition">
             ${mem.cover_url ? `<img src="${esc(mem.cover_url)}" class="w-11 h-11 rounded-lg object-cover shrink-0" />` : ''}
             <div class="min-w-0">
               <p class="text-[11px] font-medium text-berry">${yearsAgo} năm trước (${formatVNDate(mem.date)})</p>
@@ -1913,7 +1616,7 @@
 
       document.getElementById('timelineFilters').innerHTML = options.map(opt => {
         const active = selectedFilter === opt;
-        return `<button onclick="setTimelineFilter('${esc(opt)}')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${active ? 'bg-berry text-white' : 'bg-surface text-sub border border-line'}">${esc(opt)}</button>`;
+        return `<button type="button" onclick="setTimelineFilter('${esc(opt)}')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${active ? 'bg-berry text-white' : 'bg-surface text-sub border border-line'}">${esc(opt)}</button>`;
       }).join('');
 
       const q = (document.getElementById('timelineSearch').value || '').trim().toLowerCase();
@@ -1931,7 +1634,7 @@
         container.innerHTML = `
           <div class="bg-surface rounded-2xl p-6 text-center border border-line -ml-5 space-y-2.5">
             <p class="text-sm text-sub">Chưa có kỷ niệm nào trên Timeline.</p>
-            <button onclick="openAddModal('memory')" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark">+ Thêm kỷ niệm mới</button>
+            <button type="button" onclick="openAddModal('memory')" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark">+ Thêm kỷ niệm mới</button>
           </div>
         `;
         return;
@@ -1947,7 +1650,7 @@
               ${mem.tag ? `<span class="px-2 py-0.5 rounded-full bg-blush text-berryDark">${esc(mem.tag)}</span>` : ''}
               ${mem.location ? `<span>${esc(mem.location)}</span>` : ''}
             </div>
-            <h3 class="font-serif text-base font-medium text-ink mb-2">${esc(mem.title)}</h3>
+            <h3 class="text-base font-semibold text-ink mb-2">${esc(mem.title)}</h3>
             ${mem.cover_url ? `
               <div class="relative rounded-xl overflow-hidden mb-2.5 aspect-[16/10] bg-paper">
                 <img src="${esc(mem.cover_url)}" loading="lazy" alt="${esc(mem.title)}" class="w-full h-full object-cover" />
@@ -1981,15 +1684,15 @@
         <div class="p-5 space-y-3.5">
           <div id="detailViewMode" class="space-y-3.5">
             <div class="flex items-start justify-between gap-3">
-              <div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-2 text-xs text-sub mb-1">
                   <span class="font-medium text-berry">${formatVNDate(mem.date)}</span>
                   ${mem.tag ? `<span class="px-2 py-0.5 rounded-full bg-blush text-berryDark">${esc(mem.tag)}</span>` : ''}
                 </div>
-                <h3 class="font-serif text-xl font-medium text-ink">${esc(mem.title)}</h3>
+                <h3 class="text-xl font-semibold text-ink">${esc(mem.title)}</h3>
                 ${mem.location ? `<p class="text-xs text-sub mt-0.5">${esc(mem.location)}</p>` : ''}
               </div>
-              <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs shrink-0">✕</button>
+              <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs shrink-0">✕</button>
             </div>
 
             ${imgs.length > 0 ? `
@@ -2003,28 +1706,28 @@
             <p class="text-sm text-ink leading-relaxed whitespace-pre-line">${esc(mem.content || '')}</p>
 
             <div class="pt-3 border-t border-line flex justify-between items-center gap-2">
-              <button onclick="handleDeleteMemory('${esc(mem.id)}')" class="text-xs text-red-500 hover:underline">Xóa kỷ niệm</button>
+              <button type="button" onclick="handleDeleteMemory('${esc(mem.id)}')" class="text-xs text-red-500 hover:underline">Xóa kỷ niệm</button>
               <div class="flex items-center gap-2">
-                <button onclick="openEditMemoryForm()" class="px-3.5 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium hover:bg-berry hover:text-white transition">Sửa</button>
-                <button onclick="closeDetailModal()" class="px-4 py-1.5 rounded-xl bg-paper text-ink text-xs font-medium">Đóng</button>
+                <button type="button" onclick="openEditMemoryForm()" class="px-3.5 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium hover:bg-berry hover:text-white transition">Sửa</button>
+                <button type="button" onclick="closeDetailModal()" class="px-4 py-1.5 rounded-xl bg-paper border border-line text-ink text-xs font-medium">Đóng</button>
               </div>
             </div>
           </div>
 
           <form id="detailEditMode" onsubmit="handleUpdateMemory(event, '${esc(mem.id)}')" class="hidden space-y-3 text-sm">
             <div class="flex items-center justify-between">
-              <h3 class="font-serif text-lg font-medium text-ink">Sửa kỷ niệm</h3>
-              <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs">✕</button>
+              <h3 class="text-lg font-semibold text-ink">Sửa kỷ niệm</h3>
+              <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="min-w-0">
                 <label class="block text-xs text-sub mb-1">Ngày</label>
-                <input id="editMemDate" type="date" value="${esc(mem.date)}" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+                <input id="editMemDate" type="date" value="${esc(mem.date)}" required class="px-3 py-2 text-sm" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label class="block text-xs text-sub mb-1">Nhãn</label>
-                <select id="editMemTag" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">
+                <select id="editMemTag" class="px-3 py-2 text-sm">
                   ${['Kỷ niệm', 'Đi chơi', 'Ăn uống', 'Đời thường', 'Du lịch'].map(t =>
                     `<option value="${esc(t)}" ${mem.tag === t ? 'selected' : ''}>${esc(t)}</option>`
                   ).join('')}
@@ -2032,23 +1735,23 @@
               </div>
             </div>
 
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Tiêu đề</label>
-              <input id="editMemTitle" type="text" value="${esc(mem.title)}" required class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              <input id="editMemTitle" type="text" value="${esc(mem.title)}" required class="px-3 py-2 text-sm" />
             </div>
 
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Địa điểm</label>
-              <input id="editMemLocation" type="text" value="${esc(mem.location)}" placeholder="Nhập địa điểm..." class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry" />
+              <input id="editMemLocation" type="text" value="${esc(mem.location)}" placeholder="Nhập địa điểm..." class="px-3 py-2 text-sm" />
             </div>
 
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs text-sub mb-1">Nội dung</label>
-              <textarea id="editMemContent" rows="4" class="w-full px-3 py-2 rounded-xl bg-paper border border-line focus:outline-none focus:border-berry">${esc(mem.content)}</textarea>
+              <textarea id="editMemContent" rows="4" class="px-3 py-2 text-sm">${esc(mem.content)}</textarea>
             </div>
 
             <div class="pt-2 flex justify-end gap-2">
-              <button type="button" onclick="cancelEditMemory()" class="px-3.5 py-2 rounded-xl bg-paper text-sub text-xs font-medium">Hủy</button>
+              <button type="button" onclick="cancelEditMemory()" class="px-3.5 py-2 rounded-xl bg-paper border border-line text-sub text-xs font-medium">Hủy</button>
               <button id="editMemSaveBtn" type="submit" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark transition">Lưu thay đổi</button>
             </div>
           </form>
@@ -2141,7 +1844,7 @@
         container.innerHTML = `
           <div class="bg-surface rounded-2xl p-6 text-center border border-line space-y-2.5">
             <p class="text-sm text-sub">Chưa có ảnh nào trong Album.</p>
-            <button onclick="openAddModal('photo')" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark">+ Tải ảnh lên</button>
+            <button type="button" onclick="openAddModal('photo')" class="px-4 py-2 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark">+ Tải ảnh lên</button>
           </div>
         `;
         return;
@@ -2171,7 +1874,7 @@
         container.innerHTML = Object.keys(groups).map(gName => `
           <div class="mb-4">
             <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-sm font-medium text-ink">${esc(gName)}</h3>
+              <h3 class="text-sm font-semibold text-ink">${esc(gName)}</h3>
               <span class="text-[11px] text-sub">${groups[gName].length} ảnh</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
@@ -2335,12 +2038,12 @@
                 </span>
                 <span class="text-sub">Mở ngày ${formatVNDate(ltr.unlock_date)}</span>
               </div>
-              <h3 class="font-serif text-base font-medium text-ink truncate">${esc(ltr.title)}</h3>
+              <h3 class="text-base font-semibold text-ink truncate">${esc(ltr.title)}</h3>
               <p class="text-xs text-sub mt-0.5">Từ ${esc(ltr.sender || 'Hai đứa')} • Viết ngày ${formatVNDate(ltr.created_at)}</p>
             </div>
 
             ${unlocked
-              ? `<button onclick="openLetterRead('${esc(ltr.id)}')" class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark transition">Mở thư</button>`
+              ? `<button type="button" onclick="openLetterRead('${esc(ltr.id)}')" class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark transition">Mở thư</button>`
               : `<span class="px-3 py-1.5 rounded-xl bg-surface border border-line text-xs text-sub shrink-0">Đang khóa</span>`
             }
           </div>
@@ -2412,19 +2115,19 @@
           <div class="flex items-start justify-between gap-3">
             <div>
               <p class="text-xs text-berry font-medium">Từ ${esc(ltr.sender || 'Hai đứa')} • Mở ngày ${formatVNDate(ltr.unlock_date)}</p>
-              <h3 class="font-serif text-xl font-medium text-ink mt-0.5">${esc(ltr.title)}</h3>
+              <h3 class="text-xl font-semibold text-ink mt-0.5">${esc(ltr.title)}</h3>
               <p class="text-[11px] text-sub mt-0.5">Viết ngày ${formatVNDate(ltr.created_at)}</p>
             </div>
-            <button onclick="closeLetterReadModal()" class="w-8 h-8 rounded-full bg-paper text-sub text-xs shrink-0">✕</button>
+            <button type="button" onclick="closeLetterReadModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs shrink-0">✕</button>
           </div>
 
           <div class="p-4 rounded-2xl bg-paper border border-line">
-            <p class="font-serif text-[15px] text-ink leading-relaxed whitespace-pre-line">${esc(ltr.content)}</p>
+            <p class="text-[15px] text-ink leading-relaxed whitespace-pre-line">${esc(ltr.content)}</p>
           </div>
 
           <div class="pt-2 flex justify-between items-center">
-            <button onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa thư</button>
-            <button onclick="closeLetterReadModal()" class="px-4 py-1.5 rounded-xl bg-paper text-ink text-xs font-medium">Đóng</button>
+            <button type="button" onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa thư</button>
+            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-1.5 rounded-xl bg-paper border border-line text-ink text-xs font-medium">Đóng</button>
           </div>
         </div>
       `;
@@ -2465,10 +2168,10 @@
       document.getElementById('memoryForm').classList.toggle('hidden', !isMem);
       document.getElementById('photoForm').classList.toggle('hidden', isMem);
       document.getElementById('addTabMemoryBtn').className = isMem
-        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-surface text-berry'
+        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark'
         : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub';
       document.getElementById('addTabPhotoBtn').className = !isMem
-        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-surface text-berry'
+        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark'
         : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub';
     }
 
@@ -2596,11 +2299,11 @@
 
       box.innerHTML = appData.bucketList.map(item => `
         <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-paper border border-line">
-          <button onclick="handleToggleBucket('${esc(item.id)}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+          <button type="button" onclick="handleToggleBucket('${esc(item.id)}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
             <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 text-[11px] ${item.done ? 'bg-berry text-white' : 'border border-berry bg-surface'}">${item.done ? '✓' : ''}</span>
             <span class="text-sm ${item.done ? 'line-through text-sub' : 'text-ink'} truncate">${esc(item.title)}</span>
           </button>
-          <button onclick="handleDeleteBucket('${esc(item.id)}')" class="text-xs text-sub hover:text-red-500 px-1">✕</button>
+          <button type="button" onclick="handleDeleteBucket('${esc(item.id)}')" class="text-xs text-sub hover:text-red-500 px-1 shrink-0">✕</button>
         </div>
       `).join('');
     }
