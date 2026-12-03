@@ -47,6 +47,9 @@
         radial-gradient(circle at 82% 22%, rgba(252, 238, 241, 0.36), transparent 46%),
         linear-gradient(150deg, #E896A8 0%, #D96B82 55%, #B85169 100%);
     }
+    .welcome-coral {
+      background: linear-gradient(165deg, #FF8D85 0%, #F47A78 52%, #E56876 100%);
+    }
     @keyframes softIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -129,6 +132,67 @@
           Lưu & Bắt đầu chạy chính thức
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH CHÀO MỪNG (TRƯỚC KHI NHẬP MÃ PIN) -->
+  <div id="welcomeScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#F6E8E6]">
+    <div class="w-full max-w-[390px] min-h-[650px] bg-white rounded-[38px] overflow-hidden shadow-[0_24px_60px_rgba(38,33,36,0.14)] flex flex-col justify-between relative soft-in">
+      <!-- Phần trên: nền hồng san hô + họa tiết đường vân uốn lượn + sóng trắng ngăn cách -->
+      <div class="relative h-[385px] welcome-coral overflow-hidden shrink-0">
+        <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 390 385" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M-25 48C35 12 95 95 148 56C202 16 245 -12 315 24C362 48 395 25 415 12" stroke="#FFE2DE" stroke-width="1.4"/>
+          <path d="M-30 84C38 42 98 128 156 84C212 42 258 14 328 52C368 74 396 56 418 42" stroke="#FFE2DE" stroke-width="1.2"/>
+          <path d="M-20 124C52 88 108 164 168 118C226 74 275 56 342 92C374 109 398 96 420 82" stroke="#FFE2DE" stroke-width="1.2"/>
+          <path d="M-25 168C44 134 118 202 182 152C242 105 292 98 355 132C382 146 402 135 422 122" stroke="#FFE2DE" stroke-width="1.2"/>
+          <path d="M-20 214C56 184 128 242 196 188C258 138 308 138 368 172C390 184 406 176 425 164" stroke="#FFE2DE" stroke-width="1.1"/>
+          <ellipse cx="92" cy="108" rx="46" ry="26" transform="rotate(-18 92 108)" stroke="#FFE2DE" stroke-width="1.2"/>
+          <ellipse cx="92" cy="108" rx="68" ry="40" transform="rotate(-18 92 108)" stroke="#FFE2DE" stroke-width="1"/>
+          <ellipse cx="278" cy="134" rx="58" ry="34" transform="rotate(14 278 134)" stroke="#FFE2DE" stroke-width="1.2"/>
+          <ellipse cx="278" cy="134" rx="84" ry="50" transform="rotate(14 278 134)" stroke="#FFE2DE" stroke-width="1"/>
+        </svg>
+
+        <!-- Huy hiệu nhỏ góc trên -->
+        <div class="relative z-10 px-6 pt-6 flex items-center justify-between text-white/95">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs">
+            <span>♥</span>
+            <span id="welcomeCoupleBadge">Phát & Vy</span>
+          </span>
+          <button type="button" onclick="openSetupFromWelcome()" class="text-[11px] font-medium text-white/85 hover:text-white underline-offset-2 hover:underline transition">
+            Thiết lập
+          </button>
+        </div>
+
+        <!-- Đường cong lượn sóng mềm mại giống mẫu -->
+        <svg class="absolute -bottom-px left-0 w-full h-24 text-white" viewBox="0 0 390 110" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 58C72 14 148 18 214 56C276 92 336 86 390 42V110H0V58Z" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <!-- Phần dưới: nội dung tình yêu + nút Continue -->
+      <div class="px-7 pt-2 pb-8 flex-1 flex flex-col justify-between bg-white">
+        <div>
+          <h1 id="welcomeTitle" class="text-[28px] leading-tight font-bold text-[#3A3538] tracking-tight">
+            Chào hai đứa
+          </h1>
+          <p id="welcomeSubtitle" class="mt-2.5 text-[13px] leading-relaxed text-[#8C8388]">
+            Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở dành riêng cho Phát & Vy.
+          </p>
+        </div>
+
+        <div class="pt-6 flex items-center justify-end">
+          <button type="button" onclick="continueFromWelcome()" class="group inline-flex items-center gap-3 focus:outline-none">
+            <span class="text-[13px] font-semibold text-[#7A7276] group-hover:text-berry transition">
+              Tiếp tục
+            </span>
+            <span class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FF847C] text-white shadow-[0_8px_20px_rgba(244,122,120,0.38)] group-hover:bg-berryDark group-active:scale-95 transition">
+              <svg class="w-4 h-4 -ml-2 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -396,11 +460,11 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs text-sub mb-1">Avatar 1</label>
-                <input id="cfgAvatar1File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
+                <input id="cfgAvatar1File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
               </div>
               <div>
                 <label class="block text-xs text-sub mb-1">Avatar 2</label>
-                <input id="cfgAvatar2File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
+                <input id="cfgAvatar2File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
               </div>
             </div>
           </div>
@@ -763,6 +827,7 @@
 
     function showSetupScreen(allowBackToLock = false) {
       document.getElementById('bootLoading').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('bottomNav').classList.add('hidden');
@@ -792,6 +857,34 @@
 
     function openSetupFromLock() {
       showSetupScreen(true);
+    }
+
+    function openSetupFromWelcome() {
+      showSetupScreen(true);
+    }
+
+    function showWelcomeScreen() {
+      document.getElementById('bootLoading').classList.add('hidden');
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+
+      const n1 = appData.config.name_1 || bootstrapMeta.name_1 || 'Phát';
+      const n2 = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
+      const couple = `${n1} & ${n2}`;
+
+      document.getElementById('welcomeCoupleBadge').textContent = couple;
+      document.getElementById('welcomeTitle').textContent = `Chào ${couple}`;
+      document.getElementById('welcomeSubtitle').textContent =
+        `Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở dành riêng cho ${couple}.`;
+
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+    }
+
+    function continueFromWelcome() {
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      showLockScreen();
     }
 
     function syncAvatarLetters() {
@@ -875,6 +968,7 @@
 
     function showLockScreen() {
       document.getElementById('bootLoading').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.add('hidden');
       const n1 = appData.config.name_1 || bootstrapMeta.name_1 || 'Phát';
       const n2 = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
       const sd = appData.config.start_date || bootstrapMeta.start_date || '';
@@ -959,6 +1053,7 @@
 
     function enterApp() {
       document.getElementById('bootLoading').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
@@ -971,7 +1066,7 @@
       currentPin = '';
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('bottomNav').classList.add('hidden');
-      showLockScreen();
+      showWelcomeScreen();
     }
 
     async function refreshData(showFeedback = false) {
@@ -1030,7 +1125,7 @@
         return;
       }
 
-      showLockScreen();
+      showWelcomeScreen();
     });
 
     function switchTab(tab) {
@@ -2120,6 +2215,14 @@
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (!document.getElementById('welcomeScreen').classList.contains('hidden')) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          continueFromWelcome();
+        }
+        return;
+      }
 
       if (!document.getElementById('lockScreen').classList.contains('hidden')) {
         if (e.key >= '0' && e.key <= '9') pressPin(e.key);
