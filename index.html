@@ -2,45 +2,41 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Nhật Ký Tình Yêu • Phát & Vy</title>
-  <meta name="theme-color" content="#FFF3F7" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Nhật Ký Tình Yêu</title>
+
+  <meta id="metaThemeColor" name="theme-color" content="#fff5f8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bông & Ziee" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Nhật Ký Yêu" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#FFF6F9',
-            surface: '#FFFFFF',
-            ink: '#4D3342',
-            sub: '#8E7382',
-            line: '#F2D8E4',
-            berry: '#E26D96',
-            berryDark: '#C8527C',
-            blush: '#FDECF2'
-          },
-          fontFamily: {
-            sans: ['"Google Sans"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            serif: ['"Google Sans"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+            paper: 'var(--pink-bg)',
+            surface: '#ffffff',
+            blush: 'var(--pink-soft)',
+            berry: 'var(--pink-main)',
+            berryDark: 'var(--pink-deep)',
+            ink: 'var(--pink-ink)',
+            sub: 'var(--pink-muted)',
+            line: 'var(--pink-line)'
           }
         }
       }
     };
   </script>
+
   <style>
     :root {
       --pink-bg: #fff5f8;
-      --pink-surface: #fffafd;
       --pink-soft: #fde8ef;
       --pink-mid: #f7c8d8;
       --pink-main: #e879a1;
@@ -48,188 +44,140 @@
       --pink-ink: #563747;
       --pink-muted: #987d8b;
       --pink-line: #f1d7e2;
-      --pink-shadow: 0 14px 38px rgba(190, 105, 143, .12);
-      --app-font: 'Google Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      background: var(--pink-bg);
-      overflow-x: hidden;
-      font-family: var(--app-font);
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
-    body {
+    button, a, [role="button"], .nav-btn, .nav-add-btn, .pin-cell {
+      touch-action: manipulation;
+    }
+
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: linear-gradient(180deg, #fff8fa 0%, #fff0f5 48%, #fff8fb 100%);
+      padding: 0;
+      background-color: var(--pink-bg);
       color: var(--pink-ink);
-      font-family: var(--app-font);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
     }
 
-    button, input, textarea, select, h1, h2, h3, h4, p, span, div, label {
-      font-family: inherit;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 8% 8%, rgba(255, 207, 224, .42), transparent 28%),
-        radial-gradient(circle at 92% 30%, rgba(247, 218, 235, .52), transparent 30%),
-        radial-gradient(circle at 45% 100%, rgba(255, 222, 232, .45), transparent 35%);
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    form, .space-y-3, .space-y-4, .grid {
-      min-width: 0;
-    }
-    input:not([type="checkbox"]):not([type="radio"]),
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
     textarea,
     select {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      background: #fffafd;
-      border: 1px solid var(--pink-line);
-      border-radius: 15px;
+      background-color: #ffffff;
       color: var(--pink-ink);
-      box-shadow: 0 3px 12px rgba(190, 105, 143, .045);
-    }
-    input:focus, textarea:focus, select:focus {
+      border: 1px solid var(--pink-line);
+      border-radius: 0.875rem;
       outline: none;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):focus,
+    textarea:focus,
+    select:focus {
       border-color: var(--pink-main);
-      box-shadow: 0 0 0 3px rgba(232, 121, 161, .14);
     }
 
-    #appShell {
-      width: min(100%, 760px);
-      margin: 0 auto;
-      padding: 18px 16px 124px;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
-    #appShell > header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      margin: -18px -16px 18px;
-      padding: 14px 18px;
-      min-height: 66px;
-      background: rgba(255, 249, 252, .88);
-      border-bottom: 1px solid rgba(241, 215, 226, .85);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 6px 22px rgba(190, 105, 143, .06);
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    #headerCouple {
-      color: var(--pink-ink);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    #appShell > header button {
-      width: 40px;
-      height: 40px;
-      background: #fff;
-      border: 1px solid var(--pink-line);
-      color: var(--pink-deep);
-      box-shadow: 0 4px 12px rgba(190, 105, 143, .08);
-    }
-
-    .home-blush-bg {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .82), transparent 44%),
-        radial-gradient(circle at 86% 24%, rgba(247, 168, 194, .28), transparent 48%),
-        linear-gradient(180deg, #fff6f9 0%, #fdebf1 56%, #fff9fb 100%);
-    }
-
-    .gold-badge {
-      background: linear-gradient(135deg, #f3b5c8 0%, #df7d9f 100%);
-    }
-
-    .together-card-bg {
-      background:
-        radial-gradient(circle at 90% 20%, rgba(255, 232, 240, .38), transparent 45%),
-        linear-gradient(135deg, #f29cb8 0%, #e17299 58%, #cf5781 100%);
-      box-shadow: 0 14px 32px rgba(214, 104, 145, .2);
-    }
-
-    .pastel-stat {
-      background: linear-gradient(145deg, #ffffff 0%, #fff4f8 100%);
-      border: 1px solid var(--pink-line);
-      box-shadow: var(--pink-shadow);
+    .soft-in {
+      animation: fadeUpSoft 0.24s ease-out both;
     }
 
     .welcome-coral {
-      background: linear-gradient(165deg, #fca5be 0%, #f183a8 52%, #dc638d 100%);
+      background: linear-gradient(155deg, var(--pink-mid) 0%, var(--pink-main) 55%, var(--pink-deep) 100%);
+    }
+
+    .home-blush-bg {
+      background: linear-gradient(180deg, #ffffff 0%, var(--pink-bg) 52%, var(--pink-soft) 100%);
+    }
+
+    .pastel-stat {
+      background: linear-gradient(145deg, #ffffff 0%, var(--pink-soft) 100%);
+      border: 1px solid var(--pink-line);
+    }
+
+    .gold-badge {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+    }
+
+    .together-card-bg {
+      background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-deep) 100%);
     }
 
     #bottomNav {
-      width: min(calc(100% - 20px), 680px);
-      bottom: max(12px, env(safe-area-inset-bottom));
-      padding: 8px 8px;
-      min-height: 70px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      width: min(460px, calc(100vw - 20px));
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--pink-line);
       border-radius: 26px;
-      background: rgba(255, 250, 253, .96);
-      border: 1px solid rgba(240, 207, 222, .95);
-      box-shadow: 0 14px 38px rgba(177, 91, 132, .16);
-      backdrop-filter: blur(22px);
+      box-shadow: 0 10px 28px rgba(86, 55, 71, 0.12);
+      padding: 6px 8px;
     }
 
     .nav-grid-313 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) 54px repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 46px repeat(3, minmax(0, 1fr));
       align-items: center;
       gap: 2px;
     }
 
-    #bottomNav .nav-btn {
-      min-width: 0;
-      padding: 4px 2px;
-      border-radius: 16px;
-    }
-
-    #bottomNav .nav-btn.text-berry {
-      color: var(--pink-deep);
-      background: rgba(253, 236, 242, .65);
-    }
-
     .nav-add-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #ee91b0, #d6638b);
-      box-shadow: 0 8px 18px rgba(211, 100, 145, .26);
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      box-shadow: 0 6px 16px rgba(201, 79, 123, 0.35);
+      margin: 0 auto;
     }
 
-    button {
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    #appShell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
     }
-    button:active {
-      transform: scale(.975);
-    }
-
-    @keyframes softIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .soft-in { animation: softIn .24s ease-out; }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen selection:bg-blush">
+<body>
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-lg max-w-[90vw] truncate"></div>
 
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-berryDark text-white text-xs font-medium shadow-md max-w-[90vw] truncate"></div>
+  <!-- BANNER CẬP NHẬT GIAO DIỆN MỚI -->
+  <div id="updateBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-[65] w-[min(460px,calc(100vw-24px))] bg-surface border border-berry rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-3 soft-in">
+    <div class="min-w-0">
+      <p class="text-xs font-semibold text-berryDark">Có phiên bản giao diện mới</p>
+      <p class="text-[11px] text-sub truncate">Tải lại để áp dụng cập nhật mới nhất.</p>
+    </div>
+    <button type="button" onclick="applyAppUpdateNow()" class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark">
+      Cập nhật ngay
+    </button>
+  </div>
 
   <!-- MÀN HÌNH TẢI KHỞI TẠO -->
   <div id="bootLoading" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper">
@@ -311,7 +259,7 @@
       <div class="relative h-[350px] welcome-coral overflow-hidden shrink-0">
         <div class="relative z-10 px-6 pt-6 flex items-center justify-between text-white">
           <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/20">
-            <span>♥</span>
+            <span class="brand-icon-badge">♥</span>
             <span id="welcomeCoupleBadge">Phát & Vy</span>
           </span>
           <button type="button" onclick="openSetupFromWelcome()" class="text-[11px] font-medium text-white/90 hover:text-white underline-offset-2 hover:underline">
@@ -390,7 +338,7 @@
           <button type="button" onclick="pressPin('7')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">7</button>
           <button type="button" onclick="pressPin('8')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">8</button>
           <button type="button" onclick="pressPin('9')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">9</button>
-          <button type="button" onclick="clearPin()" title="Xóa hết" class="w-14 h-14 rounded-full bg-paper border border-line text-berry flex items-center justify-center hover:bg-blush transition">♥</button>
+          <button type="button" onclick="clearPin()" title="Xóa hết" class="w-14 h-14 rounded-full bg-paper border border-line text-berry flex items-center justify-center hover:bg-blush transition brand-icon-badge">♥</button>
           <button type="button" onclick="pressPin('0')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">0</button>
           <button type="button" onclick="backspacePin()" title="Xóa 1 số" class="w-14 h-14 rounded-full bg-paper border border-line text-berry text-base font-semibold hover:bg-blush transition">✕</button>
         </div>
@@ -408,14 +356,18 @@
   <div id="appShell" class="hidden">
     <header class="flex items-center justify-between gap-2 mb-4">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blush text-berry shrink-0">♥</span>
+        <span id="headerAppIconBox" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blush text-berry shrink-0 overflow-hidden text-sm font-semibold">♥</span>
         <span id="headerCouple" class="text-lg font-semibold text-ink truncate">Phát & Vy</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="refreshData(true)" title="Đồng bộ dữ liệu" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center">
+        <button type="button" onclick="openNotifCenterModal()" title="Bảng thông báo" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center relative">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span id="notifDot" class="hidden w-2 h-2 rounded-full bg-berry absolute top-1.5 right-1.5"></span>
+        </button>
+        <button type="button" onclick="refreshData(true)" title="Đồng bộ dữ liệu & kiểm tra cập nhật" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center">
           <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
-        <button onclick="lockApp()" title="Khóa ứng dụng" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center">
+        <button type="button" onclick="lockApp()" title="Khóa ứng dụng" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </button>
       </div>
@@ -444,9 +396,9 @@
             <svg class="w-full h-full" viewBox="0 0 220 200">
               <defs>
                 <linearGradient id="pastelHeartBorder" x1="20" y1="15" x2="200" y2="185" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#f7b6cb"/>
-                  <stop offset="50%" stop-color="#e47a9f"/>
-                  <stop offset="100%" stop-color="#f4adc4"/>
+                  <stop offset="0%" stop-color="var(--pink-mid)"/>
+                  <stop offset="50%" stop-color="var(--pink-main)"/>
+                  <stop offset="100%" stop-color="var(--pink-deep)"/>
                 </linearGradient>
               </defs>
               <path d="M110 190C110 190 16 131 16 66C16 36 40 12 70 12C89 12 103 21 110 34C117 21 131 12 150 12C180 12 204 36 204 66C204 131 110 190 110 190Z" fill="url(#pastelHeartBorder)"/>
@@ -455,8 +407,8 @@
               <div class="w-[172px] h-[156px] relative flex items-center justify-center" style="clip-path: path('M86 150C86 150 13 105 13 53C13 29 31 11 54 11C69 11 80 19 86 30C92 19 103 11 118 11C141 11 159 29 159 53C159 105 86 150 86 150Z');">
                 <img id="heroCoverImg" src="" alt="" class="hidden w-full h-full object-cover" />
                 <div id="heartFallbackPair" class="w-full h-full grid grid-cols-2 bg-blush">
-                  <div id="avatar1Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-[#fde3ec] text-berryDark text-xl font-semibold border-r border-white"></div>
-                  <div id="avatar2Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-[#fbd3e2] text-berryDark text-xl font-semibold"></div>
+                  <div id="avatar1Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-blush text-berryDark text-xl font-semibold border-r border-white"></div>
+                  <div id="avatar2Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-blush/80 text-berryDark text-xl font-semibold"></div>
                 </div>
               </div>
             </div>
@@ -464,7 +416,7 @@
 
           <h2 id="heroCoupleName" class="mt-2.5 text-[24px] font-bold text-ink tracking-tight">Phát & Vy</h2>
           <div class="mt-1.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full gold-badge text-white text-xs font-semibold">
-            <span>♥</span>
+            <span class="brand-icon-badge">♥</span>
             <span>Đang gắn kết</span>
           </div>
         </div>
@@ -484,7 +436,7 @@
         <div class="mt-3.5 rounded-[24px] p-5 text-white together-card-bg">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 text-[11px] font-semibold tracking-wider uppercase">
-              <span>♥</span>
+              <span class="brand-icon-badge">♥</span>
               <span>Bắt đầu từ</span>
             </span>
             <button type="button" onclick="switchTab('settings')" title="Chỉnh sửa" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
@@ -494,7 +446,7 @@
           <div id="togetherSinceDate" class="mt-3 text-[22px] font-bold tracking-tight">Chưa cài ngày</div>
           <div class="mt-2 flex items-center gap-2 text-sm font-medium text-white/95">
             <span id="name1Text">Phát</span>
-            <span>♥</span>
+            <span class="brand-icon-badge">♥</span>
             <span id="name2Text">Vy</span>
           </div>
         </div>
@@ -591,7 +543,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: BUCKET LIST (TÁCH RIÊNG) -->
+    <!-- TAB 5: BUCKET LIST -->
     <section id="tab-bucket" class="tab-view hidden space-y-4 soft-in">
       <div id="bucketSection" class="bg-surface rounded-3xl p-5 border border-line">
         <div class="flex items-baseline justify-between mb-2">
@@ -614,8 +566,88 @@
       </div>
     </section>
 
-    <!-- TAB 6: CÀI ĐẶT (TÁCH RIÊNG) -->
+    <!-- TAB 6: CÀI ĐẶT -->
     <section id="tab-settings" class="tab-view hidden space-y-4 soft-in">
+      <div class="bg-surface rounded-3xl p-5 border border-line space-y-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-ink">Thông báo & Cập nhật Web App</h2>
+            <p class="text-xs text-sub mt-0.5">Phiên bản hiện tại: <span id="appVersionLabel" class="font-semibold text-berryDark"></span></p>
+          </div>
+          <button type="button" onclick="checkForUpdatesManual()" class="px-3 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium hover:bg-berry hover:text-white transition shrink-0">
+            Kiểm tra cập nhật
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-paper border border-line">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink">Thông báo trình duyệt / iOS Home Screen</p>
+            <p id="notifStatusText" class="text-[11px] text-sub mt-0.5">Đang kiểm tra trạng thái...</p>
+          </div>
+          <button type="button" onclick="requestNotificationPermissionUI()" class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark shrink-0">
+            Bật thông báo
+          </button>
+        </div>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-paper border border-line cursor-pointer">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink">Tự động reload khi có bản mới</p>
+            <p class="text-[11px] text-sub mt-0.5">Tự tải lại giao diện mới khi mở lại app</p>
+          </div>
+          <input id="cfgAutoReload" type="checkbox" checked onchange="toggleAutoReloadPref(this.checked)" class="w-4 h-4 accent-berry shrink-0" />
+        </label>
+      </div>
+
+      <div class="bg-surface rounded-3xl p-5 border border-line space-y-4">
+        <div>
+          <h2 class="text-base font-semibold text-ink">Giao diện: Màu sắc & Icon</h2>
+          <p class="text-xs text-sub mt-0.5">Tùy chỉnh màu chủ đạo và biểu tượng của app</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-sub mb-2">Chọn nhanh bảng màu</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="applyThemePreset('berry')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
+              <span class="w-6 h-6 rounded-full" style="background:#e879a1"></span>
+              <span class="text-[11px] text-ink font-medium">Berry</span>
+            </button>
+            <button type="button" onclick="applyThemePreset('peach')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
+              <span class="w-6 h-6 rounded-full" style="background:#f2846b"></span>
+              <span class="text-[11px] text-ink font-medium">Đào ấm</span>
+            </button>
+            <button type="button" onclick="applyThemePreset('lavender')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
+              <span class="w-6 h-6 rounded-full" style="background:#9b7be8"></span>
+              <span class="text-[11px] text-ink font-medium">Lavender</span>
+            </button>
+            <button type="button" onclick="applyThemePreset('mint')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
+              <span class="w-6 h-6 rounded-full" style="background:#3aa992"></span>
+              <span class="text-[11px] text-ink font-medium">Mint</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <label for="cfgCustomColor" class="text-xs font-medium text-sub">Hoặc chọn màu tùy chỉnh</label>
+          <input id="cfgCustomColor" type="color" value="#e879a1" onchange="applyCustomPrimaryColor(this.value)" class="w-12 h-9 rounded-xl border border-line bg-paper cursor-pointer p-0.5" />
+        </div>
+
+        <div class="pt-2 border-t border-line space-y-2.5">
+          <label class="block text-xs font-medium text-sub">Chọn Icon của app</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="selectAppIconGlyph('♥')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">♥</button>
+            <button type="button" onclick="selectAppIconGlyph('🌸')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">🌸</button>
+            <button type="button" onclick="selectAppIconGlyph('✨')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">✨</button>
+            <button type="button" onclick="selectAppIconGlyph('🌙')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">🌙</button>
+          </div>
+
+          <div>
+            <label class="block text-xs text-sub mb-1">Hoặc tải ảnh Icon riêng (PNG/JPG)</label>
+            <input id="cfgAppIconFile" type="file" accept="image/*" onchange="handleCustomAppIconUpload(this)" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
+          </div>
+          <p class="text-[11px] text-sub">Trên iPhone: nếu đã thêm app ra Màn hình chính trước đó, hãy xóa icon cũ và thêm lại để Home Screen cập nhật icon mới.</p>
+        </div>
+      </div>
+
       <div id="settingsSection" class="bg-surface rounded-3xl p-5 border border-line">
         <h2 class="text-base font-semibold text-ink mb-3.5">Thông tin hai đứa</h2>
         <form onsubmit="handleSaveSettings(event)" class="space-y-3 text-sm">
@@ -840,6 +872,32 @@
     </div>
   </div>
 
+  <!-- MODAL BẢNG THÔNG BÁO -->
+  <div id="notifCenterModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto border border-line soft-in">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-lg font-semibold text-ink">Bảng thông báo</h3>
+          <p id="notifModalPermText" class="text-xs text-sub mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="clearNotifHistory()" class="px-2.5 py-1.5 rounded-xl bg-paper border border-line text-[11px] text-sub hover:text-berry">Xóa lịch sử</button>
+          <button type="button" onclick="closeNotifCenterModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
+        </div>
+      </div>
+
+      <div id="notifEnableBanner" class="hidden mb-3 p-3 rounded-2xl bg-paper border border-line flex items-center justify-between gap-2">
+        <span class="text-xs text-sub">Chưa bật thông báo thiết bị cho các mốc kỷ niệm & thư hẹn mở.</span>
+        <button type="button" onclick="enableBrowserNotificationsFromCenter()" class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark">
+          Bật quyền
+        </button>
+      </div>
+
+      <div id="notifCenterList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+
   <!-- MODAL CHI TIẾT KỶ NIỆM -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
@@ -889,9 +947,56 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
+    const APP_BUILD_VERSION = '2026.12.05.4';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
+    const APPEARANCE_KEY = 'phat_vy_love_appearance_v1';
+    const REMINDER_SENT_KEY = 'phat_vy_love_reminders_sent_v1';
+    const NOTIF_FEED_KEY = 'phat_vy_love_notif_feed_v1';
+
+    const THEME_PRESETS = {
+      berry: {
+        bg: '#fff5f8',
+        soft: '#fde8ef',
+        mid: '#f7c8d8',
+        main: '#e879a1',
+        deep: '#c94f7b',
+        ink: '#563747',
+        muted: '#987d8b',
+        line: '#f1d7e2'
+      },
+      peach: {
+        bg: '#fff6f2',
+        soft: '#fde7df',
+        mid: '#f9c7b5',
+        main: '#f2846b',
+        deep: '#cf5e44',
+        ink: '#573931',
+        muted: '#9a7c73',
+        line: '#f3d8ce'
+      },
+      lavender: {
+        bg: '#f8f6ff',
+        soft: '#ece7fd',
+        mid: '#cfc5f7',
+        main: '#9b7be8',
+        deep: '#7350c9',
+        ink: '#3f3659',
+        muted: '#82799e',
+        line: '#dfd8f5'
+      },
+      mint: {
+        bg: '#f3fbf9',
+        soft: '#dff4ef',
+        mid: '#b6e5da',
+        main: '#3aa992',
+        deep: '#24826e',
+        ink: '#294842',
+        muted: '#6c8b85',
+        line: '#cceae3'
+      }
+    };
 
     let currentPin = '';
     let enteredPin = '';
@@ -902,10 +1007,20 @@
     let selectedFilter = 'Tất cả';
     let albumMode = 'all';
     let nextHomeLetterId = '';
+    let pendingSwRegistration = null;
+    let isReloadingForUpdate = false;
 
     let setupAv1Compressed = '';
     let setupAv2Compressed = '';
     let bootstrapMeta = { isSetup: false, name_1: 'Phát', name_2: 'Vy', start_date: '' };
+
+    let appearance = {
+      preset: 'berry',
+      primaryColor: '#e879a1',
+      iconType: 'glyph',
+      iconValue: '♥',
+      autoReload: true
+    };
 
     let appData = {
       config: {},
@@ -917,6 +1032,640 @@
 
     let lightboxItems = [];
     let lightboxIndex = 0;
+
+    function hexToRgb(hex) {
+      const clean = String(hex || '').replace('#', '').trim();
+      if (clean.length !== 6) return { r: 232, g: 121, b: 161 };
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      return '#' + [clamp(r), clamp(g), clamp(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+    }
+
+    function mixHex(hexA, hexB, weightB) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      return rgbToHex(
+        a.r * (1 - weightB) + b.r * weightB,
+        a.g * (1 - weightB) + b.g * weightB,
+        a.b * (1 - weightB) + b.b * weightB
+      );
+    }
+
+    function loadAppearance() {
+      try {
+        const raw = localStorage.getItem(APPEARANCE_KEY);
+        if (raw) {
+          appearance = { ...appearance, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+
+      const cfg = appData.config || {};
+      if (cfg.app_primary_color && /^#[0-9a-fA-F]{6}$/.test(cfg.app_primary_color)) {
+        appearance.primaryColor = cfg.app_primary_color;
+      }
+      if (cfg.app_icon_value) {
+        appearance.iconValue = cfg.app_icon_value;
+        appearance.iconType = cfg.app_icon_value.startsWith('data:image') || cfg.app_icon_value.startsWith('http') ? 'image' : 'glyph';
+      }
+      if (typeof cfg.app_auto_reload === 'boolean') {
+        appearance.autoReload = cfg.app_auto_reload;
+      }
+    }
+
+    function saveAppearanceLocal() {
+      try {
+        localStorage.setItem(APPEARANCE_KEY, JSON.stringify(appearance));
+      } catch (e) {}
+    }
+
+    function applyAppearance() {
+      const root = document.documentElement.style;
+      const primary = /^#[0-9a-fA-F]{6}$/.test(appearance.primaryColor || '') ? appearance.primaryColor : '#e879a1';
+
+      let bg = mixHex(primary, '#ffffff', 0.94);
+      let soft = mixHex(primary, '#ffffff', 0.85);
+      let mid = mixHex(primary, '#ffffff', 0.55);
+      let deep = mixHex(primary, '#000000', 0.22);
+      let ink = mixHex(primary, '#1c1117', 0.82);
+      let muted = mixHex(primary, '#5e4f57', 0.65);
+      let line = mixHex(primary, '#ffffff', 0.78);
+
+      if (appearance.preset && THEME_PRESETS[appearance.preset] && primary.toLowerCase() === THEME_PRESETS[appearance.preset].main.toLowerCase()) {
+        const p = THEME_PRESETS[appearance.preset];
+        bg = p.bg; soft = p.soft; mid = p.mid; deep = p.deep; ink = p.ink; muted = p.muted; line = p.line;
+      }
+
+      root.setProperty('--pink-bg', bg);
+      root.setProperty('--pink-soft', soft);
+      root.setProperty('--pink-mid', mid);
+      root.setProperty('--pink-main', primary);
+      root.setProperty('--pink-deep', deep);
+      root.setProperty('--pink-ink', ink);
+      root.setProperty('--pink-muted', muted);
+      root.setProperty('--pink-line', line);
+
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', bg);
+
+      const colorPicker = document.getElementById('cfgCustomColor');
+      if (colorPicker) colorPicker.value = primary;
+
+      const autoReloadCb = document.getElementById('cfgAutoReload');
+      if (autoReloadCb) autoReloadCb.checked = Boolean(appearance.autoReload);
+
+      renderAppIconUI();
+      saveAppearanceLocal();
+    }
+
+    function renderAppIconUI() {
+      const headerBox = document.getElementById('headerAppIconBox');
+      const badges = document.querySelectorAll('.brand-icon-badge');
+      const appleLink = document.getElementById('appleTouchIconLink');
+
+      if (appearance.iconType === 'image' && appearance.iconValue) {
+        if (headerBox) {
+          headerBox.innerHTML = `<img src="${esc(appearance.iconValue)}" alt="App Icon" class="w-full h-full object-cover" />`;
+        }
+        if (appleLink) {
+          appleLink.href = appearance.iconValue;
+        }
+      } else {
+        const glyph = appearance.iconValue || '♥';
+        if (headerBox) {
+          headerBox.textContent = glyph;
+        }
+        badges.forEach((el) => {
+          el.textContent = glyph;
+        });
+      }
+    }
+
+    function applyThemePreset(presetName) {
+      const preset = THEME_PRESETS[presetName];
+      if (!preset) return;
+      appearance.preset = presetName;
+      appearance.primaryColor = preset.main;
+      applyAppearance();
+      showToast('Đã đổi bảng màu app');
+    }
+
+    function applyCustomPrimaryColor(hex) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+      appearance.preset = 'custom';
+      appearance.primaryColor = hex;
+      applyAppearance();
+    }
+
+    function selectAppIconGlyph(glyph) {
+      appearance.iconType = 'glyph';
+      appearance.iconValue = glyph;
+      renderAppIconUI();
+      saveAppearanceLocal();
+      showToast('Đã đổi biểu tượng app');
+    }
+
+    async function handleCustomAppIconUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file, 360, 0.85);
+        appearance.iconType = 'image';
+        appearance.iconValue = compressed;
+        renderAppIconUI();
+        saveAppearanceLocal();
+        showToast('Đã cập nhật ảnh icon mới');
+      } catch (err) {
+        showToast('Lỗi chọn icon: ' + err.message);
+      }
+    }
+
+    function toggleAutoReloadPref(enabled) {
+      appearance.autoReload = Boolean(enabled);
+      saveAppearanceLocal();
+      showToast(enabled ? 'Đã bật tự động reload bản mới' : 'Đã tắt tự động reload');
+    }
+
+    function getNotifFeed() {
+      try {
+        const list = JSON.parse(localStorage.getItem(NOTIF_FEED_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveNotifFeed(list) {
+      try {
+        localStorage.setItem(NOTIF_FEED_KEY, JSON.stringify(list.slice(0, 40)));
+      } catch (e) {}
+    }
+
+    function pushNotifFeedItem(item) {
+      const feed = getNotifFeed();
+      const exists = feed.some((x) => x.key === item.key);
+      if (!exists) {
+        feed.unshift({
+          key: item.key,
+          title: item.title,
+          body: item.body,
+          tag: item.tag || 'Nhắc nhở',
+          dateLabel: item.dateLabel || formatVNDate(todayISO()),
+          actionTab: item.actionTab || '',
+          letterId: item.letterId || '',
+          createdAt: Date.now()
+        });
+        saveNotifFeed(feed);
+      }
+    }
+
+    function clearNotifHistory() {
+      saveNotifFeed([]);
+      renderNotifCenterModal();
+      showToast('Đã xóa lịch sử thông báo');
+    }
+
+    function buildLiveNoticeRows() {
+      const rows = [];
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const letters = Array.isArray(appData.letters) ? appData.letters : [];
+      letters.forEach((ltr) => {
+        if (!ltr || !ltr.unlock_date) return;
+        const dt = parseLocalDate(ltr.unlock_date);
+        if (!dt) return;
+        const diffDays = Math.ceil((dt - today) / 86400000);
+        if (diffDays <= 0) {
+          rows.push({
+            key: `live_letter_open_${ltr.id}`,
+            tag: 'Thư đã mở',
+            title: ltr.title || 'Thư hẹn ngày mở',
+            body: `Từ ${ltr.sender || 'Hai đứa'} • Đã tới ngày mở (${formatVNDate(ltr.unlock_date)}).`,
+            dateLabel: formatVNDate(ltr.unlock_date),
+            actionTab: 'letters',
+            letterId: ltr.id,
+            badgeText: 'Mở thư'
+          });
+        } else if (diffDays <= 14) {
+          rows.push({
+            key: `live_letter_soon_${ltr.id}`,
+            tag: 'Thư sắp mở',
+            title: ltr.title || 'Thư hẹn ngày mở',
+            body: `Từ ${ltr.sender || 'Hai đứa'} • Còn ${diffDays} ngày nữa tới ngày mở (${formatVNDate(ltr.unlock_date)}).`,
+            dateLabel: formatVNDate(ltr.unlock_date),
+            actionTab: 'letters',
+            badgeText: 'Xem tab Thư'
+          });
+        }
+      });
+
+      const cfg = appData.config || {};
+      const nextEventDt = parseLocalDate(cfg.next_event_date);
+      if (nextEventDt) {
+        const diffDays = Math.ceil((nextEventDt - today) / 86400000);
+        if (diffDays >= 0 && diffDays <= 14) {
+          const eventTitle = cfg.next_event_title || 'Mốc kỷ niệm';
+          rows.push({
+            key: `live_event_${cfg.next_event_date}_${eventTitle}`,
+            tag: 'Mốc sắp tới',
+            title: eventTitle,
+            body: diffDays === 0
+              ? `Hôm nay chính là ngày "${eventTitle}"!`
+              : `Còn ${diffDays} ngày nữa là tới ngày ${formatVNDate(cfg.next_event_date)}.`,
+            dateLabel: formatVNDate(cfg.next_event_date),
+            actionTab: 'home',
+            badgeText: 'Trang chủ'
+          });
+        }
+      }
+
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      const y = now.getFullYear();
+      (appData.memories || []).forEach((mem) => {
+        const dt = parseLocalDate(mem.date);
+        if (dt && dt.getDate() === d && (dt.getMonth() + 1) === m && dt.getFullYear() < y) {
+          const yearsAgo = y - dt.getFullYear();
+          rows.push({
+            key: `live_otd_${mem.id}_${y}`,
+            tag: 'Năm xưa',
+            title: mem.title || 'Kỷ niệm năm xưa',
+            body: `${yearsAgo} năm trước vào ngày ${formatVNDate(mem.date)}.`,
+            dateLabel: formatVNDate(mem.date),
+            actionTab: 'timeline',
+            badgeText: 'Timeline'
+          });
+        }
+      });
+
+      return rows;
+    }
+
+    function updateNotificationUI() {
+      const statusEl = document.getElementById('notifStatusText');
+      const dotEl = document.getElementById('notifDot');
+      const liveRows = buildLiveNoticeRows();
+      const feedRows = getNotifFeed();
+
+      const hasPermissionIssue = ('Notification' in window) && Notification.permission !== 'granted';
+      const hasAlerts = liveRows.length > 0 || feedRows.length > 0 || hasPermissionIssue;
+
+      if (dotEl) {
+        dotEl.classList.toggle('hidden', !hasAlerts);
+      }
+
+      if (!statusEl) return;
+
+      if (!('Notification' in window)) {
+        statusEl.textContent = 'Trình duyệt này không hỗ trợ Notification API.';
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        statusEl.textContent = 'Đã bật thông báo (hoạt động tốt khi thêm vào Home Screen iOS).';
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = 'Quyền thông báo đang bị chặn — mở Cài đặt iPhone / Safari để bật.';
+      } else {
+        statusEl.textContent = 'Chưa cấp quyền thông báo — chạm "Bật thông báo" để kích hoạt.';
+      }
+    }
+
+    async function enableBrowserNotificationsFromCenter() {
+      if (!('Notification' in window)) {
+        showToast('Thiết bị/trình duyệt không hỗ trợ thông báo');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotificationUI();
+        renderNotifCenterModal();
+        if (perm === 'granted') {
+          playNotificationChime();
+          showToast('Đã bật quyền thông báo');
+          checkRemindersAndNotify();
+        } else {
+          showToast('Bạn chưa cấp quyền thông báo');
+        }
+      } catch (err) {
+        showToast('Không thể xin quyền thông báo: ' + err.message);
+      }
+    }
+
+    async function requestNotificationPermissionUI() {
+      if (!('Notification' in window)) {
+        showToast('Thiết bị/trình duyệt không hỗ trợ thông báo');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('Thông báo đã được bật');
+        return;
+      }
+      await enableBrowserNotificationsFromCenter();
+    }
+
+    function openNotifCenterModal() {
+      renderNotifCenterModal();
+      document.getElementById('notifCenterModal').classList.remove('hidden');
+    }
+
+    function closeNotifCenterModal() {
+      document.getElementById('notifCenterModal').classList.add('hidden');
+    }
+
+    function handleNotifRowAction(actionTab, letterId) {
+      closeNotifCenterModal();
+      if (letterId) {
+        const ltr = (appData.letters || []).find((x) => x.id === letterId);
+        if (ltr && isLetterUnlocked(ltr.unlock_date)) {
+          switchTab('letters');
+          openLetterRead(letterId);
+          return;
+        }
+      }
+      if (actionTab) {
+        switchTab(actionTab);
+      }
+    }
+
+    function renderNotifCenterModal() {
+      const listEl = document.getElementById('notifCenterList');
+      const permEl = document.getElementById('notifModalPermText');
+      const bannerEl = document.getElementById('notifEnableBanner');
+      if (!listEl) return;
+
+      if (permEl) {
+        if (!('Notification' in window)) {
+          permEl.textContent = 'Bảng nhắc mốc kỷ niệm, thư hẹn mở & hoạt động gần đây';
+        } else if (Notification.permission === 'granted') {
+          permEl.textContent = 'Quyền thông báo thiết bị: Đang bật';
+        } else if (Notification.permission === 'denied') {
+          permEl.textContent = 'Quyền thông báo thiết bị: Đang bị chặn trong cài đặt trình duyệt';
+        } else {
+          permEl.textContent = 'Quyền thông báo thiết bị: Chưa bật';
+        }
+      }
+
+      if (bannerEl) {
+        bannerEl.classList.toggle('hidden', !('Notification' in window) || Notification.permission === 'granted');
+      }
+
+      const liveRows = buildLiveNoticeRows();
+      const historyRows = getNotifFeed().filter((h) => !liveRows.some((l) => l.key === h.key));
+      const allRows = [...liveRows, ...historyRows];
+
+      if (allRows.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-5 rounded-2xl bg-paper border border-line text-center space-y-1.5">
+            <p class="text-sm font-medium text-ink">Chưa có thông báo mới</p>
+            <p class="text-xs text-sub">Khi có thư tới ngày mở hoặc mốc kỷ niệm sắp tới, thông báo sẽ hiển thị tại đây.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = allRows.map((row) => `
+        <div class="p-3.5 rounded-2xl bg-paper border border-line flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 text-[11px] mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark font-medium">${esc(row.tag || 'Thông báo')}</span>
+              <span class="text-sub">${esc(row.dateLabel || '')}</span>
+            </div>
+            <p class="text-sm font-semibold text-ink truncate">${esc(row.title)}</p>
+            <p class="text-xs text-sub mt-0.5 leading-relaxed">${esc(row.body)}</p>
+          </div>
+          ${row.actionTab ? `
+            <button type="button" onclick="handleNotifRowAction('${esc(row.actionTab)}', '${esc(row.letterId || '')}')" class="px-3 py-1.5 rounded-xl bg-surface border border-line text-xs font-medium text-berryDark hover:border-berry shrink-0">
+              ${esc(row.badgeText || 'Xem')}
+            </button>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+
+    function playNotificationChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        const now = ctx.currentTime;
+        const notes = [880, 1174.66]; // A5 -> D6 gentle two-tone chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.34);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.36);
+        });
+        setTimeout(() => {
+          ctx.close().catch(() => {});
+        }, 900);
+      } catch (e) {}
+    }
+
+    function sendLocalNotification(title, body) {
+      playNotificationChime();
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then((reg) => {
+            reg.showNotification(title, {
+              body,
+              icon: appearance.iconType === 'image' && appearance.iconValue ? appearance.iconValue : './apple-touch-icon.png',
+              badge: './apple-touch-icon.png'
+            });
+          }).catch(() => {
+            new Notification(title, { body });
+          });
+        } else {
+          new Notification(title, { body });
+        }
+      } catch (e) {}
+    }
+
+    function getSentRemindersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(REMINDER_SENT_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markReminderSent(key) {
+      const map = getSentRemindersMap();
+      map[key] = todayISO();
+      try {
+        localStorage.setItem(REMINDER_SENT_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function wasReminderSentToday(key) {
+      const map = getSentRemindersMap();
+      return map[key] === todayISO();
+    }
+
+    function checkRemindersAndNotify() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayStr = todayISO();
+
+      const letters = Array.isArray(appData.letters) ? appData.letters : [];
+      letters.forEach((ltr) => {
+        if (!ltr || !ltr.unlock_date) return;
+        const unlockDt = parseLocalDate(ltr.unlock_date);
+        if (unlockDt && today >= unlockDt) {
+          const reminderKey = `letter_${ltr.id || ltr.title}_${todayStr}`;
+          if (!wasReminderSentToday(reminderKey)) {
+            markReminderSent(reminderKey);
+            const title = 'Thư hẹn ngày mở đã sẵn sàng!';
+            const body = `"${ltr.title || 'Một lá thư'}" từ ${ltr.sender || 'người thương'} đã tới ngày mở rồi.`;
+            pushNotifFeedItem({
+              key: reminderKey,
+              tag: 'Thư đã mở',
+              title: ltr.title || title,
+              body,
+              dateLabel: formatVNDate(todayStr),
+              actionTab: 'letters',
+              letterId: ltr.id || ''
+            });
+            sendLocalNotification(title, body);
+          }
+        }
+      });
+
+      const cfg = appData.config || {};
+      const nextEventDt = parseLocalDate(cfg.next_event_date);
+      if (nextEventDt) {
+        const diffDays = Math.ceil((nextEventDt - today) / 86400000);
+        if (diffDays >= 0 && diffDays <= 7) {
+          const eventTitle = cfg.next_event_title || 'Mốc kỷ niệm';
+          const reminderKey = `event_${cfg.next_event_date}_${eventTitle}_${todayStr}`;
+          if (!wasReminderSentToday(reminderKey)) {
+            markReminderSent(reminderKey);
+            const msg = diffDays === 0
+              ? `Hôm nay chính là ngày "${eventTitle}"!`
+              : `Còn ${diffDays} ngày nữa là tới "${eventTitle}" (${formatVNDate(cfg.next_event_date)}).`;
+            pushNotifFeedItem({
+              key: reminderKey,
+              tag: 'Mốc sắp tới',
+              title: eventTitle,
+              body: msg,
+              dateLabel: formatVNDate(todayStr),
+              actionTab: 'home'
+            });
+            sendLocalNotification('Nhắc mốc kỷ niệm sắp tới', msg);
+          }
+        }
+      }
+      updateNotificationUI();
+    }
+
+    function showUpdateAvailable(reg) {
+      if (reg && reg.waiting) {
+        pendingSwRegistration = reg;
+      }
+      if (appearance.autoReload) {
+        applyAppUpdateNow();
+        return;
+      }
+      const banner = document.getElementById('updateBanner');
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function applyAppUpdateNow() {
+      if (isReloadingForUpdate) return;
+      isReloadingForUpdate = true;
+
+      if (pendingSwRegistration && pendingSwRegistration.waiting) {
+        pendingSwRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }
+      setTimeout(() => {
+        window.location.reload();
+      }, 220);
+    }
+
+    async function checkForUpdatesManual() {
+      showToast('Đang kiểm tra bản cập nhật...');
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            await reg.update();
+            if (reg.waiting) {
+              showUpdateAvailable(reg);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      showToast(`Đang dùng bản mới nhất (${APP_BUILD_VERSION})`);
+    }
+
+    function initServiceWorkerAutoUpdate() {
+      const verLabel = document.getElementById('appVersionLabel');
+      if (verLabel) verLabel.textContent = APP_BUILD_VERSION;
+
+      if (!('serviceWorker' in navigator)) return;
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!isReloadingForUpdate && appearance.autoReload) {
+          isReloadingForUpdate = true;
+          window.location.reload();
+        }
+      });
+
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+          await reg.update();
+
+          if (reg.waiting) {
+            showUpdateAvailable(reg);
+          }
+
+          reg.addEventListener('updatefound', () => {
+            const installingWorker = reg.installing;
+            if (!installingWorker) return;
+            installingWorker.addEventListener('statechange', () => {
+              if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateAvailable(reg);
+              }
+            });
+          });
+        } catch (err) {
+          console.warn('Service Worker register failed:', err);
+        }
+      });
+
+      document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible') {
+          updateNotificationUI();
+          checkRemindersAndNotify();
+          try {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) {
+              await reg.update();
+              if (reg.waiting) showUpdateAvailable(reg);
+            }
+          } catch (e) {}
+        }
+      });
+    }
 
     function assertApiUrl_() {
       if (!API_URL || API_URL.includes('YOUR_DEPLOYMENT_ID')) {
@@ -956,6 +1705,8 @@
         bucketList: res.bucketList || [],
         letters: res.letters || []
       };
+      loadAppearance();
+      applyAppearance();
       saveCache();
     }
 
@@ -1084,6 +1835,7 @@
       document.getElementById('welcomeSubtitle').textContent =
         `Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở dành riêng cho ${couple}.`;
 
+      renderAppIconUI();
       document.getElementById('welcomeScreen').classList.remove('hidden');
     }
 
@@ -1185,6 +1937,7 @@
       const eye = document.getElementById('pinEyeIcon');
       if (eye) eye.classList.remove('text-berry');
       renderPinCells();
+      renderAppIconUI();
       document.getElementById('lockScreen').classList.remove('hidden');
     }
 
@@ -1263,6 +2016,8 @@
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('bottomNav').classList.remove('hidden');
+      applyAppearance();
+      updateNotificationUI();
       renderAll();
       updateNavActive(currentNavKey);
     }
@@ -1276,6 +2031,16 @@
     }
 
     async function refreshData(showFeedback = false) {
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            await reg.update();
+            if (reg.waiting) showUpdateAvailable(reg);
+          }
+        } catch (e) {}
+      }
+
       if (!currentPin) return;
       const icon = document.getElementById('syncIcon');
       icon.classList.add('animate-spin');
@@ -1294,6 +2059,8 @@
       }
     }
 
+    initServiceWorkerAutoUpdate();
+
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('memDate').value = todayISO();
       document.getElementById('photoDate').value = todayISO();
@@ -1303,6 +2070,10 @@
       if (cached) {
         try { appData = { ...appData, ...JSON.parse(cached) }; } catch (e) {}
       }
+
+      loadAppearance();
+      applyAppearance();
+      updateNotificationUI();
 
       try {
         const boot = await apiGet({ action: 'bootstrap' });
@@ -1353,10 +2124,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openMoreSection(section) {
-      switchTab(section === 'bucket' ? 'bucket' : 'settings', section);
-    }
-
     function renderAll() {
       renderHome();
       renderTimeline();
@@ -1365,6 +2132,8 @@
       renderBucketList();
       fillSettingsForm();
       fillPhotoMemoryOptions();
+      renderAppIconUI();
+      updateNotificationUI();
     }
 
     function renderHome() {
@@ -1405,6 +2174,8 @@
       document.getElementById('statMemories').textContent = appData.memories.length;
       document.getElementById('statPhotos').textContent = appData.album.length;
       document.getElementById('statBucket').textContent = `${doneCount}/${appData.bucketList.length}`;
+
+      checkRemindersAndNotify();
     }
 
     function renderAvatar(elId, url, name) {
@@ -2380,7 +3151,10 @@
           name_2: document.getElementById('cfgName2').value.trim(),
           start_date: document.getElementById('cfgStartDate').value,
           next_event_title: document.getElementById('cfgNextTitle').value.trim(),
-          next_event_date: document.getElementById('cfgNextDate').value
+          next_event_date: document.getElementById('cfgNextDate').value,
+          app_primary_color: appearance.primaryColor,
+          app_icon_value: appearance.iconValue,
+          app_auto_reload: appearance.autoReload
         };
 
         const coverFile = document.getElementById('cfgCoverFile').files[0];
@@ -2460,13 +3234,29 @@
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('Service Worker register failed:', err);
-        });
-      });
-    }
+    // Chặn double-tap gây thu phóng màn hình trên iOS/Android
+    (function preventDoubleTapZoom() {
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function (e) {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && !lightbox.classList.contains('hidden')) return;
+
+        const now = Date.now();
+        if (now - lastTouchEnd <= 320) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      document.addEventListener('gesturestart', function (e) {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && !lightbox.classList.contains('hidden')) return;
+        e.preventDefault();
+      }, { passive: false });
+    })();
+
   </script>
 </body>
 </html>
