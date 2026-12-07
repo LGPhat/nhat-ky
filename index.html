@@ -13,6 +13,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -219,6 +222,27 @@
     .splash-progress-bar {
       animation: splashProgressSweep 1.5s ease-in-out infinite;
     }
+  
+    .welcome-pastel-bg {
+      background:
+        radial-gradient(circle at 20% 15%, #fff7fa 0%, transparent 48%),
+        radial-gradient(circle at 84% 22%, #ffe3ee 0%, transparent 52%),
+        linear-gradient(180deg, #ffeef4 0%, #fad9e6 62%, #f5c6d9 100%);
+    }
+    .welcome-script-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    @keyframes umbrellaFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .welcome-couple-float {
+      animation: umbrellaFloat 3.2s ease-in-out infinite;
+    }
+
   </style>
 </head>
 <body>
@@ -465,46 +489,111 @@
   </div>
 
   <!-- MÀN HÌNH CHÀO MỪNG -->
-  <div id="welcomeScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
-    <div class="w-full max-w-[390px] min-h-[630px] bg-white rounded-[36px] overflow-hidden shadow-[0_24px_60px_rgba(214,104,145,0.16)] border border-line flex flex-col justify-between soft-in">
-      <div class="relative h-[350px] welcome-coral overflow-hidden shrink-0">
-        <div class="relative z-10 px-6 pt-6 flex items-center justify-between text-white">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/20">
-            <span class="brand-icon-badge">♥</span>
-            <span id="welcomeCoupleBadge">Phát & Vy</span>
-          </span>
-          <button type="button" onclick="openSetupFromWelcome()" class="text-[11px] font-medium text-white/90 hover:text-white underline-offset-2 hover:underline">
-            Thiết lập
-          </button>
-        </div>
+  <div id="welcomeScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 welcome-pastel-bg">
+    <div class="w-full max-w-[390px] min-h-[660px] rounded-[40px] overflow-hidden shadow-[0_24px_60px_rgba(182,82,122,0.16)] border border-white/80 flex flex-col justify-between relative soft-in" style="background: linear-gradient(180deg, #ffeef4 0%, #faddea 64%, #f4c4d8 100%);">
 
-        <svg class="absolute -bottom-px left-0 w-full h-20 text-white" viewBox="0 0 390 100" fill="none" preserveAspectRatio="none">
-          <path d="M0 52C75 12 150 16 218 50C280 82 338 76 390 36V100H0V52Z" fill="currentColor"/>
-        </svg>
+      <!-- Top subtle bar: couple tag & setup trigger -->
+      <div class="relative z-20 px-6 pt-5 flex items-center justify-between text-[#7c3d57]">
+        <button type="button" onclick="openSetupFromWelcome()" title="Thiết lập" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/75 border border-white/90 text-[#7c3d57] hover:bg-white transition">
+          <span class="brand-icon-badge text-[#d95888]">♥</span>
+          <span id="welcomeCoupleBadge">Phát &amp; Vy</span>
+        </button>
+        <button type="button" onclick="openSetupFromWelcome()" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/60 hover:bg-white/90 text-[#7c3d57] transition">
+          Thiết lập
+        </button>
       </div>
 
-      <div class="px-7 pt-2 pb-8 flex-1 flex flex-col justify-between bg-white">
-        <div>
-          <h1 id="welcomeTitle" class="text-[28px] leading-tight font-bold text-ink tracking-tight">
-            Chào hai đứa
+      <!-- Center Headline + Couple Under Umbrella Illustration -->
+      <div class="relative z-10 flex-1 flex flex-col items-center justify-between pt-2 pb-4 px-5 text-center">
+        <div class="mt-1">
+          <h1 id="welcomeTitle" class="welcome-script-title text-[46px] leading-[1.03] text-[#c84b7b] drop-shadow-[0_2px_10px_rgba(255,255,255,0.85)]">
+            Welcome<br/>to Love
           </h1>
-          <p id="welcomeSubtitle" class="mt-2.5 text-[13px] leading-relaxed text-sub">
-            Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở.
+          <p id="welcomeSubtitle" class="mt-2 text-[12px] text-[#8d4b66]/85 font-medium max-w-[250px] mx-auto">
+            Góc nhỏ dịu dàng của hai đứa
           </p>
         </div>
 
-        <div class="pt-6 flex items-center justify-end">
-          <button type="button" onclick="continueFromWelcome()" class="group inline-flex items-center gap-3">
-            <span class="text-[13px] font-semibold text-sub group-hover:text-berry transition">
-              Tiếp tục
-            </span>
-            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-berry text-white shadow-md group-hover:bg-berryDark transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5"/>
-              </svg>
-            </span>
-          </button>
+        <!-- Couple Holding Hands Under Pastel Umbrella Above Soft Meadow -->
+        <div class="relative w-full max-w-[330px] mt-auto flex flex-col items-center justify-end welcome-couple-float">
+          <svg viewBox="0 0 340 270" class="w-full h-auto overflow-visible" fill="none">
+            <defs>
+              <linearGradient id="pastelMeadowGrad" x1="170" y1="188" x2="170" y2="270" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7bdd4"/>
+                <stop offset="55%" stop-color="#f2a6c4"/>
+                <stop offset="100%" stop-color="#eb92b6"/>
+              </linearGradient>
+              <linearGradient id="pastelUmbrellaTop" x1="95" y1="30" x2="245" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffb8d2"/>
+                <stop offset="55%" stop-color="#f38ab2"/>
+                <stop offset="100%" stop-color="#e06b99"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Pastel Meadow Mound -->
+            <path d="M-20 218C55 186 125 184 172 192C225 200 285 188 360 216V275H-20V218Z" fill="url(#pastelMeadowGrad)"/>
+            <path d="M-20 228C65 202 135 202 182 208C235 215 295 205 360 226V275H-20V228Z" fill="#ffdce9" fill-opacity="0.45"/>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="171" cy="225" rx="64" ry="8" fill="#c95a86" fill-opacity="0.22"/>
+
+            <!-- Umbrella Handle & Canopy -->
+            <g stroke="#5b3446" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M168 88V146C168 153 162 157 157 155C153 153.5 152 149.5 153.5 146.5" fill="none"/>
+              <path d="M94 90C94 53 127 32 168 32C209 32 242 53 242 90C226 84 208 84 194 91C180 84 156 84 142 91C128 84 110 84 94 90Z" fill="url(#pastelUmbrellaTop)"/>
+              <path d="M168 32C152 50 144 70 142 91" fill="none" stroke-opacity="0.7"/>
+              <path d="M168 32C184 50 192 70 194 91" fill="none" stroke-opacity="0.7"/>
+              <path d="M168 25V32" fill="none"/>
+            </g>
+
+            <!-- Boy Character (Left) -->
+            <g stroke="#5b3446" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M138 168L134 214H146L151 178L157 214H169L165 168Z" fill="#7c5668"/>
+              <path d="M129 214H146L147 223C147 224.5 145.5 225.5 143.5 225.5H128C126 225.5 125.5 223.5 126.5 221.5L129 214Z" fill="#5e3a4b"/>
+              <path d="M157 214H174L176.5 221.5C177.5 223.5 177 225.5 175 225.5H159.5C157.5 225.5 156 224.5 156 223L157 214Z" fill="#5e3a4b"/>
+              <path d="M132 124C133 116 141 112 152 112C163 112 171 116 172 124L175 170H131L132 124Z" fill="#b78aa0"/>
+              <path d="M145 113L152 122L159 113" fill="#ffeef4"/>
+              <path d="M152 122V170" fill="none"/>
+              <path d="M168 128C175 137 174 148 168 152" fill="#b78aa0"/>
+              <path d="M133 128C126 139 128 155 140 162L168 165" fill="#b78aa0"/>
+              <circle cx="152" cy="96" r="14.5" fill="#ffe5dc"/>
+              <path d="M137 94C137 83 145 77 154 78C162 78 168 83 168 92C164 87 159 85 152 85C146 85 141 88 137 94Z" fill="#6b4453"/>
+              <circle cx="148" cy="96" r="1.2" fill="#5b3446" stroke="none"/>
+              <circle cx="157" cy="96" r="1.2" fill="#5b3446" stroke="none"/>
+              <path d="M150 102C152 103.5 154.5 103.5 156 102" fill="none"/>
+            </g>
+
+            <!-- Girl Character (Right) -->
+            <g stroke="#5b3446" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M187 95C182 112 184 138 193 152H221C226 136 223 110 215 95Z" fill="#6b4453"/>
+              <path d="M189 170L186 212H195L199 178L203 212H212L209 170Z" fill="#ffe5dc"/>
+              <path d="M183 206H196V214H184Z" fill="#e984a9"/>
+              <path d="M202 206H215V214H203Z" fill="#e984a9"/>
+              <path d="M181 214H196L198 222C198.5 223.5 197.5 224.5 195.5 224.5H181.5C179.5 224.5 179 223 179.5 221.5L181 214Z" fill="#d45d89"/>
+              <path d="M202 214H217L219 221.5C219.5 223 219 224.5 217 224.5H203C201 224.5 200 223.5 200.5 222L202 214Z" fill="#d45d89"/>
+              <path d="M184 156H214L219 173H180L184 156Z" fill="#9d788b"/>
+              <path d="M185 125C186 118 192 115 200 115C208 115 214 119 215 126L217 157H183L185 125Z" fill="#f59ab9"/>
+              <path d="M185 129L169 162L185 165" fill="#f59ab9"/>
+              <path d="M214 129C220 138 218 152 209 157L174 164" fill="#f59ab9"/>
+              <circle cx="200" cy="99" r="14" fill="#ffe5dc"/>
+              <path d="M186 98C186 88 193 83 201 83C209 83 214 88 214 98C210 92 205 90 200 90C194 90 189 92 186 98Z" fill="#6b4453"/>
+              <circle cx="195" cy="99" r="1.2" fill="#5b3446" stroke="none"/>
+              <circle cx="204" cy="99" r="1.2" fill="#5b3446" stroke="none"/>
+              <path d="M197 104.5C199 106 201.5 106 203 104.5" fill="none"/>
+            </g>
+
+            <!-- Tiny Floating Hearts -->
+            <path d="M116 116C116 116 111 112.5 111 109.5C111 107.8 112.5 106.5 114 106.5C115 106.5 115.7 107.1 116 107.8C116.3 107.1 117 106.5 118 106.5C119.5 106.5 121 107.8 121 109.5C121 112.5 116 116 116 116Z" fill="#e66a98"/>
+            <path d="M236 118C236 118 231.5 115 231.5 112.2C231.5 110.7 232.8 109.5 234.2 109.5C235.1 109.5 235.7 110 236 110.7C236.3 110 236.9 109.5 237.8 109.5C239.2 109.5 240.5 110.7 240.5 112.2C240.5 115 236 118 236 118Z" fill="#e66a98"/>
+          </svg>
         </div>
+      </div>
+
+      <!-- Bottom Pastel Pill CTA ("Get Started") -->
+      <div class="relative z-20 px-6 pb-8 pt-2 bg-gradient-to-t from-[#f2a6c4] via-[#f4b6cf] to-transparent">
+        <button type="button" onclick="continueFromWelcome()" class="w-full py-3.5 px-6 rounded-full bg-[#fff4f8] hover:bg-white text-[#69364b] font-semibold text-[15px] tracking-tight shadow-[0_8px_22px_rgba(176,72,114,0.2)] active:scale-[0.99] transition">
+          Get Started
+        </button>
       </div>
     </div>
   </div>
@@ -2271,9 +2360,9 @@
       const couple = `${n1} & ${n2}`;
 
       document.getElementById('welcomeCoupleBadge').textContent = couple;
-      document.getElementById('welcomeTitle').textContent = `Chào ${couple}`;
+      document.getElementById('welcomeTitle').innerHTML = `Welcome<br/>to Love`;
       document.getElementById('welcomeSubtitle').textContent =
-        `Góc nhỏ lưu giữ từng ngày yêu thương, dòng thời gian kỷ niệm, album ảnh chung và những lá thư hẹn ngày mở dành riêng cho ${couple}.`;
+        `Góc nhỏ của ${couple} • Lưu giữ kỷ niệm & hẹn ngày mở`;
 
       renderAppIconUI();
       document.getElementById('welcomeScreen').classList.remove('hidden');
