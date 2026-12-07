@@ -162,6 +162,35 @@
       margin: 0 auto;
       padding: calc(12px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
     }
+
+    @keyframes splashWaveDrift {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.03);
+      }
+    }
+
+    @keyframes splashProgressSweep {
+      0% {
+        transform: translateX(-75%);
+      }
+      50% {
+        transform: translateX(40%);
+      }
+      100% {
+        transform: translateX(180%);
+      }
+    }
+
+    .splash-heart-beat {
+      animation: splashWaveDrift 2.2s ease-in-out infinite;
+    }
+
+    .splash-progress-bar {
+      animation: splashProgressSweep 1.6s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
@@ -179,11 +208,46 @@
     </button>
   </div>
 
-  <!-- MÀN HÌNH TẢI KHỞI TẠO -->
-  <div id="bootLoading" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper">
-    <div class="text-center space-y-2">
-      <div class="w-8 h-8 mx-auto rounded-full border-2 border-berry border-t-transparent animate-spin"></div>
-      <p class="text-xs text-sub">Đang kết nối dữ liệu nhật ký...</p>
+  <!-- SPLASH SCREEN: SOFT GRADIENT WAVE -->
+  <div id="splashWave" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper transition-opacity duration-300">
+    <div class="w-full max-w-[390px] min-h-[620px] rounded-[36px] overflow-hidden bg-white border border-line shadow-[0_24px_60px_rgba(214,104,145,0.16)] flex flex-col justify-between soft-in">
+      <div class="relative h-[300px] welcome-coral flex flex-col justify-between p-6 text-white shrink-0">
+        <div class="relative z-10 flex items-center justify-between text-xs font-medium">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs">
+            <span class="brand-icon-badge">♥</span>
+            <span id="splashCoupleBadge">Phát &amp; Vy</span>
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px]">Nhật Ký Yêu</span>
+        </div>
+
+        <div class="relative z-10 pb-5 text-white/95">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-white/80 font-medium">Góc nhỏ của hai đứa</p>
+          <p id="splashSinceText" class="text-sm font-semibold mt-1">Từng ngày bên nhau</p>
+        </div>
+
+        <svg class="absolute -bottom-px left-0 w-full h-16 text-white" viewBox="0 0 390 80" fill="none" preserveAspectRatio="none">
+          <path d="M0 44C82 6 172 12 248 46C312 74 356 60 390 26V80H0V44Z" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="relative px-7 pb-9 pt-2 flex-1 flex flex-col items-center text-center justify-between bg-white">
+        <div class="-mt-12 w-20 h-20 rounded-full bg-white p-1.5 shadow-md border border-line flex items-center justify-center splash-heart-beat">
+          <div id="splashIconCircle" class="w-full h-full rounded-full bg-blush text-berryDark font-bold text-2xl flex items-center justify-center overflow-hidden">
+            <span class="brand-icon-badge">♥</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 my-auto">
+          <h1 id="splashCoupleTitle" class="text-[26px] font-bold text-ink tracking-tight">Phát &amp; Vy</h1>
+          <p id="splashStatusText" class="text-xs text-sub leading-relaxed max-w-[260px] mx-auto">
+            Đang mở lại từng trang kỷ niệm dịu dàng của hai đứa...
+          </p>
+        </div>
+
+        <div class="w-44 h-1.5 rounded-full bg-blush overflow-hidden">
+          <div class="h-full w-1/2 rounded-full bg-berry splash-progress-bar"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1945,8 +2009,47 @@
       });
     }
 
+    function syncSplashLoveInfo(statusMsg) {
+      const n1 = (appData.config && appData.config.name_1) || bootstrapMeta.name_1 || 'Phát';
+      const n2 = (appData.config && appData.config.name_2) || bootstrapMeta.name_2 || 'Vy';
+      const sd = (appData.config && appData.config.start_date) || bootstrapMeta.start_date || '';
+      const couple = `${n1} & ${n2}`;
+
+      const badge = document.getElementById('splashCoupleBadge');
+      const title = document.getElementById('splashCoupleTitle');
+      const since = document.getElementById('splashSinceText');
+      const circle = document.getElementById('splashIconCircle');
+      const statusEl = document.getElementById('splashStatusText');
+
+      if (badge) badge.textContent = couple;
+      if (title) title.textContent = couple;
+      if (since) {
+        since.textContent = sd ? `Bên nhau từ ${formatVNDate(sd)}` : 'Từng ngày bên nhau';
+      }
+      if (circle) {
+        if (appearance.iconType === 'image' && appearance.iconValue) {
+          circle.innerHTML = `<img src="${esc(appearance.iconValue)}" alt="Icon" class="w-full h-full object-cover" />`;
+        } else {
+          circle.innerHTML = `<span class="brand-icon-badge">${esc(appearance.iconValue || '♥')}</span>`;
+        }
+      }
+      if (statusEl && statusMsg) {
+        statusEl.textContent = statusMsg;
+      }
+    }
+
+    function hideSplashWave() {
+      const splash = document.getElementById('splashWave');
+      if (!splash) return;
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        splash.classList.remove('opacity-0', 'pointer-events-none');
+      }, 260);
+    }
+
     function showSetupScreen(allowBackToLock = false) {
-      document.getElementById('bootLoading').classList.add('hidden');
+      hideSplashWave();
       document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('hidden');
@@ -1979,7 +2082,7 @@
     function openSetupFromWelcome() { showSetupScreen(true); }
 
     function showWelcomeScreen() {
-      document.getElementById('bootLoading').classList.add('hidden');
+      hideSplashWave();
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('hidden');
@@ -2083,7 +2186,7 @@
     }
 
     function showLockScreen() {
-      document.getElementById('bootLoading').classList.add('hidden');
+      hideSplashWave();
       document.getElementById('welcomeScreen').classList.add('hidden');
       const n1 = appData.config.name_1 || bootstrapMeta.name_1 || 'Phát';
       const n2 = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
@@ -2169,7 +2272,7 @@
     }
 
     function enterApp() {
-      document.getElementById('bootLoading').classList.add('hidden');
+      hideSplashWave();
       document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
@@ -2218,12 +2321,14 @@
 
       loadAppearance();
       applyAppearance();
+      syncSplashLoveInfo('Đang kết nối dữ liệu nhật ký...');
       updateNotificationUI();
 
       try {
         const boot = await apiGet({ action: 'bootstrap' });
         if (boot && boot.ok) {
           bootstrapMeta = boot;
+          syncSplashLoveInfo();
           if (!boot.isSetup) {
             sessionStorage.removeItem(PIN_SESSION_KEY);
             localStorage.removeItem(CACHE_KEY);

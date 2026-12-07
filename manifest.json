@@ -1,7 +1,7 @@
 {
   "name": "Nhật Ký Tình Yêu • Phát & Vy",
-  "short_name": "Phát & Vy",
-  "description": "Góc nhật ký riêng tư lưu giữ ngày yêu nhau, timeline kỷ niệm, album ảnh, thư hẹn ngày mở và bucket list của Phát & Vy.",
+  "short_name": "Nhật Ký Tình Yêu",
+  "description": "Góc nhật ký riêng tư lưu giữ ngày yêu nhau, timeline kỷ niệm, album ảnh, thư hẹn ngày mở và bucket list của Ziee & Bông.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
