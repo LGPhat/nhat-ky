@@ -643,7 +643,21 @@
           <button type="button" onclick="backspacePin()" title="Xóa 1 số" class="w-14 h-14 rounded-full bg-paper border border-line text-berry text-base font-semibold hover:bg-blush transition">✕</button>
         </div>
 
-        <p id="pinLoading" class="hidden text-xs text-berry mt-4 text-center font-medium">Đang tải dữ liệu từ Sheet...</p>
+        <div class="mt-4 flex flex-col items-center gap-1.5">
+          <button type="button" id="faceIdBtn" onclick="handleFaceIdUnlock()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blush/90 hover:bg-blush border border-line text-berryDark text-xs font-semibold transition active:scale-[0.98]">
+            <svg class="w-4 h-4 text-berry" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/>
+              <circle cx="9.5" cy="10" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="14.5" cy="10" r="1" fill="currentColor" stroke="none"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.5v3.5h-1"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 15.5c.8.8 1.8 1.2 2.5 1.2s1.7-.4 2.5-1.2"/>
+            </svg>
+            <span>Mở khóa bằng Face ID</span>
+          </button>
+          <p id="faceIdHint" class="text-[11px] text-sub max-w-[260px] leading-snug"></p>
+        </div>
+
+        <p id="pinLoading" class="hidden text-xs text-berry mt-3 text-center font-medium">Đang tải dữ liệu từ Sheet...</p>
       </div>
 
       <div class="text-center">
@@ -895,6 +909,14 @@
             <p class="text-[11px] text-sub mt-0.5">Tự tải lại giao diện mới khi mở lại app</p>
           </div>
           <input id="cfgAutoReload" type="checkbox" checked onchange="toggleAutoReloadPref(this.checked)" class="w-4 h-4 accent-berry shrink-0" />
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-paper border border-line cursor-pointer">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink">Mở khóa nhanh bằng Face ID</p>
+            <p id="faceIdSettingDesc" class="text-[11px] text-sub mt-0.5">Dùng xác thực sinh trắc học / passkey trên thiết bị để mở khóa sau khi đăng nhập PIN</p>
+          </div>
+          <input id="cfgFaceIdEnabled" type="checkbox" onchange="toggleFaceIdSetting(this.checked)" class="w-4 h-4 accent-berry shrink-0" />
         </label>
       </div>
 
@@ -2467,6 +2489,7 @@
       if (eye) eye.classList.remove('text-berry');
       renderPinCells();
       renderAppIconUI();
+      updateFaceIdUI();
       document.getElementById('lockScreen').classList.remove('hidden');
     }
 
@@ -2523,6 +2546,10 @@
         }
         currentPin = pin;
         sessionStorage.setItem(PIN_SESSION_KEY, pin);
+        saveVaultPinForFaceId(pin);
+        if (isFaceIdEnabledPref() && !getFaceIdCredentialId() && window.PublicKeyCredential && navigator.credentials) {
+          enrollFaceIdPasskey(pin).catch(() => {});
+        }
         applyServerData(res);
         enterApp();
       } catch (err) {
@@ -2654,6 +2681,7 @@
       fillPhotoMemoryOptions();
       renderAppIconUI();
       updateNotificationUI();
+      updateFaceIdUI();
     }
 
     function renderHome() {
@@ -3779,6 +3807,268 @@
         e.preventDefault();
       }, { passive: false });
     })();
+
+
+    const FACE_ID_CRED_KEY = 'phat_vy_love_faceid_cred_v1';
+    const FACE_ID_ENABLED_KEY = 'phat_vy_love_faceid_enabled_v1';
+    const FACE_ID_PIN_KEY = 'phat_vy_love_faceid_vault_v1';
+
+    function isFaceIdEnabledPref() {
+      try {
+        const raw = localStorage.getItem(FACE_ID_ENABLED_KEY);
+        if (raw === null) return true;
+        return raw === 'true';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function setFaceIdEnabledPref(val) {
+      try {
+        localStorage.setItem(FACE_ID_ENABLED_KEY, val ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function getFaceIdCredentialId() {
+      try {
+        return localStorage.getItem(FACE_ID_CRED_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveFaceIdCredentialId(b64) {
+      try {
+        localStorage.setItem(FACE_ID_CRED_KEY, b64);
+      } catch (e) {}
+    }
+
+    function encodeVaultPin(pin) {
+      try {
+        const key = 'LoveJournalFaceID2026!';
+        let out = '';
+        for (let i = 0; i < pin.length; i++) {
+          out += String.fromCharCode(pin.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+        }
+        return btoa(out);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodeVaultPin(encoded) {
+      try {
+        if (!encoded) return '';
+        const key = 'LoveJournalFaceID2026!';
+        const raw = atob(encoded);
+        let pin = '';
+        for (let i = 0; i < raw.length; i++) {
+          pin += String.fromCharCode(raw.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+        }
+        return /^\d{4}$/.test(pin) ? pin : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveVaultPinForFaceId(pin) {
+      if (!/^\d{4}$/.test(pin || '')) return;
+      try {
+        localStorage.setItem(FACE_ID_PIN_KEY, encodeVaultPin(pin));
+      } catch (e) {}
+    }
+
+    function getVaultPinForFaceId() {
+      try {
+        return decodeVaultPin(localStorage.getItem(FACE_ID_PIN_KEY) || '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function bufferToBase64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToBuffer(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    async function enrollFaceIdPasskey(pinToBind) {
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        return { ok: false, reason: 'unsupported' };
+      }
+      const pin = /^\d{4}$/.test(pinToBind || '') ? pinToBind : (currentPin || getVaultPinForFaceId());
+      if (!/^\d{4}$/.test(pin)) {
+        return { ok: false, reason: 'no_pin' };
+      }
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const userId = crypto.getRandomValues(new Uint8Array(16));
+      const rpId = (window.location.hostname && window.location.hostname !== 'localhost')
+        ? window.location.hostname
+        : undefined;
+
+      const publicKey = {
+        challenge: challenge,
+        rp: Object.assign({ name: 'Nhật Ký Tình Yêu' }, rpId ? { id: rpId } : {}),
+        user: {
+          id: userId,
+          name: 'couple@lovejournal.local',
+          displayName: (appData.config && appData.config.name_1 ? appData.config.name_1 : 'Phát & Vy')
+        },
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },
+          { type: 'public-key', alg: -257 }
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          userVerification: 'required',
+          residentKey: 'discouraged'
+        },
+        timeout: 60000,
+        attestation: 'none'
+      };
+
+      const cred = await navigator.credentials.create({ publicKey });
+      if (!cred || !cred.rawId) {
+        return { ok: false, reason: 'cancelled' };
+      }
+      saveFaceIdCredentialId(bufferToBase64(cred.rawId));
+      saveVaultPinForFaceId(pin);
+      setFaceIdEnabledPref(true);
+      updateFaceIdUI();
+      return { ok: true };
+    }
+
+    async function verifyFaceIdPasskey() {
+      const credIdB64 = getFaceIdCredentialId();
+      if (!credIdB64 || !window.PublicKeyCredential || !navigator.credentials) {
+        return false;
+      }
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const rpId = (window.location.hostname && window.location.hostname !== 'localhost')
+        ? window.location.hostname
+        : undefined;
+
+      const assertion = await navigator.credentials.get({
+        publicKey: Object.assign({
+          challenge: challenge,
+          allowCredentials: [
+            {
+              type: 'public-key',
+              id: base64ToBuffer(credIdB64),
+              transports: ['internal']
+            }
+          ],
+          userVerification: 'required',
+          timeout: 60000
+        }, rpId ? { rpId: rpId } : {})
+      });
+      return Boolean(assertion);
+    }
+
+    async function handleFaceIdUnlock() {
+      const errEl = document.getElementById('pinError');
+      const hintEl = document.getElementById('faceIdHint');
+      if (errEl) errEl.textContent = '';
+
+      if (!isFaceIdEnabledPref()) {
+        if (errEl) errEl.textContent = 'Face ID đang tắt trong phần Cài đặt.';
+        return;
+      }
+
+      const hasCred = Boolean(getFaceIdCredentialId());
+      const savedPin = getVaultPinForFaceId() || currentPin;
+
+      if (!hasCred) {
+        if (!/^\d{4}$/.test(savedPin)) {
+          if (hintEl) hintEl.textContent = 'Nhập mã PIN 4 số 1 lần để liên kết Face ID cho lần mở sau.';
+          showToast('Nhập mã PIN 4 số để kích hoạt Face ID');
+          return;
+        }
+        try {
+          if (hintEl) hintEl.textContent = 'Đang liên kết Face ID với mã PIN...';
+          const res = await enrollFaceIdPasskey(savedPin);
+          if (res.ok) {
+            showToast('Đã liên kết Face ID thành công');
+            enteredPin = savedPin;
+            renderPinCells();
+            await submitPin(savedPin);
+          }
+        } catch (err) {
+          if (errEl) errEl.textContent = 'Không thể thiết lập Face ID trên thiết bị này.';
+        }
+        return;
+      }
+
+      try {
+        if (hintEl) hintEl.textContent = 'Đang quét Face ID...';
+        const verified = await verifyFaceIdPasskey();
+        if (!verified) {
+          if (errEl) errEl.textContent = 'Xác thực Face ID không thành công.';
+          return;
+        }
+        const pin = getVaultPinForFaceId() || currentPin;
+        if (!/^\d{4}$/.test(pin)) {
+          if (errEl) errEl.textContent = 'Vui lòng nhập mã PIN 4 số để đồng bộ lại Face ID.';
+          return;
+        }
+        enteredPin = pin;
+        renderPinCells();
+        await submitPin(pin);
+      } catch (err) {
+        if (errEl) errEl.textContent = 'Đã hủy hoặc không xác thực được Face ID.';
+      } finally {
+        updateFaceIdUI();
+      }
+    }
+
+    function toggleFaceIdSetting(enabled) {
+      setFaceIdEnabledPref(Boolean(enabled));
+      if (enabled && !getFaceIdCredentialId() && /^\d{4}$/.test(currentPin)) {
+        enrollFaceIdPasskey(currentPin).catch(() => {});
+      }
+      updateFaceIdUI();
+      showToast(enabled ? 'Đã bật Face ID' : 'Đã tắt Face ID');
+    }
+
+    function updateFaceIdUI() {
+      const enabled = isFaceIdEnabledPref();
+      const hasCred = Boolean(getFaceIdCredentialId());
+      const btn = document.getElementById('faceIdBtn');
+      const hint = document.getElementById('faceIdHint');
+      const cb = document.getElementById('cfgFaceIdEnabled');
+      const desc = document.getElementById('faceIdSettingDesc');
+
+      if (cb) cb.checked = enabled;
+      if (btn) {
+        btn.classList.toggle('opacity-50', !enabled);
+      }
+      if (hint) {
+        if (!enabled) {
+          hint.textContent = 'Face ID đang tắt — nhập mã PIN 4 số để mở khóa.';
+        } else if (hasCred) {
+          hint.textContent = 'Face ID đã sẵn sàng cho thiết bị này.';
+        } else {
+          hint.textContent = 'Nhập mã PIN 4 số lần đầu để tự động bật Face ID.';
+        }
+      }
+      if (desc) {
+        desc.textContent = hasCred
+          ? 'Đã liên kết sinh trắc học trên thiết bị này để mở khóa nhanh.'
+          : 'Nhập mã PIN 4 số 1 lần để liên kết Face ID tự động.';
+      }
+    }
 
   </script>
 </body>
