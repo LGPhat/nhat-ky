@@ -366,7 +366,7 @@
   <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
     <div class="w-full max-w-[390px] min-h-[600px] bg-white rounded-[34px] border border-line shadow-[0_20px_50px_rgba(214,104,145,0.12)] p-6 flex flex-col justify-between soft-in">
       <div class="flex items-center justify-between">
-        <button type="button" onclick="openSetupFromLock()" title="Thiết lập lại" class="w-10 h-10 rounded-full bg-blush text-berryDark flex items-center justify-center">
+        <button type="button" onclick="backToWelcomeFromLock()" title="Quay lại chào mừng" class="w-10 h-10 rounded-full bg-blush text-berryDark flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
         <span id="lockStartText" class="text-[11px] text-sub font-medium">Nhật ký riêng tư</span>
@@ -2076,6 +2076,16 @@
     function openLockFromSetup() {
       document.getElementById('setupScreen').classList.add('hidden');
       showLockScreen();
+    }
+
+    function backToWelcomeFromLock() {
+      enteredPin = '';
+      showPinPlain = false;
+      const errEl = document.getElementById('pinError');
+      if (errEl) errEl.textContent = '';
+      renderPinCells();
+      document.getElementById('lockScreen').classList.add('hidden');
+      showWelcomeScreen();
     }
 
     function openSetupFromLock() { showSetupScreen(true); }
