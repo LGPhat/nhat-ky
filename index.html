@@ -947,7 +947,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.05.4';
+    const APP_BUILD_VERSION = '2026.12.05.5';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -1656,6 +1656,7 @@
         if (document.visibilityState === 'visible') {
           updateNotificationUI();
           checkRemindersAndNotify();
+          if (currentPin) syncLiveDataFromServer({ showFeedback: false, forceRender: false });
           try {
             const reg = await navigator.serviceWorker.getRegistration();
             if (reg) {
@@ -1697,9 +1698,167 @@
       return await res.json();
     }
 
+
+    const SYNC_POLL_INTERVAL_MS = 10000; // 10s background sync check
+    let syncPollTimer = null;
+    let isBackgroundSyncing = false;
+
+    function getSharedSyncStamp() {
+      const cfg = appData.config || {};
+      const lastMem = (appData.memories && appData.memories[0]) ? (appData.memories[0].id + '|' + (appData.memories[0].date || '')) : '';
+      const lastAlb = (appData.album && appData.album[0]) ? (appData.album[0].id + '|' + (appData.album[0].date || '')) : '';
+      const lastLtr = (appData.letters && appData.letters.length) ? (appData.letters[appData.letters.length - 1].id + '|' + (appData.letters[appData.letters.length - 1].unlock_date || '')) : '';
+      const doneBucket = (appData.bucketList || []).filter(i => i.done).length;
+      return [
+        cfg.updated_at || cfg.last_sync_at || '',
+        cfg.daily_note || '',
+        appData.memories.length,
+        appData.album.length,
+        (appData.letters || []).length,
+        (appData.bucketList || []).length + ':' + doneBucket,
+        lastMem,
+        lastAlb,
+        lastLtr
+      ].join('||');
+    }
+
+    async function touchSharedSyncStamp(extraUpdates = {}) {
+      if (!currentPin) return;
+      const nowIso = new Date().toISOString();
+      appData.config = {
+        ...(appData.config || {}),
+        ...extraUpdates,
+        updated_at: nowIso,
+        last_sync_at: nowIso
+      };
+      saveCache();
+      try {
+        const res = await apiPost({
+          action: 'updateConfig',
+          pin: currentPin,
+          updates: {
+            ...extraUpdates,
+            updated_at: nowIso,
+            last_sync_at: nowIso
+          }
+        });
+        if (res && res.ok && res.config) {
+          appData.config = { ...appData.config, ...res.config, updated_at: res.config.updated_at || nowIso };
+          saveCache();
+        }
+      } catch (e) {}
+    }
+
+    async function syncLiveDataFromServer(options = {}) {
+      const { showFeedback = false, forceRender = false } = options;
+      if (!currentPin || isBackgroundSyncing) return false;
+      isBackgroundSyncing = true;
+      const icon = document.getElementById('syncIcon');
+      if (showFeedback && icon) icon.classList.add('animate-spin');
+
+      const prevStamp = getSharedSyncStamp();
+      try {
+        const res = await apiGet({ action: 'getAppData', pin: currentPin, _t: Date.now() });
+        if (!res || !res.ok) return false;
+
+        const nextConfig = { ...(res.config || {}) };
+        if (!nextConfig.updated_at) {
+          nextConfig.updated_at = (appData.config && appData.config.updated_at) || new Date().toISOString();
+        }
+
+        const nextData = {
+          config: nextConfig,
+          memories: res.memories || [],
+          album: res.album || [],
+          bucketList: res.bucketList || [],
+          letters: res.letters || []
+        };
+
+        const prevMemIds = new Set((appData.memories || []).map(x => x.id));
+        const prevAlbIds = new Set((appData.album || []).map(x => x.id));
+        const prevLtrIds = new Set((appData.letters || []).map(x => x.id));
+
+        const newMemories = nextData.memories.filter(x => !prevMemIds.has(x.id));
+        const newPhotos = nextData.album.filter(x => !prevAlbIds.has(x.id));
+        const newLetters = nextData.letters.filter(x => !prevLtrIds.has(x.id));
+
+        appData = nextData;
+        loadAppearance();
+        applyAppearance();
+        saveCache();
+
+        const nextStamp = getSharedSyncStamp();
+        const hasRemoteChanges = forceRender || prevStamp !== nextStamp;
+
+        if (hasRemoteChanges) {
+          renderAll();
+          updateNavActive(currentNavKey);
+
+          if (!showFeedback && (newPhotos.length > 0 || newLetters.length > 0 || newMemories.length > 0)) {
+            if (newPhotos.length > 0) {
+              pushNotifFeedItem({
+                key: 'live_sync_photo_' + newPhotos[0].id + '_' + Date.now(),
+                tag: 'Ảnh mới',
+                title: newPhotos[0].caption || 'Có ảnh mới trong Album',
+                body: `Đã tự động đồng bộ ${newPhotos.length} ảnh mới từ thiết bị kia.`,
+                dateLabel: formatVNDate(newPhotos[0].date || todayISO()),
+                actionTab: 'album'
+              });
+              sendLocalNotification('Có ảnh mới trong Album', `${newPhotos[0].caption || 'Ảnh chung'} vừa được cập nhật.`);
+              showToast(`Đã tự động tải ${newPhotos.length} ảnh mới`);
+            } else if (newLetters.length > 0) {
+              pushNotifFeedItem({
+                key: 'live_sync_letter_' + newLetters[0].id + '_' + Date.now(),
+                tag: 'Thư mới',
+                title: newLetters[0].title || 'Có thư mới được gửi',
+                body: `Từ ${newLetters[0].sender || 'người thương'} • Tự động đồng bộ vào mục Thư.`,
+                dateLabel: formatVNDate(newLetters[0].unlock_date || todayISO()),
+                actionTab: 'letters'
+              });
+              sendLocalNotification('Có thư mới vừa được gửi', `"${newLetters[0].title || 'Thư hẹn ngày mở'}" đã cập nhật.`);
+              showToast('Đã tự động tải thư mới');
+            } else if (newMemories.length > 0) {
+              showToast('Đã tự động cập nhật kỷ niệm mới');
+            }
+          }
+        }
+
+        if (showFeedback) {
+          showToast('Đã đồng bộ dữ liệu chung');
+        }
+        return true;
+      } catch (err) {
+        if (showFeedback) showToast('Lỗi đồng bộ: ' + err.message);
+        return false;
+      } finally {
+        isBackgroundSyncing = false;
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    function startLiveSyncLoop() {
+      stopLiveSyncLoop();
+      syncPollTimer = setInterval(() => {
+        if (document.visibilityState === 'visible' && currentPin) {
+          syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+        }
+      }, SYNC_POLL_INTERVAL_MS);
+    }
+
+    function stopLiveSyncLoop() {
+      if (syncPollTimer) {
+        clearInterval(syncPollTimer);
+        syncPollTimer = null;
+      }
+    }
+
     function applyServerData(res) {
+      const cfg = { ...(res.config || {}) };
+      if (!cfg.updated_at) {
+        cfg.updated_at = (appData.config && appData.config.updated_at) || new Date().toISOString();
+      }
       appData = {
-        config: res.config || {},
+        config: cfg,
         memories: res.memories || [],
         album: res.album || [],
         bucketList: res.bucketList || [],
@@ -2020,9 +2179,11 @@
       updateNotificationUI();
       renderAll();
       updateNavActive(currentNavKey);
+      startLiveSyncLoop();
     }
 
     function lockApp() {
+      stopLiveSyncLoop();
       sessionStorage.removeItem(PIN_SESSION_KEY);
       currentPin = '';
       document.getElementById('appShell').classList.add('hidden');
@@ -2040,23 +2201,7 @@
           }
         } catch (e) {}
       }
-
-      if (!currentPin) return;
-      const icon = document.getElementById('syncIcon');
-      icon.classList.add('animate-spin');
-      try {
-        const res = await apiGet({ action: 'getAppData', pin: currentPin });
-        if (res.ok) {
-          applyServerData(res);
-          renderAll();
-          updateNavActive(currentNavKey);
-          if (showFeedback) showToast('Đã đồng bộ dữ liệu từ Sheet');
-        }
-      } catch (err) {
-        if (showFeedback) showToast('Lỗi đồng bộ: ' + err.message);
-      } finally {
-        icon.classList.remove('animate-spin');
-      }
+      await syncLiveDataFromServer({ showFeedback, forceRender: true });
     }
 
     initServiceWorkerAutoUpdate();
@@ -2868,6 +3013,7 @@
         e.target.reset();
         closeLetterWriteModal();
         renderAll();
+        touchSharedSyncStamp();
         showToast('Đã lưu thư hẹn ngày mở vào Sheet');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
@@ -3007,6 +3153,7 @@
         closeAddModal();
         renderAll();
         switchTab('timeline');
+        touchSharedSyncStamp();
         showToast('Đã lưu kỷ niệm vào Sheet');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
@@ -3045,6 +3192,7 @@
         closeAddModal();
         renderAll();
         switchTab('album');
+        touchSharedSyncStamp();
         showToast(`Đã thêm ${urls.length} ảnh vào Sheet`);
       } catch (err) {
         showToast('Lỗi: ' + err.message);
