@@ -172,24 +172,52 @@
       }
     }
 
-    @keyframes splashProgressSweep {
-      0% {
-        transform: translateX(-75%);
+    @keyframes splashHaloPulse {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.45;
       }
       50% {
-        transform: translateX(40%);
+        transform: scale(1.14);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes splashOrbSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes splashProgressSweep {
+      0% {
+        transform: translateX(-80%);
+      }
+      50% {
+        transform: translateX(35%);
       }
       100% {
-        transform: translateX(180%);
+        transform: translateX(185%);
       }
     }
 
     .splash-heart-beat {
-      animation: splashWaveDrift 2.2s ease-in-out infinite;
+      animation: splashWaveDrift 2.4s ease-in-out infinite;
+    }
+
+    .splash-halo-ring {
+      animation: splashHaloPulse 2.6s ease-in-out infinite;
+    }
+
+    .splash-orbit-ring {
+      animation: splashOrbSpin 9s linear infinite;
     }
 
     .splash-progress-bar {
-      animation: splashProgressSweep 1.6s ease-in-out infinite;
+      animation: splashProgressSweep 1.5s ease-in-out infinite;
     }
   </style>
 </head>
@@ -208,44 +236,64 @@
     </button>
   </div>
 
-  <!-- SPLASH SCREEN: SOFT GRADIENT WAVE -->
+  <!-- SPLASH SCREEN: SOFT GRADIENT WAVE UPGRADED -->
   <div id="splashWave" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper transition-opacity duration-300">
-    <div class="w-full max-w-[390px] min-h-[620px] rounded-[36px] overflow-hidden bg-white border border-line shadow-[0_24px_60px_rgba(214,104,145,0.16)] flex flex-col justify-between soft-in">
-      <div class="relative h-[300px] welcome-coral flex flex-col justify-between p-6 text-white shrink-0">
+    <div class="w-full max-w-[390px] min-h-[630px] rounded-[36px] overflow-hidden bg-white border border-line shadow-[0_24px_64px_rgba(214,104,145,0.18)] flex flex-col justify-between soft-in">
+      <div class="relative h-[312px] welcome-coral flex flex-col justify-between p-6 text-white shrink-0 overflow-hidden">
+        <!-- Decorative soft glow circles -->
+        <div class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/15 blur-xl"></div>
+        <div class="pointer-events-none absolute top-14 -left-12 w-32 h-32 rounded-full bg-white/10 blur-lg"></div>
+
         <div class="relative z-10 flex items-center justify-between text-xs font-medium">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs border border-white/20">
             <span class="brand-icon-badge">♥</span>
             <span id="splashCoupleBadge">Phát &amp; Vy</span>
           </span>
-          <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px]">Nhật Ký Yêu</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] border border-white/15">Nhật Ký Yêu</span>
         </div>
 
-        <div class="relative z-10 pb-5 text-white/95">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-white/80 font-medium">Góc nhỏ của hai đứa</p>
-          <p id="splashSinceText" class="text-sm font-semibold mt-1">Từng ngày bên nhau</p>
+        <div class="relative z-10 pb-6 space-y-1.5 text-white">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-white/80 font-medium">Góc nhỏ của hai đứa</p>
+          <p id="splashSinceText" class="text-sm font-semibold">Từng ngày bên nhau</p>
+          <div id="splashDaysPill" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-semibold mt-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span id="splashDaysText">0 ngày bên nhau</span>
+          </div>
         </div>
 
-        <svg class="absolute -bottom-px left-0 w-full h-16 text-white" viewBox="0 0 390 80" fill="none" preserveAspectRatio="none">
-          <path d="M0 44C82 6 172 12 248 46C312 74 356 60 390 26V80H0V44Z" fill="currentColor"/>
+        <!-- Multi-layer smooth bottom wave -->
+        <svg class="absolute -bottom-px left-0 w-full h-20 text-white" viewBox="0 0 390 88" fill="none" preserveAspectRatio="none">
+          <path d="M0 34C78 4 166 10 246 44C312 72 356 58 390 22V88H0V34Z" fill="currentColor" fill-opacity="0.35"/>
+          <path d="M0 48C86 14 176 20 252 52C314 78 358 64 390 30V88H0V48Z" fill="currentColor"/>
         </svg>
       </div>
 
       <div class="relative px-7 pb-9 pt-2 flex-1 flex flex-col items-center text-center justify-between bg-white">
-        <div class="-mt-12 w-20 h-20 rounded-full bg-white p-1.5 shadow-md border border-line flex items-center justify-center splash-heart-beat">
-          <div id="splashIconCircle" class="w-full h-full rounded-full bg-blush text-berryDark font-bold text-2xl flex items-center justify-center overflow-hidden">
-            <span class="brand-icon-badge">♥</span>
+        <!-- Elevated emblem with soft pulse halo & dashed orbit -->
+        <div class="-mt-14 relative w-24 h-24 flex items-center justify-center">
+          <div class="splash-halo-ring absolute inset-1 rounded-full bg-blush"></div>
+          <svg class="splash-orbit-ring absolute inset-0 w-full h-full text-berry/35" viewBox="0 0 96 96" fill="none">
+            <circle cx="48" cy="48" r="45" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 6"/>
+          </svg>
+          <div class="relative z-10 w-20 h-20 rounded-full bg-white p-1.5 shadow-md border border-line flex items-center justify-center splash-heart-beat">
+            <div id="splashIconCircle" class="w-full h-full rounded-full bg-blush text-berryDark font-bold text-2xl flex items-center justify-center overflow-hidden">
+              <span class="brand-icon-badge">♥</span>
+            </div>
           </div>
         </div>
 
         <div class="space-y-2 my-auto">
           <h1 id="splashCoupleTitle" class="text-[26px] font-bold text-ink tracking-tight">Phát &amp; Vy</h1>
-          <p id="splashStatusText" class="text-xs text-sub leading-relaxed max-w-[260px] mx-auto">
+          <p id="splashStatusText" class="text-xs text-sub leading-relaxed max-w-[268px] mx-auto">
             Đang mở lại từng trang kỷ niệm dịu dàng của hai đứa...
           </p>
         </div>
 
-        <div class="w-44 h-1.5 rounded-full bg-blush overflow-hidden">
-          <div class="h-full w-1/2 rounded-full bg-berry splash-progress-bar"></div>
+        <div class="w-full max-w-[210px] space-y-2">
+          <div class="w-full h-1.5 rounded-full bg-blush overflow-hidden">
+            <div class="h-full w-1/2 rounded-full bg-berry splash-progress-bar"></div>
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.16em] text-sub/80 font-medium">Đang đồng bộ yêu thương</p>
         </div>
       </div>
     </div>
@@ -2018,6 +2066,8 @@
       const badge = document.getElementById('splashCoupleBadge');
       const title = document.getElementById('splashCoupleTitle');
       const since = document.getElementById('splashSinceText');
+      const daysPill = document.getElementById('splashDaysPill');
+      const daysText = document.getElementById('splashDaysText');
       const circle = document.getElementById('splashIconCircle');
       const statusEl = document.getElementById('splashStatusText');
 
@@ -2025,6 +2075,18 @@
       if (title) title.textContent = couple;
       if (since) {
         since.textContent = sd ? `Bên nhau từ ${formatVNDate(sd)}` : 'Từng ngày bên nhau';
+      }
+      if (daysPill && daysText) {
+        const startDt = parseLocalDate(sd);
+        if (startDt) {
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const totalDays = Math.max(0, Math.floor((today - startDt) / 86400000));
+          daysText.textContent = `${totalDays.toLocaleString('vi-VN')} ngày bên nhau`;
+          daysPill.classList.remove('hidden');
+        } else {
+          daysPill.classList.add('hidden');
+        }
       }
       if (circle) {
         if (appearance.iconType === 'image' && appearance.iconValue) {
