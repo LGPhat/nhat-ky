@@ -243,7 +243,192 @@
       animation: umbrellaFloat 3.2s ease-in-out infinite;
     }
 
-  </style>
+  
+/* ===== SETTINGS REDESIGN ===== */
+.st-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 14px;
+}
+.st-icon-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--pink-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.st-icon-nav:active {
+  background: var(--pink-soft);
+}
+.st-page-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--pink-deep);
+  margin: 0;
+}
+.st-hero-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, var(--pink-bg) 100%);
+  border-radius: 26px;
+  padding: 24px 16px 20px;
+  text-align: center;
+  border: 1px solid var(--pink-line);
+  box-shadow: 0 8px 24px rgba(201, 79, 123, 0.08);
+}
+.st-update-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  border: 1px solid var(--pink-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.st-avatar-trio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.st-side-av {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: var(--pink-soft);
+  box-shadow: 0 4px 12px rgba(86, 55, 71, 0.1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--pink-deep);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+.st-side-av.left { margin-right: -12px; }
+.st-side-av.right { margin-left: -12px; }
+.st-side-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.st-center-badge {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink-mid) 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(201, 79, 123, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.st-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.st-stat-pill {
+  border-radius: 18px;
+  padding: 12px 8px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(201, 79, 123, 0.14);
+}
+.st-stat-pill.s1 { background: linear-gradient(135deg, var(--pink-mid), var(--pink-main)); }
+.st-stat-pill.s2 { background: linear-gradient(135deg, var(--pink-main), var(--pink-deep)); }
+.st-stat-pill.s3 { background: linear-gradient(135deg, var(--pink-deep), var(--pink-ink)); }
+.st-sec-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  padding: 4px 4px 0;
+}
+.st-toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.st-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.st-toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--pink-line);
+  transition: 0.25s;
+  cursor: pointer;
+}
+.st-toggle-track::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: 0.25s;
+}
+.st-toggle input:checked + .st-toggle-track {
+  background: var(--pink-main);
+}
+.st-toggle input:checked + .st-toggle-track::before {
+  transform: translateX(22px);
+}
+.st-color-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px var(--pink-line);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.st-color-dot:active {
+  transform: scale(0.92);
+}
+.st-glyph-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid var(--pink-line);
+  background: var(--pink-bg);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.st-glyph-btn.active,
+.st-glyph-btn:hover {
+  background: var(--pink-main);
+  color: #ffffff;
+  border-color: var(--pink-deep);
+}
+</style>
 </head>
 <body>
   <!-- TOAST THÔNG BÁO -->
@@ -881,143 +1066,211 @@
     </section>
 
     <!-- TAB 6: CÀI ĐẶT -->
-    <section id="tab-settings" class="tab-view hidden space-y-4 soft-in">
-      <div class="bg-surface rounded-3xl p-5 border border-line space-y-3.5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h2 class="text-base font-semibold text-ink">Thông báo & Cập nhật Web App</h2>
-            <p class="text-xs text-sub mt-0.5">Phiên bản hiện tại: <span id="appVersionLabel" class="font-semibold text-berryDark"></span></p>
-          </div>
-          <button type="button" onclick="checkForUpdatesManual()" class="px-3 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium hover:bg-berry hover:text-white transition shrink-0">
-            Kiểm tra cập nhật
-          </button>
-        </div>
-
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-paper border border-line">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold text-ink">Thông báo trình duyệt / iOS Home Screen</p>
-            <p id="notifStatusText" class="text-[11px] text-sub mt-0.5">Đang kiểm tra trạng thái...</p>
-          </div>
-          <button type="button" onclick="requestNotificationPermissionUI()" class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berryDark shrink-0">
-            Bật thông báo
-          </button>
-        </div>
-
-        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-paper border border-line cursor-pointer">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold text-ink">Tự động reload khi có bản mới</p>
-            <p class="text-[11px] text-sub mt-0.5">Tự tải lại giao diện mới khi mở lại app</p>
-          </div>
-          <input id="cfgAutoReload" type="checkbox" checked onchange="toggleAutoReloadPref(this.checked)" class="w-4 h-4 accent-berry shrink-0" />
-        </label>
-
-        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-paper border border-line cursor-pointer">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold text-ink">Mở khóa nhanh bằng Face ID</p>
-            <p id="faceIdSettingDesc" class="text-[11px] text-sub mt-0.5">Dùng xác thực sinh trắc học / passkey trên thiết bị để mở khóa sau khi đăng nhập PIN</p>
-          </div>
-          <input id="cfgFaceIdEnabled" type="checkbox" onchange="toggleFaceIdSetting(this.checked)" class="w-4 h-4 accent-berry shrink-0" />
-        </label>
+    <section id="tab-settings" class="tab-view hidden space-y-3.5 soft-in">
+      <!-- Header -->
+      <div class="st-header">
+        <button type="button" onclick="switchTab('home')" class="st-icon-nav" aria-label="Quay lại">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h1 class="st-page-title">Cài Đặt</h1>
+        <button type="button" onclick="openNotifCenterModal()" class="st-icon-nav" aria-label="Thông báo">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+        </button>
       </div>
 
-      <div class="bg-surface rounded-3xl p-5 border border-line space-y-4">
-        <div>
-          <h2 class="text-base font-semibold text-ink">Giao diện: Màu sắc & Icon</h2>
-          <p class="text-xs text-sub mt-0.5">Tùy chỉnh màu chủ đạo và biểu tượng của app</p>
+      <!-- Hero Card -->
+      <div class="st-hero-card">
+        <button type="button" onclick="checkForUpdatesManual()" class="st-update-badge">Cập nhật</button>
+
+        <div class="st-avatar-trio">
+          <div class="st-side-av left" onclick="document.getElementById('cfgAvatar1File').click()" title="Đổi Avatar 1">
+            <img id="stHeroAv1" src="" alt="Avatar 1" class="hidden" />
+            <span id="stHeroAv1Text">P</span>
+          </div>
+
+          <div class="st-center-badge">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+              <path d="M32 9c-3.5-5-11-3.5-11 2.5 0 5.5 11 11.5 11 11.5s11-6 11-11.5C43 5.5 35.5 4 32 9z" fill="#e879a1"/>
+              <path d="M32 23v10" stroke="#c94f7b" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="23" cy="39" r="7.5" fill="#fde2d4" stroke="#563747" stroke-width="1.5"/>
+              <circle cx="41" cy="39" r="7.5" fill="#fde2d4" stroke="#563747" stroke-width="1.5"/>
+              <path d="M15.5 37c0-5 3.5-8 7.5-8s7.5 3 7.5 8" fill="#563747"/>
+              <path d="M33.5 37c0-5 3.5-8 7.5-8s7.5 3 7.5 8v5h-15v-5z" fill="#563747"/>
+              <path d="M14 54c1.5-5 5-7 9-7s7.5 2 9 7" fill="#f7c8d8"/>
+              <path d="M32 54c1.5-5 5-7 9-7s7.5 2 9 7" fill="#e879a1"/>
+            </svg>
+          </div>
+
+          <div class="st-side-av right" onclick="document.getElementById('cfgAvatar2File').click()" title="Đổi Avatar 2">
+            <img id="stHeroAv2" src="" alt="Avatar 2" class="hidden" />
+            <span id="stHeroAv2Text">V</span>
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-sub mb-2">Chọn nhanh bảng màu</label>
-          <div class="grid grid-cols-4 gap-2">
-            <button type="button" onclick="applyThemePreset('berry')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
-              <span class="w-6 h-6 rounded-full" style="background:#e879a1"></span>
-              <span class="text-[11px] text-ink font-medium">Berry</span>
-            </button>
-            <button type="button" onclick="applyThemePreset('peach')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
-              <span class="w-6 h-6 rounded-full" style="background:#f2846b"></span>
-              <span class="text-[11px] text-ink font-medium">Đào ấm</span>
-            </button>
-            <button type="button" onclick="applyThemePreset('lavender')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
-              <span class="w-6 h-6 rounded-full" style="background:#9b7be8"></span>
-              <span class="text-[11px] text-ink font-medium">Lavender</span>
-            </button>
-            <button type="button" onclick="applyThemePreset('mint')" class="p-2.5 rounded-2xl border border-line bg-paper flex flex-col items-center gap-1 hover:border-berry">
-              <span class="w-6 h-6 rounded-full" style="background:#3aa992"></span>
-              <span class="text-[11px] text-ink font-medium">Mint</span>
-            </button>
-          </div>
+        <h2 class="text-base font-bold text-ink">Hành Trình Của Chúng Mình</h2>
+        <p class="text-xs text-sub mt-0.5">Version <span id="appVersionLabel">1.8.0</span></p>
+      </div>
+
+      <!-- 3 Stats Boxes -->
+      <div class="st-stats-row">
+        <div class="st-stat-pill s1">
+          <div id="stStatDays" class="text-xl font-bold leading-tight">0</div>
+          <div class="text-[11px] opacity-95 mt-0.5">Ngày Yêu</div>
+        </div>
+        <div class="st-stat-pill s2">
+          <div id="stStatPosts" class="text-xl font-bold leading-tight">0</div>
+          <div class="text-[11px] opacity-95 mt-0.5">Mục Đã Viết</div>
+        </div>
+        <div class="st-stat-pill s3">
+          <div id="stStatPhotos" class="text-xl font-bold leading-tight">0</div>
+          <div class="text-[11px] opacity-95 mt-0.5">Hình Ảnh</div>
+        </div>
+      </div>
+
+      <!-- Security & Face ID -->
+      <div class="st-sec-heading">Security &amp; Face ID</div>
+      <div class="bg-surface rounded-3xl p-4 border border-line space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-ink">Bảo mật &amp; Face ID</h3>
+          <span id="stFaceIdPill" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-semibold">Chưa bật</span>
         </div>
 
         <div class="flex items-center justify-between gap-3">
-          <label for="cfgCustomColor" class="text-xs font-medium text-sub">Hoặc chọn màu tùy chỉnh</label>
-          <input id="cfgCustomColor" type="color" value="#e879a1" onchange="applyCustomPrimaryColor(this.value)" class="w-12 h-9 rounded-xl border border-line bg-paper cursor-pointer p-0.5" />
-        </div>
-
-        <div class="pt-2 border-t border-line space-y-2.5">
-          <label class="block text-xs font-medium text-sub">Chọn Icon của app</label>
-          <div class="grid grid-cols-4 gap-2">
-            <button type="button" onclick="selectAppIconGlyph('♥')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">♥</button>
-            <button type="button" onclick="selectAppIconGlyph('🌸')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">🌸</button>
-            <button type="button" onclick="selectAppIconGlyph('✨')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">✨</button>
-            <button type="button" onclick="selectAppIconGlyph('🌙')" class="py-2.5 rounded-2xl border border-line bg-paper text-base hover:border-berry">🌙</button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-blush text-berryDark flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3M9 9v1m6-1v1M9.5 15a3.5 3.5 0 005 0" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink">Mở khóa bằng Face ID</p>
+              <p id="faceIdSettingDesc" class="text-[11px] text-sub truncate">Xác thực sinh trắc học / passkey</p>
+            </div>
           </div>
-
-          <div>
-            <label class="block text-xs text-sub mb-1">Hoặc tải ảnh Icon riêng (PNG/JPG)</label>
-            <input id="cfgAppIconFile" type="file" accept="image/*" onchange="handleCustomAppIconUpload(this)" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
-          </div>
-          <p class="text-[11px] text-sub">Trên iPhone: nếu đã thêm app ra Màn hình chính trước đó, hãy xóa icon cũ và thêm lại để Home Screen cập nhật icon mới.</p>
+          <label class="st-toggle">
+            <input id="cfgFaceIdEnabled" type="checkbox" onchange="toggleFaceIdSetting(this.checked); syncSettingsDesignUI();" />
+            <span class="st-toggle-track"></span>
+          </label>
         </div>
       </div>
 
-      <div id="settingsSection" class="bg-surface rounded-3xl p-5 border border-line">
-        <h2 class="text-base font-semibold text-ink mb-3.5">Thông tin hai đứa</h2>
+      <!-- Theme & App Icon -->
+      <div class="st-sec-heading">Theme &amp; App Icon</div>
+      <div class="bg-surface rounded-3xl p-4 border border-line space-y-3.5">
+        <div>
+          <p class="text-xs font-semibold text-ink mb-2.5">Giao diện</p>
+          <div class="flex items-center gap-3 flex-wrap">
+            <button type="button" onclick="applyThemePreset('berry')" class="st-color-dot" style="background:#e879a1" title="Berry"></button>
+            <button type="button" onclick="applyThemePreset('peach')" class="st-color-dot" style="background:#f2846b" title="Đào ấm"></button>
+            <button type="button" onclick="applyThemePreset('lavender')" class="st-color-dot" style="background:#9b7be8" title="Lavender"></button>
+            <button type="button" onclick="applyThemePreset('mint')" class="st-color-dot" style="background:#3aa992" title="Mint"></button>
+            <label class="st-color-dot flex items-center justify-center bg-paper text-xs font-bold text-berryDark overflow-hidden" title="Màu tùy chỉnh">
+              +
+              <input id="cfgCustomColor" type="color" value="#e879a1" onchange="applyCustomPrimaryColor(this.value)" class="opacity-0 absolute w-6 h-6 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2.5 border-t border-line">
+          <p class="text-xs font-semibold text-ink mb-2.5">Biểu tượng Ứng dụng</p>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button type="button" onclick="selectAppIconGlyph('♥')" class="st-glyph-btn">♥</button>
+            <button type="button" onclick="selectAppIconGlyph('🧸')" class="st-glyph-btn">🧸</button>
+            <button type="button" onclick="selectAppIconGlyph('🌸')" class="st-glyph-btn">🌸</button>
+            <button type="button" onclick="selectAppIconGlyph('🍓')" class="st-glyph-btn">🍓</button>
+            <button type="button" onclick="selectAppIconGlyph('🌙')" class="st-glyph-btn">🌙</button>
+            <label class="st-glyph-btn text-xs font-semibold text-berryDark" title="Tải ảnh icon">
+              📷
+              <input id="cfgAppIconFile" type="file" accept="image/*" onchange="handleCustomAppIconUpload(this)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications & Auto Reload -->
+      <div class="st-sec-heading">Notifications &amp; Auto Reload</div>
+      <div class="bg-surface rounded-3xl p-4 border border-line divide-y divide-line">
+        <div class="flex items-center justify-between gap-3 pb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-blush text-berryDark flex items-center justify-center shrink-0">🔔</span>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink">Thông báo</p>
+              <p id="notifStatusText" class="text-[11px] text-sub truncate">Nhắc kỷ niệm &amp; thư hẹn ngày mở</p>
+            </div>
+          </div>
+          <button type="button" onclick="requestNotificationPermissionUI()" class="px-3 py-1.5 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark shrink-0">
+            Bật
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-blush text-berryDark flex items-center justify-center shrink-0">↻</span>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink">Tự động tải lại</p>
+              <p class="text-[11px] text-sub truncate">Tự cập nhật khi có phiên bản mới</p>
+            </div>
+          </div>
+          <label class="st-toggle">
+            <input id="cfgAutoReload" type="checkbox" checked onchange="toggleAutoReloadPref(this.checked)" />
+            <span class="st-toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Couple Information -->
+      <div class="st-sec-heading">Couple Information</div>
+      <div id="settingsSection" class="bg-surface rounded-3xl p-4 border border-line">
+        <h3 class="text-sm font-bold text-ink mb-3">Thông tin Cặp đôi</h3>
         <form onsubmit="handleSaveSettings(event)" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">Tên Người Dùng Nam</label>
+            <input id="cfgName1" type="text" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">Tên Người Dùng Nữ</label>
+            <input id="cfgName2" type="text" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">Ngày bắt đầu yêu</label>
+            <input id="cfgStartDate" type="date" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="min-w-0">
-              <label class="block text-xs text-sub mb-1">Tên 1</label>
-              <input id="cfgName1" type="text" class="px-3 py-2 text-sm" />
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Mốc sắp tới</label>
+              <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
             </div>
-            <div class="min-w-0">
-              <label class="block text-xs text-sub mb-1">Tên 2</label>
-              <input id="cfgName2" type="text" class="px-3 py-2 text-sm" />
-            </div>
-          </div>
-
-          <div class="min-w-0">
-            <label class="block text-xs text-sub mb-1">Ngày bắt đầu yêu</label>
-            <input id="cfgStartDate" type="date" class="px-3 py-2 text-sm" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="min-w-0">
-              <label class="block text-xs text-sub mb-1">Mốc sắp tới</label>
-              <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="px-3 py-2 text-sm" />
-            </div>
-            <div class="min-w-0">
-              <label class="block text-xs text-sub mb-1">Ngày mốc sắp tới</label>
-              <input id="cfgNextDate" type="date" class="px-3 py-2 text-sm" />
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Ngày mốc sắp tới</label>
+              <input id="cfgNextDate" type="date" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
             </div>
           </div>
 
-          <div class="space-y-2.5 pt-1">
-            <div class="min-w-0">
-              <label class="block text-xs text-sub mb-1">Ảnh bìa trang chủ</label>
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Ảnh bìa trang chủ</label>
               <input id="cfgCoverFile" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="min-w-0">
-                <label class="block text-xs text-sub mb-1">Avatar 1</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium text-sub mb-1">Avatar 1</label>
                 <input id="cfgAvatar1File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
               </div>
-              <div class="min-w-0">
-                <label class="block text-xs text-sub mb-1">Avatar 2</label>
+              <div>
+                <label class="block text-xs font-medium text-sub mb-1">Avatar 2</label>
                 <input id="cfgAvatar2File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
               </div>
             </div>
           </div>
 
-          <button id="saveSettingsBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium text-sm hover:bg-berryDark transition">Lưu thay đổi</button>
+          <button id="saveSettingsBtn" type="submit" class="w-full py-3 rounded-2xl bg-berry text-white font-semibold text-sm hover:bg-berryDark transition">Lưu thay đổi</button>
         </form>
       </div>
     </section>
@@ -4070,6 +4323,71 @@
       }
     }
 
-  </script>
+  
+    function syncSettingsDesignUI() {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+
+      const av1Img = document.getElementById('stHeroAv1');
+      const av1Txt = document.getElementById('stHeroAv1Text');
+      if (av1Img && av1Txt) {
+        if (cfg.avatar_1) {
+          av1Img.src = cfg.avatar_1;
+          av1Img.classList.remove('hidden');
+          av1Txt.classList.add('hidden');
+        } else {
+          av1Txt.textContent = n1.charAt(0).toUpperCase();
+          av1Img.classList.add('hidden');
+          av1Txt.classList.remove('hidden');
+        }
+      }
+
+      const av2Img = document.getElementById('stHeroAv2');
+      const av2Txt = document.getElementById('stHeroAv2Text');
+      if (av2Img && av2Txt) {
+        if (cfg.avatar_2) {
+          av2Img.src = cfg.avatar_2;
+          av2Img.classList.remove('hidden');
+          av2Txt.classList.add('hidden');
+        } else {
+          av2Txt.textContent = n2.charAt(0).toUpperCase();
+          av2Img.classList.add('hidden');
+          av2Txt.classList.remove('hidden');
+        }
+      }
+
+      const daysEl = document.getElementById('stStatDays');
+      if (daysEl && cfg.start_date) {
+        const start = parseLocalDate(cfg.start_date);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (start) {
+          daysEl.textContent = Math.max(0, Math.floor((today - start) / 86400000));
+        }
+      }
+
+      const postsEl = document.getElementById('stStatPosts');
+      if (postsEl) {
+        postsEl.textContent = Array.isArray(appData.memories) ? appData.memories.length : 0;
+      }
+
+      const photosEl = document.getElementById('stStatPhotos');
+      if (photosEl) {
+        photosEl.textContent = Array.isArray(appData.album) ? appData.album.length : 0;
+      }
+
+      const pill = document.getElementById('stFaceIdPill');
+      if (pill && typeof isFaceIdEnabledPref === 'function') {
+        pill.textContent = isFaceIdEnabledPref() ? 'Đã bật' : 'Chưa bật';
+      }
+    }
+
+    const _origRenderAll = renderAll;
+    renderAll = function () {
+      _origRenderAll();
+      syncSettingsDesignUI();
+    };
+</script>
 </body>
 </html>
