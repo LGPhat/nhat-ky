@@ -82,12 +82,44 @@
     input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
     textarea,
     select {
+      display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       background-color: #ffffff;
       color: var(--pink-ink);
       border: 1px solid var(--pink-line);
       border-radius: 0.875rem;
       outline: none;
+    }
+
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
+    }
+
+    input[type="file"] {
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    form > div,
+    form .grid > div {
+      min-width: 0;
+      max-width: 100%;
     }
 
     input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):focus,
@@ -325,7 +357,112 @@
       transform: scale(1.06);
       box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--pink-main);
     }
-  </style>
+  
+/* ===== COUPLE PROFILE MODAL (SCRAPBOOK POLAROID STYLE) ===== */
+    .cp-sheet {
+      background: linear-gradient(180deg, #fffafd 0%, #fff4f8 100%);
+    }
+    .cp-dashed-box {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 6px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 5px 18px rgba(201, 79, 123, 0.06);
+    }
+    .cp-dashed-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .cp-ribbon {
+      display: inline-flex;
+      align-items: center;
+      position: absolute;
+      top: -11px;
+      left: 16px;
+      z-index: 5;
+      background: linear-gradient(90deg, var(--pink-soft) 0%, #ffdce9 100%);
+      color: var(--pink-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 16px 3px 11px;
+      border-radius: 8px 3px 3px 8px;
+      border: 1px solid var(--pink-mid);
+      box-shadow: 0 2px 6px rgba(201, 79, 123, 0.08);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+    }
+    .cp-polaroid {
+      position: relative;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 8px 8px 10px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 8px 20px rgba(86, 55, 71, 0.08);
+      transition: transform 0.2s ease;
+    }
+    .cp-polaroid.tilt-left {
+      transform: rotate(-1.2deg);
+    }
+    .cp-polaroid.tilt-right {
+      transform: rotate(1.2deg);
+    }
+    .cp-polaroid:active {
+      transform: scale(0.98);
+    }
+    .cp-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cp-row-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 128px;
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--pink-ink);
+      white-space: nowrap;
+    }
+    .cp-row-arrow {
+      color: var(--pink-muted);
+      font-size: 12px;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+    .cp-input {
+      flex: 1 1 0%;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      background-color: #fff9fb !important;
+      border: 1px solid var(--pink-mid) !important;
+      border-radius: 12px !important;
+      padding: 7px 10px !important;
+      font-size: 13px !important;
+      min-height: 38px !important;
+      color: var(--pink-ink) !important;
+    }
+    .cp-input:focus {
+      background-color: #ffffff !important;
+      border-color: var(--pink-main) !important;
+      box-shadow: 0 0 0 3px rgba(232, 121, 161, 0.14);
+    }
+    @media (max-width: 380px) {
+      .cp-row-label {
+        width: 112px;
+        font-size: 11.5px;
+      }
+      .cp-row-arrow {
+        display: none;
+      }
+    }
+</style>
 </head>
 <body>
   <!-- TOAST THÔNG BÁO -->
@@ -1229,65 +1366,172 @@
         Phiên bản giao diện Cài đặt v6 • Tối ưu cho Safari &amp; PWA
       </p>
 
-      <!-- Modal Chỉnh sửa Thông tin Cặp đôi (giữ nguyên toàn bộ form & ID gốc) -->
-      <div id="coupleProfileModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div id="settingsSection" class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in shadow-2xl">
-          <div class="flex items-center justify-between mb-3.5">
-            <div>
-              <h3 class="text-base font-bold text-ink">Thông tin Cặp đôi</h3>
-              <p class="text-xs text-sub mt-0.5">Cập nhật tên, ngày kỷ niệm, mốc sắp tới &amp; ảnh đại diện</p>
+      <!-- Modal Chỉnh sửa Thông tin Cặp đôi (Scrapbook Polaroid Style) -->
+      <div id="coupleProfileModal" class="hidden fixed inset-0 z-[55] bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="settingsSection" class="cp-sheet w-full sm:max-w-[440px] rounded-t-[32px] sm:rounded-[32px] px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] max-h-[90vh] overflow-y-auto overflow-x-hidden border border-line soft-in shadow-2xl">
+          <!-- Top Drag Indicator -->
+          <div class="w-10 h-1 rounded-full bg-pink-200/90 mx-auto mb-3"></div>
+
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-2 mb-4 px-0.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-berry text-lg leading-none select-none">♡</span>
+                <h3 class="text-[20px] font-bold text-ink tracking-tight leading-tight">Thông tin Cặp đôi</h3>
+                <svg class="w-4 h-4 text-ink/70 shrink-0 -mt-2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 13L9 5M9 14L15 9M11 16L17 15"/>
+                </svg>
+              </div>
+              <p class="text-[11.5px] text-sub mt-0.5">Cập nhật tên, ngày kỷ niệm, mốc sắp tới &amp; ảnh đại diện</p>
             </div>
-            <button type="button" onclick="closeCoupleProfileModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs font-bold">✕</button>
+            <button type="button" onclick="closeCoupleProfileModal()" aria-label="Đóng" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs font-bold flex items-center justify-center shrink-0 hover:bg-berry hover:text-white transition">✕</button>
           </div>
 
-          <form onsubmit="handleSaveSettings(event)" class="space-y-3 text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-sub mb-1">Tên Người 1</label>
-                <input id="cfgName1" type="text" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-sub mb-1">Tên Người 2</label>
-                <input id="cfgName2" type="text" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
-              </div>
-            </div>
+          <form onsubmit="handleSaveSettings(event)" class="space-y-4 text-sm">
+            <!-- Hidden File Inputs (giữ nguyên ID gốc để handleSaveSettings hoạt động 100%) -->
+            <input id="cfgCoverFile" type="file" accept="image/*" onchange="previewCoupleModalImage('cover', this)" class="hidden" />
+            <input id="cfgAvatar1File" type="file" accept="image/*" onchange="previewCoupleModalImage('av1', this)" class="hidden" />
+            <input id="cfgAvatar2File" type="file" accept="image/*" onchange="previewCoupleModalImage('av2', this)" class="hidden" />
 
-            <div>
-              <label class="block text-xs font-medium text-sub mb-1">Ngày bắt đầu yêu</label>
-              <input id="cfgStartDate" type="date" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-sub mb-1">Mốc sắp tới</label>
-                <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-sub mb-1">Ngày mốc sắp tới</label>
-                <input id="cfgNextDate" type="date" class="px-3.5 py-2.5 rounded-2xl border border-line text-sm" />
-              </div>
-            </div>
-
-            <div class="space-y-2 pt-1">
-              <div>
-                <label class="block text-xs font-medium text-sub mb-1">Ảnh bìa trang chủ</label>
-                <input id="cfgCoverFile" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-xs font-medium text-sub mb-1">Avatar 1</label>
-                  <input id="cfgAvatar1File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
+            <!-- Card 1: Ảnh bìa của hai đứa -->
+            <div class="cp-dashed-box">
+              <div class="cp-dashed-inner flex items-center gap-3.5">
+                <div onclick="document.getElementById('cfgCoverFile').click()" class="w-[108px] h-[74px] rounded-2xl overflow-hidden bg-blush/70 border border-line shrink-0 flex items-center justify-center cursor-pointer relative">
+                  <img id="cpCoverPreviewImg" src="" alt="Ảnh bìa" class="hidden w-full h-full object-cover" />
+                  <div id="cpCoverFallback" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#ffe8f0] to-[#ffd6e6] text-berry">
+                    <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                      <path d="M32 14c-3-4.5-9.5-3-9.5 2.2 0 4.8 9.5 10 9.5 10s9.5-5.2 9.5-10C41.5 11 35 9.5 32 14z" fill="#e879a1"/>
+                      <circle cx="23" cy="39" r="7.5" fill="#fde2d4" stroke="#563747" stroke-width="1.5"/>
+                      <circle cx="41" cy="39" r="7.5" fill="#fde2d4" stroke="#563747" stroke-width="1.5"/>
+                      <path d="M15.5 37c0-5 3.5-8 7.5-8s7.5 3 7.5 8" fill="#563747"/>
+                      <path d="M33.5 37c0-5 3.5-8 7.5-8s7.5 3 7.5 8v4h-15v-4z" fill="#563747"/>
+                      <path d="M14 55c1.5-5 5-7 9-7s7.5 2 9 7" fill="#f7c8d8"/>
+                      <path d="M32 55c1.5-5 5-7 9-7s7.5 2 9 7" fill="#e879a1"/>
+                    </svg>
+                  </div>
                 </div>
-                <div>
-                  <label class="block text-xs font-medium text-sub mb-1">Avatar 2</label>
-                  <input id="cfgAvatar2File" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark" />
+                <div class="min-w-0 flex-1 space-y-2">
+                  <p class="text-[14px] font-bold text-ink leading-snug">Ảnh bìa của hai đứa</p>
+                  <button type="button" onclick="document.getElementById('cfgCoverFile').click()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blush/90 hover:bg-blush border border-pink-200/90 text-ink text-xs font-semibold active:scale-95 transition">
+                    <span>📷</span>
+                    <span>Chọn ảnh bìa</span>
+                  </button>
                 </div>
               </div>
             </div>
 
-            <div class="flex gap-2.5 pt-2">
-              <button type="button" onclick="closeCoupleProfileModal()" class="flex-1 py-2.5 rounded-2xl bg-paper border border-line text-sub font-semibold text-sm">Hủy</button>
-              <button id="saveSettingsBtn" type="submit" class="flex-1 py-2.5 rounded-2xl bg-berry text-white font-semibold text-sm hover:bg-berryDark transition">Lưu thay đổi</button>
+            <!-- Card 2: Hai khung Polaroid Avatar -->
+            <div class="grid grid-cols-2 gap-3 pt-2 px-0.5">
+              <!-- Polaroid Người 1 -->
+              <div onclick="document.getElementById('cfgAvatar1File').click()" class="cp-polaroid tilt-left cursor-pointer">
+                <!-- Cute Pink Pushpin -->
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+                  <svg class="w-6 h-6 drop-shadow-xs" viewBox="0 0 28 28" fill="none">
+                    <path d="M14 16L12 25" stroke="#8a606c" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="15" cy="14" rx="5.5" ry="3.2" transform="rotate(14 15 14)" fill="#f08aa8" stroke="#563747" stroke-width="1.3"/>
+                    <ellipse cx="16.5" cy="7.5" rx="4.5" ry="2.6" transform="rotate(14 16.5 7.5)" fill="#f9b4c8" stroke="#563747" stroke-width="1.3"/>
+                    <path d="M13 8.5L12.5 13M19 9.5L18 14.5" stroke="#563747" stroke-width="1.3"/>
+                  </svg>
+                </div>
+
+                <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-blush/70 border border-line/70 flex items-center justify-center">
+                  <img id="cpAv1PreviewImg" src="" alt="Avatar 1" class="hidden w-full h-full object-cover" />
+                  <span id="cpAv1Fallback" class="text-2xl font-bold text-berryDark">P</span>
+                  <span class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 shadow-md border border-line flex items-center justify-center text-xs">📷</span>
+                </div>
+                <p class="text-center text-xs mt-2 truncate px-1">
+                  <span id="cpAv1LabelName" class="font-bold text-ink">Phát</span>
+                  <span class="text-sub font-normal"> (Bạn)</span>
+                </p>
+              </div>
+
+              <!-- Polaroid Người 2 -->
+              <div onclick="document.getElementById('cfgAvatar2File').click()" class="cp-polaroid tilt-right cursor-pointer">
+                <!-- Cute Pink Heart Sticker -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+                  <svg class="w-6 h-6 drop-shadow-xs" viewBox="0 0 28 28" fill="none">
+                    <path d="M14 23C14 23 4.5 17 4.5 10.5C4.5 7.2 7 4.8 10 4.8C11.9 4.8 13.3 5.8 14 7.1C14.7 5.8 16.1 4.8 18 4.8C21 4.8 23.5 7.2 23.5 10.5C23.5 17 14 23 14 23Z" fill="#f27a9d" stroke="#563747" stroke-width="1.3"/>
+                  </svg>
+                </div>
+
+                <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-blush/70 border border-line/70 flex items-center justify-center">
+                  <img id="cpAv2PreviewImg" src="" alt="Avatar 2" class="hidden w-full h-full object-cover" />
+                  <span id="cpAv2Fallback" class="text-2xl font-bold text-berryDark">V</span>
+                  <span class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 shadow-md border border-line flex items-center justify-center text-xs">📷</span>
+                </div>
+                <p class="text-center text-xs mt-2 truncate px-1">
+                  <span id="cpAv2LabelName" class="font-bold text-ink">Vy</span>
+                  <span class="text-sub font-normal"> (Thương)</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3: Tên của chúng mình -->
+            <div class="cp-dashed-box !mt-5">
+              <span class="cp-ribbon">TÊN CỦA CHÚNG MÌNH</span>
+              <div class="cp-dashed-inner pt-4 space-y-2.5">
+                <div class="cp-row">
+                  <label for="cfgName1" class="cp-row-label">
+                    <span class="text-base leading-none">🐻</span>
+                    <span>Tên Người 1</span>
+                  </label>
+                  <span class="cp-row-arrow">→</span>
+                  <input id="cfgName1" type="text" oninput="syncCoupleModalLivePreview()" placeholder="VD: Bông Béo" class="cp-input" />
+                </div>
+
+                <div class="cp-row">
+                  <label for="cfgName2" class="cp-row-label">
+                    <span class="text-base leading-none">🐰</span>
+                    <span>Tên Người 2</span>
+                  </label>
+                  <span class="cp-row-arrow">→</span>
+                  <input id="cfgName2" type="text" oninput="syncCoupleModalLivePreview()" placeholder="VD: Ziee Yêu" class="cp-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Kỷ niệm chúng mình -->
+            <div class="cp-dashed-box !mt-5">
+              <span class="cp-ribbon">KỶ NIỆM CHÚNG MÌNH</span>
+              <div class="cp-dashed-inner pt-4 space-y-2.5">
+                <div class="cp-row">
+                  <label for="cfgStartDate" class="cp-row-label">
+                    <span class="text-base leading-none">📅</span>
+                    <span>Ngày bắt đầu yêu</span>
+                  </label>
+                  <span class="cp-row-arrow">→</span>
+                  <input id="cfgStartDate" type="date" class="cp-input" />
+                </div>
+
+                <div class="cp-row">
+                  <label for="cfgNextTitle" class="cp-row-label">
+                    <span class="text-base leading-none">🌟</span>
+                    <span>Mốc sắp tới</span>
+                  </label>
+                  <span class="cp-row-arrow">→</span>
+                  <input id="cfgNextTitle" type="text" placeholder="VD: Kỷ niệm 3 năm" class="cp-input" />
+                </div>
+
+                <div class="cp-row">
+                  <label for="cfgNextDate" class="cp-row-label">
+                    <span class="text-base leading-none">🗓️</span>
+                    <span>Ngày mốc sắp tới</span>
+                  </label>
+                  <span class="cp-row-arrow">→</span>
+                  <input id="cfgNextDate" type="date" class="cp-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <button type="button" onclick="closeCoupleProfileModal()" class="py-3 rounded-full bg-blush/85 hover:bg-blush border border-pink-200 text-berryDark font-semibold text-sm active:scale-[0.98] transition">
+                Hủy
+              </button>
+              <button id="saveSettingsBtn" type="submit" class="py-3 rounded-full text-white font-semibold text-sm shadow-[0_8px_20px_rgba(201,79,123,0.3)] hover:brightness-105 active:scale-[0.98] transition inline-flex items-center justify-center gap-1.5" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+                <span>♥</span>
+                <span>Lưu thay đổi</span>
+              </button>
             </div>
           </form>
         </div>
@@ -1337,8 +1581,8 @@
   </nav>
 
   <!-- MODAL THÊM KỶ NIỆM / ẢNH -->
-  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in">
+  <div id="addModal" class="hidden fixed inset-0 z-[55] bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] max-h-[88vh] overflow-y-auto overflow-x-hidden border border-line soft-in">
       <div class="flex items-center justify-between mb-3.5">
         <h3 class="text-lg font-semibold text-ink">Thêm dữ liệu mới</h3>
         <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
@@ -1422,8 +1666,8 @@
   </div>
 
   <!-- MODAL VIẾT THƯ -->
-  <div id="letterWriteModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto border border-line soft-in">
+  <div id="letterWriteModal" class="hidden fixed inset-0 z-[55] bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] max-h-[88vh] overflow-y-auto overflow-x-hidden border border-line soft-in">
       <div class="flex items-center justify-between mb-3.5">
         <h3 class="text-lg font-semibold text-ink">Viết thư hẹn ngày mở</h3>
         <button type="button" onclick="closeLetterWriteModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
@@ -1541,7 +1785,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.08.6';
+    const APP_BUILD_VERSION = '2026.12.09.8';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -3406,7 +3650,7 @@
         showToast('Lỗi: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Lưu thay đổi';
+        btn.innerHTML = '<span>♥</span><span>Lưu thay đổi</span>';
       }
     }
 
@@ -4388,8 +4632,97 @@
     }
 
   
+    function syncCoupleModalLivePreview() {
+      const cfg = (appData && appData.config) || {};
+      const n1Input = document.getElementById('cfgName1');
+      const n2Input = document.getElementById('cfgName2');
+      const n1 = (n1Input && n1Input.value.trim()) || cfg.name_1 || 'Phát';
+      const n2 = (n2Input && n2Input.value.trim()) || cfg.name_2 || 'Vy';
+
+      const lbl1 = document.getElementById('cpAv1LabelName');
+      const lbl2 = document.getElementById('cpAv2LabelName');
+      if (lbl1) lbl1.textContent = n1;
+      if (lbl2) lbl2.textContent = n2;
+
+      const av1File = document.getElementById('cfgAvatar1File');
+      if (!av1File || !av1File.files || !av1File.files.length) {
+        const av1Img = document.getElementById('cpAv1PreviewImg');
+        const av1Fb = document.getElementById('cpAv1Fallback');
+        if (av1Img && av1Fb) {
+          if (cfg.avatar_1) {
+            av1Img.src = cfg.avatar_1;
+            av1Img.classList.remove('hidden');
+            av1Fb.classList.add('hidden');
+          } else {
+            av1Fb.textContent = n1.charAt(0).toUpperCase();
+            av1Img.classList.add('hidden');
+            av1Fb.classList.remove('hidden');
+          }
+        }
+      }
+
+      const av2File = document.getElementById('cfgAvatar2File');
+      if (!av2File || !av2File.files || !av2File.files.length) {
+        const av2Img = document.getElementById('cpAv2PreviewImg');
+        const av2Fb = document.getElementById('cpAv2Fallback');
+        if (av2Img && av2Fb) {
+          if (cfg.avatar_2) {
+            av2Img.src = cfg.avatar_2;
+            av2Img.classList.remove('hidden');
+            av2Fb.classList.add('hidden');
+          } else {
+            av2Fb.textContent = n2.charAt(0).toUpperCase();
+            av2Img.classList.add('hidden');
+            av2Fb.classList.remove('hidden');
+          }
+        }
+      }
+
+      const covFile = document.getElementById('cfgCoverFile');
+      if (!covFile || !covFile.files || !covFile.files.length) {
+        const covImg = document.getElementById('cpCoverPreviewImg');
+        const covFb = document.getElementById('cpCoverFallback');
+        if (covImg && covFb) {
+          if (cfg.cover_url) {
+            covImg.src = cfg.cover_url;
+            covImg.classList.remove('hidden');
+            covFb.classList.add('hidden');
+          } else {
+            covImg.classList.add('hidden');
+            covFb.classList.remove('hidden');
+          }
+        }
+      }
+    }
+
+    function previewCoupleModalImage(slot, input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const src = ev.target && ev.target.result;
+        if (!src) return;
+        const map = {
+          cover: ['cpCoverPreviewImg', 'cpCoverFallback'],
+          av1: ['cpAv1PreviewImg', 'cpAv1Fallback'],
+          av2: ['cpAv2PreviewImg', 'cpAv2Fallback']
+        };
+        const pair = map[slot];
+        if (!pair) return;
+        const img = document.getElementById(pair[0]);
+        const fb = document.getElementById(pair[1]);
+        if (img && fb) {
+          img.src = src;
+          img.classList.remove('hidden');
+          fb.classList.add('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
     function openCoupleProfileModal() {
       fillSettingsForm();
+      syncCoupleModalLivePreview();
       const modal = document.getElementById('coupleProfileModal');
       if (modal) modal.classList.remove('hidden');
     }
