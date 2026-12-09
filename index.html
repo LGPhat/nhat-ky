@@ -821,6 +821,98 @@
       padding: 18px 12px 12px;
       background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
     }
+
+/* ===== LETTERS TAB - UPGRADED PASTEL ENVELOPE & WAX SEAL STYLE ===== */
+    .ltr-bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(240, 138, 176, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 138, 176, 0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 26px;
+    }
+    .ltr-filter-pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--pink-line);
+      background: #ffffff;
+      color: var(--pink-ink);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .ltr-filter-pill.active {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(216, 101, 145, 0.25);
+    }
+    .ltr-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 6px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .ltr-card.is-unlocked {
+      border-color: var(--pink-main);
+      box-shadow: 0 10px 26px rgba(216, 101, 145, 0.15);
+    }
+    .ltr-card-inner {
+      position: relative;
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 14px 14px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      overflow: hidden;
+    }
+    .ltr-card.is-unlocked .ltr-card-inner {
+      background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+    }
+    .ltr-flap-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--pink-soft),
+        var(--pink-soft) 7px,
+        var(--pink-mid) 7px,
+        var(--pink-mid) 14px
+      );
+      opacity: 0.9;
+    }
+    .ltr-wax-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.3);
+      border: 2px solid #ffffff;
+      flex-shrink: 0;
+    }
+    .ltr-wax-seal.locked {
+      background: linear-gradient(135deg, #f8d4e3 0%, #efb4cc 100%);
+      color: var(--pink-ink);
+      box-shadow: 0 3px 8px rgba(86, 55, 71, 0.08);
+    }
+    .ltr-paper-sheet {
+      background: linear-gradient(180deg, #fffafd 0%, #fff4f8 100%);
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
 </style>
 </head>
 <body>
@@ -1535,9 +1627,9 @@
       <div id="albumContainer" class="alb6-grid-bg p-2"></div>
     </section>
 
-    <!-- TAB 4: THƯ HẸN NGÀY MỞ -->
-    <section id="tab-letters" class="tab-view hidden space-y-4 soft-in">
-      <div class="v6-card p-5 space-y-4">
+    <!-- TAB 4: THƯ HẸN NGÀY MỞ (UPGRADED PASTEL ENVELOPE & WAX SEAL STYLE) -->
+    <section id="tab-letters" class="tab-view hidden space-y-3.5 soft-in">
+      <div class="v6-card p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
             <h1 class="text-xl font-bold text-ink tracking-tight">Thư hẹn ngày mở</h1>
@@ -1545,8 +1637,15 @@
           </div>
           <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold shadow-[0_6px_16px_rgba(201,79,123,0.28)] hover:bg-berryDark active:scale-95 transition shrink-0">+ Viết thư</button>
         </div>
-        <div id="lettersList" class="space-y-3"></div>
+
+        <div id="lettersFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-ltr-filter="all" onclick="setLettersFilter('all')" class="ltr-filter-pill active shrink-0">♥ Tất cả</button>
+          <button type="button" data-ltr-filter="unlocked" onclick="setLettersFilter('unlocked')" class="ltr-filter-pill shrink-0">✉ Đã mở</button>
+          <button type="button" data-ltr-filter="locked" onclick="setLettersFilter('locked')" class="ltr-filter-pill shrink-0">🔒 Đang hẹn</button>
+        </div>
       </div>
+
+      <div id="lettersList" class="ltr-bg-grid p-2 space-y-3"></div>
     </section>
 
     <!-- TAB 5: BUCKET LIST -->
@@ -2254,7 +2353,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.16';
+    const APP_BUILD_VERSION = '2026.12.09.17';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -4685,50 +4784,94 @@
       return today >= target;
     }
 
+    let selectedLettersFilter = 'all';
+
+    function setLettersFilter(mode) {
+      selectedLettersFilter = ['all', 'unlocked', 'locked'].includes(mode) ? mode : 'all';
+      document.querySelectorAll('#lettersFilterBar .ltr-filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ltrFilter === selectedLettersFilter);
+      });
+      renderLetters();
+    }
+
     function renderLetters() {
       const box = document.getElementById('lettersList');
       if (!box) return;
 
-      const letters = appData.letters || [];
+      const allLetters = Array.isArray(appData.letters) ? appData.letters : [];
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const unlockedCount = allLetters.filter(l => isLetterUnlocked(l.unlock_date)).length;
+      const lockedCount = allLetters.length - unlockedCount;
+
       const subEl = document.getElementById('lettersCountSub');
       if (subEl) {
-        subEl.textContent = letters.length > 0
-          ? `Gửi lời nhắn cho tương lai • ${letters.length} lá thư`
+        subEl.textContent = allLetters.length > 0
+          ? `${allLetters.length} lá thư • ${unlockedCount} đã mở • ${lockedCount} đang hẹn`
           : 'Gửi lời nhắn cho tương lai';
       }
 
-      if (letters.length === 0) {
-        box.innerHTML = '<p class="text-xs text-sub text-center py-6">Chưa có lá thư nào — bấm "+ Viết thư" để hẹn ngày mở.</p>';
+      const filtered = allLetters.filter(ltr => {
+        const unlocked = isLetterUnlocked(ltr.unlock_date);
+        if (selectedLettersFilter === 'unlocked') return unlocked;
+        if (selectedLettersFilter === 'locked') return !unlocked;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyMsg = allLetters.length === 0
+          ? 'Chưa có lá thư nào — bấm "+ Viết thư" để gửi lời nhắn cho tương lai.'
+          : 'Không có lá thư nào trong mục lọc này.';
+        box.innerHTML = `
+          <div class="v6-card p-6 text-center space-y-2.5">
+            <p class="text-xs text-sub">${emptyMsg}</p>
+            <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Viết thư ngay</button>
+          </div>
+        `;
         return;
       }
 
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      box.innerHTML = letters.map((ltr) => {
+      box.innerHTML = filtered.map((ltr) => {
         const unlocked = isLetterUnlocked(ltr.unlock_date);
         const target = parseLocalDate(ltr.unlock_date);
         const daysLeft = target ? Math.max(0, Math.ceil((target - today) / 86400000)) : 0;
+        const previewSnippet = String(ltr.content || '').trim();
 
         return `
-          <div class="rounded-2xl p-4 border ${unlocked ? 'bg-surface border-berry/50 shadow-[0_6px_18px_rgba(201,79,123,0.08)]' : 'bg-paper/80 border-line'} space-y-2.5">
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold ${unlocked ? 'bg-blush text-berryDark' : 'bg-blush/60 text-berryDark'}">
-                ${unlocked ? '✉ Đã tới ngày mở' : `Còn ${daysLeft} ngày`}
-              </span>
-              <span class="text-sub">Mở ngày ${formatVNDate(ltr.unlock_date)}</span>
-            </div>
+          <article ${unlocked ? `onclick="openLetterRead('${esc(ltr.id)}')"` : ''} class="ltr-card ${unlocked ? 'is-unlocked cursor-pointer' : ''}">
+            <div class="ltr-card-inner space-y-2.5">
+              <div class="ltr-flap-stripe"></div>
 
-            <h3 class="text-[16px] font-bold text-ink leading-snug">${esc(ltr.title)}</h3>
+              <div class="flex items-center justify-between gap-2 pt-1 text-[11px]">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold ${unlocked ? 'bg-berry text-white shadow-2xs' : 'bg-blush text-berryDark'}">
+                  ${unlocked ? '✉ Đã tới ngày mở' : `⏳ Còn ${daysLeft} ngày`}
+                </span>
+                <span class="text-sub font-medium">🗓️ Mở ${formatVNDate(ltr.unlock_date)}</span>
+              </div>
 
-            <div class="flex items-center justify-between gap-2 pt-0.5">
-              <p class="text-xs text-sub truncate">♥ Từ ${esc(ltr.sender || 'Hai đứa')} • Viết ${formatVNDate(ltr.created_at)}</p>
-              ${unlocked
-                ? `<button type="button" onclick="openLetterRead('${esc(ltr.id)}')" class="px-3.5 py-1.5 rounded-full bg-berry text-white text-xs font-semibold shrink-0 hover:bg-berryDark active:scale-95 transition shadow-xs">✉ Mở thư</button>`
-                : `<span class="px-3 py-1.5 rounded-full bg-surface border border-line text-xs font-medium text-sub shrink-0">🔒 Đang khóa</span>`
-              }
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-[16px] font-bold text-ink leading-snug line-clamp-1">${esc(ltr.title)}</h3>
+                  <p class="text-xs text-sub mt-0.5 truncate">♥ Từ <span class="font-semibold text-ink">${esc(ltr.sender || 'Hai đứa')}</span> • Viết ${formatVNDate(ltr.created_at)}</p>
+                </div>
+                <span class="ltr-wax-seal ${unlocked ? '' : 'locked'}">${unlocked ? '♥' : '🔒'}</span>
+              </div>
+
+              ${unlocked && previewSnippet ? `
+                <p class="text-xs text-sub/90 italic line-clamp-2 bg-white/75 border border-line/70 rounded-xl px-3 py-2 leading-relaxed">“${esc(previewSnippet)}”</p>
+              ` : ''}
+
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-line/60">
+                <span class="text-[11px] text-sub">
+                  ${unlocked ? 'Chạm để đọc trọn vẹn lá thư' : 'Thư được niêm phong tới ngày hẹn'}
+                </span>
+                ${unlocked
+                  ? `<button type="button" onclick="event.stopPropagation(); openLetterRead('${esc(ltr.id)}')" class="px-3.5 py-1.5 rounded-full bg-berry text-white text-xs font-semibold shrink-0 hover:bg-berryDark active:scale-95 transition shadow-xs">✉ Mở thư</button>`
+                  : `<span class="px-3 py-1 rounded-full bg-paper border border-line text-[11px] font-semibold text-sub shrink-0">🔒 Đang khóa</span>`
+                }
+              </div>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
@@ -4794,23 +4937,31 @@
       if (!ltr || !isLetterUnlocked(ltr.unlock_date)) return;
 
       document.getElementById('letterReadContent').innerHTML = `
-        <div class="p-5 space-y-3.5">
+        <div class="p-5 space-y-4">
           <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-xs text-berry font-medium">Từ ${esc(ltr.sender || 'Hai đứa')} • Mở ngày ${formatVNDate(ltr.unlock_date)}</p>
-              <h3 class="text-xl font-semibold text-ink mt-0.5">${esc(ltr.title)}</h3>
-              <p class="text-[11px] text-sub mt-0.5">Viết ngày ${formatVNDate(ltr.created_at)}</p>
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="ltr-wax-seal mt-0.5">♥</span>
+              <div class="min-w-0">
+                <p class="text-xs text-berry font-semibold">Từ ${esc(ltr.sender || 'Hai đứa')} • Mở ngày ${formatVNDate(ltr.unlock_date)}</p>
+                <h3 class="text-xl font-bold text-ink mt-0.5 leading-snug">${esc(ltr.title)}</h3>
+                <p class="text-[11px] text-sub mt-0.5">Viết ngày ${formatVNDate(ltr.created_at)}</p>
+              </div>
             </div>
             <button type="button" onclick="closeLetterReadModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs shrink-0">✕</button>
           </div>
 
-          <div class="p-4 rounded-2xl bg-paper border border-line">
+          <div class="ltr-paper-sheet">
             <p class="text-[15px] text-ink leading-relaxed whitespace-pre-line">${esc(ltr.content)}</p>
+            <div class="mt-4 pt-2.5 border-t border-dashed border-pink-200 flex items-center justify-end gap-1.5 text-xs italic text-berryDark">
+              <span>Thương gửi</span>
+              <span class="font-bold">${esc(ltr.sender || 'Hai đứa')}</span>
+              <span>♥</span>
+            </div>
           </div>
 
-          <div class="pt-2 flex justify-between items-center">
+          <div class="pt-1 flex justify-between items-center">
             <button type="button" onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa thư</button>
-            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-1.5 rounded-xl bg-paper border border-line text-ink text-xs font-medium">Đóng</button>
+            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark transition">Đóng thư</button>
           </div>
         </div>
       `;
@@ -4837,7 +4988,7 @@
       }
     }
 
-    function openAddModal(mode = 'memory') {
+        function openAddModal(mode = 'memory') {
       switchAddForm(mode);
       document.getElementById('addModal').classList.remove('hidden');
     }
