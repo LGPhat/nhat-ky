@@ -2140,7 +2140,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.13';
+    const APP_BUILD_VERSION = '2026.12.09.15';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -3571,6 +3571,11 @@
       const targetTab = document.getElementById('tab-' + tab);
       if (targetTab) targetTab.classList.remove('hidden');
       updateNavActive(navKey);
+      if (tab === 'timeline') {
+        startTimelineAutoLoop();
+      } else {
+        stopTimelineAutoLoop();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3842,28 +3847,180 @@
       }
     }
 
-    function setTimelineYear(yr) {
-      selectedTimelineYear = yr;
-      renderTimeline();
+    let tl9AutoTimer = null;
+    let tl9CurrentIndex = 0;
+    let tl9TotalSlides = 0;
+    let tl9IsJumping = false;
+
+    function stopTimelineAutoLoop() {
+      if (tl9AutoTimer) {
+        clearInterval(tl9AutoTimer);
+        tl9AutoTimer = null;
+      }
     }
 
-    function scrollTimelineDeckTo(idx) {
-      const deck = document.getElementById('tl9DeckCarousel');
-      if (!deck) return;
-      const cards = deck.querySelectorAll('.tl9-deck-card');
-      if (cards[idx]) {
-        cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-      deck.querySelectorAll('.tl9-dot-btn').forEach((dot, i) => {
-        dot.classList.toggle('active-dot', i === idx);
-        dot.innerHTML = i === idx ? '♥' : '•';
-        dot.className = i === idx
+    function updateTimelineDeckDots(realIdx) {
+      tl9CurrentIndex = realIdx;
+      const root = document.getElementById('timelineList');
+      if (!root) return;
+      root.querySelectorAll('.tl9-dot-btn').forEach((dot, i) => {
+        const active = i === realIdx;
+        dot.innerHTML = active ? '♥' : '•';
+        dot.className = active
           ? 'tl9-dot-btn active-dot text-berry text-xs font-bold leading-none transition'
           : 'tl9-dot-btn text-pink-300 text-xs leading-none transition';
       });
     }
 
+    function getDeckCardCenterLeft(deck, card) {
+      return Math.max(0, card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2);
+    }
+
+    function scrollTimelineDeckTo(realIdx, userTriggered = true) {
+      const deck = document.getElementById('tl9DeckCarousel');
+      if (!deck || tl9TotalSlides <= 0) return;
+      const cards = deck.querySelectorAll('.tl9-deck-card');
+      const safeReal = ((realIdx % tl9TotalSlides) + tl9TotalSlides) % tl9TotalSlides;
+      // When tl9TotalSlides > 1, index 0 in DOM is the cloned last slide, real slides are 1..tl9TotalSlides
+      const domIdx = tl9TotalSlides > 1 ? safeReal + 1 : 0;
+      const card = cards[domIdx];
+      if (card) {
+        deck.scrollTo({ left: getDeckCardCenterLeft(deck, card), behavior: 'smooth' });
+      }
+      updateTimelineDeckDots(safeReal);
+      if (userTriggered) {
+        startTimelineAutoLoop();
+      }
+    }
+
+    function stepTimelineDeckNext() {
+      const deck = document.getElementById('tl9DeckCarousel');
+      if (!deck || tl9TotalSlides <= 1) return;
+      const cards = deck.querySelectorAll('.tl9-deck-card');
+      // If currently on the last real slide, smoothly advance to the trailing clone (index tl9TotalSlides + 1), then snap seamlessly to real slide 1
+      if (tl9CurrentIndex === tl9TotalSlides - 1) {
+        const trailingClone = cards[tl9TotalSlides + 1];
+        if (trailingClone) {
+          deck.scrollTo({ left: getDeckCardCenterLeft(deck, trailingClone), behavior: 'smooth' });
+          updateTimelineDeckDots(0);
+          setTimeout(() => {
+            const firstReal = cards[1];
+            if (firstReal && deck) {
+              tl9IsJumping = true;
+              deck.scrollTo({ left: getDeckCardCenterLeft(deck, firstReal), behavior: 'auto' });
+              requestAnimationFrame(() => { tl9IsJumping = false; });
+            }
+          }, 480);
+          return;
+        }
+      }
+      scrollTimelineDeckTo(tl9CurrentIndex + 1, false);
+    }
+
+    function startTimelineAutoLoop() {
+      stopTimelineAutoLoop();
+      if (tl9TotalSlides <= 1) return;
+      tl9AutoTimer = setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        const tabEl = document.getElementById('tab-timeline');
+        if (!tabEl || tabEl.classList.contains('hidden')) return;
+        const detailEl = document.getElementById('detailModal');
+        if (detailEl && !detailEl.classList.contains('hidden')) return;
+        stepTimelineDeckNext();
+      }, 3200);
+    }
+
+    function bindTimelineDeckInteractions() {
+      const deck = document.getElementById('tl9DeckCarousel');
+      if (!deck || tl9TotalSlides <= 1) return;
+
+      const cards = Array.from(deck.querySelectorAll('.tl9-deck-card'));
+      // Position initially at first real card (DOM index 1) without animation
+      if (cards[1]) {
+        tl9IsJumping = true;
+        deck.scrollTo({ left: getDeckCardCenterLeft(deck, cards[1]), behavior: 'auto' });
+        requestAnimationFrame(() => { tl9IsJumping = false; });
+      }
+
+      let scrollSyncTimer = null;
+      deck.addEventListener('scroll', () => {
+        if (tl9IsJumping) return;
+        clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = setTimeout(() => {
+          const allCards = Array.from(deck.querySelectorAll('.tl9-deck-card'));
+          if (!allCards.length) return;
+          const centerX = deck.scrollLeft + deck.clientWidth / 2;
+          let closestDomIdx = 1;
+          let minDist = Infinity;
+          allCards.forEach((c, i) => {
+            const cCenter = c.offsetLeft + c.offsetWidth / 2;
+            const d = Math.abs(centerX - cCenter);
+            if (d < minDist) {
+              minDist = d;
+              closestDomIdx = i;
+            }
+          });
+
+          // Handle seamless wrap when user manually swipes onto leading or trailing clone
+          if (closestDomIdx === 0 && allCards[tl9TotalSlides]) {
+            tl9IsJumping = true;
+            deck.scrollTo({ left: getDeckCardCenterLeft(deck, allCards[tl9TotalSlides]), behavior: 'auto' });
+            updateTimelineDeckDots(tl9TotalSlides - 1);
+            requestAnimationFrame(() => { tl9IsJumping = false; });
+          } else if (closestDomIdx === tl9TotalSlides + 1 && allCards[1]) {
+            tl9IsJumping = true;
+            deck.scrollTo({ left: getDeckCardCenterLeft(deck, allCards[1]), behavior: 'auto' });
+            updateTimelineDeckDots(0);
+            requestAnimationFrame(() => { tl9IsJumping = false; });
+          } else {
+            const realIdx = Math.max(0, Math.min(tl9TotalSlides - 1, closestDomIdx - 1));
+            updateTimelineDeckDots(realIdx);
+          }
+        }, 100);
+      }, { passive: true });
+
+      deck.addEventListener('pointerdown', () => stopTimelineAutoLoop(), { passive: true });
+      deck.addEventListener('touchstart', () => stopTimelineAutoLoop(), { passive: true });
+      deck.addEventListener('pointerup', () => startTimelineAutoLoop(), { passive: true });
+      deck.addEventListener('touchend', () => startTimelineAutoLoop(), { passive: true });
+      deck.addEventListener('mouseenter', () => stopTimelineAutoLoop());
+      deck.addEventListener('mouseleave', () => startTimelineAutoLoop());
+    }
+
+    function setTimelineYear(yr) {
+      selectedTimelineYear = yr;
+      renderTimeline();
+    }
+
+    function renderTimelineCardHtml(mem) {
+      const extras = (mem.gallery_urls || '').split(',').map(s => s.trim()).filter(Boolean);
+      const photoCount = (mem.cover_url ? 1 : 0) + extras.length;
+      return `
+        <article onclick="openMemoryDetail('${esc(mem.id)}')" class="tl9-deck-card">
+          <span class="tl9-tape-corner"></span>
+          <div class="hm-ribbon-center">${formatVNDate(mem.date)}</div>
+          <div class="tl9-deck-inner">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-blush/70 border border-line/70 mb-3">
+              ${mem.cover_url
+                ? `<img src="${esc(mem.cover_url)}" loading="lazy" alt="${esc(mem.title)}" class="w-full h-full object-cover" />`
+                : `<div class="w-full h-full flex items-center justify-center text-3xl text-berry">♥</div>`
+              }
+              <div class="absolute bottom-2 left-2 flex items-center gap-1.5 flex-wrap">
+                ${mem.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-white/95 text-berryDark text-[11px] font-bold shadow-xs">♥ ${esc(mem.tag)}</span>` : ''}
+                ${photoCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white/95 text-ink text-[11px] font-semibold shadow-xs">📷 ${photoCount} ảnh</span>` : ''}
+              </div>
+            </div>
+
+            <h3 class="text-[16px] font-bold text-ink text-center leading-snug line-clamp-1">${esc(mem.title)}</h3>
+            ${mem.location ? `<p class="text-[11.5px] text-sub text-center mt-1 truncate">📍 ${esc(mem.location)}</p>` : ''}
+            ${mem.content ? `<p class="text-xs text-sub/90 text-center mt-1.5 line-clamp-2 leading-relaxed">${esc(mem.content)}</p>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
     function renderTimeline() {
+      stopTimelineAutoLoop();
       const memories = Array.isArray(appData.memories) ? appData.memories : [];
       const tags = ['Tất cả', ...new Set(memories.map(m => m.tag).filter(Boolean))];
       const years = [...new Set(memories.map(m => String(m.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
@@ -3905,6 +4062,8 @@
       if (!container) return;
 
       if (filtered.length === 0) {
+        tl9TotalSlides = 0;
+        tl9CurrentIndex = 0;
         container.innerHTML = `
           <div class="v6-card p-6 mx-3 text-center space-y-2.5">
             <p class="text-sm text-sub">Chưa có kỷ niệm nào phù hợp.</p>
@@ -3916,42 +4075,24 @@
 
       const deckItems = filtered.slice(0, 6);
       const recentItems = filtered.slice(1);
+      tl9TotalSlides = deckItems.length;
+      tl9CurrentIndex = 0;
+
+      // Build seamless loop slides: [clone(last), ...deckItems, clone(first)] when > 1 slide
+      const loopSlides = deckItems.length > 1
+        ? [deckItems[deckItems.length - 1], ...deckItems, deckItems[0]]
+        : deckItems;
 
       const deckHtml = `
         <div>
           <div id="tl9DeckCarousel" class="tl9-carousel no-scrollbar">
-            ${deckItems.map((mem, idx) => {
-              const extras = (mem.gallery_urls || '').split(',').map(s => s.trim()).filter(Boolean);
-              const photoCount = (mem.cover_url ? 1 : 0) + extras.length;
-              return `
-                <article onclick="openMemoryDetail('${esc(mem.id)}')" class="tl9-deck-card">
-                  <span class="tl9-tape-corner"></span>
-                  <div class="hm-ribbon-center">${formatVNDate(mem.date)}</div>
-                  <div class="tl9-deck-inner">
-                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-blush/70 border border-line/70 mb-3">
-                      ${mem.cover_url
-                        ? `<img src="${esc(mem.cover_url)}" loading="lazy" alt="${esc(mem.title)}" class="w-full h-full object-cover" />`
-                        : `<div class="w-full h-full flex items-center justify-center text-3xl text-berry">♥</div>`
-                      }
-                      <div class="absolute bottom-2 left-2 flex items-center gap-1.5 flex-wrap">
-                        ${mem.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-white/95 text-berryDark text-[11px] font-bold shadow-xs">♥ ${esc(mem.tag)}</span>` : ''}
-                        ${photoCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white/95 text-ink text-[11px] font-semibold shadow-xs">📷 ${photoCount} ảnh</span>` : ''}
-                      </div>
-                    </div>
-
-                    <h3 class="text-[16px] font-bold text-ink text-center leading-snug line-clamp-1">${esc(mem.title)}</h3>
-                    ${mem.location ? `<p class="text-[11.5px] text-sub text-center mt-1 truncate">📍 ${esc(mem.location)}</p>` : ''}
-                    ${mem.content ? `<p class="text-xs text-sub/90 text-center mt-1.5 line-clamp-2 leading-relaxed">${esc(mem.content)}</p>` : ''}
-                  </div>
-                </article>
-              `;
-            }).join('')}
+            ${loopSlides.map((mem) => renderTimelineCardHtml(mem)).join('')}
           </div>
 
           ${deckItems.length > 1 ? `
             <div class="flex items-center justify-center gap-2 mt-1">
               ${deckItems.map((_, idx) => `
-                <button type="button" onclick="scrollTimelineDeckTo(${idx})" class="tl9-dot-btn ${idx === 0 ? 'active-dot text-berry text-xs font-bold' : 'text-pink-300 text-xs'} leading-none transition">${idx === 0 ? '♥' : '•'}</button>
+                <button type="button" onclick="scrollTimelineDeckTo(${idx}, true)" class="tl9-dot-btn ${idx === 0 ? 'active-dot text-berry text-xs font-bold' : 'text-pink-300 text-xs'} leading-none transition">${idx === 0 ? '♥' : '•'}</button>
               `).join('')}
             </div>
           ` : ''}
@@ -3998,9 +4139,13 @@
       `;
 
       container.innerHTML = deckHtml + recentHtml;
+      requestAnimationFrame(() => {
+        bindTimelineDeckInteractions();
+        startTimelineAutoLoop();
+      });
     }
 
-    function setTimelineFilter(val) {
+        function setTimelineFilter(val) {
       selectedFilter = val;
       renderTimeline();
     }
