@@ -462,6 +462,70 @@
         display: none;
       }
     }
+
+/* ===== PIN LOCK SCREEN - MẪU 01: TỐI GIẢN NGỌT NGÀO ===== */
+    .pin1-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff8fb 65%, #fff3f8 100%);
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 22px 54px rgba(216, 101, 145, 0.14);
+    }
+    .pin1-cell {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-mid);
+      background: #ffffff;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .pin1-cell.filled {
+      background: var(--pink-soft);
+      border-color: var(--pink-main);
+      color: var(--pink-main);
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(240, 138, 176, 0.24);
+    }
+    .pin1-key {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: var(--pink-soft);
+      color: var(--pink-ink);
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      margin: 0 auto;
+    }
+    .pin1-key:hover {
+      background: var(--pink-mid);
+    }
+    .pin1-key:active {
+      transform: scale(0.92);
+      background: var(--pink-mid);
+    }
+    .pin1-key-ghost {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      margin: 0 auto;
+    }
+    .pin1-key-ghost:active {
+      transform: scale(0.9);
+      background: var(--pink-soft);
+    }
 </style>
 </head>
 <body>
@@ -817,27 +881,71 @@
     </div>
   </div>
 
-  <!-- MÀN HÌNH KHÓA PIN -->
-  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-paper">
-    <div class="w-full max-w-[390px] min-h-[600px] bg-white rounded-[34px] border border-line shadow-[0_20px_50px_rgba(214,104,145,0.12)] p-6 flex flex-col justify-between soft-in">
-      <div class="flex items-center justify-between">
-        <button type="button" onclick="backToWelcomeFromLock()" title="Quay lại chào mừng" class="w-10 h-10 rounded-full bg-blush text-berryDark flex items-center justify-center">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  <!-- MÀN HÌNH KHÓA PIN (MẪU 01: TỐI GIẢN NGỌT NGÀO) -->
+  <div id="lockScreen" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4" style="background: radial-gradient(circle at 20% 15%, #fde8f1 0%, transparent 50%), radial-gradient(circle at 85% 85%, #fbdce9 0%, transparent 52%), var(--pink-bg);">
+    <div class="pin1-card w-full max-w-[390px] rounded-[36px] px-6 pt-5 pb-6 flex flex-col justify-between soft-in">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <button type="button" onclick="backToWelcomeFromLock()" title="Quay lại chào mừng" aria-label="Quay lại" class="w-10 h-10 rounded-2xl bg-blush/80 hover:bg-blush text-ink flex items-center justify-center shrink-0 active:scale-95 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="12" height="10" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 10V7.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18.2 15.2c-.8-.9-2.2-.5-2.2.7 0 1.3 2.2 2.7 2.2 2.7s2.2-1.4 2.2-2.7c0-1.2-1.4-1.6-2.2-.7z" fill="var(--pink-main)"/>
+          </svg>
         </button>
-        <span id="lockStartText" class="text-[11px] text-sub font-medium">Nhật ký riêng tư</span>
+
+        <div class="text-center min-w-0 flex-1">
+          <p class="text-[13px] font-bold tracking-[0.06em] uppercase text-ink leading-tight">NHẬT KÝ TÌNH YÊU</p>
+          <p class="text-[11px] text-sub mt-0.5">Không gian riêng tư</p>
+        </div>
+
+        <div class="w-10 shrink-0"></div>
       </div>
 
-      <div class="flex flex-col items-center text-center my-auto py-4">
-        <h1 id="lockCoupleTitle" class="text-xl font-semibold text-ink mb-6">Phát & Vy</h1>
-        <h2 class="text-[15px] font-semibold text-ink mb-4">Nhập mã PIN mở khóa</h2>
+      <!-- Couple Emblem + Name + Days -->
+      <div class="flex flex-col items-center text-center my-2">
+        <div class="relative w-24 h-24 flex items-center justify-center mb-2.5">
+          <!-- Floating pastel hearts around avatar -->
+          <span class="absolute -top-0.5 right-1 text-[11px] text-berry select-none">♥</span>
+          <span class="absolute top-3 -left-1 text-[10px] text-berry/75 select-none">♥</span>
+          <span class="absolute bottom-2 -right-0.5 text-[12px] text-berry/85 select-none">♥</span>
 
-        <div class="flex items-center justify-center gap-2.5 pl-7 mb-2">
-          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
-          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
-          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
-          <div class="pin-cell w-11 h-11 rounded-xl bg-blush text-white flex items-center justify-center text-lg font-semibold transition-all"></div>
+          <div class="w-[84px] h-[84px] rounded-full p-[3px] bg-gradient-to-br from-[#fad1e2] via-[#f08ab0] to-[#f9cfe0] shadow-[0_8px_20px_rgba(240,138,176,0.22)]">
+            <div class="w-full h-full rounded-full overflow-hidden bg-[#fff4f8] flex items-center justify-center">
+              <img id="lockCoupleImg" src="" alt="Cặp đôi" class="hidden w-full h-full object-cover" />
+              <div id="lockCoupleIllustration" class="w-full h-full flex items-center justify-center">
+                <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="30" fill="#fdeef5"/>
+                  <path d="M32 10c-2.6-3.8-8.2-2.6-8.2 2 0 4.2 8.2 8.8 8.2 8.8s8.2-4.6 8.2-8.8C40.2 7.4 34.6 6.2 32 10z" fill="#f08ab0"/>
+                  <circle cx="24" cy="36" r="7.5" fill="#fde2d4" stroke="#5a3848" stroke-width="1.5"/>
+                  <circle cx="40" cy="36" r="7.5" fill="#fde2d4" stroke="#5a3848" stroke-width="1.5"/>
+                  <path d="M16.5 34.5c0-5 3.4-8 7.5-8s7.5 3 7.5 8" fill="#5a3848"/>
+                  <path d="M32.5 34.5c0-5 3.4-8 7.5-8s7.5 3 7.5 8v5h-15v-5z" fill="#5a3848"/>
+                  <path d="M15 54c1.6-5.5 5-8 9-8s7.4 2.5 9 8" fill="#f9cfe0"/>
+                  <path d="M31 54c1.6-5.5 5-8 9-8s7.4 2.5 9 8" fill="#f08ab0"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <button type="button" onclick="togglePinVisibility()" title="Ẩn / Hiện mã PIN" class="w-7 h-7 flex items-center justify-center text-sub hover:text-ink">
+        <h1 id="lockCoupleTitle" class="text-[20px] font-bold text-ink tracking-tight leading-snug">Phát &amp; Vy</h1>
+        <p id="lockStartText" class="text-xs text-sub font-medium mt-0.5">Không gian riêng tư ♥</p>
+
+        <!-- Prompt -->
+        <div class="mt-4 mb-3">
+          <h2 class="text-[14.5px] font-bold text-ink">Nhập mã PIN mở khóa</h2>
+          <p class="text-[11.5px] text-sub mt-0.5">Mã khóa 4 chữ số để vào nhật ký</p>
+        </div>
+
+        <!-- 4 Heart PIN Boxes + Eye Toggle -->
+        <div class="flex items-center justify-center gap-2.5 pl-6 mb-1.5">
+          <div class="pin-cell pin1-cell"></div>
+          <div class="pin-cell pin1-cell"></div>
+          <div class="pin-cell pin1-cell"></div>
+          <div class="pin-cell pin1-cell"></div>
+
+          <button type="button" onclick="togglePinVisibility()" title="Ẩn / Hiện mã PIN" aria-label="Ẩn hoặc hiện mã PIN" class="w-6 h-6 flex items-center justify-center text-sub hover:text-berry transition">
             <svg id="pinEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -845,26 +953,32 @@
           </button>
         </div>
 
-        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-4"></p>
+        <p id="pinError" class="text-xs text-red-500 min-h-[18px] mb-2.5"></p>
 
-        <div class="grid grid-cols-3 gap-x-6 gap-y-3.5">
-          <button type="button" onclick="pressPin('1')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">1</button>
-          <button type="button" onclick="pressPin('2')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">2</button>
-          <button type="button" onclick="pressPin('3')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">3</button>
-          <button type="button" onclick="pressPin('4')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">4</button>
-          <button type="button" onclick="pressPin('5')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">5</button>
-          <button type="button" onclick="pressPin('6')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">6</button>
-          <button type="button" onclick="pressPin('7')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">7</button>
-          <button type="button" onclick="pressPin('8')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">8</button>
-          <button type="button" onclick="pressPin('9')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">9</button>
-          <button type="button" onclick="clearPin()" title="Xóa hết" class="w-14 h-14 rounded-full bg-paper border border-line text-berry flex items-center justify-center hover:bg-blush transition brand-icon-badge">♥</button>
-          <button type="button" onclick="pressPin('0')" class="w-14 h-14 rounded-full bg-paper border border-line text-ink text-lg font-medium hover:bg-blush transition">0</button>
-          <button type="button" onclick="backspacePin()" title="Xóa 1 số" class="w-14 h-14 rounded-full bg-paper border border-line text-berry text-base font-semibold hover:bg-blush transition">✕</button>
+        <!-- Soft Pastel Pink Circular Keypad -->
+        <div class="grid grid-cols-3 gap-x-6 gap-y-3 w-full max-w-[260px]">
+          <button type="button" onclick="pressPin('1')" class="pin1-key">1</button>
+          <button type="button" onclick="pressPin('2')" class="pin1-key">2</button>
+          <button type="button" onclick="pressPin('3')" class="pin1-key">3</button>
+          <button type="button" onclick="pressPin('4')" class="pin1-key">4</button>
+          <button type="button" onclick="pressPin('5')" class="pin1-key">5</button>
+          <button type="button" onclick="pressPin('6')" class="pin1-key">6</button>
+          <button type="button" onclick="pressPin('7')" class="pin1-key">7</button>
+          <button type="button" onclick="pressPin('8')" class="pin1-key">8</button>
+          <button type="button" onclick="pressPin('9')" class="pin1-key">9</button>
+          <button type="button" onclick="clearPin()" title="Xóa hết" aria-label="Xóa hết mã PIN" class="pin1-key-ghost text-berry text-xl brand-icon-badge">♥</button>
+          <button type="button" onclick="pressPin('0')" class="pin1-key">0</button>
+          <button type="button" onclick="backspacePin()" title="Xóa 1 số" aria-label="Xóa 1 số" class="pin1-key-ghost text-ink/80">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l3-3m0 0l-3-3m3 3H9m11-5H9.4a2 2 0 00-1.6.8L4 12l3.8 5.2a2 2 0 001.6.8H20a2 2 0 002-2V8a2 2 0 00-2-2z"/>
+            </svg>
+          </button>
         </div>
 
-        <div class="mt-4 flex flex-col items-center gap-1.5">
-          <button type="button" id="faceIdBtn" onclick="handleFaceIdUnlock()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blush/90 hover:bg-blush border border-line text-berryDark text-xs font-semibold transition active:scale-[0.98]">
-            <svg class="w-4 h-4 text-berry" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <!-- Primary Face ID Pill Button -->
+        <div class="w-full max-w-[270px] mt-5 flex flex-col items-center gap-1.5">
+          <button type="button" id="faceIdBtn" onclick="handleFaceIdUnlock()" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full text-white text-[13.5px] font-semibold shadow-[0_8px_20px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-[0.98] transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/>
               <circle cx="9.5" cy="10" r="1" fill="currentColor" stroke="none"/>
               <circle cx="14.5" cy="10" r="1" fill="currentColor" stroke="none"/>
@@ -873,14 +987,15 @@
             </svg>
             <span>Mở khóa bằng khuôn mặt</span>
           </button>
-          <p id="faceIdHint" class="text-[11px] text-sub max-w-[260px] leading-snug"></p>
+          <p id="faceIdHint" class="text-[11px] text-sub leading-snug"></p>
         </div>
 
-        <p id="pinLoading" class="hidden text-xs text-berry mt-3 text-center font-medium">Đang tải dữ liệu...</p>
+        <p id="pinLoading" class="hidden text-xs text-berry mt-2.5 text-center font-medium">Đang tải dữ liệu...</p>
       </div>
 
-      <div class="text-center">
-        <button type="button" onclick="openSetupFromLock()" class="text-[11px] text-sub hover:text-berry transition">Quên PIN? Thiết lập lại</button>
+      <!-- Footer Link -->
+      <div class="text-center pt-1">
+        <button type="button" onclick="openSetupFromLock()" class="text-xs font-medium text-sub hover:text-berry transition">Quên mã PIN?</button>
       </div>
     </div>
   </div>
@@ -1795,7 +1910,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.10';
+    const APP_BUILD_VERSION = '2026.12.09.11';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -3013,11 +3128,34 @@
     function showLockScreen() {
       hideSplashWave();
       document.getElementById('welcomeScreen').classList.add('hidden');
-      const n1 = appData.config.name_1 || bootstrapMeta.name_1 || 'Phát';
-      const n2 = appData.config.name_2 || bootstrapMeta.name_2 || 'Vy';
-      const sd = appData.config.start_date || bootstrapMeta.start_date || '';
+      const cfg = appData.config || {};
+      const n1 = cfg.name_1 || bootstrapMeta.name_1 || 'Phát';
+      const n2 = cfg.name_2 || bootstrapMeta.name_2 || 'Vy';
+      const sd = cfg.start_date || bootstrapMeta.start_date || '';
       document.getElementById('lockCoupleTitle').textContent = `${n1} & ${n2}`;
-      document.getElementById('lockStartText').textContent = sd ? `Bắt đầu: ${formatVNDate(sd)}` : 'Nhật ký riêng tư';
+
+      const startDt = parseLocalDate(sd);
+      if (startDt) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const totalDays = Math.max(0, Math.floor((today - startDt) / 86400000));
+        document.getElementById('lockStartText').innerHTML = `Đã bên nhau ${totalDays.toLocaleString('vi-VN')} ngày <span class="text-berry">♥</span>`;
+      } else {
+        document.getElementById('lockStartText').innerHTML = `Không gian riêng tư <span class="text-berry">♥</span>`;
+      }
+
+      const lockImg = document.getElementById('lockCoupleImg');
+      const lockIllus = document.getElementById('lockCoupleIllustration');
+      if (lockImg && lockIllus) {
+        if (cfg.cover_url) {
+          lockImg.src = cfg.cover_url;
+          lockImg.classList.remove('hidden');
+          lockIllus.classList.add('hidden');
+        } else {
+          lockImg.classList.add('hidden');
+          lockIllus.classList.remove('hidden');
+        }
+      }
 
       enteredPin = '';
       showPinPlain = false;
@@ -3040,13 +3178,11 @@
       document.querySelectorAll('.pin-cell').forEach((cell, idx) => {
         const ch = enteredPin[idx] || '';
         if (ch) {
-          cell.textContent = showPinPlain ? ch : '•';
-          cell.classList.remove('bg-blush');
-          cell.classList.add('bg-berry', 'scale-105');
+          cell.textContent = showPinPlain ? ch : '♥';
+          cell.classList.add('filled');
         } else {
           cell.textContent = '';
-          cell.classList.remove('bg-berry', 'scale-105');
-          cell.classList.add('bg-blush');
+          cell.classList.remove('filled');
         }
       });
     }
