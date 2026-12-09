@@ -718,6 +718,109 @@
     .tl9-recent-item:active {
       transform: scale(0.985);
     }
+
+/* ===== ALBUM TAB - MẪU 06: SCRAPBOOK STICKER COLLAGE PASTEL ===== */
+    .alb6-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(240, 138, 176, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 138, 176, 0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 26px;
+    }
+    .alb6-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 8px 8px 10px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.09);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+    .alb6-card:active {
+      transform: scale(0.98);
+    }
+    .alb6-card.tilt-a {
+      transform: rotate(-0.8deg);
+    }
+    .alb6-card.tilt-b {
+      transform: rotate(0.8deg);
+    }
+    .alb6-tape-tl {
+      position: absolute;
+      top: -9px;
+      left: 8px;
+      width: 58px;
+      height: 16px;
+      transform: rotate(-16deg);
+      background: linear-gradient(90deg, rgba(249, 207, 224, 0.92) 0%, rgba(254, 232, 241, 0.96) 50%, rgba(249, 207, 224, 0.92) 100%);
+      border-left: 2px dotted rgba(255, 255, 255, 0.85);
+      border-right: 2px dotted rgba(255, 255, 255, 0.85);
+      z-index: 8;
+      pointer-events: none;
+    }
+    .alb6-date-ribbon {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 7;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--pink-mid);
+      color: var(--pink-deep);
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(86, 55, 71, 0.08);
+      pointer-events: none;
+    }
+    .alb6-sticker-heart {
+      position: absolute;
+      bottom: -7px;
+      left: -6px;
+      z-index: 8;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-mid);
+      color: var(--pink-main);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(216, 101, 145, 0.18);
+      pointer-events: none;
+    }
+    .alb6-sticker-badge {
+      position: absolute;
+      bottom: -8px;
+      right: 6px;
+      z-index: 8;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--pink-soft);
+      border: 1.5px dashed var(--pink-main);
+      color: var(--pink-deep);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .alb6-group-box {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 6px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 7px 20px rgba(216, 101, 145, 0.07);
+    }
+    .alb6-group-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 18px 12px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+    }
 </style>
 </head>
 <body>
@@ -1403,22 +1506,33 @@
       <div id="timelineList" class="tl9-grid-bg space-y-4 py-2"></div>
     </section>
 
-    <!-- TAB 3: ALBUM -->
-    <section id="tab-album" class="tab-view hidden space-y-4 soft-in">
+    <!-- TAB 3: ALBUM (MẪU 06: SCRAPBOOK STICKER COLLAGE PASTEL) -->
+    <section id="tab-album" class="tab-view hidden space-y-3.5 soft-in">
       <div class="flex items-center justify-between gap-2 px-0.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <h1 class="text-2xl font-bold text-ink tracking-tight">Thư viện ảnh</h1>
           <span id="albumCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-xs font-semibold shrink-0">0 ảnh</span>
         </div>
-        <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-9 h-9 rounded-full bg-surface border border-line text-berryDark hover:border-berry flex items-center justify-center shadow-xs shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-9 h-9 rounded-full bg-berry text-white hover:bg-berryDark flex items-center justify-center shadow-xs shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
       </div>
+
       <div class="flex bg-blush/70 p-1 rounded-full border border-line gap-1">
         <button type="button" id="albumModeAll" onclick="setAlbumMode('all')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition">♥ Tất cả ảnh</button>
         <button type="button" id="albumModeGroup" onclick="setAlbumMode('group')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">Theo sự kiện</button>
       </div>
-      <div id="albumContainer"></div>
+
+      <div class="relative">
+        <svg class="w-4 h-4 text-sub absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input id="albumSearch" oninput="renderAlbum()" type="text" placeholder="Tìm kiếm ảnh, chú thích hoặc sự kiện..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
+      </div>
+
+      <div id="albumTagFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <div id="albumContainer" class="alb6-grid-bg p-2"></div>
     </section>
 
     <!-- TAB 4: THƯ HẸN NGÀY MỞ -->
@@ -2140,7 +2254,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.15';
+    const APP_BUILD_VERSION = '2026.12.09.16';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -4309,6 +4423,13 @@
       }
     }
 
+    let selectedAlbumTag = 'Tất cả';
+
+    function setAlbumTagFilter(tag) {
+      selectedAlbumTag = tag;
+      renderAlbum();
+    }
+
     function setAlbumMode(mode) {
       albumMode = mode;
       const allBtn = document.getElementById('albumModeAll');
@@ -4327,65 +4448,122 @@
     }
 
     function renderAlbum() {
+      const photos = Array.isArray(appData.album) ? appData.album : [];
+      const memories = Array.isArray(appData.memories) ? appData.memories : [];
+      const memMap = {};
+      memories.forEach(m => { memMap[m.id] = m; });
+
       const countBadge = document.getElementById('albumCountBadge');
-      if (countBadge) countBadge.textContent = `${appData.album.length} ảnh`;
+      if (countBadge) countBadge.textContent = `${photos.length} ảnh`;
+
+      const tagSet = new Set(['Tất cả']);
+      photos.forEach(p => {
+        const linked = p.memory_id ? memMap[p.memory_id] : null;
+        if (linked && linked.tag) tagSet.add(linked.tag);
+      });
+      const tags = Array.from(tagSet);
+      if (!tags.includes(selectedAlbumTag)) selectedAlbumTag = 'Tất cả';
+
+      const filterBox = document.getElementById('albumTagFilters');
+      if (filterBox) {
+        filterBox.innerHTML = tags.map(t => {
+          const active = selectedAlbumTag === t;
+          return `<button type="button" onclick="setAlbumTagFilter('${esc(t)}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-xs' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${active && t === 'Tất cả' ? '♥ ' : ''}${esc(t)}</button>`;
+        }).join('');
+      }
+
+      const q = ((document.getElementById('albumSearch') && document.getElementById('albumSearch').value) || '').trim().toLowerCase();
+      const filteredPhotos = photos.filter(p => {
+        const linked = p.memory_id ? memMap[p.memory_id] : null;
+        const matchTag = selectedAlbumTag === 'Tất cả' || (linked && linked.tag === selectedAlbumTag);
+        const matchQuery = !q ||
+          String(p.caption || '').toLowerCase().includes(q) ||
+          String(p.date || '').toLowerCase().includes(q) ||
+          (linked && (
+            String(linked.title || '').toLowerCase().includes(q) ||
+            String(linked.location || '').toLowerCase().includes(q)
+          ));
+        return matchTag && matchQuery;
+      });
 
       const container = document.getElementById('albumContainer');
-      if (appData.album.length === 0) {
+      if (!container) return;
+
+      if (filteredPhotos.length === 0) {
         container.innerHTML = `
           <div class="v6-card p-6 text-center space-y-2.5">
-            <p class="text-sm text-sub">Chưa có ảnh nào trong thư viện.</p>
+            <p class="text-sm text-sub">Chưa có ảnh nào phù hợp trong thư viện.</p>
             <button type="button" onclick="openAddModal('photo')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Tải ảnh lên</button>
           </div>
         `;
         return;
       }
 
+      const stickerBadges = ['CUTE ♥', 'LOVE', 'SWEET', 'YÊU ♥'];
+
       if (albumMode === 'all') {
         container.innerHTML = `
-          <div class="columns-2 sm:columns-3 gap-3 space-y-3">
-            ${appData.album.map((p, idx) => `
-              <div onclick="openAlbumLightbox(${idx})" class="break-inside-avoid v6-card p-2 overflow-hidden cursor-pointer hover:border-berry/60 transition">
-                <div class="rounded-2xl overflow-hidden bg-paper">
-                  <img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.caption)}" class="w-full h-auto object-cover" />
+          <div class="columns-2 gap-3.5 space-y-4 pt-1 pb-1">
+            ${filteredPhotos.map((p, idx) => {
+              const globalIdx = photos.findIndex(item => item.id === p.id && item.image_url === p.image_url);
+              const targetIdx = globalIdx !== -1 ? globalIdx : idx;
+              const tiltClass = idx % 2 === 0 ? 'tilt-a' : 'tilt-b';
+              const showTape = idx % 3 === 0;
+              const showStickerBadge = idx % 3 === 1;
+              const stickerText = stickerBadges[idx % stickerBadges.length];
+              return `
+                <div onclick="openAlbumLightbox(${targetIdx})" class="break-inside-avoid alb6-card ${tiltClass}">
+                  ${showTape ? `<span class="alb6-tape-tl"></span>` : ''}
+                  ${p.date ? `<span class="alb6-date-ribbon">${formatVNDate(p.date).slice(0, 5)}</span>` : ''}
+                  <div class="rounded-2xl overflow-hidden bg-paper border border-line/60">
+                    <img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.caption)}" class="w-full h-auto object-cover" />
+                  </div>
+                  <div class="px-1 pt-2 pb-0.5 flex items-center justify-between gap-1">
+                    <div class="min-w-0 flex-1">
+                      <p class="text-xs font-bold text-ink truncate">${esc(p.caption || 'Khoảnh khắc của hai đứa')}</p>
+                      ${p.date ? `<p class="text-[10.5px] text-sub mt-0.5">${formatVNDate(p.date)}</p>` : ''}
+                    </div>
+                  </div>
+                  <span class="alb6-sticker-heart">♥</span>
+                  ${showStickerBadge ? `<span class="alb6-sticker-badge">${esc(stickerText)}</span>` : ''}
                 </div>
-                <div class="px-1.5 pt-2 pb-1">
-                  ${p.caption ? `<p class="text-xs font-semibold text-ink truncate">${esc(p.caption)}</p>` : ''}
-                  ${p.date ? `<p class="text-[11px] text-sub mt-0.5">${formatVNDate(p.date)}</p>` : ''}
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `;
       } else {
-        const memMap = {};
-        appData.memories.forEach(m => { memMap[m.id] = m.title; });
         const groups = {};
-        appData.album.forEach((p, idx) => {
-          const gName = (p.memory_id && memMap[p.memory_id]) ? memMap[p.memory_id] : 'Ảnh lẻ';
+        filteredPhotos.forEach((p, idx) => {
+          const linked = p.memory_id ? memMap[p.memory_id] : null;
+          const gName = linked && linked.title ? linked.title : 'Ảnh lẻ';
+          const globalIdx = photos.findIndex(item => item.id === p.id && item.image_url === p.image_url);
           if (!groups[gName]) groups[gName] = [];
-          groups[gName].push({ photo: p, globalIdx: idx });
+          groups[gName].push({ photo: p, globalIdx: globalIdx !== -1 ? globalIdx : idx });
         });
 
-        container.innerHTML = Object.keys(groups).map(gName => `
-          <div class="v6-card p-3.5 mb-3.5">
-            <div class="flex items-center justify-between mb-2.5 px-0.5">
-              <h3 class="text-sm font-bold text-ink truncate">${esc(gName)}</h3>
-              <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-semibold shrink-0">${groups[gName].length} ảnh</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              ${groups[gName].map(item => `
-                <div onclick="openAlbumLightbox(${item.globalIdx})" class="aspect-square rounded-2xl overflow-hidden bg-paper border border-line/70 cursor-pointer">
-                  <img src="${esc(item.photo.image_url)}" loading="lazy" class="w-full h-full object-cover" />
-                </div>
-              `).join('')}
+        container.innerHTML = Object.keys(groups).map((gName, gIdx) => `
+          <div class="alb6-group-box mb-5">
+            <span class="hm-ribbon-center">${esc(gName)}</span>
+            ${gIdx % 2 === 0 ? `<span class="alb6-tape-tl"></span>` : ''}
+            <div class="alb6-group-inner">
+              <div class="flex items-center justify-between mb-2.5 px-0.5">
+                <span class="text-[11px] font-medium text-sub">Khoảnh khắc kỷ niệm</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-bold shrink-0">♥ ${groups[gName].length} ảnh</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                ${groups[gName].map(item => `
+                  <div onclick="openAlbumLightbox(${item.globalIdx})" class="aspect-square rounded-2xl overflow-hidden bg-paper border border-line/70 cursor-pointer hover:border-berry transition">
+                    <img src="${esc(item.photo.image_url)}" loading="lazy" class="w-full h-full object-cover" />
+                  </div>
+                `).join('')}
+              </div>
             </div>
           </div>
         `).join('');
       }
     }
 
-    function openAlbumLightbox(index) {
+        function openAlbumLightbox(index) {
       lightboxItems = appData.album.map(p => ({ id: p.id, url: p.image_url, caption: p.caption, date: p.date }));
       lightboxIndex = index;
       renderLightbox();
