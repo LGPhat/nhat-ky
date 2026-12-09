@@ -526,6 +526,114 @@
       transform: scale(0.9);
       background: var(--pink-soft);
     }
+
+/* ===== HOME TAB - MẪU 02: SCRAPBOOK POLAROID PASTEL ===== */
+    .hm-polaroid {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 12px 16px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 14px 34px rgba(216, 101, 145, 0.14), 0 3px 10px rgba(86, 55, 71, 0.05);
+      transform: rotate(-1deg);
+      transition: transform 0.22s ease;
+    }
+    .hm-polaroid:active {
+      transform: rotate(0deg) scale(0.99);
+    }
+    .hm-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 96px;
+      height: 24px;
+      background: linear-gradient(90deg, rgba(249, 207, 224, 0.92) 0%, rgba(253, 224, 236, 0.96) 50%, rgba(249, 207, 224, 0.92) 100%);
+      border-left: 2px dotted rgba(255, 255, 255, 0.85);
+      border-right: 2px dotted rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 6px rgba(216, 101, 145, 0.14);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--pink-main);
+      font-size: 9px;
+      pointer-events: none;
+    }
+    .hm-stat-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 5px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .hm-stat-card:active {
+      transform: scale(0.96);
+    }
+    .hm-stat-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 15px;
+      padding: 12px 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hm-ribbon-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 6px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.07);
+    }
+    .hm-ribbon-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 20px 15px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+    }
+    .hm-ribbon-center {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 20px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.28);
+    }
+    .hm-ribbon-center::before,
+    .hm-ribbon-center::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      width: 12px;
+      height: calc(100% - 2px);
+      background: var(--pink-mid);
+      z-index: -1;
+    }
+    .hm-ribbon-center::before {
+      left: -8px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 45% 50%);
+    }
+    .hm-ribbon-center::after {
+      right: -8px;
+      clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%);
+    }
 </style>
 </head>
 <body>
@@ -1021,141 +1129,171 @@
       </div>
     </header>
 
-    <!-- TAB 1: TRANG CHỦ -->
-    <section id="tab-home" class="tab-view space-y-4 soft-in">
-      <div class="rounded-[30px] border border-line home-blush-bg p-5 sm:p-6 shadow-[0_14px_34px_rgba(217,107,130,0.09)]">
-        <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <h1 class="text-[24px] font-semibold text-ink leading-tight">Trang chủ</h1>
-            <p class="text-xs text-sub mt-0.5 truncate">Hành trình & kỷ niệm của hai đứa</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-10 h-10 rounded-2xl bg-white border border-line text-berryDark hover:border-berry flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </button>
-            <button type="button" onclick="switchTab('settings')" title="Cài đặt" class="w-10 h-10 rounded-2xl bg-white border border-line text-berryDark hover:border-berry flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </button>
-          </div>
-        </div>
+    <!-- TAB 1: TRANG CHỦ (MẪU 02: SCRAPBOOK POLAROID PASTEL) -->
+    <section id="tab-home" class="tab-view space-y-5 soft-in pt-2">
+      <!-- Polaroid Hero Photo Card -->
+      <div class="relative px-2 sm:px-5 pt-2">
+        <!-- Decorative Sparkles -->
+        <svg class="w-5 h-5 text-berry/70 absolute top-4 right-0 sm:right-2 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.1 6.2L20 10.3l-5.9 2.1L12 19l-2.1-6.6L4 10.3l5.9-2.1L12 2z"/>
+        </svg>
+        <svg class="w-4 h-4 text-berry/55 absolute bottom-5 left-0 sm:left-2 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.1 6.2L20 10.3l-5.9 2.1L12 19l-2.1-6.6L4 10.3l5.9-2.1L12 2z"/>
+        </svg>
 
-        <div class="mt-4 flex flex-col items-center text-center">
-          <div class="relative w-[184px] h-[168px] flex items-center justify-center">
-            <svg class="w-full h-full" viewBox="0 0 220 200">
-              <defs>
-                <linearGradient id="pastelHeartBorder" x1="20" y1="15" x2="200" y2="185" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="var(--pink-mid)"/>
-                  <stop offset="50%" stop-color="var(--pink-main)"/>
-                  <stop offset="100%" stop-color="var(--pink-deep)"/>
-                </linearGradient>
-              </defs>
-              <path d="M110 190C110 190 16 131 16 66C16 36 40 12 70 12C89 12 103 21 110 34C117 21 131 12 150 12C180 12 204 36 204 66C204 131 110 190 110 190Z" fill="url(#pastelHeartBorder)"/>
-            </svg>
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div class="w-[172px] h-[156px] relative flex items-center justify-center" style="clip-path: path('M86 150C86 150 13 105 13 53C13 29 31 11 54 11C69 11 80 19 86 30C92 19 103 11 118 11C141 11 159 29 159 53C159 105 86 150 86 150Z');">
-                <img id="heroCoverImg" src="" alt="" class="hidden w-full h-full object-cover" />
-                <div id="heartFallbackPair" class="w-full h-full grid grid-cols-2 bg-blush">
-                  <div id="avatar1Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-blush text-berryDark text-xl font-semibold border-r border-white"></div>
-                  <div id="avatar2Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-blush/80 text-berryDark text-xl font-semibold"></div>
-                </div>
-              </div>
+        <div class="hm-polaroid max-w-[360px] mx-auto">
+          <!-- Pastel Pink Heart Washi Tape -->
+          <div class="hm-tape">
+            <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+          </div>
+
+          <!-- Cover Photo / Couple Avatars -->
+          <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-blush/70 border border-line/70">
+            <img id="heroCoverImg" src="" alt="Ảnh bìa cặp đôi" class="hidden w-full h-full object-cover" />
+            <div id="heartFallbackPair" class="w-full h-full grid grid-cols-2 bg-blush relative">
+              <div id="avatar1Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-blush text-berryDark text-2xl font-bold border-r-2 border-white/90"></div>
+              <div id="avatar2Box" class="w-full h-full flex items-center justify-center overflow-hidden bg-blush/80 text-berryDark text-2xl font-bold"></div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 border border-line shadow-sm flex items-center justify-center text-berry text-sm brand-icon-badge">♥</span>
+            </div>
+
+            <!-- Quick Action Floating Buttons on Photo Corner -->
+            <div class="absolute top-2 right-2 flex items-center gap-1.5">
+              <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-line text-berryDark flex items-center justify-center shadow-xs active:scale-95 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </button>
+              <button type="button" onclick="openCoupleProfileModal()" title="Chỉnh sửa thông tin cặp đôi" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-line text-berryDark flex items-center justify-center shadow-xs active:scale-95 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
             </div>
           </div>
 
-          <h2 id="heroCoupleName" class="mt-2.5 text-[24px] font-bold text-ink tracking-tight">Phát & Vy</h2>
-          <div class="mt-1.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full gold-badge text-white text-xs font-semibold">
-            <span class="brand-icon-badge">♥</span>
-            <span>Đang gắn kết</span>
+          <!-- Polaroid Handwritten-feel Caption (tap to toggle days / y-m-d) -->
+          <button type="button" onclick="toggleCounterMode()" class="w-full text-center mt-3 px-1 group">
+            <span id="heroCoupleName" class="hidden">Phát &amp; Vy</span>
+            <p class="text-[16px] sm:text-[17px] font-bold text-ink tracking-tight leading-snug">
+              <span id="name1Text">Phát</span>
+              <span class="text-berry mx-0.5 brand-icon-badge">♥</span>
+              <span id="name2Text">Vy</span>
+              <span class="mx-1 text-berry/70">•</span>
+              <span id="counterMain" class="text-berryDark">0</span>
+              <span id="counterSub" class="font-semibold text-ink">ngày bên nhau</span>
+            </p>
+            <div class="flex items-center justify-end gap-1.5 mt-1">
+              <span id="togetherSinceDate" class="text-[11px] font-medium text-sub">Chưa cài ngày</span>
+              <span class="text-berry text-xs">♥</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Dashed Pastel Stat Cards -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" onclick="switchTab('timeline')" class="hm-stat-card">
+          <div class="hm-stat-inner">
+            <span class="text-lg leading-none mb-1.5">📅</span>
+            <span id="statMemories" class="text-[18px] font-bold text-ink leading-tight">0</span>
+            <span class="text-[11px] font-medium text-sub mt-0.5">Kỷ niệm</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchTab('album')" class="hm-stat-card">
+          <div class="hm-stat-inner">
+            <span class="text-lg leading-none mb-1.5">📷</span>
+            <span id="statPhotos" class="text-[18px] font-bold text-ink leading-tight">0</span>
+            <span class="text-[11px] font-medium text-sub mt-0.5">Ảnh chung</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchTab('bucket')" class="hm-stat-card">
+          <div class="hm-stat-inner">
+            <span class="text-lg leading-none mb-1.5">📝</span>
+            <span id="statBucket" class="text-[18px] font-bold text-ink leading-tight">0/0</span>
+            <span class="text-[11px] font-medium text-sub mt-0.5">Cùng làm</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Card: LỜI NHẮN HÔM NAY (Ribbon Dashed Card + Cute Bear Sticker) -->
+      <div class="hm-ribbon-card !mt-6">
+        <span class="hm-ribbon-center">LỜI NHẮN HÔM NAY</span>
+        <div class="hm-ribbon-inner relative">
+          <div class="flex items-start justify-between gap-2">
+            <p id="dailyNoteDisplay" class="italic text-[14.5px] text-ink leading-relaxed break-words pr-8 flex-1"></p>
+            <button type="button" onclick="openNoteEditor()" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blush text-berryDark hover:bg-berry hover:text-white transition shrink-0">Sửa</button>
+          </div>
+
+          <div id="dailyNoteEditor" class="hidden mt-3 space-y-2 relative z-10">
+            <textarea id="dailyNoteInput" rows="2" class="text-sm p-3"></textarea>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeNoteEditor()" class="px-3 py-1.5 text-xs rounded-xl text-sub hover:bg-paper">Hủy</button>
+              <button type="button" id="saveNoteBtn" onclick="saveDailyNote()" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-berry text-white hover:bg-berryDark">Lưu</button>
+            </div>
+          </div>
+
+          <!-- Cute Teddy Bear Holding Heart Sticker -->
+          <div class="absolute -bottom-3 -right-2 w-11 h-11 pointer-events-none select-none drop-shadow-xs">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="19" cy="18" r="7" fill="#d9a589" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="45" cy="18" r="7" fill="#d9a589" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="32" cy="27" r="15" fill="#e5b79c" stroke="#ffffff" stroke-width="2.5"/>
+              <ellipse cx="32" cy="48" rx="14" ry="12" fill="#e5b79c" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="27" cy="25" r="1.8" fill="#5a3848"/>
+              <circle cx="37" cy="25" r="1.8" fill="#5a3848"/>
+              <ellipse cx="32" cy="30" rx="4.5" ry="3.2" fill="#fbe4d5"/>
+              <circle cx="32" cy="29" r="1.4" fill="#5a3848"/>
+              <path d="M32 52C32 52 22 45.8 22 39.8C22 36.8 24.4 34.5 27.2 34.5C29 34.5 30.8 35.5 32 37.2C33.2 35.5 35 34.5 36.8 34.5C39.6 34.5 42 36.8 42 39.8C42 45.8 32 52 32 52Z" fill="#f08ab0" stroke="#ffffff" stroke-width="1.5"/>
+            </svg>
           </div>
         </div>
+      </div>
 
-        <div class="mt-5 grid grid-cols-2 gap-3">
-          <button type="button" onclick="toggleCounterMode()" class="text-left rounded-2xl p-4 pastel-stat hover:border-berry transition min-w-0">
-            <div id="counterMain" class="text-[22px] font-bold text-ink leading-tight truncate">0 ngày</div>
-            <div id="counterSub" class="text-xs text-sub mt-1 truncate">Ngày bên nhau</div>
-          </button>
-
-          <button type="button" onclick="switchTab('timeline')" class="text-left rounded-2xl p-4 pastel-stat hover:border-berry transition min-w-0">
-            <div id="statMemories" class="text-[22px] font-bold text-ink leading-tight truncate">0</div>
-            <div class="text-xs text-sub mt-1 truncate">Kỷ niệm</div>
-          </button>
-        </div>
-
-        <div class="mt-3.5 rounded-[24px] p-5 text-white together-card-bg">
+      <!-- Card: MỐC SẮP TỚI (Ribbon Dashed Card + Heart Progress Line) -->
+      <div id="nextEventCard" class="hidden hm-ribbon-card !mt-6">
+        <span class="hm-ribbon-center">MỐC SẮP TỚI</span>
+        <div class="hm-ribbon-inner space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 text-[11px] font-semibold tracking-wider uppercase">
-              <span class="brand-icon-badge">♥</span>
-              <span>Bắt đầu từ</span>
+            <p id="nextEventTitle" class="text-[15.5px] font-bold text-berryDark truncate"></p>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blush text-berryDark text-xs font-bold shrink-0">
+              <span id="nextEventDays">--</span>
+              <span id="nextEventUnit">ngày nữa</span>
             </span>
-            <button type="button" onclick="switchTab('settings')" title="Chỉnh sửa" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
-              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-            </button>
           </div>
-          <div id="togetherSinceDate" class="mt-3 text-[22px] font-bold tracking-tight">Chưa cài ngày</div>
-          <div class="mt-2 flex items-center gap-2 text-sm font-medium text-white/95">
-            <span id="name1Text">Phát</span>
-            <span class="brand-icon-badge">♥</span>
-            <span id="name2Text">Vy</span>
-          </div>
-        </div>
-      </div>
 
-      <div id="nextEventCard" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-[11px] text-berry font-medium">Mốc sắp tới</p>
-          <p id="nextEventTitle" class="text-sm font-medium text-ink truncate"></p>
-          <p id="nextEventDateText" class="text-xs text-sub"></p>
-        </div>
-        <div class="text-right shrink-0">
-          <span id="nextEventDays" class="text-2xl font-semibold text-ink">--</span>
-          <span class="block text-[11px] text-sub">ngày nữa</span>
-        </div>
-      </div>
-
-      <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden bg-surface rounded-2xl px-4 py-3.5 border border-line flex items-center justify-between gap-3 cursor-pointer hover:border-berry transition">
-        <div class="min-w-0">
-          <p class="text-[11px] text-berry font-medium">Thư hẹn ngày mở</p>
-          <p id="nextLetterTitle" class="text-sm font-medium text-ink truncate"></p>
-          <p id="nextLetterMeta" class="text-xs text-sub truncate"></p>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="text-right">
-            <span id="nextLetterDays" class="text-xl font-semibold text-ink">--</span>
-            <span id="nextLetterUnit" class="block text-[11px] text-sub">ngày nữa</span>
-          </div>
-          <span id="nextLetterBadge" class="px-3 py-1.5 rounded-xl bg-blush text-berryDark text-xs font-medium">Xem thư</span>
-        </div>
-      </div>
-
-      <div id="onThisDayBox" class="hidden bg-blush/80 rounded-2xl p-4 border border-line">
-        <p class="text-xs font-semibold text-berryDark mb-2">Ngày này năm xưa</p>
-        <div id="onThisDayList" class="space-y-2"></div>
-      </div>
-
-      <div class="bg-surface rounded-2xl p-4 border border-line">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs font-medium text-sub">Lời nhắn cho hôm nay</span>
-          <button type="button" onclick="openNoteEditor()" class="text-xs text-berry hover:text-berryDark font-medium">Sửa lời nhắn</button>
-        </div>
-        <p id="dailyNoteDisplay" class="italic text-[15px] text-ink leading-relaxed break-words"></p>
-        <div id="dailyNoteEditor" class="hidden mt-2.5 space-y-2">
-          <textarea id="dailyNoteInput" rows="2" class="text-sm p-3"></textarea>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeNoteEditor()" class="px-3 py-1.5 text-xs rounded-xl text-sub hover:bg-paper">Hủy</button>
-            <button type="button" id="saveNoteBtn" onclick="saveDailyNote()" class="px-3.5 py-1.5 text-xs font-medium rounded-xl bg-berry text-white hover:bg-berryDark">Lưu</button>
+          <div class="flex items-center gap-2.5">
+            <span id="nextEventDateText" class="text-xs font-medium text-sub shrink-0"></span>
+            <div class="flex-1 flex items-center gap-1 overflow-hidden">
+              <div class="flex-1 border-b-2 border-dashed border-berry/70"></div>
+              <span class="text-berry text-sm leading-none">♥</span>
+              <div class="w-8 border-b-2 border-dashed border-line"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5 text-center">
-        <button type="button" onclick="switchTab('album')" class="bg-surface rounded-2xl py-3 px-3 border border-line hover:border-berry transition flex items-center justify-center gap-2 min-w-0">
-          <span id="statPhotos" class="text-base font-semibold text-ink">0</span>
-          <span class="text-xs text-sub truncate">Ảnh chung</span>
-        </button>
-        <button type="button" onclick="switchTab('bucket')" class="bg-surface rounded-2xl py-3 px-3 border border-line hover:border-berry transition flex items-center justify-center gap-2 min-w-0">
-          <span id="statBucket" class="text-base font-semibold text-ink">0/0</span>
-          <span class="text-xs text-sub truncate">Cùng làm</span>
-        </button>
+      <!-- Card: THƯ HẸN NGÀY MỞ (Matching Scrapbook Style) -->
+      <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden hm-ribbon-card !mt-6 cursor-pointer hover:border-berry transition">
+        <span class="hm-ribbon-center">THƯ HẸN NGÀY MỞ</span>
+        <div class="hm-ribbon-inner flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="nextLetterTitle" class="text-sm font-bold text-ink truncate"></p>
+            <p id="nextLetterMeta" class="text-xs text-sub truncate mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="text-right">
+              <span id="nextLetterDays" class="text-base font-bold text-berryDark">--</span>
+              <span id="nextLetterUnit" class="block text-[10px] text-sub">ngày nữa</span>
+            </div>
+            <span id="nextLetterBadge" class="px-3 py-1.5 rounded-full bg-blush text-berryDark text-xs font-semibold">Xem thư</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: NGÀY NÀY NĂM XƯA -->
+      <div id="onThisDayBox" class="hidden hm-ribbon-card !mt-6">
+        <span class="hm-ribbon-center">NGÀY NÀY NĂM XƯA</span>
+        <div class="hm-ribbon-inner">
+          <div id="onThisDayList" class="space-y-2"></div>
+        </div>
       </div>
     </section>
 
@@ -1910,7 +2048,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.11';
+    const APP_BUILD_VERSION = '2026.12.09.12';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -3413,15 +3551,15 @@
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
       if (!start) {
-        document.getElementById('counterMain').textContent = '0 ngày';
-        document.getElementById('counterSub').textContent = 'Ngày bên nhau';
+        document.getElementById('counterMain').textContent = '0';
+        document.getElementById('counterSub').textContent = ' ngày bên nhau';
         return;
       }
 
       const diffDays = Math.max(0, Math.floor((today - start) / 86400000));
       if (!counterDetailed) {
         document.getElementById('counterMain').textContent = diffDays.toLocaleString('vi-VN');
-        document.getElementById('counterSub').textContent = 'Ngày bên nhau';
+        document.getElementById('counterSub').textContent = ' ngày bên nhau';
       } else {
         let years = today.getFullYear() - start.getFullYear();
         let months = today.getMonth() - start.getMonth();
@@ -3435,7 +3573,7 @@
           months += 12;
         }
         document.getElementById('counterMain').textContent = `${years} năm ${months} tháng ${days} ngày`;
-        document.getElementById('counterSub').textContent = `${diffDays.toLocaleString('vi-VN')} ngày bên nhau`;
+        document.getElementById('counterSub').textContent = '';
       }
     }
 
@@ -3457,9 +3595,20 @@
 
       card.classList.remove('hidden');
       document.getElementById('nextEventTitle').textContent = cfg.next_event_title || 'Mốc sắp tới';
-      document.getElementById('nextEventDateText').textContent = formatVNDate(cfg.next_event_date);
+      document.getElementById('nextEventDateText').textContent = `Ngày ${formatVNDate(cfg.next_event_date)}`;
       const left = Math.ceil((target - today) / 86400000);
-      document.getElementById('nextEventDays').textContent = left > 0 ? left : (left === 0 ? 'Hôm nay' : 'Đã qua');
+      const daysEl = document.getElementById('nextEventDays');
+      const unitEl = document.getElementById('nextEventUnit');
+      if (left > 0) {
+        daysEl.textContent = `Còn ${left}`;
+        if (unitEl) unitEl.textContent = 'ngày nữa';
+      } else if (left === 0) {
+        daysEl.textContent = 'Hôm nay';
+        if (unitEl) unitEl.textContent = '♥';
+      } else {
+        daysEl.textContent = 'Đã qua';
+        if (unitEl) unitEl.textContent = '';
+      }
     }
 
     function renderNextLetter() {
