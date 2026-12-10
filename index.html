@@ -1952,21 +1952,37 @@
       </div>
     </section>
 
-    <!-- TAB 2: TIMELINE (MẪU 09: STORY DECK CAROUSEL + KỶ NIỆM GẦN ĐÂY) -->
-    <section id="tab-timeline" class="tab-view hidden space-y-4 soft-in">
+    <!-- TAB 2: TIMELINE (MẪU 09: STORY DECK CAROUSEL + TẤT CẢ / KỶ NIỆM / DAILY) -->
+    <section id="tab-timeline" class="tab-view hidden space-y-3.5 soft-in">
+      <!-- Top Header -->
+      <div class="flex items-center justify-between gap-2 px-0.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <h1 class="text-2xl font-bold text-ink tracking-tight truncate">Kỷ niệm</h1>
+          <span id="timelineCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-xs font-semibold shrink-0">0 mục</span>
+        </div>
+        <button type="button" id="timelineQuickActionBtn" onclick="handleTimelineQuickAction()" class="px-3.5 py-1.5 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark active:scale-95 transition shadow-xs shrink-0">+ Thêm mới</button>
+      </div>
+
+      <!-- 3-Way Segmented Bar: Tất cả | Kỷ niệm | Daily -->
+      <div id="timelineScopeBar" class="flex bg-blush/70 p-1 rounded-full border border-line gap-1">
+        <button type="button" data-tl-scope="all" onclick="setTimelineScope('all')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition">♥ Tất cả</button>
+        <button type="button" data-tl-scope="memory" onclick="setTimelineScope('memory')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">📅 Kỷ niệm</button>
+        <button type="button" data-tl-scope="daily" onclick="setTimelineScope('daily')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">✨ Daily</button>
+      </div>
+
       <!-- Top Search & Category Filter Pills -->
       <div class="space-y-2.5">
         <div class="relative">
           <svg class="w-4 h-4 text-sub absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
-          <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="Tìm kỷ niệm hoặc địa điểm..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
+          <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="Tìm kỷ niệm, daily hoặc địa điểm..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
         </div>
 
         <!-- Year Selector Pills (2026, 2025, 2024, 2023...) -->
         <div id="timelineYearPills" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
 
-        <!-- Tag Filter Pills (Tất cả, Kỷ niệm, Đi chơi...) -->
+        <!-- Tag / Sender Filter Pills -->
         <div id="timelineFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
@@ -1974,28 +1990,33 @@
       <div id="timelineList" class="tl9-grid-bg space-y-4 py-2"></div>
     </section>
 
-    <!-- TAB 3: ALBUM (MẪU 06: SCRAPBOOK STICKER COLLAGE PASTEL) -->
+    <!-- TAB 3: ALBUM (MẪU 06: SCRAPBOOK STICKER COLLAGE + TẤT CẢ / KỶ NIỆM / DAILY) -->
     <section id="tab-album" class="tab-view hidden space-y-3.5 soft-in">
       <div class="flex items-center justify-between gap-2 px-0.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <h1 class="text-2xl font-bold text-ink tracking-tight">Thư viện ảnh</h1>
           <span id="albumCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-xs font-semibold shrink-0">0 ảnh</span>
         </div>
-        <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-9 h-9 rounded-full bg-berry text-white hover:bg-berryDark flex items-center justify-center shadow-xs shrink-0 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="albumGroupToggleBtn" onclick="toggleAlbumGroupMode()" title="Đổi kiểu xem theo sự kiện" class="px-3 py-1.5 rounded-full bg-surface border border-line text-ink/85 text-[11px] font-semibold hover:border-berry transition">📂 Sự kiện</button>
+          <button type="button" onclick="handleAlbumQuickUpload()" title="Tải ảnh mới" class="w-9 h-9 rounded-full bg-berry text-white hover:bg-berryDark flex items-center justify-center shadow-xs shrink-0 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+        </div>
       </div>
 
-      <div class="flex bg-blush/70 p-1 rounded-full border border-line gap-1">
-        <button type="button" id="albumModeAll" onclick="setAlbumMode('all')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition">♥ Tất cả ảnh</button>
-        <button type="button" id="albumModeGroup" onclick="setAlbumMode('group')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">Theo sự kiện</button>
+      <!-- 3-Way Segmented Bar: Tất cả | Kỷ niệm | Daily -->
+      <div id="albumCategoryBar" class="flex bg-blush/70 p-1 rounded-full border border-line gap-1">
+        <button type="button" data-alb-cat="all" onclick="setAlbumCategory('all')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition">♥ Tất cả</button>
+        <button type="button" data-alb-cat="memory" onclick="setAlbumCategory('memory')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">📅 Kỷ niệm</button>
+        <button type="button" data-alb-cat="daily" onclick="setAlbumCategory('daily')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">✨ Daily</button>
       </div>
 
       <div class="relative">
         <svg class="w-4 h-4 text-sub absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
-        <input id="albumSearch" oninput="renderAlbum()" type="text" placeholder="Tìm kiếm ảnh, chú thích hoặc sự kiện..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
+        <input id="albumSearch" oninput="renderAlbum()" type="text" placeholder="Tìm kiếm ảnh, chú thích, daily hoặc sự kiện..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
       </div>
 
       <div id="albumTagFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
@@ -2536,6 +2557,7 @@
       <div class="flex bg-paper p-1 rounded-2xl border border-line mb-4 gap-1">
         <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark">Kỷ niệm</button>
         <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Thư viện ảnh</button>
+        <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">✨ Daily</button>
       </div>
 
       <form id="memoryForm" onsubmit="handleAddMemory(event)" class="space-y-3 text-sm">
@@ -3007,7 +3029,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.20';
+    const APP_BUILD_VERSION = '2026.12.09.21';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -5078,7 +5100,7 @@
       }).join('');
     }
 
-    function openDailyModal() {
+    function openDailyModal(openComposerNow = false, focusDateIso = '') {
       const cfg = (appData && appData.config) || {};
       const n1 = cfg.name_1 || 'Phát';
       const n2 = cfg.name_2 || 'Vy';
@@ -5090,7 +5112,7 @@
       const dtEl = document.getElementById('dailyDateHeaderText');
       if (dtEl) dtEl.textContent = `Nhật ký hôm nay • ${n1} & ${n2}`;
 
-      dailySelectedDateIso = todayISO();
+      dailySelectedDateIso = focusDateIso || todayISO();
       closeDailyComposer();
       renderDailyWeekStrip();
       renderDailyPairCards();
@@ -5102,6 +5124,9 @@
         document.body.style.overflow = 'hidden';
         const scroller = document.getElementById('dailyModalScroll');
         if (scroller) scroller.scrollTop = 0;
+      }
+      if (openComposerNow) {
+        openDailyComposer();
       }
     }
 
@@ -5378,27 +5403,111 @@
       renderTimeline();
     }
 
+    let timelineScope = 'all'; // 'all' | 'memory' | 'daily'
+
+    function setTimelineScope(scope) {
+      timelineScope = ['all', 'memory', 'daily'].includes(scope) ? scope : 'all';
+      selectedFilter = 'Tất cả';
+      document.querySelectorAll('#timelineScopeBar [data-tl-scope]').forEach(btn => {
+        const active = btn.dataset.tlScope === timelineScope;
+        btn.className = active
+          ? 'flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition'
+          : 'flex-1 py-2 text-xs font-semibold rounded-full text-sub transition';
+      });
+      const actBtn = document.getElementById('timelineQuickActionBtn');
+      if (actBtn) {
+        actBtn.textContent = timelineScope === 'daily' ? '+ Ghi Daily' : '+ Thêm mới';
+      }
+      renderTimeline();
+    }
+
+    function handleTimelineQuickAction() {
+      if (timelineScope === 'daily') {
+        openDailyModal(true);
+      } else {
+        openAddModal('memory');
+      }
+    }
+
+    function getDailyTimelineItems() {
+      const hist = getDailyHistory();
+      const cfg = (appData && appData.config) || {};
+      const items = hist.map(entry => ({
+        id: `daily_${entry.isoDate}_${entry.sender || 'couple'}`,
+        isDaily: true,
+        isoDate: entry.isoDate || todayISO(),
+        date: entry.isoDate || todayISO(),
+        title: `${entry.mood || '🥰 Hạnh phúc'} • ${entry.sender || 'Hai đứa'}`,
+        sender: entry.sender || 'Hai đứa',
+        mood: entry.mood || '🥰 Hạnh phúc',
+        tag: 'Daily',
+        location: (entry.checkins && entry.checkins.length) ? entry.checkins.join(' • ') : '',
+        content: entry.note || '',
+        cover_url: entry.photo_url || '',
+        gallery_urls: '',
+        ts: entry.ts || 0
+      }));
+
+      // Fallback to today's config daily_note if history doesn't contain today yet
+      if (items.length === 0 && (cfg.daily_note || cfg.daily_photo_url)) {
+        const todayStr = todayISO();
+        const sender = cfg.daily_sender || cfg.name_1 || 'Phát';
+        const mood = cfg.daily_mood || '🥰 Hạnh phúc';
+        items.push({
+          id: `daily_${todayStr}_${sender}`,
+          isDaily: true,
+          isoDate: todayStr,
+          date: todayStr,
+          title: `${mood} • ${sender}`,
+          sender: sender,
+          mood: mood,
+          tag: 'Daily',
+          location: '',
+          content: cfg.daily_note || '',
+          cover_url: cfg.daily_photo_url || '',
+          gallery_urls: '',
+          ts: Date.now()
+        });
+      }
+      return items;
+    }
+
+    function openTimelineItem(isDaily, idOrDate) {
+      if (isDaily) {
+        openDailyModal(false, idOrDate);
+      } else {
+        openMemoryDetail(idOrDate);
+      }
+    }
+
     function renderTimelineCardHtml(mem) {
       const extras = (mem.gallery_urls || '').split(',').map(s => s.trim()).filter(Boolean);
       const photoCount = (mem.cover_url ? 1 : 0) + extras.length;
+      const clickArg = mem.isDaily ? mem.isoDate : mem.id;
       return `
-        <article onclick="openMemoryDetail('${esc(mem.id)}')" class="tl9-deck-card">
+        <article onclick="openTimelineItem(${Boolean(mem.isDaily)}, '${esc(clickArg)}')" class="tl9-deck-card">
           <span class="tl9-tape-corner"></span>
           <div class="hm-ribbon-center">${formatVNDate(mem.date)}</div>
           <div class="tl9-deck-inner">
             <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-blush/70 border border-line/70 mb-3">
               ${mem.cover_url
                 ? `<img src="${esc(mem.cover_url)}" loading="lazy" alt="${esc(mem.title)}" class="w-full h-full object-cover" />`
-                : `<div class="w-full h-full flex items-center justify-center text-3xl text-berry">♥</div>`
+                : `<div class="w-full h-full flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-[#fff5f9] to-[#fde5ef]">
+                    <span class="text-4xl leading-none">${mem.isDaily ? getMoodEmojiOnly(mem.mood) : '♥'}</span>
+                    ${mem.isDaily ? `<span class="text-[11px] font-bold text-berryDark">${esc(mem.sender || '')}</span>` : ''}
+                  </div>`
               }
               <div class="absolute bottom-2 left-2 flex items-center gap-1.5 flex-wrap">
-                ${mem.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-white/95 text-berryDark text-[11px] font-bold shadow-xs">♥ ${esc(mem.tag)}</span>` : ''}
+                ${mem.isDaily
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-berry text-white text-[11px] font-bold shadow-xs">✨ Daily</span>`
+                  : (mem.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-white/95 text-berryDark text-[11px] font-bold shadow-xs">♥ ${esc(mem.tag)}</span>` : '')
+                }
                 ${photoCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white/95 text-ink text-[11px] font-semibold shadow-xs">📷 ${photoCount} ảnh</span>` : ''}
               </div>
             </div>
 
             <h3 class="text-[16px] font-bold text-ink text-center leading-snug line-clamp-1">${esc(mem.title)}</h3>
-            ${mem.location ? `<p class="text-[11.5px] text-sub text-center mt-1 truncate">📍 ${esc(mem.location)}</p>` : ''}
+            ${mem.location ? `<p class="text-[11.5px] text-sub text-center mt-1 truncate">${mem.isDaily ? '✨ ' : '📍 '}${esc(mem.location)}</p>` : ''}
             ${mem.content ? `<p class="text-xs text-sub/90 text-center mt-1.5 line-clamp-2 leading-relaxed">${esc(mem.content)}</p>` : ''}
           </div>
         </article>
@@ -5407,10 +5516,23 @@
 
     function renderTimeline() {
       stopTimelineAutoLoop();
-      const memories = Array.isArray(appData.memories) ? appData.memories : [];
-      const tags = ['Tất cả', ...new Set(memories.map(m => m.tag).filter(Boolean))];
-      const years = [...new Set(memories.map(m => String(m.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+      const rawMemories = (Array.isArray(appData.memories) ? appData.memories : []).map(m => ({ ...m, isDaily: false }));
+      const rawDaily = getDailyTimelineItems();
 
+      let scopeItems = [];
+      if (timelineScope === 'memory') {
+        scopeItems = rawMemories;
+      } else if (timelineScope === 'daily') {
+        scopeItems = rawDaily;
+      } else {
+        scopeItems = [...rawMemories, ...rawDaily].sort((a, b) => {
+          const dCmp = String(b.date || '').localeCompare(String(a.date || ''));
+          if (dCmp !== 0) return dCmp;
+          return (b.ts || 0) - (a.ts || 0);
+        });
+      }
+
+      const years = [...new Set(scopeItems.map(m => String(m.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
       if (selectedTimelineYear !== 'Tất cả' && !years.includes(selectedTimelineYear)) {
         selectedTimelineYear = 'Tất cả';
       }
@@ -5425,24 +5547,59 @@
         }).join('');
       }
 
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      let filterOpts = ['Tất cả'];
+      if (timelineScope === 'daily') {
+        filterOpts = ['Tất cả', n1, n2];
+      } else {
+        filterOpts = ['Tất cả', ...new Set(rawMemories.map(m => m.tag).filter(Boolean))];
+        if (timelineScope === 'all' && rawDaily.length > 0 && !filterOpts.includes('Daily')) {
+          filterOpts.push('Daily');
+        }
+      }
+      if (!filterOpts.includes(selectedFilter)) selectedFilter = 'Tất cả';
+
       const filterBox = document.getElementById('timelineFilters');
       if (filterBox) {
-        filterBox.innerHTML = tags.map(opt => {
+        filterBox.innerHTML = filterOpts.map(opt => {
           const active = selectedFilter === opt;
-          return `<button type="button" onclick="setTimelineFilter('${esc(opt)}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-[0_4px_12px_rgba(201,79,123,0.28)]' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${active && opt === 'Tất cả' ? '♥ ' : ''}${esc(opt)}</button>`;
+          let prefix = '';
+          if (active && opt === 'Tất cả') prefix = '♥ ';
+          else if (opt === 'Daily') prefix = '✨ ';
+          else if (timelineScope === 'daily' && opt === n1) prefix = '🐻 ';
+          else if (timelineScope === 'daily' && opt === n2) prefix = '🐰 ';
+          return `<button type="button" onclick="setTimelineFilter('${esc(opt)}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-[0_4px_12px_rgba(201,79,123,0.28)]' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${prefix}${esc(opt)}</button>`;
         }).join('');
       }
 
-      const q = (document.getElementById('timelineSearch').value || '').trim().toLowerCase();
-      const filtered = memories.filter(m => {
+      const q = ((document.getElementById('timelineSearch') && document.getElementById('timelineSearch').value) || '').trim().toLowerCase();
+      const filtered = scopeItems.filter(m => {
         const matchYear = selectedTimelineYear === 'Tất cả' || String(m.date || '').startsWith(selectedTimelineYear);
-        const matchFilter = selectedFilter === 'Tất cả' || m.tag === selectedFilter;
+        let matchFilter = true;
+        if (selectedFilter !== 'Tất cả') {
+          if (timelineScope === 'daily') {
+            matchFilter = m.sender === selectedFilter;
+          } else if (selectedFilter === 'Daily') {
+            matchFilter = Boolean(m.isDaily);
+          } else {
+            matchFilter = !m.isDaily && m.tag === selectedFilter;
+          }
+        }
         const matchQuery = !q ||
           String(m.title || '').toLowerCase().includes(q) ||
           String(m.content || '').toLowerCase().includes(q) ||
-          String(m.location || '').toLowerCase().includes(q);
+          String(m.location || '').toLowerCase().includes(q) ||
+          String(m.sender || '').toLowerCase().includes(q);
         return matchYear && matchFilter && matchQuery;
       });
+
+      const countBadge = document.getElementById('timelineCountBadge');
+      if (countBadge) {
+        const unitLabel = timelineScope === 'daily' ? 'daily' : (timelineScope === 'memory' ? 'kỷ niệm' : 'mục');
+        countBadge.textContent = `${filtered.length} ${unitLabel}`;
+      }
 
       const container = document.getElementById('timelineList');
       if (!container) return;
@@ -5450,12 +5607,24 @@
       if (filtered.length === 0) {
         tl9TotalSlides = 0;
         tl9CurrentIndex = 0;
-        container.innerHTML = `
-          <div class="v6-card p-6 mx-3 text-center space-y-2.5">
-            <p class="text-sm text-sub">Chưa có kỷ niệm nào phù hợp.</p>
-            <button type="button" onclick="openAddModal('memory')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Thêm kỷ niệm mới</button>
-          </div>
-        `;
+        if (timelineScope === 'daily') {
+          container.innerHTML = `
+            <div class="v6-card p-6 mx-3 text-center space-y-2.5">
+              <p class="text-sm text-sub">Chưa có nhật ký Daily nào phù hợp.</p>
+              <button type="button" onclick="openDailyModal(true)" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Ghi Daily hôm nay</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="v6-card p-6 mx-3 text-center space-y-2.5">
+              <p class="text-sm text-sub">Chưa có mục nào phù hợp.</p>
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <button type="button" onclick="openAddModal('memory')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Thêm kỷ niệm</button>
+                <button type="button" onclick="openDailyModal(true)" class="px-4 py-2 rounded-full bg-blush text-berryDark text-xs font-semibold hover:bg-berry hover:text-white transition">✨ Ghi Daily</button>
+              </div>
+            </div>
+          `;
+        }
         return;
       }
 
@@ -5464,7 +5633,6 @@
       tl9TotalSlides = deckItems.length;
       tl9CurrentIndex = 0;
 
-      // Build seamless loop slides: [clone(last), ...deckItems, clone(first)] when > 1 slide
       const loopSlides = deckItems.length > 1
         ? [deckItems[deckItems.length - 1], ...deckItems, deckItems[0]]
         : deckItems;
@@ -5485,36 +5653,45 @@
         </div>
       `;
 
+      const listTitle = timelineScope === 'daily'
+        ? 'Nhật ký Daily gần đây'
+        : (timelineScope === 'memory' ? 'Kỷ niệm gần đây' : 'Tất cả gần đây');
+      const listUnit = timelineScope === 'daily' ? 'daily' : (timelineScope === 'memory' ? 'kỷ niệm' : 'mục');
       const listForRecent = recentItems.length > 0 ? recentItems : filtered;
+
       const recentHtml = `
         <div class="px-3.5 space-y-2.5 pb-1">
           <div class="flex items-center justify-between gap-2 pt-1">
             <h4 class="text-[15px] font-bold text-ink inline-flex items-center gap-1.5">
-              <span class="text-berry">💞</span>
-              <span>Kỷ niệm gần đây</span>
+              <span class="text-berry">${timelineScope === 'daily' ? '✨' : '💞'}</span>
+              <span>${listTitle}</span>
             </h4>
-            <span class="text-xs font-semibold text-berryDark">${filtered.length} kỷ niệm</span>
+            <span class="text-xs font-semibold text-berryDark">${filtered.length} ${listUnit}</span>
           </div>
 
           <div class="space-y-2.5">
             ${listForRecent.map(mem => {
               const extras = (mem.gallery_urls || '').split(',').map(s => s.trim()).filter(Boolean);
               const photoCount = (mem.cover_url ? 1 : 0) + extras.length;
+              const clickArg = mem.isDaily ? mem.isoDate : mem.id;
               return `
-                <div onclick="openMemoryDetail('${esc(mem.id)}')" class="tl9-recent-item flex items-center justify-between gap-2.5">
+                <div onclick="openTimelineItem(${Boolean(mem.isDaily)}, '${esc(clickArg)}')" class="tl9-recent-item flex items-center justify-between gap-2.5">
                   <div class="flex items-center gap-3 min-w-0 flex-1">
                     ${mem.cover_url
                       ? `<img src="${esc(mem.cover_url)}" loading="lazy" alt="${esc(mem.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-line/70" />`
-                      : `<div class="w-12 h-12 rounded-xl bg-blush text-berry flex items-center justify-center text-base shrink-0 font-bold">♥</div>`
+                      : `<div class="w-12 h-12 rounded-xl bg-blush text-berry flex items-center justify-center text-lg shrink-0 font-bold">${mem.isDaily ? getMoodEmojiOnly(mem.mood) : '♥'}</div>`
                     }
                     <div class="min-w-0 flex-1">
                       <p class="text-sm font-bold text-ink truncate">${esc(mem.title)}</p>
-                      <p class="text-[11px] text-sub truncate mt-0.5">${formatVNDate(mem.date)}${mem.location ? ` • ${esc(mem.location)}` : ''}</p>
+                      <p class="text-[11px] text-sub truncate mt-0.5">${formatVNDate(mem.date)}${mem.isDaily && mem.content ? ` • ${esc(mem.content)}` : (mem.location ? ` • ${esc(mem.location)}` : '')}</p>
                     </div>
                   </div>
 
                   <div class="flex items-center gap-1.5 shrink-0">
-                    ${mem.tag ? `<span class="hidden xs:inline-block sm:inline-block px-2.5 py-1 rounded-full bg-blush/85 text-berryDark text-[11px] font-semibold">${esc(mem.tag)}</span>` : ''}
+                    ${mem.isDaily
+                      ? `<span class="px-2.5 py-1 rounded-full bg-berry/15 text-berryDark text-[10.5px] font-bold">✨ Daily</span>`
+                      : (mem.tag ? `<span class="hidden xs:inline-block sm:inline-block px-2.5 py-1 rounded-full bg-blush/85 text-berryDark text-[11px] font-semibold">${esc(mem.tag)}</span>` : '')
+                    }
                     ${photoCount > 0 ? `<span class="px-2 py-1 rounded-full bg-paper border border-line text-ink text-[11px] font-medium">📷 ${photoCount}</span>` : ''}
                   </div>
                 </div>
@@ -5531,12 +5708,12 @@
       });
     }
 
-        function setTimelineFilter(val) {
+    function setTimelineFilter(val) {
       selectedFilter = val;
       renderTimeline();
     }
 
-    function openMemoryDetail(id) {
+        function openMemoryDetail(id) {
       const mem = appData.memories.find(m => m.id === id);
       if (!mem) return;
 
@@ -5696,6 +5873,51 @@
     }
 
     let selectedAlbumTag = 'Tất cả';
+    let albumCategory = 'all'; // 'all' | 'memory' | 'daily'
+    let currentRenderedAlbumList = [];
+
+    function setAlbumCategory(cat) {
+      albumCategory = ['all', 'memory', 'daily'].includes(cat) ? cat : 'all';
+      selectedAlbumTag = 'Tất cả';
+      if (albumCategory === 'daily') {
+        albumMode = 'all';
+      }
+      document.querySelectorAll('#albumCategoryBar [data-alb-cat]').forEach(btn => {
+        const active = btn.dataset.albCat === albumCategory;
+        btn.className = active
+          ? 'flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition'
+          : 'flex-1 py-2 text-xs font-semibold rounded-full text-sub transition';
+      });
+      syncAlbumGroupToggleUI();
+      renderAlbum();
+    }
+
+    function syncAlbumGroupToggleUI() {
+      const btn = document.getElementById('albumGroupToggleBtn');
+      if (!btn) return;
+      if (albumCategory === 'daily') {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      const isGrouped = albumMode === 'group';
+      btn.textContent = isGrouped ? '▦ Lưới ảnh' : '📂 Sự kiện';
+      btn.className = isGrouped
+        ? 'px-3 py-1.5 rounded-full bg-blush border border-berry text-berryDark text-[11px] font-bold transition'
+        : 'px-3 py-1.5 rounded-full bg-surface border border-line text-ink/85 text-[11px] font-semibold hover:border-berry transition';
+    }
+
+    function toggleAlbumGroupMode() {
+      setAlbumMode(albumMode === 'group' ? 'all' : 'group');
+    }
+
+    function handleAlbumQuickUpload() {
+      if (albumCategory === 'daily') {
+        openDailyModal(true);
+      } else {
+        openAddModal('photo');
+      }
+    }
 
     function setAlbumTagFilter(tag) {
       selectedAlbumTag = tag;
@@ -5703,54 +5925,138 @@
     }
 
     function setAlbumMode(mode) {
-      albumMode = mode;
-      const allBtn = document.getElementById('albumModeAll');
-      const grpBtn = document.getElementById('albumModeGroup');
-      if (allBtn) {
-        allBtn.className = mode === 'all'
-          ? 'flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition'
-          : 'flex-1 py-2 text-xs font-semibold rounded-full text-sub transition';
-      }
-      if (grpBtn) {
-        grpBtn.className = mode === 'group'
-          ? 'flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition'
-          : 'flex-1 py-2 text-xs font-semibold rounded-full text-sub transition';
-      }
+      albumMode = mode === 'group' ? 'group' : 'all';
+      syncAlbumGroupToggleUI();
       renderAlbum();
     }
 
+    function getUnifiedAlbumPhotos() {
+      const albumRaw = Array.isArray(appData.album) ? appData.album : [];
+      const dailyHist = getDailyHistory();
+      const cfg = (appData && appData.config) || {};
+
+      // Map Daily photo URLs to metadata
+      const dailyByUrl = new Map();
+      dailyHist.forEach(entry => {
+        if (entry && entry.photo_url) {
+          dailyByUrl.set(entry.photo_url, entry);
+        }
+      });
+      if (cfg.daily_photo_url && !dailyByUrl.has(cfg.daily_photo_url)) {
+        dailyByUrl.set(cfg.daily_photo_url, {
+          isoDate: todayISO(),
+          sender: cfg.daily_sender || cfg.name_1 || 'Phát',
+          mood: cfg.daily_mood || '🥰 Hạnh phúc',
+          note: cfg.daily_note || '',
+          photo_url: cfg.daily_photo_url
+        });
+      }
+
+      const seenUrls = new Set();
+      const unified = [];
+
+      albumRaw.forEach(p => {
+        if (!p || !p.image_url) return;
+        seenUrls.add(p.image_url);
+        const matchedDaily = dailyByUrl.get(p.image_url) || null;
+        const captionStr = String(p.caption || '').trim();
+        const isDailyCaption = /^(daily|góc daily)/i.test(captionStr);
+        const isDaily = Boolean(matchedDaily || isDailyCaption);
+
+        let inferredSender = matchedDaily ? (matchedDaily.sender || '') : '';
+        if (!inferredSender && isDailyCaption) {
+          const n1 = cfg.name_1 || 'Phát';
+          const n2 = cfg.name_2 || 'Vy';
+          if (captionStr.includes(n2)) inferredSender = n2;
+          else if (captionStr.includes(n1)) inferredSender = n1;
+        }
+
+        unified.push({
+          ...p,
+          isDaily,
+          dailySender: inferredSender,
+          dailyMood: matchedDaily ? (matchedDaily.mood || '🥰 Hạnh phúc') : (isDaily ? '✨ Daily' : '')
+        });
+      });
+
+      // Add Daily photos that weren't synced to appData.album so nothing is missed
+      dailyByUrl.forEach((entry, url) => {
+        if (seenUrls.has(url)) return;
+        seenUrls.add(url);
+        unified.push({
+          id: '',
+          date: entry.isoDate || todayISO(),
+          image_url: url,
+          caption: entry.note ? `Daily (${entry.sender || 'Hai đứa'}): ${entry.note}` : `Góc Daily • ${entry.sender || 'Hai đứa'}`,
+          memory_id: '',
+          isDaily: true,
+          dailySender: entry.sender || 'Hai đứa',
+          dailyMood: entry.mood || '🥰 Hạnh phúc'
+        });
+      });
+
+      return unified.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }
+
     function renderAlbum() {
-      const photos = Array.isArray(appData.album) ? appData.album : [];
+      syncAlbumGroupToggleUI();
+      const allPhotos = getUnifiedAlbumPhotos();
       const memories = Array.isArray(appData.memories) ? appData.memories : [];
       const memMap = {};
       memories.forEach(m => { memMap[m.id] = m; });
 
-      const countBadge = document.getElementById('albumCountBadge');
-      if (countBadge) countBadge.textContent = `${photos.length} ảnh`;
+      let categoryPhotos = allPhotos;
+      if (albumCategory === 'memory') {
+        categoryPhotos = allPhotos.filter(p => !p.isDaily);
+      } else if (albumCategory === 'daily') {
+        categoryPhotos = allPhotos.filter(p => p.isDaily);
+      }
 
-      const tagSet = new Set(['Tất cả']);
-      photos.forEach(p => {
-        const linked = p.memory_id ? memMap[p.memory_id] : null;
-        if (linked && linked.tag) tagSet.add(linked.tag);
-      });
-      const tags = Array.from(tagSet);
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+
+      let tags = ['Tất cả'];
+      if (albumCategory === 'daily') {
+        tags = ['Tất cả', n1, n2];
+      } else {
+        const tagSet = new Set(['Tất cả']);
+        categoryPhotos.forEach(p => {
+          const linked = p.memory_id ? memMap[p.memory_id] : null;
+          if (linked && linked.tag) tagSet.add(linked.tag);
+        });
+        tags = Array.from(tagSet);
+      }
       if (!tags.includes(selectedAlbumTag)) selectedAlbumTag = 'Tất cả';
 
       const filterBox = document.getElementById('albumTagFilters');
       if (filterBox) {
         filterBox.innerHTML = tags.map(t => {
           const active = selectedAlbumTag === t;
-          return `<button type="button" onclick="setAlbumTagFilter('${esc(t)}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-xs' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${active && t === 'Tất cả' ? '♥ ' : ''}${esc(t)}</button>`;
+          let prefix = '';
+          if (active && t === 'Tất cả') prefix = '♥ ';
+          else if (albumCategory === 'daily' && t === n1) prefix = '🐻 ';
+          else if (albumCategory === 'daily' && t === n2) prefix = '🐰 ';
+          return `<button type="button" onclick="setAlbumTagFilter('${esc(t)}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-xs' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${prefix}${esc(t)}</button>`;
         }).join('');
       }
 
       const q = ((document.getElementById('albumSearch') && document.getElementById('albumSearch').value) || '').trim().toLowerCase();
-      const filteredPhotos = photos.filter(p => {
+      const filteredPhotos = categoryPhotos.filter(p => {
         const linked = p.memory_id ? memMap[p.memory_id] : null;
-        const matchTag = selectedAlbumTag === 'Tất cả' || (linked && linked.tag === selectedAlbumTag);
+        let matchTag = true;
+        if (selectedAlbumTag !== 'Tất cả') {
+          if (albumCategory === 'daily') {
+            matchTag = p.dailySender === selectedAlbumTag || String(p.caption || '').includes(selectedAlbumTag);
+          } else {
+            matchTag = Boolean(linked && linked.tag === selectedAlbumTag);
+          }
+        }
         const matchQuery = !q ||
           String(p.caption || '').toLowerCase().includes(q) ||
           String(p.date || '').toLowerCase().includes(q) ||
+          String(p.dailySender || '').toLowerCase().includes(q) ||
+          String(p.dailyMood || '').toLowerCase().includes(q) ||
           (linked && (
             String(linked.title || '').toLowerCase().includes(q) ||
             String(linked.location || '').toLowerCase().includes(q)
@@ -5758,33 +6064,45 @@
         return matchTag && matchQuery;
       });
 
+      currentRenderedAlbumList = filteredPhotos;
+
+      const countBadge = document.getElementById('albumCountBadge');
+      if (countBadge) countBadge.textContent = `${filteredPhotos.length} ảnh`;
+
       const container = document.getElementById('albumContainer');
       if (!container) return;
 
       if (filteredPhotos.length === 0) {
-        container.innerHTML = `
-          <div class="v6-card p-6 text-center space-y-2.5">
-            <p class="text-sm text-sub">Chưa có ảnh nào phù hợp trong thư viện.</p>
-            <button type="button" onclick="openAddModal('photo')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Tải ảnh lên</button>
-          </div>
-        `;
+        if (albumCategory === 'daily') {
+          container.innerHTML = `
+            <div class="v6-card p-6 text-center space-y-2.5">
+              <p class="text-sm text-sub">Chưa có ảnh Daily nào — hãy chụp 1 tấm trong Góc Daily hôm nay nhé ♥</p>
+              <button type="button" onclick="openDailyModal(true)" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Ghi Daily có ảnh</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="v6-card p-6 text-center space-y-2.5">
+              <p class="text-sm text-sub">Chưa có ảnh nào phù hợp trong thư viện.</p>
+              <button type="button" onclick="openAddModal('photo')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Tải ảnh lên</button>
+            </div>
+          `;
+        }
         return;
       }
 
       const stickerBadges = ['CUTE ♥', 'LOVE', 'SWEET', 'YÊU ♥'];
 
-      if (albumMode === 'all') {
+      if (albumMode === 'all' || albumCategory === 'daily') {
         container.innerHTML = `
           <div class="columns-2 gap-3.5 space-y-4 pt-1 pb-1">
             ${filteredPhotos.map((p, idx) => {
-              const globalIdx = photos.findIndex(item => item.id === p.id && item.image_url === p.image_url);
-              const targetIdx = globalIdx !== -1 ? globalIdx : idx;
               const tiltClass = idx % 2 === 0 ? 'tilt-a' : 'tilt-b';
-              const showTape = idx % 3 === 0;
-              const showStickerBadge = idx % 3 === 1;
-              const stickerText = stickerBadges[idx % stickerBadges.length];
+              const showTape = idx % 3 === 0 || p.isDaily;
+              const showStickerBadge = p.isDaily || (idx % 3 === 1);
+              const stickerText = p.isDaily ? '✨ DAILY' : stickerBadges[idx % stickerBadges.length];
               return `
-                <div onclick="openAlbumLightbox(${targetIdx})" class="break-inside-avoid alb6-card ${tiltClass}">
+                <div onclick="openAlbumLightbox(${idx})" class="break-inside-avoid alb6-card ${tiltClass}">
                   ${showTape ? `<span class="alb6-tape-tl"></span>` : ''}
                   ${p.date ? `<span class="alb6-date-ribbon">${formatVNDate(p.date).slice(0, 5)}</span>` : ''}
                   <div class="rounded-2xl overflow-hidden bg-paper border border-line/60">
@@ -5793,10 +6111,10 @@
                   <div class="px-1 pt-2 pb-0.5 flex items-center justify-between gap-1">
                     <div class="min-w-0 flex-1">
                       <p class="text-xs font-bold text-ink truncate">${esc(p.caption || 'Khoảnh khắc của hai đứa')}</p>
-                      ${p.date ? `<p class="text-[10.5px] text-sub mt-0.5">${formatVNDate(p.date)}</p>` : ''}
+                      <p class="text-[10.5px] text-sub mt-0.5 truncate">${p.date ? formatVNDate(p.date) : ''}${p.isDaily && p.dailySender ? ` • ${esc(p.dailySender)}` : ''}</p>
                     </div>
                   </div>
-                  <span class="alb6-sticker-heart">♥</span>
+                  <span class="alb6-sticker-heart">${p.isDaily ? getMoodEmojiOnly(p.dailyMood) : '♥'}</span>
                   ${showStickerBadge ? `<span class="alb6-sticker-badge">${esc(stickerText)}</span>` : ''}
                 </div>
               `;
@@ -5807,10 +6125,9 @@
         const groups = {};
         filteredPhotos.forEach((p, idx) => {
           const linked = p.memory_id ? memMap[p.memory_id] : null;
-          const gName = linked && linked.title ? linked.title : 'Ảnh lẻ';
-          const globalIdx = photos.findIndex(item => item.id === p.id && item.image_url === p.image_url);
+          const gName = p.isDaily ? '✨ Góc Daily' : (linked && linked.title ? linked.title : 'Ảnh lẻ');
           if (!groups[gName]) groups[gName] = [];
-          groups[gName].push({ photo: p, globalIdx: globalIdx !== -1 ? globalIdx : idx });
+          groups[gName].push({ photo: p, listIdx: idx });
         });
 
         container.innerHTML = Object.keys(groups).map((gName, gIdx) => `
@@ -5819,12 +6136,12 @@
             ${gIdx % 2 === 0 ? `<span class="alb6-tape-tl"></span>` : ''}
             <div class="alb6-group-inner">
               <div class="flex items-center justify-between mb-2.5 px-0.5">
-                <span class="text-[11px] font-medium text-sub">Khoảnh khắc kỷ niệm</span>
+                <span class="text-[11px] font-medium text-sub">${gName === '✨ Góc Daily' ? 'Ảnh nhật ký mỗi ngày' : 'Khoảnh khắc kỷ niệm'}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-bold shrink-0">♥ ${groups[gName].length} ảnh</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
                 ${groups[gName].map(item => `
-                  <div onclick="openAlbumLightbox(${item.globalIdx})" class="aspect-square rounded-2xl overflow-hidden bg-paper border border-line/70 cursor-pointer hover:border-berry transition">
+                  <div onclick="openAlbumLightbox(${item.listIdx})" class="aspect-square rounded-2xl overflow-hidden bg-paper border border-line/70 cursor-pointer hover:border-berry transition">
                     <img src="${esc(item.photo.image_url)}" loading="lazy" class="w-full h-full object-cover" />
                   </div>
                 `).join('')}
@@ -5835,14 +6152,15 @@
       }
     }
 
-        function openAlbumLightbox(index) {
-      lightboxItems = appData.album.map(p => ({ id: p.id, url: p.image_url, caption: p.caption, date: p.date }));
-      lightboxIndex = index;
+    function openAlbumLightbox(index) {
+      const srcList = currentRenderedAlbumList.length > 0 ? currentRenderedAlbumList : appData.album;
+      lightboxItems = srcList.map(p => ({ id: p.id || '', url: p.image_url, caption: p.caption, date: p.date }));
+      lightboxIndex = Math.max(0, Math.min(index, lightboxItems.length - 1));
       renderLightbox();
       document.getElementById('lightbox').classList.remove('hidden');
     }
 
-    function openLightboxFromJson(items, index) {
+        function openLightboxFromJson(items, index) {
       lightboxItems = items;
       lightboxIndex = index;
       renderLightbox();
