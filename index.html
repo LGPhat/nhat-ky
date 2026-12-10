@@ -1285,6 +1285,177 @@
       color: var(--pink-ink) !important;
       resize: none;
     }
+
+/* ===== BUCKET LIST TAB - MẪU 01: SỔ TAY SCRAPBOOK & CON DẤU ĐÃ LÀM ♥ ===== */
+    .bk1-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(240, 138, 176, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 138, 176, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 26px;
+    }
+    .bk1-progress-track {
+      position: relative;
+      width: 100%;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-line);
+      overflow: visible;
+    }
+    .bk1-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background-color: var(--pink-main);
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.22) 0px,
+          rgba(255, 255, 255, 0.22) 6px,
+          transparent 6px,
+          transparent 12px
+        ),
+        linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .bk1-heart-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(216, 101, 145, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .bk1-input-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-mid);
+      border-radius: 9999px;
+      padding: 5px 5px 5px 14px;
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.08);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .bk1-input-pill:focus-within {
+      border-color: var(--pink-main);
+      box-shadow: 0 6px 20px rgba(216, 101, 145, 0.16);
+    }
+    .bk1-input-pill input {
+      border: none !important;
+      background: transparent !important;
+      padding: 6px 4px !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .bk1-filter-pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px dashed var(--pink-mid);
+      background: #ffffff;
+      color: var(--pink-ink);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .bk1-filter-pill.active {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 5px 14px rgba(216, 101, 145, 0.28);
+    }
+    .bk1-item-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 5px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.07);
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .bk1-item-card.is-done {
+      border-color: var(--pink-mid);
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.11);
+    }
+    .bk1-item-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 15px;
+      padding: 11px 11px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+    .bk1-item-card.is-done .bk1-item-inner {
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%);
+    }
+    .bk1-tape-tr {
+      position: absolute;
+      top: -7px;
+      right: 6px;
+      width: 44px;
+      height: 13px;
+      transform: rotate(28deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(249, 198, 219, 0.9),
+        rgba(249, 198, 219, 0.9) 5px,
+        rgba(253, 224, 236, 0.96) 5px,
+        rgba(253, 224, 236, 0.96) 10px
+      );
+      border-left: 1.5px dotted rgba(255, 255, 255, 0.9);
+      border-right: 1.5px dotted rgba(255, 255, 255, 0.9);
+      z-index: 8;
+      pointer-events: none;
+    }
+    .bk1-stamp-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #fff4f8;
+      border: 1.5px dotted var(--pink-main);
+      color: var(--pink-deep);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transform: rotate(-6deg);
+      box-shadow: 0 2px 8px rgba(216, 101, 145, 0.14);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bk1-bookmark-pending {
+      width: 24px;
+      height: 28px;
+      background: var(--pink-soft);
+      border: 1px dashed var(--pink-main);
+      border-radius: 5px 5px 2px 2px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      display: inline-flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 3px;
+      font-size: 10px;
+      color: var(--pink-deep);
+      flex-shrink: 0;
+    }
 </style>
 </head>
 <body>
@@ -2046,34 +2217,53 @@
       <div id="lettersList" class="pt-1"></div>
     </section>
 
-    <!-- TAB 5: BUCKET LIST -->
+    <!-- TAB 5: BUCKET LIST (MẪU 01: SỔ TAY SCRAPBOOK & CON DẤU ĐÃ LÀM ♥) -->
     <section id="tab-bucket" class="tab-view hidden space-y-4 soft-in">
-      <div class="px-0.5">
-        <h1 class="text-2xl font-bold text-ink tracking-tight">Cùng làm với nhau</h1>
-        <p class="text-xs text-sub mt-0.5">Hành trình trải nghiệm cùng nhau</p>
-      </div>
-
-      <div id="bucketSection" class="space-y-3.5">
-        <div class="v6-card p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div>
-              <h2 class="text-base font-bold text-ink">Điều muốn làm cùng nhau</h2>
-              <p class="text-xs text-sub">Danh sách trải nghiệm của hai đứa</p>
-            </div>
-            <span id="bucketProgressText" class="text-xs font-bold text-white bg-berry px-3 py-1 rounded-full shadow-xs shrink-0">0/0</span>
+      <div class="bk1-grid-bg px-2.5 pt-3 pb-4 space-y-4">
+        <!-- Decorative Couple Header -->
+        <div class="text-center space-y-1 relative pt-1">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/95 border border-line shadow-2xs text-[11px] font-bold text-ink">
+            <span id="bucketCoupleBadge">Phát &amp; Vy</span>
+            <span class="text-berry">♥</span>
           </div>
-          <div class="w-full h-2.5 bg-blush rounded-full overflow-hidden mt-3">
-            <div id="bucketProgressBar" class="h-full bg-berry rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <p id="bucketProgressHint" class="text-xs text-sub mt-2.5">Hãy thêm những trải nghiệm hai đứa muốn cùng nhau thực hiện nhé!</p>
+          <h1 class="text-[24px] font-bold text-ink tracking-tight leading-tight">Cùng làm với nhau</h1>
+          <p class="text-xs text-sub">Hành trình trải nghiệm của hai đứa</p>
         </div>
 
-        <form onsubmit="handleAddBucket(event)" class="flex items-center gap-2">
-          <input id="bucketInput" type="text" required placeholder="Thêm điều muốn làm cùng nhau..." class="flex-1 min-w-0 px-4 py-2.5 text-sm rounded-2xl shadow-xs" />
-          <button id="bucketAddBtn" type="submit" class="px-5 py-2.5 text-xs font-semibold rounded-2xl bg-berry text-white shadow-[0_6px_14px_rgba(201,79,123,0.25)] hover:bg-berryDark active:scale-95 transition shrink-0">Thêm</button>
-        </form>
+        <div id="bucketSection" class="space-y-4">
+          <!-- Ribbon Dashed Progress Card -->
+          <div class="hm-ribbon-card !mt-4">
+            <span class="hm-ribbon-center">TIẾN ĐỘ CHUNG</span>
+            <div class="hm-ribbon-inner text-center space-y-3 pt-6 pb-4">
+              <p id="bucketProgressText" class="text-[19px] font-bold text-ink tracking-tight leading-snug">0/0 điều đã làm (0%)</p>
 
-        <div id="bucketListContainer" class="space-y-2.5"></div>
+              <div class="px-1 py-1">
+                <div class="bk1-progress-track">
+                  <div id="bucketProgressBar" class="bk1-progress-fill" style="width: 0%"></div>
+                  <span id="bucketProgressThumb" class="bk1-heart-thumb" style="left: 0%">♥</span>
+                </div>
+              </div>
+
+              <p id="bucketProgressHint" class="text-xs text-sub font-medium">✨ Mỗi điều cùng làm là một kỷ niệm vô giá ♥</p>
+            </div>
+          </div>
+
+          <!-- Rounded Pill Quick Add Form -->
+          <form onsubmit="handleAddBucket(event)" class="bk1-input-pill">
+            <input id="bucketInput" type="text" required placeholder="Thêm điều muốn làm cùng nhau..." class="flex-1 min-w-0 text-sm" />
+            <button id="bucketAddBtn" type="submit" class="px-4 py-2 text-xs font-bold rounded-full text-white shadow-[0_5px_14px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">+ Thêm</button>
+          </form>
+
+          <!-- Filter Pills: Tất cả | Chưa làm | Đã làm -->
+          <div id="bucketFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-bk-filter="all" onclick="setBucketFilter('all')" class="bk1-filter-pill active shrink-0">♥ Tất cả</button>
+            <button type="button" data-bk-filter="pending" onclick="setBucketFilter('pending')" class="bk1-filter-pill shrink-0">⏳ Chưa làm</button>
+            <button type="button" data-bk-filter="done" onclick="setBucketFilter('done')" class="bk1-filter-pill shrink-0">✓ Đã làm</button>
+          </div>
+
+          <!-- Scrapbook Dashed Checklist Cards -->
+          <div id="bucketListContainer" class="space-y-3"></div>
+        </div>
       </div>
     </section>
 
@@ -3029,7 +3219,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.21';
+    const APP_BUILD_VERSION = '2026.12.09.22';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6805,39 +6995,139 @@
       }
     }
 
+    const BUCKET_DONE_DATES_KEY = 'phat_vy_bucket_done_dates_v1';
+    let selectedBucketFilter = 'all';
+
+    function getBucketDoneDatesMap() {
+      try {
+        return JSON.parse(localStorage.getItem(BUCKET_DONE_DATES_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setBucketDoneDateLocal(id, isoDateOrNull) {
+      const map = getBucketDoneDatesMap();
+      if (isoDateOrNull) map[id] = isoDateOrNull;
+      else delete map[id];
+      try {
+        localStorage.setItem(BUCKET_DONE_DATES_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function setBucketFilter(mode) {
+      selectedBucketFilter = ['all', 'pending', 'done'].includes(mode) ? mode : 'all';
+      document.querySelectorAll('#bucketFilterBar .bk1-filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bkFilter === selectedBucketFilter);
+      });
+      renderBucketList();
+    }
+
+    function getBucketHeartCheckSvg(done) {
+      if (done) {
+        return `
+          <svg viewBox="0 0 32 30" class="w-7 h-7 shrink-0 drop-shadow-[0_3px_6px_rgba(216,101,145,0.28)]" fill="none">
+            <path d="M16 28C16 28 3 19.6 3 10.6C3 6.2 6.4 3 10.6 3C13.1 3 15 4.3 16 6.1C17 4.3 18.9 3 21.4 3C25.6 3 29 6.2 29 10.6C29 19.6 16 28 16 28Z" fill="var(--pink-main)"/>
+            <path d="M11 15.2L14.4 18.6L21.5 11.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 32 30" class="w-7 h-7 shrink-0" fill="none">
+          <path d="M16 27C16 27 4 19.2 4 10.8C4 6.8 7.1 3.8 11 3.8C13.3 3.8 15 5 16 6.7C17 5 18.7 3.8 21 3.8C24.9 3.8 28 6.8 28 10.8C28 19.2 16 27 16 27Z" fill="#fffafd" stroke="var(--pink-main)" stroke-width="1.8" stroke-dasharray="3.2 2.4" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
     function renderBucketList() {
-      const total = appData.bucketList.length;
-      const done = appData.bucketList.filter(i => i.done).length;
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const badgeEl = document.getElementById('bucketCoupleBadge');
+      if (badgeEl) badgeEl.textContent = `${n1} & ${n2}`;
+
+      const list = Array.isArray(appData.bucketList) ? appData.bucketList : [];
+      const total = list.length;
+      const done = list.filter(i => i.done).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
-      document.getElementById('bucketProgressText').textContent = `${done}/${total}`;
-      document.getElementById('bucketProgressBar').style.width = `${pct}%`;
+      const progText = document.getElementById('bucketProgressText');
+      if (progText) {
+        progText.textContent = `${done}/${total} điều đã làm (${pct}%)`;
+      }
+
+      const barEl = document.getElementById('bucketProgressBar');
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const thumbEl = document.getElementById('bucketProgressThumb');
+      if (thumbEl) {
+        const clamped = Math.max(4, Math.min(96, pct));
+        thumbEl.style.left = total === 0 ? '4%' : `${clamped}%`;
+      }
 
       const hintEl = document.getElementById('bucketProgressHint');
       if (hintEl) {
-        hintEl.textContent = total > 0
-          ? `💖 Đã hoàn thành ${done}/${total} điều • Tiếp tục cùng nhau chinh phục nhé!`
-          : 'Hãy thêm những trải nghiệm hai đứa muốn cùng nhau thực hiện nhé!';
+        if (total === 0) {
+          hintEl.textContent = '✨ Hãy thêm những trải nghiệm hai đứa muốn cùng nhau thực hiện nhé ♥';
+        } else if (done === total) {
+          hintEl.textContent = '🎉 Tuyệt vời! Hai đứa đã chinh phục trọn vẹn tất cả mục tiêu ♥';
+        } else {
+          hintEl.textContent = `✨ Mỗi điều cùng làm là một kỷ niệm vô giá • Còn ${total - done} dự định ♥`;
+        }
       }
 
       const box = document.getElementById('bucketListContainer');
-      if (total === 0) {
-        box.innerHTML = '<div class="v6-card p-5 text-center text-xs text-sub">Chưa có mục nào — nhập ở ô phía trên để thêm mới.</div>';
+      if (!box) return;
+
+      const filtered = list.filter(item => {
+        if (selectedBucketFilter === 'done') return Boolean(item.done);
+        if (selectedBucketFilter === 'pending') return !item.done;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyMsg = total === 0
+          ? 'Chưa có điều muốn làm nào — nhập ở ô phía trên để bắt đầu danh sách của hai đứa nhé ♥'
+          : (selectedBucketFilter === 'done'
+            ? 'Chưa có mục nào hoàn thành — hãy chạm vào trái tim khi hai đứa làm xong nhé!'
+            : 'Tất cả mục đều đã hoàn thành rồi! Thêm dự định mới thôi nào ♥');
+        box.innerHTML = `<div class="v6-card p-5 text-center text-xs text-sub">${emptyMsg}</div>`;
         return;
       }
 
-      box.innerHTML = appData.bucketList.map(item => `
-        <div class="flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-2xl bg-surface border border-line shadow-[0_3px_12px_rgba(86,55,71,0.03)]">
-          <button type="button" onclick="handleToggleBucket('${esc(item.id)}')" class="flex items-center gap-3 text-left flex-1 min-w-0">
-            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 text-xs font-bold transition ${item.done ? 'bg-berry text-white' : 'border-2 border-berry/70 bg-surface'}">${item.done ? '✓' : ''}</span>
-            <span class="text-sm font-medium ${item.done ? 'line-through text-sub' : 'text-ink'} truncate">${esc(item.title)}</span>
-          </button>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${item.done ? '<span class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-semibold">✓ Đã làm</span>' : ''}
-            <button type="button" onclick="handleDeleteBucket('${esc(item.id)}')" title="Xóa mục" class="w-7 h-7 rounded-full hover:bg-blush/60 text-xs text-sub hover:text-red-500 flex items-center justify-center transition">✕</button>
+      const doneDatesMap = getBucketDoneDatesMap();
+
+      box.innerHTML = filtered.map(item => {
+        const doneDateIso = item.done_at || item.updated_at || doneDatesMap[item.id] || '';
+        const doneDateLabel = doneDateIso && /^\d{4}-\d{2}-\d{2}/.test(String(doneDateIso))
+          ? `✓ Đã làm ngày ${formatVNDate(String(doneDateIso).slice(0, 10))}`
+          : '✓ Đã hoàn thành cùng nhau ♥';
+
+        return `
+          <div class="bk1-item-card ${item.done ? 'is-done' : ''}">
+            ${item.done ? '<span class="bk1-tape-tr"></span>' : ''}
+            <div class="bk1-item-inner">
+              <button type="button" onclick="handleToggleBucket('${esc(item.id)}')" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                ${getBucketHeartCheckSvg(Boolean(item.done))}
+                <div class="min-w-0 flex-1">
+                  <p class="text-[14.5px] font-bold leading-snug break-words ${item.done ? 'text-ink' : 'text-ink'}">${esc(item.title)}</p>
+                  <p class="text-[11px] mt-0.5 ${item.done ? 'text-berryDark font-medium' : 'text-sub'}">
+                    ${item.done ? doneDateLabel : '⏳ Dự định sắp tới • Chạm để đánh dấu đã làm'}
+                  </p>
+                </div>
+              </button>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.done
+                  ? '<span class="bk1-stamp-done">ĐÃ LÀM ♥</span>'
+                  : '<span class="bk1-bookmark-pending" title="Đang dự định">⏳</span>'
+                }
+                <button type="button" onclick="handleDeleteBucket('${esc(item.id)}')" title="Xóa mục" class="w-7 h-7 rounded-full hover:bg-blush/70 text-xs text-sub hover:text-red-500 flex items-center justify-center transition">✕</button>
+              </div>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     async function handleAddBucket(e) {
@@ -6845,6 +7135,8 @@
       const input = document.getElementById('bucketInput');
       const title = input.value.trim();
       if (!title) return;
+      const btn = document.getElementById('bucketAddBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '...'; }
       try {
         const res = await apiPost({ action: 'addBucketItem', pin: currentPin, title: title });
         if (res.ok) {
@@ -6852,27 +7144,36 @@
           saveCache();
           input.value = '';
           renderAll();
-          showToast('Đã thêm mục mới');
+          touchSharedSyncStamp();
+          showToast('Đã thêm điều muốn làm mới ♥');
         }
       } catch (err) {
         showToast('Lỗi: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '+ Thêm'; }
       }
     }
 
     async function handleToggleBucket(id) {
       const target = appData.bucketList.find(i => i.id === id);
       if (!target) return;
-      target.done = !target.done;
+      const nextDone = !target.done;
+      target.done = nextDone;
+      setBucketDoneDateLocal(id, nextDone ? todayISO() : null);
       renderAll();
       try {
         const res = await apiPost({ action: 'toggleBucketItem', pin: currentPin, id: id });
         if (res.ok) {
           target.done = res.done;
+          setBucketDoneDateLocal(id, res.done ? (getBucketDoneDatesMap()[id] || todayISO()) : null);
           saveCache();
           renderAll();
+          touchSharedSyncStamp();
+          showToast(res.done ? 'Đóng dấu ĐÃ LÀM ♥' : 'Đã chuyển lại sang Chưa làm');
         }
       } catch (err) {
-        target.done = !target.done;
+        target.done = !nextDone;
+        setBucketDoneDateLocal(id, target.done ? todayISO() : null);
         renderAll();
       }
     }
@@ -6883,15 +7184,18 @@
         const res = await apiPost({ action: 'deleteBucketItem', pin: currentPin, id: id });
         if (res.ok) {
           appData.bucketList = appData.bucketList.filter(i => i.id !== id);
+          setBucketDoneDateLocal(id, null);
           saveCache();
           renderAll();
+          touchSharedSyncStamp();
+          showToast('Đã xóa mục');
         }
       } catch (err) {
         showToast('Lỗi xóa');
       }
     }
 
-    function fillSettingsForm() {
+        function fillSettingsForm() {
       const cfg = appData.config || {};
       document.getElementById('cfgName1').value = cfg.name_1 || '';
       document.getElementById('cfgName2').value = cfg.name_2 || '';
