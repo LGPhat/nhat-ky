@@ -822,69 +822,111 @@
       background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
     }
 
-/* ===== LETTERS TAB - UPGRADED PASTEL ENVELOPE & WAX SEAL STYLE ===== */
-    .ltr-bg-grid {
-      background-image:
-        linear-gradient(to right, rgba(240, 138, 176, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(240, 138, 176, 0.07) 1px, transparent 1px);
-      background-size: 20px 20px;
-      border-radius: 26px;
-    }
-    .ltr-filter-pill {
-      padding: 6px 14px;
+/* ===== LETTERS TAB - MẪU 04: LƯỚI 2 CỘT PHONG BÌ GẮN RUY-BĂNG ===== */
+    .ltr4-filter-pill {
+      padding: 7px 14px;
       border-radius: 9999px;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       border: 1px solid var(--pink-line);
-      background: #ffffff;
+      background: var(--pink-soft);
       color: var(--pink-ink);
       transition: all 0.16s ease;
       cursor: pointer;
     }
-    .ltr-filter-pill.active {
+    .ltr4-filter-pill.active {
       background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 5px 14px rgba(216, 101, 145, 0.25);
+      box-shadow: 0 6px 14px rgba(216, 101, 145, 0.28);
     }
-    .ltr-card {
+    .ltr4-card {
       position: relative;
       background: #ffffff;
       border-radius: 22px;
-      padding: 6px;
+      padding: 5px;
       border: 1px solid var(--pink-line);
       box-shadow: 0 8px 22px rgba(216, 101, 145, 0.08);
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
     }
-    .ltr-card.is-unlocked {
+    .ltr4-card:active {
+      transform: scale(0.97);
+    }
+    .ltr4-card.is-unlocked {
       border-color: var(--pink-main);
       box-shadow: 0 10px 26px rgba(216, 101, 145, 0.15);
     }
-    .ltr-card-inner {
-      position: relative;
+    .ltr4-card-inner {
+      flex: 1;
       border: 1.5px dashed var(--pink-mid);
       border-radius: 17px;
-      padding: 14px 14px 12px;
-      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
-      overflow: hidden;
+      padding: 22px 10px 14px;
+      background: linear-gradient(180deg, #fff9fb 0%, #fff4f8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      min-height: 178px;
     }
-    .ltr-card.is-unlocked .ltr-card-inner {
-      background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+    .ltr4-card.tone-cream .ltr4-card-inner {
+      background: linear-gradient(180deg, #fffaf7 0%, #fff3ee 100%);
+      border-color: #f6c8be;
     }
-    .ltr-flap-stripe {
+    .ltr4-card.tone-rose .ltr4-card-inner {
+      background: linear-gradient(180deg, #fff8fb 0%, #fdeef5 100%);
+      border-color: var(--pink-mid);
+    }
+    .ltr4-card.tone-mauve .ltr4-card-inner {
+      background: linear-gradient(180deg, #fdf7fc 0%, #f8ecf7 100%);
+      border-color: #e6c2de;
+    }
+    .ltr4-ribbon {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--pink-soft),
-        var(--pink-soft) 7px,
-        var(--pink-mid) 7px,
-        var(--pink-mid) 14px
-      );
-      opacity: 0.9;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5px 15px;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(216, 101, 145, 0.24);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%, 5px 50%);
+    }
+    .ltr4-ribbon.rb-open {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+    }
+    .ltr4-ribbon.rb-coral {
+      background: linear-gradient(90deg, #f5949c 0%, #e57384 100%);
+    }
+    .ltr4-ribbon.rb-rose {
+      background: linear-gradient(90deg, #f395b8 0%, #e0719a 100%);
+    }
+    .ltr4-ribbon.rb-mauve {
+      background: linear-gradient(90deg, #d791bf 0%, #bc6da4 100%);
+    }
+    .ltr4-env-wrap {
+      width: 78px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto 6px;
+      transition: transform 0.2s ease;
+    }
+    .ltr4-card:hover .ltr4-env-wrap {
+      transform: translateY(-2px) scale(1.03);
     }
     .ltr-wax-seal {
       width: 34px;
@@ -900,11 +942,6 @@
       box-shadow: 0 4px 12px rgba(216, 101, 145, 0.3);
       border: 2px solid #ffffff;
       flex-shrink: 0;
-    }
-    .ltr-wax-seal.locked {
-      background: linear-gradient(135deg, #f8d4e3 0%, #efb4cc 100%);
-      color: var(--pink-ink);
-      box-shadow: 0 3px 8px rgba(86, 55, 71, 0.08);
     }
     .ltr-paper-sheet {
       background: linear-gradient(180deg, #fffafd 0%, #fff4f8 100%);
@@ -1627,25 +1664,26 @@
       <div id="albumContainer" class="alb6-grid-bg p-2"></div>
     </section>
 
-    <!-- TAB 4: THƯ HẸN NGÀY MỞ (UPGRADED PASTEL ENVELOPE & WAX SEAL STYLE) -->
-    <section id="tab-letters" class="tab-view hidden space-y-3.5 soft-in">
-      <div class="v6-card p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <h1 class="text-xl font-bold text-ink tracking-tight">Thư hẹn ngày mở</h1>
-            <p id="lettersCountSub" class="text-xs text-sub mt-0.5">Gửi lời nhắn cho tương lai</p>
-          </div>
-          <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold shadow-[0_6px_16px_rgba(201,79,123,0.28)] hover:bg-berryDark active:scale-95 transition shrink-0">+ Viết thư</button>
+    <!-- TAB 4: THƯ HẸN NGÀY MỞ (MẪU 04: LƯỚI 2 CỘT PHONG BÌ GẮN RUY-BĂNG) -->
+    <section id="tab-letters" class="tab-view hidden space-y-4 soft-in">
+      <!-- Top Header -->
+      <div class="flex items-center justify-between gap-3 px-0.5 pt-0.5">
+        <div class="min-w-0">
+          <h1 class="text-2xl font-bold text-ink tracking-tight leading-tight">Thư hẹn ngày mở</h1>
+          <p id="lettersCountSub" class="text-xs text-sub mt-0.5 truncate">Gửi lời nhắn cho tương lai</p>
         </div>
-
-        <div id="lettersFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-ltr-filter="all" onclick="setLettersFilter('all')" class="ltr-filter-pill active shrink-0">♥ Tất cả</button>
-          <button type="button" data-ltr-filter="unlocked" onclick="setLettersFilter('unlocked')" class="ltr-filter-pill shrink-0">✉ Đã mở</button>
-          <button type="button" data-ltr-filter="locked" onclick="setLettersFilter('locked')" class="ltr-filter-pill shrink-0">🔒 Đang hẹn</button>
-        </div>
+        <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.3)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">+ Viết thư</button>
       </div>
 
-      <div id="lettersList" class="ltr-bg-grid p-2 space-y-3"></div>
+      <!-- Filter Pills -->
+      <div id="lettersFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-ltr-filter="all" onclick="setLettersFilter('all')" class="ltr4-filter-pill active shrink-0">♥ Tất cả</button>
+        <button type="button" data-ltr-filter="unlocked" onclick="setLettersFilter('unlocked')" class="ltr4-filter-pill shrink-0">✉ Đã mở</button>
+        <button type="button" data-ltr-filter="locked" onclick="setLettersFilter('locked')" class="ltr4-filter-pill shrink-0">🔒 Đang hẹn</button>
+      </div>
+
+      <!-- 2-Column Cute Sealed Envelope Ribbon Grid -->
+      <div id="lettersList" class="pt-1"></div>
     </section>
 
     <!-- TAB 5: BUCKET LIST -->
@@ -2353,7 +2391,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.17';
+    const APP_BUILD_VERSION = '2026.12.09.18';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -4788,10 +4826,83 @@
 
     function setLettersFilter(mode) {
       selectedLettersFilter = ['all', 'unlocked', 'locked'].includes(mode) ? mode : 'all';
-      document.querySelectorAll('#lettersFilterBar .ltr-filter-pill').forEach(btn => {
+      document.querySelectorAll('#lettersFilterBar .ltr4-filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ltrFilter === selectedLettersFilter);
       });
       renderLetters();
+    }
+
+    function getLetterEnvelopeSvg(unlocked, variantIdx) {
+      if (unlocked) {
+        // Cute opened pastel pink envelope with letter & sparkles
+        return `
+          <svg viewBox="0 0 88 70" class="w-[76px] h-[60px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.16)]" fill="none">
+            <path d="M18 28L44 10L70 28V56C70 58.8 67.8 61 65 61H23C20.2 61 18 58.8 18 56V28Z" fill="#fcd8e6" stroke="#8b5a6f" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="25" y="18" width="38" height="30" rx="4" fill="#fffdf9" stroke="#8b5a6f" stroke-width="1.4"/>
+            <path d="M31 25H49M31 30H55M31 35H46" stroke="#e4a8c0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M55 24.5C55 24.5 51.5 22.3 51.5 20.1C51.5 18.8 52.5 17.8 53.7 17.8C54.4 17.8 54.8 18.2 55 18.7C55.2 18.2 55.6 17.8 56.3 17.8C57.5 17.8 58.5 18.8 58.5 20.1C58.5 22.3 55 24.5 55 24.5Z" fill="#f08ab0"/>
+            <path d="M18 28L44 45L70 28" fill="#ffeaf2" stroke="#8b5a6f" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18 56L37 41M70 56L51 41" stroke="#8b5a6f" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M44 49C44 49 38.5 45.4 38.5 42C38.5 40.1 40 38.7 41.8 38.7C42.9 38.7 43.6 39.3 44 40.1C44.4 39.3 45.1 38.7 46.2 38.7C48 38.7 49.5 40.1 49.5 42C49.5 45.4 44 49 44 49Z" fill="#f08ab0" stroke="#8b5a6f" stroke-width="1.3"/>
+            <path d="M74 16L75.5 19.5L79 21L75.5 22.5L74 26L72.5 22.5L69 21L72.5 19.5L74 16Z" fill="#f395b8"/>
+            <circle cx="13" cy="21" r="2" fill="#f6b2cc"/>
+          </svg>
+        `;
+      }
+
+      const v = variantIdx % 3;
+      if (v === 0) {
+        // Sealed envelope with heart clasp & cute postage stamp
+        return `
+          <svg viewBox="0 0 88 70" class="w-[74px] h-[58px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.14)]" fill="none">
+            <g transform="rotate(-3 44 36)">
+              <rect x="14" y="17" width="60" height="39" rx="7" fill="#ffeef4" stroke="#8b5a6f" stroke-width="1.6"/>
+              <rect x="17.5" y="20.5" width="53" height="32" rx="4.5" stroke="#f0b6cd" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M15.5 19.5L44 40L72.5 19.5" stroke="#8b5a6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="56" y="22" width="12" height="13" rx="2" fill="#ffffff" stroke="#e5a2bc" stroke-width="1.2"/>
+              <circle cx="62" cy="28.5" r="3" fill="#f8c8da"/>
+              <path d="M44 44.5C44 44.5 37.5 40.4 37.5 36.4C37.5 34.2 39.2 32.5 41.3 32.5C42.6 32.5 43.5 33.2 44 34.2C44.5 33.2 45.4 32.5 46.7 32.5C48.8 32.5 50.5 34.2 50.5 36.4C50.5 40.4 44 44.5 44 44.5Z" fill="#f08ab0" stroke="#8b5a6f" stroke-width="1.4"/>
+            </g>
+          </svg>
+        `;
+      }
+      if (v === 1) {
+        // Sealed envelope with winged pastel wax seal
+        return `
+          <svg viewBox="0 0 88 70" class="w-[74px] h-[58px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.14)]" fill="none">
+            <g transform="rotate(2.5 44 36)">
+              <rect x="14" y="17" width="60" height="39" rx="7" fill="#fde9f2" stroke="#8b5a6f" stroke-width="1.6"/>
+              <path d="M15.5 19.5L44 40L72.5 19.5" stroke="#8b5a6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36 37C30 35 27 32 25 29C27 36 30 39 36 40" fill="#ffffff" stroke="#8b5a6f" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M52 37C58 35 61 32 63 29C61 36 58 39 52 40" fill="#ffffff" stroke="#8b5a6f" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M40 43L37 52L43 49L44 44M48 43L51 52L45 49L44 44" fill="#f7c8d8" stroke="#8b5a6f" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="44" cy="38" r="7" fill="#f395b8" stroke="#8b5a6f" stroke-width="1.4"/>
+              <path d="M44 41C44 41 40.5 38.8 40.5 36.8C40.5 35.6 41.4 34.8 42.5 34.8C43.2 34.8 43.7 35.2 44 35.7C44.3 35.2 44.8 34.8 45.5 34.8C46.6 34.8 47.5 35.6 47.5 36.8C47.5 38.8 44 41 44 41Z" fill="#ffffff"/>
+            </g>
+          </svg>
+        `;
+      }
+      // Sealed envelope tied with pastel ribbon & sparkles
+      return `
+        <svg viewBox="0 0 88 70" class="w-[74px] h-[58px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.14)]" fill="none">
+          <g transform="rotate(-2 44 36)">
+            <rect x="14" y="18" width="60" height="38" rx="7" fill="#fff2eb" stroke="#8b5a6f" stroke-width="1.6"/>
+            <path d="M15.5 20.5L44 40L72.5 20.5" stroke="#8b5a6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 48C26 52 38 48 44 40C50 48 64 52 74 44" stroke="#f08ab0" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M44 43.5C44 43.5 38.5 40 38.5 36.6C38.5 34.8 39.9 33.4 41.7 33.4C42.8 33.4 43.6 34 44 34.8C44.4 34 45.2 33.4 46.3 33.4C48.1 33.4 49.5 34.8 49.5 36.6C49.5 40 44 43.5 44 43.5Z" fill="#f08ab0" stroke="#8b5a6f" stroke-width="1.3"/>
+          </g>
+          <path d="M74 14L75.2 17L78 18.2L75.2 19.4L74 22.4L72.8 19.4L70 18.2L72.8 17L74 14Z" fill="#f08ab0"/>
+          <circle cx="14" cy="54" r="2.2" fill="#f7b9cf"/>
+        </svg>
+      `;
+    }
+
+    function handleLetterCardClick(id, unlocked, unlockDateStr, daysLeft) {
+      if (unlocked) {
+        openLetterRead(id);
+        return;
+      }
+      showToast(`Thư đang niêm phong • Mở ngày ${formatVNDate(unlockDateStr)} (còn ${daysLeft} ngày)`);
     }
 
     function renderLetters() {
@@ -4807,7 +4918,7 @@
       const subEl = document.getElementById('lettersCountSub');
       if (subEl) {
         subEl.textContent = allLetters.length > 0
-          ? `${allLetters.length} lá thư • ${unlockedCount} đã mở • ${lockedCount} đang hẹn`
+          ? `Gửi lời nhắn cho tương lai • ${allLetters.length} lá thư (${unlockedCount} đã mở)`
           : 'Gửi lời nhắn cho tương lai';
       }
 
@@ -4831,52 +4942,40 @@
         return;
       }
 
-      box.innerHTML = filtered.map((ltr) => {
-        const unlocked = isLetterUnlocked(ltr.unlock_date);
-        const target = parseLocalDate(ltr.unlock_date);
-        const daysLeft = target ? Math.max(0, Math.ceil((target - today) / 86400000)) : 0;
-        const previewSnippet = String(ltr.content || '').trim();
+      const tones = ['tone-rose', 'tone-cream', 'tone-rose', 'tone-mauve'];
+      const lockedRibbons = ['rb-coral', 'rb-rose', 'rb-mauve'];
 
-        return `
-          <article ${unlocked ? `onclick="openLetterRead('${esc(ltr.id)}')"` : ''} class="ltr-card ${unlocked ? 'is-unlocked cursor-pointer' : ''}">
-            <div class="ltr-card-inner space-y-2.5">
-              <div class="ltr-flap-stripe"></div>
+      box.innerHTML = `
+        <div class="grid grid-cols-2 gap-x-3 gap-y-5 pt-2">
+          ${filtered.map((ltr, idx) => {
+            const unlocked = isLetterUnlocked(ltr.unlock_date);
+            const target = parseLocalDate(ltr.unlock_date);
+            const daysLeft = target ? Math.max(0, Math.ceil((target - today) / 86400000)) : 0;
+            const toneClass = unlocked ? 'tone-rose' : tones[idx % tones.length];
+            const ribbonClass = unlocked ? 'rb-open' : lockedRibbons[idx % lockedRibbons.length];
+            const ribbonText = unlocked ? 'ĐÃ MỞ' : `CÒN ${daysLeft} NGÀY`;
 
-              <div class="flex items-center justify-between gap-2 pt-1 text-[11px]">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold ${unlocked ? 'bg-berry text-white shadow-2xs' : 'bg-blush text-berryDark'}">
-                  ${unlocked ? '✉ Đã tới ngày mở' : `⏳ Còn ${daysLeft} ngày`}
-                </span>
-                <span class="text-sub font-medium">🗓️ Mở ${formatVNDate(ltr.unlock_date)}</span>
-              </div>
-
-              <div class="flex items-start justify-between gap-2.5">
-                <div class="min-w-0 flex-1">
-                  <h3 class="text-[16px] font-bold text-ink leading-snug line-clamp-1">${esc(ltr.title)}</h3>
-                  <p class="text-xs text-sub mt-0.5 truncate">♥ Từ <span class="font-semibold text-ink">${esc(ltr.sender || 'Hai đứa')}</span> • Viết ${formatVNDate(ltr.created_at)}</p>
+            return `
+              <article onclick="handleLetterCardClick('${esc(ltr.id)}', ${unlocked}, '${esc(ltr.unlock_date)}', ${daysLeft})" class="ltr4-card ${toneClass} ${unlocked ? 'is-unlocked' : ''}">
+                <span class="ltr4-ribbon ${ribbonClass}">${ribbonText}</span>
+                <div class="ltr4-card-inner">
+                  <div class="ltr4-env-wrap">
+                    ${getLetterEnvelopeSvg(unlocked, idx)}
+                  </div>
+                  <div class="w-full space-y-1">
+                    <h3 class="text-[13.5px] sm:text-[14px] font-bold text-ink leading-snug line-clamp-2">${esc(ltr.title)}</h3>
+                    <p class="text-[11px] font-medium text-sub">Mở: ${formatVNDate(ltr.unlock_date)}</p>
+                    <p class="text-[10px] font-semibold ${unlocked ? 'text-berryDark' : 'text-sub/80'} truncate">♥ Từ ${esc(ltr.sender || 'Hai đứa')}</p>
+                  </div>
                 </div>
-                <span class="ltr-wax-seal ${unlocked ? '' : 'locked'}">${unlocked ? '♥' : '🔒'}</span>
-              </div>
-
-              ${unlocked && previewSnippet ? `
-                <p class="text-xs text-sub/90 italic line-clamp-2 bg-white/75 border border-line/70 rounded-xl px-3 py-2 leading-relaxed">“${esc(previewSnippet)}”</p>
-              ` : ''}
-
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-line/60">
-                <span class="text-[11px] text-sub">
-                  ${unlocked ? 'Chạm để đọc trọn vẹn lá thư' : 'Thư được niêm phong tới ngày hẹn'}
-                </span>
-                ${unlocked
-                  ? `<button type="button" onclick="event.stopPropagation(); openLetterRead('${esc(ltr.id)}')" class="px-3.5 py-1.5 rounded-full bg-berry text-white text-xs font-semibold shrink-0 hover:bg-berryDark active:scale-95 transition shadow-xs">✉ Mở thư</button>`
-                  : `<span class="px-3 py-1 rounded-full bg-paper border border-line text-[11px] font-semibold text-sub shrink-0">🔒 Đang khóa</span>`
-                }
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
     }
 
-    function openLetterModal() {
+        function openLetterModal() {
       const cfg = appData.config || {};
       const n1 = cfg.name_1 || 'Phát';
       const n2 = cfg.name_2 || 'Vy';
