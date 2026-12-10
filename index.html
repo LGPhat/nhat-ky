@@ -1681,13 +1681,18 @@
           </div>
         </div>
 
+        <div id="setupOldPinWrap" class="hidden min-w-0">
+          <label class="block text-xs text-sub mb-1">Mã PIN hiện tại (bắt buộc để bảo mật khi đổi PIN)</label>
+          <input id="setupOldPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="Nhập 4 số PIN cũ..." class="px-3.5 py-2.5 text-sm tracking-[0.25em] font-semibold" />
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="min-w-0">
             <label class="block text-xs text-sub mb-1">Ngày bắt đầu yêu nhau</label>
             <input id="setupStartDate" type="date" required class="px-3.5 py-2.5 text-sm" />
           </div>
           <div class="min-w-0">
-            <label class="block text-xs text-sub mb-1">Mã PIN mở khóa (4 số)</label>
+            <label id="setupPinLabel" class="block text-xs text-sub mb-1">Mã PIN mở khóa (4 số)</label>
             <input id="setupPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="VD: 1011" class="px-3.5 py-2.5 text-sm tracking-[0.25em] font-semibold" />
           </div>
         </div>
@@ -2276,7 +2281,7 @@
           <h1 class="text-2xl font-bold tracking-tight text-ink mt-0.5">Cài đặt</h1>
         </div>
         <button type="button" onclick="refreshData(true)" id="v6SyncBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blush text-berryDark border border-line active:scale-95 transition">
-          <span class="w-2 h-2 rounded-full bg-berry animate-pulse"></span>
+          <span id="v6SyncBadgeDot" class="w-2 h-2 rounded-full bg-berry animate-pulse"></span>
           <span id="v6SyncBadgeText">Đã đồng bộ</span>
         </button>
       </div>
@@ -2330,7 +2335,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="openSetupScreen(true)" class="text-xs font-semibold text-berry hover:text-berryDark transition">Đổi PIN ›</button>
+              <button type="button" onclick="showSetupScreen(true)" class="text-xs font-semibold text-berry hover:text-berryDark transition">Đổi PIN ›</button>
               <label class="v6-switch" title="Bật/Tắt mở khóa khuôn mặt">
                 <input id="cfgFaceIdEnabled" type="checkbox" onchange="toggleFaceIdSetting(this.checked); syncSettingsDesignUI();" />
                 <span class="v6-switch-track"></span>
@@ -2737,7 +2742,7 @@
   </div>
 
   <!-- MODAL THÊM KỶ NIỆM / ẢNH -->
-  <div id="addModal" class="hidden fixed inset-0 z-[55] bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="addModal" onclick="if(event.target===this) closeAddModal()" class="hidden fixed inset-0 z-[55] bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] max-h-[88vh] overflow-y-auto overflow-x-hidden border border-line soft-in">
       <div class="flex items-center justify-between mb-3.5">
         <h3 class="text-lg font-semibold text-ink">Thêm dữ liệu mới</h3>
@@ -2954,11 +2959,12 @@
               <button type="button" data-tag="🎱 Đi đánh bida" onclick="toggleDailyCheckin('🎱 Đi đánh bida')" class="checkin-chip">🎱 Đi đánh bida</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <button type="button" onclick="closeDailyComposer()" class="py-2.5 rounded-full bg-blush/85 text-berryDark font-semibold text-xs border border-pink-200 active:scale-95 transition">Thu gọn</button>
-              <button id="dailyStudioSaveBtn" type="submit" class="py-2.5 rounded-full text-white font-semibold text-xs shadow-[0_6px_16px_rgba(216,101,145,0.28)] active:scale-95 transition inline-flex items-center justify-center gap-1" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" id="dailyDeleteBtn" onclick="handleDeleteDaily()" class="hidden px-3.5 py-2.5 rounded-full bg-red-50 text-red-500 border border-red-200 font-semibold text-xs active:scale-95 transition shrink-0">Xóa</button>
+              <button type="button" onclick="closeDailyComposer()" class="flex-1 py-2.5 rounded-full bg-blush/85 text-berryDark font-semibold text-xs border border-pink-200 active:scale-95 transition">Thu gọn</button>
+              <button id="dailyStudioSaveBtn" type="submit" class="flex-1 py-2.5 rounded-full text-white font-semibold text-xs shadow-[0_6px_16px_rgba(216,101,145,0.28)] active:scale-95 transition inline-flex items-center justify-center gap-1" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
                 <span>♥</span>
-                <span>Lưu Daily hôm nay</span>
+                <span>Lưu Daily</span>
               </button>
             </div>
           </form>
@@ -3138,14 +3144,14 @@
   </div>
 
   <!-- MODAL ĐỌC THƯ -->
-  <div id="letterReadModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="letterReadModal" onclick="if(event.target===this) closeLetterReadModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div id="letterReadContent"></div>
     </div>
   </div>
 
   <!-- MODAL BẢNG THÔNG BÁO -->
-  <div id="notifCenterModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="notifCenterModal" onclick="if(event.target===this) closeNotifCenterModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto border border-line soft-in">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div>
@@ -3171,7 +3177,7 @@
 
 
   <!-- MODAL CHI TIẾT KỶ NIỆM -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div id="detailContent"></div>
     </div>
@@ -3219,13 +3225,14 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.09.22';
+    const APP_BUILD_VERSION = '2026.12.10.23';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
     const APPEARANCE_KEY = 'phat_vy_love_appearance_v1';
     const REMINDER_SENT_KEY = 'phat_vy_love_reminders_sent_v1';
     const NOTIF_FEED_KEY = 'phat_vy_love_notif_feed_v1';
+    const NOTIF_SEEN_KEY = 'phat_vy_love_notif_seen_v1';
 
     const THEME_PRESETS = {
       berry: {
@@ -3310,8 +3317,11 @@
       memories: [],
       album: [],
       bucketList: [],
-      letters: []
+      letters: [],
+      daily: []
     };
+    let lastServerSyncStamp = '';
+    let pendingNotifTarget = null;
 
     let lightboxItems = [];
     let lightboxIndex = 0;
@@ -3354,9 +3364,17 @@
         appearance.iconValue = cfg.app_icon_value;
         appearance.iconType = cfg.app_icon_value.startsWith('data:image') || cfg.app_icon_value.startsWith('http') ? 'image' : 'glyph';
       }
-      if (typeof cfg.app_auto_reload === 'boolean') {
-        appearance.autoReload = cfg.app_auto_reload;
+      if (cfg.app_auto_reload !== undefined && cfg.app_auto_reload !== '') {
+        if (typeof cfg.app_auto_reload === 'boolean') {
+          appearance.autoReload = cfg.app_auto_reload;
+        } else {
+          appearance.autoReload = String(cfg.app_auto_reload).toUpperCase() === 'TRUE';
+        }
       }
+      const matchedPreset = Object.keys(THEME_PRESETS).find(
+        (k) => THEME_PRESETS[k].main.toLowerCase() === String(appearance.primaryColor || '').toLowerCase()
+      );
+      if (matchedPreset) appearance.preset = matchedPreset;
     }
 
     function saveAppearanceLocal() {
@@ -3433,6 +3451,7 @@
       appearance.preset = presetName;
       appearance.primaryColor = preset.main;
       applyAppearance();
+      touchSharedSyncStamp({ app_primary_color: appearance.primaryColor });
       showToast('Đã đổi tông màu hồng pastel');
     }
 
@@ -3441,6 +3460,7 @@
       appearance.preset = 'custom';
       appearance.primaryColor = hex;
       applyAppearance();
+      touchSharedSyncStamp({ app_primary_color: appearance.primaryColor });
     }
 
     function selectAppIconGlyph(glyph) {
@@ -3448,6 +3468,7 @@
       appearance.iconValue = glyph;
       renderAppIconUI();
       saveAppearanceLocal();
+      touchSharedSyncStamp({ app_icon_value: glyph });
       showToast('Đã đổi biểu tượng ứng dụng');
     }
 
@@ -3456,10 +3477,26 @@
       if (!file) return;
       try {
         const compressed = await compressImage(file, 360, 0.85);
+        let finalIconVal = compressed;
+        if (currentPin) {
+          showToast('Đang tải biểu tượng lên đám mây...');
+          const up = await apiPost({
+            action: 'uploadImage',
+            pin: currentPin,
+            dataUrl: compressed,
+            fileName: 'app_icon.jpg'
+          });
+          if (up && up.ok && up.url) {
+            finalIconVal = up.url;
+          }
+        }
         appearance.iconType = 'image';
-        appearance.iconValue = compressed;
+        appearance.iconValue = finalIconVal;
         renderAppIconUI();
         saveAppearanceLocal();
+        if (currentPin && !finalIconVal.startsWith('data:')) {
+          touchSharedSyncStamp({ app_icon_value: finalIconVal });
+        }
         showToast('Đã cập nhật ảnh biểu tượng mới');
       } catch (err) {
         showToast('Lỗi chọn biểu tượng: ' + err.message);
@@ -3469,6 +3506,7 @@
     function toggleAutoReloadPref(enabled) {
       appearance.autoReload = Boolean(enabled);
       saveAppearanceLocal();
+      touchSharedSyncStamp({ app_auto_reload: appearance.autoReload ? 'TRUE' : 'FALSE' });
       showToast(enabled ? 'Đã bật tự động tải lại bản mới' : 'Đã tắt tự động tải lại');
     }
 
@@ -3588,14 +3626,32 @@
       return rows;
     }
 
+    function getNotifSeenAt() {
+      try {
+        return Number(localStorage.getItem(NOTIF_SEEN_KEY) || '0') || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function markNotifCenterSeen() {
+      try {
+        localStorage.setItem(NOTIF_SEEN_KEY, String(Date.now()));
+      } catch (e) {}
+      const dotEl = document.getElementById('notifDot');
+      if (dotEl) dotEl.classList.add('hidden');
+    }
+
     function updateNotificationUI() {
       const statusEl = document.getElementById('notifStatusText');
       const dotEl = document.getElementById('notifDot');
       const liveRows = buildLiveNoticeRows();
       const feedRows = getNotifFeed();
+      const seenAt = getNotifSeenAt();
 
-      const hasPermissionIssue = ('Notification' in window) && Notification.permission !== 'granted';
-      const hasAlerts = liveRows.length > 0 || feedRows.length > 0 || hasPermissionIssue;
+      const hasUnreadFeed = feedRows.some((x) => (x.createdAt || 0) > seenAt);
+      const hasTodayLive = liveRows.some((x) => x.tag === 'Thư đã mở' || x.tag === 'Mốc sắp tới');
+      const hasAlerts = hasUnreadFeed || (hasTodayLive && seenAt === 0);
 
       if (dotEl) {
         dotEl.classList.toggle('hidden', !hasAlerts);
@@ -3651,6 +3707,7 @@
     }
 
     function openNotifCenterModal() {
+      markNotifCenterSeen();
       renderNotifCenterModal();
       document.getElementById('notifCenterModal').classList.remove('hidden');
     }
@@ -3659,8 +3716,13 @@
       document.getElementById('notifCenterModal').classList.add('hidden');
     }
 
-    function handleNotifRowAction(actionTab, letterId) {
+    function handleNotifRowAction(actionTab, letterId, openDaily = false) {
       closeNotifCenterModal();
+      if (openDaily || actionTab === 'daily') {
+        switchTab('home');
+        openDailyModal();
+        return;
+      }
       if (letterId) {
         const ltr = (appData.letters || []).find((x) => x.id === letterId);
         if (ltr && isLetterUnlocked(ltr.unlock_date)) {
@@ -3761,22 +3823,36 @@
       } catch (e) {}
     }
 
-    function sendLocalNotification(title, body) {
+    function sendLocalNotification(title, body, data = {}) {
       playNotificationChime();
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const iconUrl = appearance.iconType === 'image' && appearance.iconValue ? appearance.iconValue : './apple-touch-icon.png';
       try {
         if (navigator.serviceWorker && navigator.serviceWorker.controller) {
           navigator.serviceWorker.ready.then((reg) => {
             reg.showNotification(title, {
               body,
-              icon: appearance.iconType === 'image' && appearance.iconValue ? appearance.iconValue : './apple-touch-icon.png',
-              badge: './apple-touch-icon.png'
+              icon: iconUrl,
+              badge: './apple-touch-icon.png',
+              data: data || {}
             });
           }).catch(() => {
-            new Notification(title, { body });
+            const n = new Notification(title, { body, icon: iconUrl });
+            n.onclick = () => {
+              window.focus();
+              if (data && (data.tab || data.letterId || data.openDaily)) {
+                handleNotifRowAction(data.tab || 'home', data.letterId || '', Boolean(data.openDaily));
+              }
+            };
           });
         } else {
-          new Notification(title, { body });
+          const n = new Notification(title, { body, icon: iconUrl });
+          n.onclick = () => {
+            window.focus();
+            if (data && (data.tab || data.letterId || data.openDaily)) {
+              handleNotifRowAction(data.tab || 'home', data.letterId || '', Boolean(data.openDaily));
+            }
+          };
         }
       } catch (e) {}
     }
@@ -3826,7 +3902,7 @@
               actionTab: 'letters',
               letterId: ltr.id || ''
             });
-            sendLocalNotification(title, body);
+            sendLocalNotification(title, body, { tab: 'letters', letterId: ltr.id || '' });
           }
         }
       });
@@ -3851,7 +3927,7 @@
               dateLabel: formatVNDate(todayStr),
               actionTab: 'home'
             });
-            sendLocalNotification('Nhắc mốc kỷ niệm sắp tới', msg);
+            sendLocalNotification('Nhắc mốc kỷ niệm sắp tới', msg, { tab: 'home' });
           }
         }
       }
@@ -3912,6 +3988,17 @@
         }
       });
 
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        const msg = event && event.data;
+        if (msg && msg.type === 'OPEN_NOTIFICATION_TARGET') {
+          if (currentPin) {
+            handleNotifRowAction(msg.tab || 'home', msg.letterId || '', Boolean(msg.openDaily));
+          } else {
+            pendingNotifTarget = msg;
+          }
+        }
+      });
+
       window.addEventListener('load', async () => {
         try {
           const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
@@ -3939,7 +4026,7 @@
         if (document.visibilityState === 'visible') {
           updateNotificationUI();
           checkRemindersAndNotify();
-          if (currentPin) syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+          if (currentPin) checkRemoteSyncAndPull();
           try {
             const reg = await navigator.serviceWorker.getRegistration();
             if (reg) {
@@ -3982,31 +4069,71 @@
     }
 
 
-    const SYNC_POLL_INTERVAL_MS = 10000; // 10s background sync check
+    const SYNC_POLL_INTERVAL_MS = 10000; // 10s checkSync siêu nhẹ
     let syncPollTimer = null;
     let isBackgroundSyncing = false;
+
+    function setSyncBadgeState(state, text) {
+      const txtEl = document.getElementById('v6SyncBadgeText');
+      const dotEl = document.getElementById('v6SyncBadgeDot');
+      if (txtEl && text) txtEl.textContent = text;
+      if (!dotEl) return;
+      dotEl.className = 'w-2 h-2 rounded-full';
+      if (state === 'syncing') {
+        dotEl.classList.add('bg-amber-400', 'animate-ping');
+      } else if (state === 'offline') {
+        dotEl.classList.add('bg-gray-400');
+      } else if (state === 'error') {
+        dotEl.classList.add('bg-red-500');
+      } else {
+        dotEl.classList.add('bg-berry', 'animate-pulse');
+      }
+    }
+
+    function isAnyEditorActive() {
+      const activeIds = ['coupleProfileModal', 'dailyComposerCard', 'letterWriteModal', 'addModal', 'detailModal'];
+      return activeIds.some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
 
     function getSharedSyncStamp() {
       const cfg = appData.config || {};
       const lastMem = (appData.memories && appData.memories[0]) ? (appData.memories[0].id + '|' + (appData.memories[0].date || '')) : '';
       const lastAlb = (appData.album && appData.album[0]) ? (appData.album[0].id + '|' + (appData.album[0].date || '')) : '';
       const lastLtr = (appData.letters && appData.letters.length) ? (appData.letters[appData.letters.length - 1].id + '|' + (appData.letters[appData.letters.length - 1].unlock_date || '')) : '';
+      const lastDly = (appData.daily && appData.daily[0]) ? (appData.daily[0].id + '|' + (appData.daily[0].updated_at || '')) : '';
       const doneBucket = (appData.bucketList || []).filter(i => i.done).length;
       return [
         cfg.updated_at || cfg.last_sync_at || '',
         cfg.daily_note || '',
-        appData.memories.length,
-        appData.album.length,
+        cfg.app_primary_color || '',
+        cfg.app_icon_value || '',
+        (appData.memories || []).length,
+        (appData.album || []).length,
         (appData.letters || []).length,
+        (appData.daily || []).length,
         (appData.bucketList || []).length + ':' + doneBucket,
         lastMem,
         lastAlb,
-        lastLtr
+        lastLtr,
+        lastDly
       ].join('||');
+    }
+
+    function recordServerStamp(stamp) {
+      if (!stamp) return;
+      lastServerSyncStamp = String(stamp);
+      appData.config = { ...(appData.config || {}), updated_at: lastServerSyncStamp, last_sync_at: lastServerSyncStamp };
+      saveCache();
+      setSyncBadgeState('synced', 'Đã đồng bộ');
     }
 
     async function touchSharedSyncStamp(extraUpdates = {}) {
       if (!currentPin) return;
+      const hasExtra = extraUpdates && Object.keys(extraUpdates).length > 0;
+      if (!hasExtra) return;
       const nowIso = new Date().toISOString();
       appData.config = {
         ...(appData.config || {}),
@@ -4019,53 +4146,90 @@
         const res = await apiPost({
           action: 'updateConfig',
           pin: currentPin,
-          updates: {
-            ...extraUpdates,
-            updated_at: nowIso,
-            last_sync_at: nowIso
-          }
+          updates: extraUpdates
         });
-        if (res && res.ok && res.config) {
-          appData.config = { ...appData.config, ...res.config, updated_at: res.config.updated_at || nowIso };
-          saveCache();
+        if (res && res.ok) {
+          if (res.config) appData.config = { ...appData.config, ...res.config };
+          recordServerStamp(res.updated_at || (res.config && res.config.updated_at) || nowIso);
         }
-      } catch (e) {}
+      } catch (e) {
+        setSyncBadgeState('error', 'Chưa đồng bộ');
+      }
+    }
+
+    async function checkRemoteSyncAndPull() {
+      if (!currentPin || isBackgroundSyncing) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncBadgeState('offline', 'Ngoại tuyến');
+        return;
+      }
+      try {
+        const chk = await apiPost({ action: 'checkSync', pin: currentPin });
+        if (!chk || !chk.ok) return;
+        const remoteStamp = String(chk.updated_at || '');
+        if (!lastServerSyncStamp || (remoteStamp && remoteStamp !== lastServerSyncStamp)) {
+          await syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+        } else {
+          setSyncBadgeState('synced', 'Đã đồng bộ');
+        }
+      } catch (e) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          setSyncBadgeState('offline', 'Ngoại tuyến');
+        }
+      }
     }
 
     async function syncLiveDataFromServer(options = {}) {
       const { showFeedback = false, forceRender = false } = options;
       if (!currentPin || isBackgroundSyncing) return false;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncBadgeState('offline', 'Ngoại tuyến');
+        if (showFeedback) showToast('Đang ngoại tuyến — không thể đồng bộ');
+        return false;
+      }
+
       isBackgroundSyncing = true;
+      setSyncBadgeState('syncing', 'Đang đồng bộ...');
       const icon = document.getElementById('syncIcon');
       if (showFeedback && icon) icon.classList.add('animate-spin');
 
       const prevStamp = getSharedSyncStamp();
+      const prevMemIds = new Set((appData.memories || []).map(x => x.id));
+      const prevAlbIds = new Set((appData.album || []).map(x => x.id));
+      const prevLtrIds = new Set((appData.letters || []).map(x => x.id));
+      const prevDailyMap = new Map((appData.daily || []).map(x => [x.id, x.updated_at || '']));
+      const prevBucketMap = new Map((appData.bucketList || []).map(x => [x.id, Boolean(x.done)]));
+
       try {
-        const res = await apiGet({ action: 'getAppData', pin: currentPin, _t: Date.now() });
-        if (!res || !res.ok) return false;
+        const res = await apiPost({ action: 'getAppData', pin: currentPin });
+        if (!res || !res.ok) {
+          setSyncBadgeState('error', 'Lỗi đồng bộ');
+          if (showFeedback && res && res.error) showToast(res.error);
+          return false;
+        }
 
         const nextConfig = { ...(res.config || {}) };
-        if (!nextConfig.updated_at) {
-          nextConfig.updated_at = (appData.config && appData.config.updated_at) || new Date().toISOString();
-        }
+        const serverStamp = res.updated_at || nextConfig.updated_at || new Date().toISOString();
+        nextConfig.updated_at = serverStamp;
 
         const nextData = {
           config: nextConfig,
           memories: res.memories || [],
           album: res.album || [],
           bucketList: res.bucketList || [],
-          letters: res.letters || []
+          letters: res.letters || [],
+          daily: res.daily || []
         };
-
-        const prevMemIds = new Set((appData.memories || []).map(x => x.id));
-        const prevAlbIds = new Set((appData.album || []).map(x => x.id));
-        const prevLtrIds = new Set((appData.letters || []).map(x => x.id));
 
         const newMemories = nextData.memories.filter(x => !prevMemIds.has(x.id));
         const newPhotos = nextData.album.filter(x => !prevAlbIds.has(x.id));
         const newLetters = nextData.letters.filter(x => !prevLtrIds.has(x.id));
+        const newDaily = nextData.daily.filter(x => !prevDailyMap.has(x.id) || prevDailyMap.get(x.id) !== (x.updated_at || ''));
+        const newBucketAdded = nextData.bucketList.filter(x => !prevBucketMap.has(x.id));
+        const newBucketDone = nextData.bucketList.filter(x => prevBucketMap.has(x.id) && !prevBucketMap.get(x.id) && x.done);
 
         appData = nextData;
+        lastServerSyncStamp = String(serverStamp);
         loadAppearance();
         applyAppearance();
         saveCache();
@@ -4074,43 +4238,114 @@
         const hasRemoteChanges = forceRender || prevStamp !== nextStamp;
 
         if (hasRemoteChanges) {
-          renderAll();
-          updateNavActive(currentNavKey);
+          // Tránh làm gián đoạn lúc người dùng đang nhập dở trong form
+          const editing = !forceRender && isAnyEditorActive();
+          if (editing) {
+            renderHome();
+            renderBucketList();
+            renderLetters();
+            syncSettingsDesignUI();
+          } else {
+            renderAll();
+            updateNavActive(currentNavKey);
+            const dailyModalEl = document.getElementById('dailyModal');
+            if (dailyModalEl && !dailyModalEl.classList.contains('hidden')) {
+              renderDailyWeekStrip();
+              renderDailyPairCards();
+              renderDailyHistory();
+            }
+          }
 
-          if (!showFeedback && (newPhotos.length > 0 || newLetters.length > 0 || newMemories.length > 0)) {
-            if (newPhotos.length > 0) {
+          // Thông báo đầy đủ cho tất cả 5 loại thay đổi từ máy kia (không bỏ sót)
+          if (!showFeedback) {
+            const toastParts = [];
+
+            if (newDaily.length > 0) {
+              const d0 = newDaily[0];
               pushNotifFeedItem({
-                key: 'live_sync_photo_' + newPhotos[0].id + '_' + Date.now(),
+                key: 'live_sync_daily_' + d0.id + '_' + (d0.updated_at || Date.now()),
+                tag: 'Góc Daily',
+                title: `${d0.sender || 'Người thương'} vừa cập nhật Daily`,
+                body: `${d0.mood || '🥰'} • ${d0.note || 'Đã thêm khoảnh khắc hôm nay.'}`,
+                dateLabel: formatVNDate(d0.isoDate || todayISO()),
+                actionTab: 'daily'
+              });
+              sendLocalNotification('Góc Daily vừa cập nhật', `${d0.sender || 'Người thương'}: ${d0.note || 'Đã đăng khoảnh khắc mới ♥'}`, { tab: 'daily', openDaily: true });
+              toastParts.push('Daily mới');
+            }
+
+            if (newLetters.length > 0) {
+              const l0 = newLetters[0];
+              pushNotifFeedItem({
+                key: 'live_sync_letter_' + l0.id + '_' + Date.now(),
+                tag: 'Thư mới',
+                title: l0.title || 'Có thư mới được gửi',
+                body: `Từ ${l0.sender || 'người thương'} • Hẹn mở ${formatVNDate(l0.unlock_date)}.`,
+                dateLabel: formatVNDate(l0.unlock_date || todayISO()),
+                actionTab: 'letters',
+                letterId: l0.id || ''
+              });
+              sendLocalNotification('Có thư mới vừa được gửi ✉', `"${l0.title || 'Thư hẹn ngày mở'}" từ ${l0.sender || 'người thương'}.`, { tab: 'letters', letterId: l0.id || '' });
+              toastParts.push(`${newLetters.length} thư mới`);
+            }
+
+            if (newMemories.length > 0) {
+              const m0 = newMemories[0];
+              pushNotifFeedItem({
+                key: 'live_sync_mem_' + m0.id + '_' + Date.now(),
+                tag: 'Kỷ niệm mới',
+                title: m0.title || 'Kỷ niệm mới vừa được thêm',
+                body: `${formatVNDate(m0.date)}${m0.location ? ' • ' + m0.location : ''}`,
+                dateLabel: formatVNDate(m0.date || todayISO()),
+                actionTab: 'timeline'
+              });
+              sendLocalNotification('Có kỷ niệm mới ♥', `"${m0.title || 'Kỷ niệm mới'}" vừa được lưu lại.`, { tab: 'timeline' });
+              toastParts.push(`${newMemories.length} kỷ niệm mới`);
+            }
+
+            if (newPhotos.length > 0 && newMemories.length === 0 && newDaily.length === 0) {
+              const p0 = newPhotos[0];
+              pushNotifFeedItem({
+                key: 'live_sync_photo_' + p0.id + '_' + Date.now(),
                 tag: 'Ảnh mới',
-                title: newPhotos[0].caption || 'Có ảnh mới trong thư viện',
+                title: p0.caption || 'Có ảnh mới trong thư viện',
                 body: `Đã tự động đồng bộ ${newPhotos.length} ảnh mới từ thiết bị kia.`,
-                dateLabel: formatVNDate(newPhotos[0].date || todayISO()),
+                dateLabel: formatVNDate(p0.date || todayISO()),
                 actionTab: 'album'
               });
-              sendLocalNotification('Có ảnh mới trong thư viện', `${newPhotos[0].caption || 'Ảnh chung'} vừa được cập nhật.`);
-              showToast(`Đã tự động tải ${newPhotos.length} ảnh mới`);
-            } else if (newLetters.length > 0) {
+              sendLocalNotification('Có ảnh mới trong thư viện 📷', `${p0.caption || 'Ảnh chung'} vừa được cập nhật.`, { tab: 'album' });
+              toastParts.push(`${newPhotos.length} ảnh mới`);
+            }
+
+            if (newBucketAdded.length > 0 || newBucketDone.length > 0) {
+              const b0 = newBucketDone[0] || newBucketAdded[0];
+              const isDoneEvt = newBucketDone.length > 0;
               pushNotifFeedItem({
-                key: 'live_sync_letter_' + newLetters[0].id + '_' + Date.now(),
-                tag: 'Thư mới',
-                title: newLetters[0].title || 'Có thư mới được gửi',
-                body: `Từ ${newLetters[0].sender || 'người thương'} • Tự động đồng bộ vào mục Thư.`,
-                dateLabel: formatVNDate(newLetters[0].unlock_date || todayISO()),
-                actionTab: 'letters'
+                key: 'live_sync_bucket_' + b0.id + '_' + (isDoneEvt ? 'done' : 'add') + '_' + Date.now(),
+                tag: 'Cùng làm',
+                title: isDoneEvt ? `Đã hoàn thành: ${b0.title}` : `Thêm dự định mới: ${b0.title}`,
+                body: isDoneEvt ? 'Hai đứa vừa đóng dấu ĐÃ LÀM ♥' : 'Một điều mới muốn cùng nhau thực hiện.',
+                dateLabel: formatVNDate(todayISO()),
+                actionTab: 'bucket'
               });
-              sendLocalNotification('Có thư mới vừa được gửi', `"${newLetters[0].title || 'Thư hẹn ngày mở'}" đã cập nhật.`);
-              showToast('Đã tự động tải thư mới');
-            } else if (newMemories.length > 0) {
-              showToast('Đã tự động cập nhật kỷ niệm mới');
+              sendLocalNotification('Cùng làm với nhau ♥', isDoneEvt ? `Đã hoàn thành: ${b0.title}` : `Dự định mới: ${b0.title}`, { tab: 'bucket' });
+              toastParts.push('mục Cùng làm');
+            }
+
+            if (toastParts.length > 0) {
+              updateNotificationUI();
+              showToast('Đã đồng bộ: ' + toastParts.join(', '));
             }
           }
         }
 
+        setSyncBadgeState('synced', 'Đã đồng bộ');
         if (showFeedback) {
           showToast('Đã đồng bộ dữ liệu chung');
         }
         return true;
       } catch (err) {
+        setSyncBadgeState(navigator.onLine === false ? 'offline' : 'error', navigator.onLine === false ? 'Ngoại tuyến' : 'Lỗi đồng bộ');
         if (showFeedback) showToast('Lỗi đồng bộ: ' + err.message);
         return false;
       } finally {
@@ -4123,7 +4358,7 @@
       stopLiveSyncLoop();
       syncPollTimer = setInterval(() => {
         if (document.visibilityState === 'visible' && currentPin) {
-          syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+          checkRemoteSyncAndPull();
         }
       }, SYNC_POLL_INTERVAL_MS);
     }
@@ -4135,21 +4370,31 @@
       }
     }
 
+    window.addEventListener('online', () => {
+      setSyncBadgeState('synced', 'Đã kết nối lại');
+      if (currentPin) checkRemoteSyncAndPull();
+    });
+    window.addEventListener('offline', () => {
+      setSyncBadgeState('offline', 'Ngoại tuyến');
+    });
+
     function applyServerData(res) {
       const cfg = { ...(res.config || {}) };
-      if (!cfg.updated_at) {
-        cfg.updated_at = (appData.config && appData.config.updated_at) || new Date().toISOString();
-      }
+      const stamp = res.updated_at || cfg.updated_at || (appData.config && appData.config.updated_at) || new Date().toISOString();
+      cfg.updated_at = stamp;
       appData = {
         config: cfg,
         memories: res.memories || [],
         album: res.album || [],
         bucketList: res.bucketList || [],
-        letters: res.letters || []
+        letters: res.letters || [],
+        daily: res.daily || appData.daily || []
       };
+      lastServerSyncStamp = String(stamp);
       loadAppearance();
       applyAppearance();
       saveCache();
+      setSyncBadgeState('synced', 'Đã đồng bộ');
     }
 
     function esc(str) {
@@ -4302,6 +4547,19 @@
       document.getElementById('setupPin').value = '';
       document.getElementById('setupError').textContent = '';
 
+      const isAlreadySetup = Boolean(bootstrapMeta.isSetup || (appData.config && appData.config.start_date));
+      const oldPinWrap = document.getElementById('setupOldPinWrap');
+      const oldPinInput = document.getElementById('setupOldPin');
+      const pinLabel = document.getElementById('setupPinLabel');
+      if (oldPinWrap && oldPinInput) {
+        oldPinWrap.classList.toggle('hidden', !isAlreadySetup);
+        oldPinInput.required = isAlreadySetup;
+        oldPinInput.value = isAlreadySetup && /^\d{4}$/.test(currentPin) ? currentPin : '';
+      }
+      if (pinLabel) {
+        pinLabel.textContent = isAlreadySetup ? 'Mã PIN mới (4 số)' : 'Mã PIN mở khóa (4 số)';
+      }
+
       if (appData.config.avatar_1) {
         document.getElementById('setupAv1Preview').innerHTML = `<img src="${esc(appData.config.avatar_1)}" class="w-full h-full object-cover" />`;
       }
@@ -4391,9 +4649,17 @@
       const name2 = document.getElementById('setupName2').value.trim();
       const startDate = document.getElementById('setupStartDate').value;
       const pin = document.getElementById('setupPin').value.trim();
+      const oldPinInput = document.getElementById('setupOldPin');
+      const isAlreadySetup = Boolean(bootstrapMeta.isSetup || (appData.config && appData.config.start_date));
+      const oldPin = (oldPinInput && oldPinInput.value.trim()) || currentPin || '';
+
+      if (isAlreadySetup && !/^\d{4}$/.test(oldPin)) {
+        errEl.textContent = 'Vui lòng nhập đúng 4 chữ số mã PIN hiện tại để xác nhận đổi PIN.';
+        return;
+      }
 
       if (!/^\d{4}$/.test(pin)) {
-        errEl.textContent = 'Vui lòng nhập đúng 4 chữ số cho mã PIN.';
+        errEl.textContent = 'Vui lòng nhập đúng 4 chữ số cho mã PIN mới.';
         return;
       }
 
@@ -4404,6 +4670,7 @@
       try {
         const res = await apiPost({
           action: 'completeSetup',
+          currentPin: oldPin,
           setupPin: pin,
           name_1: name1,
           name_2: name2,
@@ -4421,12 +4688,14 @@
 
         currentPin = pin;
         sessionStorage.setItem(PIN_SESSION_KEY, pin);
+        saveVaultPinForFaceId(pin);
+        bootstrapMeta.isSetup = true;
         setupAv1Compressed = '';
         setupAv2Compressed = '';
         applyServerData(res);
         document.getElementById('setupScreen').classList.add('hidden');
         enterApp();
-        showToast('Đã thiết lập và bắt đầu chạy chính thức!');
+        showToast(isAlreadySetup ? 'Đã đổi mã PIN & cập nhật bảo mật thành công ♥' : 'Đã thiết lập và bắt đầu chạy chính thức!');
       } catch (err) {
         errEl.textContent = err.message || 'Lỗi kết nối';
       } finally {
@@ -4519,7 +4788,7 @@
     async function submitPin(pin) {
       document.getElementById('pinLoading').classList.remove('hidden');
       try {
-        const res = await apiGet({ action: 'getAppData', pin: pin });
+        const res = await apiPost({ action: 'getAppData', pin: pin });
         if (!res.ok) {
           document.getElementById('pinError').textContent = res.error || 'Sai mã PIN';
           enteredPin = '';
@@ -4547,6 +4816,23 @@
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(appData)); } catch (e) {}
     }
 
+    function closeAllModalsSafe() {
+      ['coupleProfileModal', 'dailyModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      document.body.style.overflow = '';
+    }
+
+    function applyPendingNotifNavigation() {
+      if (!pendingNotifTarget) return;
+      const t = pendingNotifTarget;
+      pendingNotifTarget = null;
+      setTimeout(() => {
+        handleNotifRowAction(t.tab || 'home', t.letterId || '', Boolean(t.openDaily));
+      }, 120);
+    }
+
     function enterApp() {
       hideSplashWave();
       document.getElementById('welcomeScreen').classList.add('hidden');
@@ -4559,10 +4845,12 @@
       renderAll();
       updateNavActive(currentNavKey);
       startLiveSyncLoop();
+      applyPendingNotifNavigation();
     }
 
     function lockApp() {
       stopLiveSyncLoop();
+      closeAllModalsSafe();
       sessionStorage.removeItem(PIN_SESSION_KEY);
       currentPin = '';
       document.getElementById('appShell').classList.add('hidden');
@@ -4586,6 +4874,17 @@
     initServiceWorkerAutoUpdate();
 
     window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const qTab = urlParams.get('tab');
+        const qLetter = urlParams.get('letterId');
+        const qDaily = urlParams.get('openDaily');
+        if (qTab || qLetter || qDaily) {
+          pendingNotifTarget = { tab: qTab || 'home', letterId: qLetter || '', openDaily: qDaily === '1' };
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (e) {}
+
       document.getElementById('memDate').value = todayISO();
       document.getElementById('photoDate').value = todayISO();
       document.getElementById('setupStartDate').value = todayISO();
@@ -4901,6 +5200,7 @@
     let dailySelectedDateIso = '';
     let dailyDraftPhotoDataUrl = '';
     let dailyDraftExistingUrl = '';
+    let dailyEditingEntryId = '';
 
     function getMoodEmojiOnly(moodStr) {
       const s = String(moodStr || '🥰 Hạnh phúc').trim();
@@ -4909,6 +5209,16 @@
     }
 
     function getDailyHistory() {
+      // Ưu tiên dữ liệu đồng bộ từ sheet Daily trên Google Sheets
+      if (Array.isArray(appData.daily) && appData.daily.length > 0) {
+        return [...appData.daily].sort((a, b) => {
+          const dateCmp = String(b.isoDate || b.date || '').localeCompare(String(a.isoDate || a.date || ''));
+          if (dateCmp !== 0) return dateCmp;
+          return (b.ts || 0) - (a.ts || 0);
+        });
+      }
+
+      // Fallback tương thích với dữ liệu cũ (nếu chưa đồng bộ sheet Daily)
       let localList = [];
       try {
         const raw = JSON.parse(localStorage.getItem(DAILY_HISTORY_KEY) || '[]');
@@ -4952,9 +5262,9 @@
       const thumb = document.getElementById('homeDailyPhotoThumb');
       const cfg = (appData && appData.config) || {};
       const hist = getDailyHistory();
-      const todayItem = hist.find(x => x.isoDate === todayISO()) || hist[0];
-      const latestMood = cfg.daily_mood || (todayItem && todayItem.mood) || '🥰 Hạnh phúc';
-      const latestPhoto = cfg.daily_photo_url || (todayItem && todayItem.photo_url) || '';
+      const todayItem = hist.find(x => (x.isoDate || x.date) === todayISO()) || hist[0];
+      const latestMood = (todayItem && todayItem.mood) || cfg.daily_mood || '🥰 Hạnh phúc';
+      const latestPhoto = (todayItem && todayItem.photo_url) || cfg.daily_photo_url || '';
 
       if (badge) badge.textContent = latestMood;
       if (thumb) {
@@ -4986,7 +5296,7 @@
         const res = await apiPost({ action: 'updateConfig', pin: currentPin, updates: { daily_note: note } });
         if (res.ok) {
           appData.config = res.config;
-          saveCache();
+          recordServerStamp(res.updated_at);
           renderHome();
           closeNoteEditor();
           showToast('Đã lưu thay đổi');
@@ -5001,7 +5311,7 @@
     function getCurrentWeekDays() {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const dayOfWeek = today.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const dayOfWeek = today.getDay();
       const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
       const monday = new Date(today);
       monday.setDate(today.getDate() + diffToMonday);
@@ -5032,7 +5342,7 @@
       const orbBgs = ['#fde6ef', '#fef3c7', '#ffe8dc', '#fce1ec', '#e3efff', '#f6efc7', '#fde3f0'];
 
       box.innerHTML = week.map((d, i) => {
-        const dayEntries = hist.filter(x => x.isoDate === d.iso);
+        const dayEntries = hist.filter(x => (x.isoDate || x.date) === d.iso);
         const moodEmoji = dayEntries.length ? getMoodEmojiOnly(dayEntries[0].mood) : (d.isToday ? '💖' : '♡');
         const selected = dailySelectedDateIso === d.iso;
         return `
@@ -5058,14 +5368,14 @@
       const targetIso = dailySelectedDateIso || todayISO();
       const isToday = targetIso === todayISO();
 
-      const entry1 = hist.find(x => x.isoDate === targetIso && x.sender === n1)
-        || (isToday && cfg.daily_note && (!cfg.daily_sender || cfg.daily_sender === n1)
-          ? { sender: n1, mood: cfg.daily_mood || '🥰 Hạnh phúc', note: cfg.daily_note, photo_url: cfg.daily_photo_url || '', timeLabel: 'Hôm nay' }
+      const entry1 = hist.find(x => (x.isoDate || x.date) === targetIso && x.sender === n1)
+        || (isToday && cfg.daily_note && (!cfg.daily_sender || cfg.daily_sender === n1) && hist.length === 0
+          ? { id: '', sender: n1, mood: cfg.daily_mood || '🥰 Hạnh phúc', note: cfg.daily_note, photo_url: cfg.daily_photo_url || '', timeLabel: 'Hôm nay' }
           : null);
 
-      const entry2 = hist.find(x => x.isoDate === targetIso && x.sender === n2)
-        || (isToday && cfg.daily_note && cfg.daily_sender === n2
-          ? { sender: n2, mood: cfg.daily_mood || '🥰 Hạnh phúc', note: cfg.daily_note, photo_url: cfg.daily_photo_url || '', timeLabel: 'Hôm nay' }
+      const entry2 = hist.find(x => (x.isoDate || x.date) === targetIso && x.sender === n2)
+        || (isToday && cfg.daily_note && cfg.daily_sender === n2 && hist.length === 0
+          ? { id: '', sender: n2, mood: cfg.daily_mood || '🥰 Hạnh phúc', note: cfg.daily_note, photo_url: cfg.daily_photo_url || '', timeLabel: 'Hôm nay' }
           : null);
 
       const buildCard = (slot, name, icon, cardCls, tapeCls, entry) => {
@@ -5086,8 +5396,8 @@
           `;
         }
 
-        const photoJson = entry.photo_url
-          ? esc(JSON.stringify([{ url: entry.photo_url, caption: `${name} • ${entry.note || ''}`, date: targetIso }]))
+        const lbKey = entry.photo_url
+          ? registerLightboxPayload([{ url: entry.photo_url, caption: `${name} • ${entry.note || ''}`, date: targetIso }])
           : '';
 
         return `
@@ -5099,7 +5409,7 @@
             </div>
 
             ${entry.photo_url ? `
-              <div onclick='event.stopPropagation(); openLightboxFromJson(${photoJson}, 0)' class="rounded-xl overflow-hidden bg-white border border-white shadow-xs aspect-[4/3]">
+              <div onclick="event.stopPropagation(); openRegisteredLightbox('${lbKey}', 0)" class="rounded-xl overflow-hidden bg-white border border-white shadow-xs aspect-[4/3]">
                 <img src="${esc(entry.photo_url)}" loading="lazy" alt="Ảnh Daily ${esc(name)}" class="w-full h-full object-cover" />
               </div>
             ` : `
@@ -5133,7 +5443,11 @@
       const hist = getDailyHistory();
       const targetIso = dailySelectedDateIso || todayISO();
       const targetSender = slot === 2 ? n2 : n1;
-      const existing = hist.find(x => x.isoDate === targetIso && x.sender === targetSender);
+      const existing = hist.find(x => (x.isoDate || x.date) === targetIso && x.sender === targetSender);
+
+      dailyEditingEntryId = (existing && existing.id) || '';
+      const delBtn = document.getElementById('dailyDeleteBtn');
+      if (delBtn) delBtn.classList.toggle('hidden', !dailyEditingEntryId);
 
       dailyCurrentMood = (existing && existing.mood) || '🥰 Hạnh phúc';
       dailySelectedCheckins = (existing && Array.isArray(existing.checkins)) ? [...existing.checkins] : [];
@@ -5144,7 +5458,6 @@
       if (input) input.value = (existing && existing.note) || '';
       updateDailyCharCount();
 
-      // Restore existing photo preview if available
       dailyDraftPhotoDataUrl = '';
       dailyDraftExistingUrl = (existing && existing.photo_url) || '';
       const fileInput = document.getElementById('dailyPhotoFile');
@@ -5161,6 +5474,7 @@
     function closeDailyComposer() {
       const card = document.getElementById('dailyComposerCard');
       if (card) card.classList.add('hidden');
+      dailyEditingEntryId = '';
     }
 
     function syncDailyPhotoPreviewUI() {
@@ -5211,6 +5525,16 @@
       const b2 = document.getElementById('dailySenderBtn2');
       if (b1) b1.classList.toggle('active', slot === 1);
       if (b2) b2.classList.toggle('active', slot === 2);
+
+      // Cập nhật lại trạng thái nút Xóa nếu đang mở composer
+      const composer = document.getElementById('dailyComposerCard');
+      if (composer && !composer.classList.contains('hidden')) {
+        const targetIso = dailySelectedDateIso || todayISO();
+        const existing = getDailyHistory().find(x => (x.isoDate || x.date) === targetIso && x.sender === dailyCurrentSender);
+        dailyEditingEntryId = (existing && existing.id) || '';
+        const delBtn = document.getElementById('dailyDeleteBtn');
+        if (delBtn) delBtn.classList.toggle('hidden', !dailyEditingEntryId);
+      }
     }
 
     function selectDailyMood(mood) {
@@ -5259,15 +5583,16 @@
         return;
       }
 
-      box.innerHTML = list.slice(0, 12).map(item => {
-        const ddmm = item.isoDate ? formatVNDate(item.isoDate).slice(0, 5) : (item.dateLabel || '');
-        const photoJson = item.photo_url
-          ? esc(JSON.stringify([{ url: item.photo_url, caption: `${item.sender || 'Daily'} • ${item.note || ''}`, date: item.isoDate || '' }]))
+      box.innerHTML = list.slice(0, 15).map(item => {
+        const itemIso = item.isoDate || item.date || '';
+        const ddmm = itemIso ? formatVNDate(itemIso).slice(0, 5) : (item.dateLabel || '');
+        const lbKey = item.photo_url
+          ? registerLightboxPayload([{ url: item.photo_url, caption: `${item.sender || 'Daily'} • ${item.note || ''}`, date: itemIso }])
           : '';
         return `
           <div class="dl2-recent-card">
             ${item.photo_url ? `
-              <div onclick='openLightboxFromJson(${photoJson}, 0)' class="w-16 h-16 rounded-2xl overflow-hidden bg-blush/70 border border-line shrink-0 cursor-pointer">
+              <div onclick="openRegisteredLightbox('${lbKey}', 0)" class="w-16 h-16 rounded-2xl overflow-hidden bg-blush/70 border border-line shrink-0 cursor-pointer">
                 <img src="${esc(item.photo_url)}" loading="lazy" alt="Ảnh Daily" class="w-full h-full object-cover" />
               </div>
             ` : `
@@ -5281,6 +5606,7 @@
                 <span class="px-2 py-0.5 rounded-full bg-paper border border-line text-[10px] font-bold text-ink">${esc(ddmm)}</span>
                 <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark text-[10px] font-bold">${esc(item.mood || '🥰 Hạnh phúc')}</span>
                 <span class="text-[10.5px] font-semibold text-sub ml-auto">♥ ${esc(item.sender || 'Hai đứa')}</span>
+                ${item.id ? `<button type="button" onclick="handleDeleteDaily('${esc(item.id)}')" title="Xóa bài Daily" class="w-5 h-5 rounded-full hover:bg-red-50 text-[10px] text-sub hover:text-red-500 flex items-center justify-center transition">✕</button>` : ''}
               </div>
               <p class="text-[12.5px] text-ink leading-snug line-clamp-2">${esc(item.note || '')}</p>
               ${(item.checkins && item.checkins.length) ? `<p class="text-[10.5px] text-sub truncate">${esc(item.checkins.join(' • '))}</p>` : ''}
@@ -5324,6 +5650,28 @@
       const modal = document.getElementById('dailyModal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
+    }
+
+    async function handleDeleteDaily(targetId) {
+      const id = targetId || dailyEditingEntryId;
+      if (!id) return;
+      if (!confirm('Xóa bài nhật ký Daily này?')) return;
+      try {
+        const res = await apiPost({ action: 'deleteDaily', pin: currentPin, id: id });
+        if (!res.ok) throw new Error(res.error || 'Không thể xóa bài Daily');
+        appData.daily = res.daily || (appData.daily || []).filter(x => x.id !== id);
+        if (res.config) appData.config = { ...appData.config, ...res.config };
+        saveDailyHistory(appData.daily);
+        recordServerStamp(res.updated_at);
+        closeDailyComposer();
+        renderAll();
+        renderDailyWeekStrip();
+        renderDailyPairCards();
+        renderDailyHistory();
+        showToast('Đã xóa bài Daily');
+      } catch (err) {
+        showToast('Lỗi xóa Daily: ' + err.message);
+      }
     }
 
     async function handleSaveDailyStudio(e) {
@@ -5376,58 +5724,29 @@
 
         const now = new Date();
         const timeLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        const hist = getDailyHistory();
-        const entry = {
-          isoDate: targetIso,
-          dateLabel: formatVNDate(targetIso),
-          timeLabel: timeLabel,
-          mood: dailyCurrentMood,
-          sender: dailyCurrentSender,
-          note: note,
-          photo_url: finalPhotoUrl,
-          checkins: [...dailySelectedCheckins],
-          ts: Date.now()
-        };
-
-        const existingIdx = hist.findIndex(x => x.isoDate === targetIso && x.sender === dailyCurrentSender);
-        if (existingIdx !== -1) hist[existingIdx] = entry;
-        else hist.unshift(entry);
-        saveDailyHistory(hist);
-
-        // Keep cloud-synced compact history (last 14 entries with remote URLs)
-        const compactCloudList = hist.slice(0, 14).map(x => ({
-          isoDate: x.isoDate,
-          dateLabel: x.dateLabel,
-          timeLabel: x.timeLabel || '',
-          mood: x.mood,
-          sender: x.sender,
-          note: x.note,
-          photo_url: (x.photo_url && !x.photo_url.startsWith('data:')) ? x.photo_url : '',
-          checkins: Array.isArray(x.checkins) ? x.checkins.slice(0, 5) : [],
-          ts: x.ts || Date.now()
-        }));
-
-        const configUpdates = {
-          daily_note: note || (appData.config && appData.config.daily_note) || '',
-          daily_mood: dailyCurrentMood,
-          daily_sender: dailyCurrentSender,
-          daily_photo_url: finalPhotoUrl,
-          daily_entries_json: JSON.stringify(compactCloudList)
-        };
 
         const res = await apiPost({
-          action: 'updateConfig',
+          action: 'saveDaily',
           pin: currentPin,
-          updates: configUpdates
+          payload: {
+            id: dailyEditingEntryId || '',
+            date: targetIso,
+            sender: dailyCurrentSender,
+            mood: dailyCurrentMood,
+            note: note,
+            photo_url: finalPhotoUrl,
+            checkins: [...dailySelectedCheckins],
+            timeLabel: timeLabel
+          }
         });
         if (!res.ok) throw new Error(res.error || 'Không thể lưu Daily');
 
-        appData.config = {
-          ...(appData.config || {}),
-          ...(res.config || {}),
-          ...configUpdates
-        };
-        saveCache();
+        appData.daily = res.daily || appData.daily || [];
+        if (res.config) {
+          appData.config = { ...(appData.config || {}), ...res.config };
+        }
+        saveDailyHistory(appData.daily);
+        recordServerStamp(res.updated_at);
 
         dailyDraftPhotoDataUrl = '';
         dailyDraftExistingUrl = finalPhotoUrl;
@@ -5436,14 +5755,13 @@
         renderDailyWeekStrip();
         renderDailyPairCards();
         renderDailyHistory();
-        touchSharedSyncStamp();
         showToast('Đã lưu Góc Daily hôm nay ♥');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '<span>♥</span><span>Lưu Daily hôm nay</span>';
+          btn.innerHTML = '<span>♥</span><span>Lưu Daily</span>';
         }
       }
     }
@@ -5913,7 +6231,7 @@
         if (!imgs.includes(u)) imgs.push(u);
       });
 
-      const imgsJson = esc(JSON.stringify(imgs.map(u => ({ url: u, caption: mem.title, date: mem.date }))));
+      const imgsLbKey = registerLightboxPayload(imgs.map(u => ({ url: u, caption: mem.title, date: mem.date })));
 
       document.getElementById('detailContent').innerHTML = `
         <div class="p-5 space-y-3.5">
@@ -5933,7 +6251,7 @@
             ${imgs.length > 0 ? `
               <div class="grid ${imgs.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
                 ${imgs.map((url, idx) => `
-                  <img src="${esc(url)}" onclick='openLightboxFromJson(${imgsJson}, ${idx})' class="w-full ${imgs.length === 1 ? 'max-h-80' : 'h-40'} object-cover rounded-2xl cursor-pointer" />
+                  <img src="${esc(url)}" onclick="openRegisteredLightbox('${imgsLbKey}', ${idx})" class="w-full ${imgs.length === 1 ? 'max-h-80' : 'h-40'} object-cover rounded-2xl cursor-pointer" />
                 `).join('')}
               </div>
             ` : ''}
@@ -6030,7 +6348,7 @@
           appData.memories.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         }
 
-        saveCache();
+        recordServerStamp(res.updated_at);
         closeDetailModal();
         renderAll();
         showToast('Đã cập nhật kỷ niệm');
@@ -6052,7 +6370,7 @@
         const res = await apiPost({ action: 'deleteMemory', pin: currentPin, id: id });
         if (res.ok) {
           appData.memories = appData.memories.filter(m => m.id !== id);
-          saveCache();
+          recordServerStamp(res.updated_at);
           closeDetailModal();
           renderAll();
           showToast('Đã xóa kỷ niệm');
@@ -6350,7 +6668,29 @@
       document.getElementById('lightbox').classList.remove('hidden');
     }
 
-        function openLightboxFromJson(items, index) {
+        const _lbRegistry = new Map();
+    let _lbRegSeq = 0;
+
+    function registerLightboxPayload(items) {
+      const key = 'lb_' + (++_lbRegSeq);
+      _lbRegistry.set(key, Array.isArray(items) ? items : []);
+      if (_lbRegistry.size > 120) {
+        const oldestKey = _lbRegistry.keys().next().value;
+        _lbRegistry.delete(oldestKey);
+      }
+      return key;
+    }
+
+    function openRegisteredLightbox(key, index = 0) {
+      const items = _lbRegistry.get(key);
+      if (!items || !items.length) return;
+      lightboxItems = items;
+      lightboxIndex = Math.max(0, Math.min(index, items.length - 1));
+      renderLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function openLightboxFromJson(items, index) {
       lightboxItems = items;
       lightboxIndex = index;
       renderLightbox();
@@ -6417,7 +6757,7 @@
           appData.album.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         }
 
-        saveCache();
+        recordServerStamp(res.updated_at);
         renderAll();
         renderLightbox();
         showToast('Đã cập nhật thông tin ảnh');
@@ -6447,7 +6787,7 @@
         const res = await apiPost({ action: 'deletePhoto', pin: currentPin, id: item.id });
         if (res.ok) {
           appData.album = appData.album.filter(p => p.id !== item.id);
-          saveCache();
+          recordServerStamp(res.updated_at);
           closeLightbox();
           renderAll();
           showToast('Đã xóa ảnh');
@@ -6793,12 +7133,11 @@
         appData.letters = appData.letters || [];
         appData.letters.push(res.letter);
         appData.letters.sort((a, b) => String(a.unlock_date || '').localeCompare(String(b.unlock_date || '')));
-        saveCache();
+        recordServerStamp(res.updated_at);
 
         e.target.reset();
         closeLetterWriteModal();
         renderAll();
-        touchSharedSyncStamp();
         showToast('Đã niêm phong & lưu thư hẹn ngày mở ♥');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
@@ -6854,7 +7193,7 @@
         const res = await apiPost({ action: 'deleteLetter', pin: currentPin, id: id });
         if (res.ok) {
           appData.letters = (appData.letters || []).filter(item => item.id !== id);
-          saveCache();
+          recordServerStamp(res.updated_at);
           closeLetterReadModal();
           renderAll();
           showToast('Đã xóa thư');
@@ -6939,14 +7278,13 @@
         if (res.addedPhotos && res.addedPhotos.length > 0) {
           appData.album = [...res.addedPhotos, ...appData.album];
         }
-        saveCache();
+        recordServerStamp(res.updated_at);
         document.getElementById('memoryForm').reset();
         document.getElementById('memDate').value = todayISO();
         document.getElementById('memSyncAlbum').checked = true;
         closeAddModal();
         renderAll();
         switchTab('timeline');
-        touchSharedSyncStamp();
         showToast('Đã lưu kỷ niệm mới');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
@@ -6971,6 +7309,7 @@
         const caption = document.getElementById('photoCaption').value.trim();
         const memory_id = document.getElementById('photoMemoryId').value;
 
+        let lastUpd = '';
         for (const url of urls) {
           const res = await apiPost({
             action: 'addPhoto',
@@ -6978,14 +7317,14 @@
             payload: { date, image_url: url, caption, memory_id }
           });
           if (res.ok && res.photo) appData.album.unshift(res.photo);
+          if (res.updated_at) lastUpd = res.updated_at;
         }
-        saveCache();
+        recordServerStamp(lastUpd || new Date().toISOString());
         document.getElementById('photoForm').reset();
         document.getElementById('photoDate').value = todayISO();
         closeAddModal();
         renderAll();
         switchTab('album');
-        touchSharedSyncStamp();
         showToast(`Đã thêm ${urls.length} ảnh vào thư viện`);
       } catch (err) {
         showToast('Lỗi: ' + err.message);
@@ -7141,10 +7480,9 @@
         const res = await apiPost({ action: 'addBucketItem', pin: currentPin, title: title });
         if (res.ok) {
           appData.bucketList.push(res.item);
-          saveCache();
+          recordServerStamp(res.updated_at);
           input.value = '';
           renderAll();
-          touchSharedSyncStamp();
           showToast('Đã thêm điều muốn làm mới ♥');
         }
       } catch (err) {
@@ -7165,10 +7503,10 @@
         const res = await apiPost({ action: 'toggleBucketItem', pin: currentPin, id: id });
         if (res.ok) {
           target.done = res.done;
-          setBucketDoneDateLocal(id, res.done ? (getBucketDoneDatesMap()[id] || todayISO()) : null);
-          saveCache();
+          target.done_at = res.done_at !== undefined ? res.done_at : (res.done ? todayISO() : '');
+          setBucketDoneDateLocal(id, target.done_at || null);
+          recordServerStamp(res.updated_at);
           renderAll();
-          touchSharedSyncStamp();
           showToast(res.done ? 'Đóng dấu ĐÃ LÀM ♥' : 'Đã chuyển lại sang Chưa làm');
         }
       } catch (err) {
@@ -7185,9 +7523,8 @@
         if (res.ok) {
           appData.bucketList = appData.bucketList.filter(i => i.id !== id);
           setBucketDoneDateLocal(id, null);
-          saveCache();
+          recordServerStamp(res.updated_at);
           renderAll();
-          touchSharedSyncStamp();
           showToast('Đã xóa mục');
         }
       } catch (err) {
@@ -7262,7 +7599,7 @@
         if (!res.ok) throw new Error(res.error || 'Lỗi lưu');
 
         appData.config = res.config;
-        saveCache();
+        recordServerStamp(res.updated_at || (res.config && res.config.updated_at));
         document.getElementById('cfgCoverFile').value = '';
         document.getElementById('cfgAvatar1File').value = '';
         document.getElementById('cfgAvatar2File').value = '';
@@ -7294,11 +7631,45 @@
         if (e.key === 'Backspace') backspacePin();
         return;
       }
-      if (document.getElementById('lightbox').classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (!document.getElementById('addModal').classList.contains('hidden')) closeAddModal();
+        else if (!document.getElementById('detailModal').classList.contains('hidden')) closeDetailModal();
+        else if (!document.getElementById('letterReadModal').classList.contains('hidden')) closeLetterReadModal();
+        else if (!document.getElementById('notifCenterModal').classList.contains('hidden')) closeNotifCenterModal();
+        else if (!document.getElementById('dailyModal').classList.contains('hidden')) closeDailyModal();
+        else if (!document.getElementById('letterWriteModal').classList.contains('hidden')) closeLetterWriteModal();
+        else if (!document.getElementById('coupleProfileModal').classList.contains('hidden')) closeCoupleProfileModal();
+      }
     });
+
+    // Vuốt ngang chuyển ảnh trong Lightbox trên điện thoại
+    (function initLightboxSwipe() {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+      let startX = 0;
+      let startY = 0;
+      lb.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const form = document.getElementById('lbEditForm');
+        if (form && !form.classList.contains('hidden')) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
 
     // Chặn double-tap gây thu phóng màn hình trên iOS/Android
     (function preventDoubleTapZoom() {

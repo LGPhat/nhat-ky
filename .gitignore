@@ -1,2 +1,5 @@
 .vercel
 .env*
+
+.clasp.json
+.clasprc.json
