@@ -1536,8 +1536,22 @@
       100% { transform: scale(1) rotate(0deg); }
     }
     .vg2-bear-stage.is-bonked {
-      animation: vg2BearBonk 0.32s ease;
+      animation: vg2BearBonk 0.24s ease;
     }
+    .vg2-bear-target {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .vg2-bear-target.is-holding {
+      transform: scale(0.95);
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(240, 138, 176, 0.22);
+    }
+    .vg2-bubble-btn {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
     @keyframes vg2FxFloat {
       0% { opacity: 1; transform: translate(-50%, -20%) scale(0.75); }
       100% { opacity: 0; transform: translate(-50%, -85%) scale(1.22); }
@@ -3321,7 +3335,7 @@
             Đánh tui đi đừng giận người thương nha 🥺
           </div>
 
-          <button type="button" onclick="handleBonkVentBear()" aria-label="Chạm vào gấu để xả giận" class="relative w-44 h-44 rounded-3xl bg-gradient-to-b from-[#fff8fb] to-[#fdebf2] border border-dashed border-pink-300 flex items-center justify-center active:scale-95 transition cursor-pointer select-none">
+          <button type="button" id="ventBearBtn" aria-label="Giữ hoặc chạm liên tục vào gấu để xả giận" class="vg2-bear-target relative w-44 h-44 rounded-3xl bg-gradient-to-b from-[#fff8fb] to-[#fdebf2] border border-dashed border-pink-300 flex items-center justify-center transition cursor-pointer">
             <svg class="w-36 h-36" viewBox="0 0 160 160" fill="none">
               <!-- Ears -->
               <circle cx="38" cy="36" r="17" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
@@ -3358,13 +3372,13 @@
             </svg>
           </button>
 
-          <p class="text-xs font-semibold text-berryDark">Chạm hoặc đấm vào gấu để xả giận! 🧸✨</p>
+          <p class="text-xs font-semibold text-berryDark">Giữ đè hoặc bấm liên tục vào gấu như Talking Tom! 🧸✨</p>
         </div>
 
         <!-- 3. Vỉ bong bóng trái tim để bóp -->
         <div class="vg2-card p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-ink">🫧 Bóp bong bóng trái tim cho nhẹ đầu</span>
+            <span class="text-xs font-bold text-ink">🫧 Vuốt hoặc giữ đè để bóp bong bóng liên tục</span>
             <button type="button" onclick="refillVentBubbles()" class="text-[11px] font-semibold text-berryDark hover:underline">Bơm lại</button>
           </div>
           <div id="ventBubbleGrid" class="grid grid-cols-7 gap-1.5 justify-items-center"></div>
@@ -3477,7 +3491,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.10.24';
+    const APP_BUILD_VERSION = '2026.12.10.25';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -7485,6 +7499,7 @@
     }
 
     function closeVentModal() {
+      if (typeof stopContinuousVentHold === 'function') stopContinuousVentHold();
       const modal = document.getElementById('ventModal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
@@ -7538,11 +7553,25 @@
       setTimeout(() => fx.remove(), 680);
     }
 
-    function handleBonkVentBear() {
+    let ventHoldTimer = null;
+    let ventHoldDelayTimer = null;
+    let ventIsHoldingBear = false;
+    let ventSaveDebounceTimer = null;
+    let ventIsSweepingBubbles = false;
+    let ventBubbleListenersBound = false;
+
+    function scheduleVentSave() {
+      clearTimeout(ventSaveDebounceTimer);
+      ventSaveDebounceTimer = setTimeout(() => {
+        saveVentStorage();
+      }, 120);
+    }
+
+    function applySingleVentHit(stepAnger = 4, labelOverride = '') {
       ventHitsCount += 1;
-      ventAngerPct = Math.max(0, ventAngerPct - 5);
+      ventAngerPct = Math.max(0, ventAngerPct - stepAnger);
       renderVentMeterUI();
-      saveVentStorage();
+      scheduleVentSave();
 
       const stage = document.getElementById('ventBearStage');
       if (stage) {
@@ -7555,7 +7584,112 @@
       if (bubble) {
         bubble.textContent = VENT_BONK_LINES[(ventHitsCount - 1) % VENT_BONK_LINES.length];
       }
-      spawnVentFx(ventAngerPct === 0 ? '🕊️ Hết giận!' : '💥 -5%');
+      spawnVentFx(labelOverride || (ventAngerPct === 0 ? '🕊️ Hết giận!' : `💥 -${stepAnger}%`));
+    }
+
+    function handleBonkVentBear() {
+      applySingleVentHit(5);
+    }
+
+    function stopContinuousVentHold() {
+      ventIsHoldingBear = false;
+      if (ventHoldDelayTimer) {
+        clearTimeout(ventHoldDelayTimer);
+        ventHoldDelayTimer = null;
+      }
+      if (ventHoldTimer) {
+        clearInterval(ventHoldTimer);
+        ventHoldTimer = null;
+      }
+      const btn = document.getElementById('ventBearBtn');
+      if (btn) btn.classList.remove('is-holding');
+      saveVentStorage();
+    }
+
+    function startContinuousVentHold(e) {
+      if (e && e.cancelable) e.preventDefault();
+      stopContinuousVentHold();
+      ventIsHoldingBear = true;
+      const btn = document.getElementById('ventBearBtn');
+      if (btn) btn.classList.add('is-holding');
+
+      // Đánh ngay nhịp đầu tiên khi vừa chạm/nhấn giữ
+      applySingleVentHit(4, '💥 Xả liên tục!');
+
+      // Giữ đè lâu hơn 220ms sẽ tự xả liên tục mỗi 115ms giống Talking Tom
+      ventHoldDelayTimer = setTimeout(() => {
+        if (!ventIsHoldingBear) return;
+        ventHoldTimer = setInterval(() => {
+          const modal = document.getElementById('ventModal');
+          if (!ventIsHoldingBear || !modal || modal.classList.contains('hidden')) {
+            stopContinuousVentHold();
+            return;
+          }
+          if (ventAngerPct <= 0) {
+            ventAngerPct = 100;
+          }
+          applySingleVentHit(3, '⚡ Bụp liên tục!');
+        }, 115);
+      }, 220);
+    }
+
+    (function initContinuousVentHoldListeners() {
+      const stopEvents = ['pointerup', 'pointercancel', 'pointerleave', 'mouseup', 'touchend', 'touchcancel'];
+      stopEvents.forEach((evtName) => {
+        window.addEventListener(evtName, () => {
+          if (ventIsHoldingBear) stopContinuousVentHold();
+          if (ventIsSweepingBubbles) {
+            ventIsSweepingBubbles = false;
+            saveVentStorage();
+          }
+        }, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible' && ventIsHoldingBear) {
+          stopContinuousVentHold();
+        }
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target && e.target.closest ? e.target.closest('#ventBearBtn') : null;
+        if (target) {
+          startContinuousVentHold(e);
+        }
+      }, { passive: false });
+    })();
+
+    function bindBubbleGridSweepPop() {
+      const grid = document.getElementById('ventBubbleGrid');
+      if (!grid || ventBubbleListenersBound) return;
+      ventBubbleListenersBound = true;
+
+      grid.addEventListener('pointerdown', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-bubble-idx]') : null;
+        if (!btn) return;
+        if (e.cancelable) e.preventDefault();
+        ventIsSweepingBubbles = true;
+        popVentBubble(Number(btn.dataset.bubbleIdx));
+      }, { passive: false });
+
+      grid.addEventListener('pointermove', (e) => {
+        if (!ventIsSweepingBubbles) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const btn = el && el.closest ? el.closest('[data-bubble-idx]') : null;
+        if (btn) {
+          popVentBubble(Number(btn.dataset.bubbleIdx));
+        }
+      }, { passive: true });
+
+      grid.addEventListener('touchmove', (e) => {
+        if (!ventIsSweepingBubbles || !e.touches || !e.touches.length) return;
+        const t = e.touches[0];
+        const el = document.elementFromPoint(t.clientX, t.clientY);
+        const btn = el && el.closest ? el.closest('[data-bubble-idx]') : null;
+        if (btn) {
+          popVentBubble(Number(btn.dataset.bubbleIdx));
+        }
+      }, { passive: true });
     }
 
     function renderVentBubbles() {
@@ -7565,18 +7699,26 @@
         ventBubblesState = Array(21).fill(false);
       }
       grid.innerHTML = ventBubblesState.map((popped, idx) => `
-        <button type="button" onclick="popVentBubble(${idx})" class="vg2-bubble-btn ${popped ? 'is-popped' : 'is-unpopped'}" aria-label="Bong bóng ${idx + 1}">${popped ? '·' : '♥'}</button>
+        <button type="button" data-bubble-idx="${idx}" class="vg2-bubble-btn ${popped ? 'is-popped' : 'is-unpopped'}" aria-label="Bong bóng ${idx + 1}">${popped ? '·' : '♥'}</button>
       `).join('');
+      bindBubbleGridSweepPop();
     }
 
     function popVentBubble(idx) {
+      if (isNaN(idx) || idx < 0 || idx >= ventBubblesState.length) return;
       if (ventBubblesState[idx]) return;
       ventBubblesState[idx] = true;
       ventHitsCount += 1;
       ventAngerPct = Math.max(0, ventAngerPct - 2);
       renderVentMeterUI();
-      renderVentBubbles();
-      saveVentStorage();
+      const btn = document.querySelector(`#ventBubbleGrid [data-bubble-idx="${idx}"]`);
+      if (btn) {
+        btn.className = 'vg2-bubble-btn is-popped';
+        btn.textContent = '·';
+      } else {
+        renderVentBubbles();
+      }
+      scheduleVentSave();
       spawnVentFx('🫧 Bụp!');
     }
 
