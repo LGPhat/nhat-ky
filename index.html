@@ -1456,6 +1456,133 @@
       color: var(--pink-deep);
       flex-shrink: 0;
     }
+
+/* ===== XẢ GIẬN TỨC THÌ - MẪU 02: GẤU BÔNG TƯƠNG TÁC & BÓP BONG BÓNG TRÁI TIM ===== */
+    .vg2-sheet {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(249, 207, 224, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 86%, rgba(253, 224, 236, 0.55) 0%, transparent 48%),
+        linear-gradient(180deg, #fffafd 0%, #fff3f8 100%);
+    }
+    .vg2-card {
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.08);
+    }
+    .vg2-thermo-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-line);
+      overflow: visible;
+    }
+    .vg2-thermo-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #f2728b 0%, var(--pink-main) 55%, #fbc3d8 100%);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vg2-thermo-heart {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid var(--pink-main);
+      color: var(--pink-deep);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(216, 101, 145, 0.28);
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .vg2-bubble-speech {
+      position: relative;
+      background: #fff7fa;
+      border: 1.5px solid var(--pink-mid);
+      border-radius: 9999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pink-ink);
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.10);
+    }
+    .vg2-bubble-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #fff7fa;
+      border-right: 1.5px solid var(--pink-mid);
+      border-bottom: 1.5px solid var(--pink-mid);
+    }
+    @keyframes vg2BearBonk {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(0.92, 1.05) rotate(-5deg); }
+      55% { transform: scale(1.05, 0.94) rotate(5deg); }
+      80% { transform: scale(0.98) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .vg2-bear-stage.is-bonked {
+      animation: vg2BearBonk 0.32s ease;
+    }
+    @keyframes vg2FxFloat {
+      0% { opacity: 1; transform: translate(-50%, -20%) scale(0.75); }
+      100% { opacity: 0; transform: translate(-50%, -85%) scale(1.22); }
+    }
+    .vg2-fx-pop {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      pointer-events: none;
+      white-space: nowrap;
+      animation: vg2FxFloat 0.65s ease-out forwards;
+      z-index: 12;
+    }
+    .vg2-bubble-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.16s ease, background-color 0.16s ease;
+      user-select: none;
+    }
+    .vg2-bubble-btn.is-unpopped {
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, var(--pink-soft) 58%, var(--pink-mid) 100%);
+      border: 1.5px solid var(--pink-main);
+      color: var(--pink-deep);
+      box-shadow: inset 0 -2px 4px rgba(216, 101, 145, 0.22), 0 3px 8px rgba(216, 101, 145, 0.14);
+    }
+    .vg2-bubble-btn.is-unpopped:active {
+      transform: scale(0.86);
+    }
+    .vg2-bubble-btn.is-popped {
+      background: #fffafd;
+      border: 1.5px dashed var(--pink-mid);
+      color: var(--pink-mid);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
 </style>
 </head>
 <body>
@@ -2046,7 +2173,10 @@
         <div class="hm-ribbon-inner relative">
           <div id="homeDailyMetaRow" class="flex items-center justify-between gap-2 mb-2">
             <span id="homeDailyMoodBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-bold">🥰 Hạnh phúc</span>
-            <button type="button" onclick="openDailyModal()" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-berry text-white hover:bg-berryDark active:scale-95 transition shrink-0 shadow-2xs">✨ Góc Daily</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openVentModal()" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blush text-berryDark border border-pink-200 hover:bg-berry hover:text-white active:scale-95 transition">🧸 Xả giận</button>
+              <button type="button" onclick="openDailyModal()" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-berry text-white hover:bg-berryDark active:scale-95 transition shadow-2xs">✨ Góc Daily</button>
+            </div>
           </div>
           <div onclick="openDailyModal()" class="cursor-pointer pr-8 flex items-start gap-3">
             <img id="homeDailyPhotoThumb" src="" alt="Ảnh Daily hôm nay" class="hidden w-14 h-14 rounded-xl object-cover shrink-0 border border-line shadow-xs" />
@@ -2753,6 +2883,7 @@
         <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark">Kỷ niệm</button>
         <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Thư viện ảnh</button>
         <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">✨ Daily</button>
+        <button type="button" onclick="closeAddModal(); openVentModal();" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🧸 Xả giận</button>
       </div>
 
       <form id="memoryForm" onsubmit="handleAddMemory(event)" class="space-y-3 text-sm">
@@ -3143,7 +3274,128 @@
     </form>
   </div>
 
-  <!-- MODAL ĐỌC THƯ -->
+<!-- TRANG FULL-SCREEN: XẢ GIẬN TỨC THÌ (MẪU 02: GẤU BÔNG TƯƠNG TÁC & BÓP BONG BÓNG TRÁI TIM) -->
+  <div id="ventModal" class="hidden fixed inset-0 z-[60] w-full h-[100dvh] vg2-sheet flex flex-col overflow-hidden soft-in">
+    <!-- Top Fixed Header -->
+    <div class="shrink-0 bg-white/88 backdrop-blur-md border-b border-line/80 px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-3">
+      <div class="max-w-[460px] mx-auto flex items-center justify-between gap-2">
+        <button type="button" onclick="closeVentModal()" aria-label="Quay lại" class="w-9 h-9 rounded-full bg-blush text-berryDark flex items-center justify-center shrink-0 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <h3 class="text-[18px] font-bold text-ink tracking-tight leading-tight text-center flex-1 truncate">Xả Giận Tức Thì</h3>
+
+        <span id="ventHitCountBadge" class="px-3 py-1 rounded-full bg-blush text-berryDark border border-pink-200 text-xs font-bold shrink-0">Đã xả: 0 cú 💥</span>
+      </div>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div id="ventModalScroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden studio-grid-bg px-4 py-4">
+      <div class="max-w-[460px] mx-auto space-y-3.5 text-sm pb-8">
+
+        <!-- 1. Nhiệt kế cơn giận -->
+        <div class="vg2-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="ventAngerLabel" class="text-[13.5px] font-bold text-ink">🌡️ Cơn giận còn: 85%</span>
+            <button type="button" onclick="resetVentMeter()" class="text-[11px] font-semibold text-berryDark hover:underline">Nạp lại</button>
+          </div>
+          <div class="vg2-thermo-track">
+            <div id="ventAngerBar" class="vg2-thermo-fill" style="width: 85%"></div>
+            <span id="ventAngerThumb" class="vg2-thermo-heart" style="left: 85%">♥</span>
+          </div>
+        </div>
+
+        <!-- 2. Sân khấu gấu bông xả giận -->
+        <div id="ventBearStage" class="vg2-card p-4 relative flex flex-col items-center text-center space-y-3">
+          <div class="w-full flex items-center justify-between gap-2">
+            <div class="inline-flex bg-paper p-1 rounded-full border border-line gap-1">
+              <button type="button" id="ventSenderBtn1" onclick="selectVentSender(1)" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-berry text-white transition">🐻 <span id="ventSenderName1">Phát</span></button>
+              <button type="button" id="ventSenderBtn2" onclick="selectVentSender(2)" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-sub transition">🐰 <span id="ventSenderName2">Vy</span></button>
+            </div>
+            <span id="ventLastNoteChip" class="text-[10.5px] text-sub truncate max-w-[140px]">Chạm để đấm gấu ♥</span>
+          </div>
+
+          <div id="ventSpeechBubble" class="vg2-bubble-speech">
+            Đánh tui đi đừng giận người thương nha 🥺
+          </div>
+
+          <button type="button" onclick="handleBonkVentBear()" aria-label="Chạm vào gấu để xả giận" class="relative w-44 h-44 rounded-3xl bg-gradient-to-b from-[#fff8fb] to-[#fdebf2] border border-dashed border-pink-300 flex items-center justify-center active:scale-95 transition cursor-pointer select-none">
+            <svg class="w-36 h-36" viewBox="0 0 160 160" fill="none">
+              <!-- Ears -->
+              <circle cx="38" cy="36" r="17" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
+              <circle cx="38" cy="36" r="9" fill="#fde3ed"/>
+              <circle cx="122" cy="36" r="17" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
+              <circle cx="122" cy="36" r="9" fill="#fde3ed"/>
+              <!-- Chubby Bear Body -->
+              <ellipse cx="80" cy="118" rx="36" ry="30" fill="#f8bfd4" stroke="#6b4254" stroke-width="2.2"/>
+              <ellipse cx="80" cy="121" rx="22" ry="18" fill="#fff3f7"/>
+              <!-- Cute Paws -->
+              <ellipse cx="44" cy="108" rx="12" ry="10" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
+              <ellipse cx="116" cy="108" rx="12" ry="10" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
+              <ellipse cx="56" cy="144" rx="14" ry="9" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
+              <ellipse cx="104" cy="144" rx="14" ry="9" fill="#f7b7cf" stroke="#6b4254" stroke-width="2.2"/>
+              <!-- Head -->
+              <circle cx="80" cy="68" r="36" fill="#fad0e0" stroke="#6b4254" stroke-width="2.2"/>
+              <!-- Grumpy / Cute Brows & Eyes -->
+              <path d="M56 56L68 62" stroke="#6b4254" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M104 56L92 62" stroke="#6b4254" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="64" cy="67" r="4.2" fill="#5a3848"/>
+              <circle cx="65.5" cy="65.5" r="1.4" fill="#ffffff"/>
+              <circle cx="96" cy="67" r="4.2" fill="#5a3848"/>
+              <circle cx="97.5" cy="65.5" r="1.4" fill="#ffffff"/>
+              <!-- Rosy Cheeks -->
+              <ellipse cx="53" cy="75" rx="6" ry="3.8" fill="#f38ab0" fill-opacity="0.55"/>
+              <ellipse cx="107" cy="75" rx="6" ry="3.8" fill="#f38ab0" fill-opacity="0.55"/>
+              <!-- Snout & Pout -->
+              <ellipse cx="80" cy="76" rx="12" ry="8.5" fill="#fff5f8"/>
+              <ellipse cx="80" cy="73.5" rx="4.2" ry="2.8" fill="#6b4254"/>
+              <path d="M74 82.5Q80 79 86 82.5" stroke="#6b4254" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- Cute Puff / Sparkles -->
+              <path d="M22 64C18 64 16 61 18 58C16 55 20 52 23 54C25 51 29 53 29 56C32 57 31 62 28 63Z" fill="#ffffff" stroke="#d8a8bc" stroke-width="1.4"/>
+              <path d="M134 52L136 57L141 59L136 61L134 66L132 61L127 59L132 57Z" fill="#f7b7cf"/>
+            </svg>
+          </button>
+
+          <p class="text-xs font-semibold text-berryDark">Chạm hoặc đấm vào gấu để xả giận! 🧸✨</p>
+        </div>
+
+        <!-- 3. Vỉ bong bóng trái tim để bóp -->
+        <div class="vg2-card p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ink">🫧 Bóp bong bóng trái tim cho nhẹ đầu</span>
+            <button type="button" onclick="refillVentBubbles()" class="text-[11px] font-semibold text-berryDark hover:underline">Bơm lại</button>
+          </div>
+          <div id="ventBubbleGrid" class="grid grid-cols-7 gap-1.5 justify-items-center"></div>
+        </div>
+
+        <!-- 4. Ô gõ điều làm bạn bực & Nút làm hòa -->
+        <form onsubmit="handleSendVentSignal(event)" class="space-y-2.5">
+          <div class="vg2-card p-1.5 pl-3.5 flex items-center gap-2">
+            <input id="ventNoteInput" type="text" placeholder="Gõ điều làm bạn bực rồi bấm xả..." class="flex-1 min-w-0 !border-0 !bg-transparent !px-0 !py-2 text-sm" />
+            <button id="ventSendBtn" type="submit" class="w-10 h-10 rounded-full bg-blush hover:bg-berry hover:text-white text-berryDark flex items-center justify-center text-base shrink-0 transition active:scale-90" title="Gửi tín hiệu xả giận">👊</button>
+          </div>
+
+          <button type="button" onclick="handleMakePeaceVent()" class="w-full py-3.5 px-5 rounded-full text-white font-bold text-sm shadow-[0_8px_20px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-[0.98] transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+            🕊️ Hết giận rồi, làm hòa thôi ♥
+          </button>
+        </form>
+
+        <!-- 5. Nhật ký xả giận & làm hòa gần đây -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-0.5">
+            <h4 class="text-sm font-bold text-ink">Tín hiệu &amp; làm hòa gần đây</h4>
+            <span id="ventHistoryCount" class="text-xs font-semibold text-berryDark">0 mục</span>
+          </div>
+          <div id="ventHistoryList" class="space-y-2"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL ĐỌC THƯ -->
   <div id="letterReadModal" onclick="if(event.target===this) closeLetterReadModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div id="letterReadContent"></div>
@@ -3225,7 +3477,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.10.23';
+    const APP_BUILD_VERSION = '2026.12.10.24';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -4817,7 +5069,7 @@
     }
 
     function closeAllModalsSafe() {
-      ['coupleProfileModal', 'dailyModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
+      ['coupleProfileModal', 'dailyModal', 'ventModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -7147,7 +7399,285 @@
       }
     }
 
-            function openLetterRead(id) {
+            const VENT_STATE_KEY = 'phat_vy_vent_state_v1';
+    let ventHitsCount = 0;
+    let ventAngerPct = 85;
+    let ventSenderName = 'Phát';
+    let ventBubblesState = [];
+    let ventHistoryList = [];
+
+    const VENT_BONK_LINES = [
+      'Á! Đau nhẹ thôi nha, đừng giận nữa mà 🥺',
+      'Bé đấm nhẹ tay xíu, anh/em xin lỗi liền ♥',
+      'Xả hết cơn bực đi nè, ôm một cái nha 🧸',
+      'Thôi mà hết giận chưa, đi ăn vặt/trà sữa nha 🧋',
+      'Gấu chịu đòn hết rồi, cười lên đi thương ơi ♥'
+    ];
+
+    function getVentStorage() {
+      try {
+        return JSON.parse(localStorage.getItem(VENT_STATE_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveVentStorage() {
+      try {
+        localStorage.setItem(VENT_STATE_KEY, JSON.stringify({
+          hits: ventHitsCount,
+          anger: ventAngerPct,
+          sender: ventSenderName,
+          bubbles: ventBubblesState,
+          history: ventHistoryList.slice(0, 20)
+        }));
+      } catch (e) {}
+    }
+
+    function loadVentStateFromSources() {
+      const st = getVentStorage();
+      ventHitsCount = Number(st.hits || 0) || 0;
+      ventAngerPct = typeof st.anger === 'number' ? Math.max(0, Math.min(100, st.anger)) : 85;
+      const cfg = (appData && appData.config) || {};
+      ventSenderName = st.sender || cfg.name_1 || 'Phát';
+      ventBubblesState = Array.isArray(st.bubbles) && st.bubbles.length === 21
+        ? st.bubbles
+        : Array(21).fill(false);
+
+      let remoteHist = [];
+      if (cfg.vent_history_json) {
+        try {
+          const parsed = JSON.parse(cfg.vent_history_json);
+          if (Array.isArray(parsed)) remoteHist = parsed;
+        } catch (e) {}
+      }
+      const localHist = Array.isArray(st.history) ? st.history : [];
+      const seen = new Set();
+      ventHistoryList = [...remoteHist, ...localHist].filter(item => {
+        if (!item || !item.id || seen.has(item.id)) return false;
+        seen.add(item.id);
+        return true;
+      }).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
+    function openVentModal() {
+      loadVentStateFromSources();
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const sn1 = document.getElementById('ventSenderName1');
+      const sn2 = document.getElementById('ventSenderName2');
+      if (sn1) sn1.textContent = n1;
+      if (sn2) sn2.textContent = n2;
+      selectVentSender(ventSenderName === n2 ? 2 : 1);
+
+      renderVentMeterUI();
+      renderVentBubbles();
+      renderVentHistory();
+
+      const modal = document.getElementById('ventModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const sc = document.getElementById('ventModalScroll');
+        if (sc) sc.scrollTop = 0;
+      }
+    }
+
+    function closeVentModal() {
+      const modal = document.getElementById('ventModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function selectVentSender(slot) {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      ventSenderName = slot === 2 ? n2 : n1;
+      const b1 = document.getElementById('ventSenderBtn1');
+      const b2 = document.getElementById('ventSenderBtn2');
+      if (b1) {
+        b1.className = slot === 1
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-berry text-white transition'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold text-sub transition';
+      }
+      if (b2) {
+        b2.className = slot === 2
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-berry text-white transition'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold text-sub transition';
+      }
+      saveVentStorage();
+    }
+
+    function renderVentMeterUI() {
+      const badge = document.getElementById('ventHitCountBadge');
+      const lbl = document.getElementById('ventAngerLabel');
+      const bar = document.getElementById('ventAngerBar');
+      const thumb = document.getElementById('ventAngerThumb');
+      if (badge) badge.textContent = `Đã xả: ${ventHitsCount} cú 💥`;
+      if (lbl) lbl.textContent = `🌡️ Cơn giận còn: ${ventAngerPct}%`;
+      if (bar) bar.style.width = `${ventAngerPct}%`;
+      if (thumb) thumb.style.left = `${Math.max(4, Math.min(96, ventAngerPct))}%`;
+    }
+
+    function resetVentMeter() {
+      ventAngerPct = 100;
+      renderVentMeterUI();
+      saveVentStorage();
+      showToast('Đã nạp đầy thanh cơn giận để xả tiếp 😤');
+    }
+
+    function spawnVentFx(text) {
+      const stage = document.getElementById('ventBearStage');
+      if (!stage) return;
+      const fx = document.createElement('span');
+      fx.className = 'vg2-fx-pop';
+      fx.textContent = text;
+      stage.appendChild(fx);
+      setTimeout(() => fx.remove(), 680);
+    }
+
+    function handleBonkVentBear() {
+      ventHitsCount += 1;
+      ventAngerPct = Math.max(0, ventAngerPct - 5);
+      renderVentMeterUI();
+      saveVentStorage();
+
+      const stage = document.getElementById('ventBearStage');
+      if (stage) {
+        stage.classList.remove('is-bonked');
+        void stage.offsetWidth;
+        stage.classList.add('is-bonked');
+      }
+
+      const bubble = document.getElementById('ventSpeechBubble');
+      if (bubble) {
+        bubble.textContent = VENT_BONK_LINES[(ventHitsCount - 1) % VENT_BONK_LINES.length];
+      }
+      spawnVentFx(ventAngerPct === 0 ? '🕊️ Hết giận!' : '💥 -5%');
+    }
+
+    function renderVentBubbles() {
+      const grid = document.getElementById('ventBubbleGrid');
+      if (!grid) return;
+      if (!Array.isArray(ventBubblesState) || ventBubblesState.length !== 21) {
+        ventBubblesState = Array(21).fill(false);
+      }
+      grid.innerHTML = ventBubblesState.map((popped, idx) => `
+        <button type="button" onclick="popVentBubble(${idx})" class="vg2-bubble-btn ${popped ? 'is-popped' : 'is-unpopped'}" aria-label="Bong bóng ${idx + 1}">${popped ? '·' : '♥'}</button>
+      `).join('');
+    }
+
+    function popVentBubble(idx) {
+      if (ventBubblesState[idx]) return;
+      ventBubblesState[idx] = true;
+      ventHitsCount += 1;
+      ventAngerPct = Math.max(0, ventAngerPct - 2);
+      renderVentMeterUI();
+      renderVentBubbles();
+      saveVentStorage();
+      spawnVentFx('🫧 Bụp!');
+    }
+
+    function refillVentBubbles() {
+      ventBubblesState = Array(21).fill(false);
+      renderVentBubbles();
+      saveVentStorage();
+      showToast('Đã bơm lại vỉ bong bóng trái tim ♥');
+    }
+
+    function renderVentHistory() {
+      const box = document.getElementById('ventHistoryList');
+      const cnt = document.getElementById('ventHistoryCount');
+      if (!box) return;
+      if (cnt) cnt.textContent = `${ventHistoryList.length} mục`;
+
+      if (!ventHistoryList.length) {
+        box.innerHTML = '<div class="vg2-card p-4 text-center text-xs text-sub">Chưa có tín hiệu xả giận hay làm hòa nào — gõ tâm sự ở trên hoặc bấm làm hòa nhé ♥</div>';
+        return;
+      }
+
+      box.innerHTML = ventHistoryList.slice(0, 10).map(item => {
+        const isPeace = item.type === 'peace';
+        const dtLabel = item.dateStr || formatVNDate(todayISO());
+        return `
+          <div class="vg2-card p-3 flex items-start justify-between gap-2.5">
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full ${isPeace ? 'bg-blush text-berryDark' : 'bg-paper border border-line text-ink'} text-[10px] font-bold">${isPeace ? '🕊️ Làm hòa' : '😤 Xả giận'}</span>
+                <span class="text-[11px] font-bold text-ink">${esc(item.sender || 'Hai đứa')}</span>
+                <span class="text-[10px] text-sub">${esc(dtLabel)}</span>
+              </div>
+              <p class="text-xs text-ink leading-snug break-words">${esc(item.note || '')}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function persistVentHistoryToCloud(newItem) {
+      ventHistoryList.unshift(newItem);
+      ventHistoryList = ventHistoryList.slice(0, 20);
+      saveVentStorage();
+      renderVentHistory();
+      const chip = document.getElementById('ventLastNoteChip');
+      if (chip) chip.textContent = newItem.note || '';
+
+      if (currentPin) {
+        await touchSharedSyncStamp({
+          vent_history_json: JSON.stringify(ventHistoryList.slice(0, 12))
+        });
+      }
+    }
+
+    async function handleSendVentSignal(e) {
+      e.preventDefault();
+      const input = document.getElementById('ventNoteInput');
+      const note = (input && input.value.trim()) || '';
+      if (!note) {
+        handleBonkVentBear();
+        return;
+      }
+      ventHitsCount += 1;
+      const item = {
+        id: 'vent_' + Date.now(),
+        type: 'vent',
+        sender: ventSenderName,
+        note: note,
+        dateStr: formatVNDate(todayISO()),
+        ts: Date.now()
+      };
+      if (input) input.value = '';
+      renderVentMeterUI();
+      await persistVentHistoryToCloud(item);
+      showToast(`Đã gửi lời xả giận từ ${ventSenderName} 😤`);
+    }
+
+    async function handleMakePeaceVent() {
+      const input = document.getElementById('ventNoteInput');
+      const customNote = (input && input.value.trim()) || '';
+      ventAngerPct = 0;
+      ventBubblesState = Array(21).fill(true);
+      const bubble = document.getElementById('ventSpeechBubble');
+      if (bubble) bubble.textContent = 'Huề rồi nha! Thương nhau nhất trên đời ♥';
+      if (input) input.value = '';
+
+      const item = {
+        id: 'peace_' + Date.now(),
+        type: 'peace',
+        sender: ventSenderName,
+        note: customNote || `${ventSenderName} đã hết giận và làm hòa rồi ♥`,
+        dateStr: formatVNDate(todayISO()),
+        ts: Date.now()
+      };
+      renderVentMeterUI();
+      renderVentBubbles();
+      await persistVentHistoryToCloud(item);
+      showToast('🕊️ Đã làm hòa thành công ♥');
+    }
+
+    function openLetterRead(id) {
       const ltr = (appData.letters || []).find(item => item.id === id);
       if (!ltr || !isLetterUnlocked(ltr.unlock_date)) return;
 
@@ -7643,6 +8173,7 @@
         else if (!document.getElementById('letterReadModal').classList.contains('hidden')) closeLetterReadModal();
         else if (!document.getElementById('notifCenterModal').classList.contains('hidden')) closeNotifCenterModal();
         else if (!document.getElementById('dailyModal').classList.contains('hidden')) closeDailyModal();
+        else if (!document.getElementById('ventModal').classList.contains('hidden')) closeVentModal();
         else if (!document.getElementById('letterWriteModal').classList.contains('hidden')) closeLetterWriteModal();
         else if (!document.getElementById('coupleProfileModal').classList.contains('hidden')) closeCoupleProfileModal();
       }
