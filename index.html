@@ -4205,7 +4205,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.11.33';
+    const APP_BUILD_VERSION = '2026.12.11.34';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -8714,28 +8714,29 @@
     let fdTileProviderIdx = 0;
     let fdGridFallbackLayer = null;
 
+    // Only use keyless public tile servers; avoid endpoints that return "API KEY REQUIRED"
     const FD_TILE_PROVIDERS = [
       {
         name: 'OSM',
-        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        opts: { maxZoom: 19, subdomains: 'abc' }
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        opts: { maxZoom: 19, crossOrigin: true }
       },
       {
-        name: 'Carto',
-        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-        opts: { maxZoom: 20, subdomains: 'abcd' }
+        name: 'Esri',
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        opts: { maxZoom: 19, crossOrigin: true }
       },
       {
-        name: 'HOT',
-        url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
-        opts: { maxZoom: 19, subdomains: 'abc' }
+        name: 'OSM-FR',
+        url: 'https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
+        opts: { maxZoom: 19, crossOrigin: true }
       }
     ];
 
     function renderFallbackStreetCanvas(map) {
       if (!map || typeof window.L === 'undefined') return;
       if (fdGridFallbackLayer) {
-        map.removeLayer(fdGridFallbackLayer);
+        try { map.removeLayer(fdGridFallbackLayer); } catch (e) {}
       }
       const FallbackGridLayer = L.GridLayer.extend({
         createTile: function (coords) {
@@ -8745,7 +8746,6 @@
           tile.height = size.y;
           const ctx = tile.getContext('2d');
 
-          // Soft pastel street map fallback so it is never a flat grey void
           const grad = ctx.createLinearGradient(0, 0, size.x, size.y);
           grad.addColorStop(0, '#fff9fb');
           grad.addColorStop(0.55, '#fff3f7');
@@ -8753,13 +8753,11 @@
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, size.x, size.y);
 
-          // Park / green pastel patch
-          ctx.fillStyle = 'rgba(218, 243, 228, 0.72)';
+          ctx.fillStyle = 'rgba(218, 243, 228, 0.75)';
           ctx.beginPath();
           ctx.roundRect(size.x * 0.12, size.y * 0.58, size.x * 0.28, size.y * 0.24, 14);
           ctx.fill();
 
-          // Secondary & main avenues
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
           ctx.lineWidth = 7;
           ctx.beginPath();
@@ -8769,7 +8767,7 @@
           ctx.lineTo(size.x * 0.52, size.y);
           ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(240, 138, 176, 0.34)';
+          ctx.strokeStyle = 'rgba(240, 138, 176, 0.36)';
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.moveTo(0, size.y * 0.34);
@@ -8778,7 +8776,7 @@
           ctx.lineTo(size.x * 0.52, size.y);
           ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
           ctx.lineWidth = 3.5;
           for (let i = 1; i <= 3; i++) {
             const p = (size.x / 4) * i;
@@ -8812,7 +8810,7 @@
       if (badge) badge.textContent = spec.name;
 
       if (fdTileLayer) {
-        map.removeLayer(fdTileLayer);
+        try { map.removeLayer(fdTileLayer); } catch (e) {}
         fdTileLayer = null;
       }
 
@@ -8823,14 +8821,14 @@
       fdTileLayer.on('tileload', () => {
         loadedCount += 1;
         if (fdGridFallbackLayer && loadedCount >= 2) {
-          map.removeLayer(fdGridFallbackLayer);
+          try { map.removeLayer(fdGridFallbackLayer); } catch (e) {}
           fdGridFallbackLayer = null;
         }
       });
       fdTileLayer.on('tileerror', () => {
         errorCount += 1;
         renderFallbackStreetCanvas(map);
-        if (errorCount >= 4 && loadedCount === 0) {
+        if (errorCount >= 3 && loadedCount === 0) {
           const nextIdx = fdTileProviderIdx + 1;
           if (nextIdx < FD_TILE_PROVIDERS.length) {
             attachTileProvider(map, nextIdx);
@@ -8840,12 +8838,11 @@
 
       fdTileLayer.addTo(map);
 
-      // Safety check after 2.2s if tiles are still blocked or slow
       setTimeout(() => {
         if (loadedCount === 0 && fdLeafletMap) {
           renderFallbackStreetCanvas(fdLeafletMap);
         }
-      }, 2200);
+      }, 2000);
     }
 
     function ensureFoodLeafletMap() {
