@@ -4205,7 +4205,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.11.32';
+    const APP_BUILD_VERSION = '2026.12.11.33';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -8710,6 +8710,144 @@
       }
     }
 
+    let fdTileLayer = null;
+    let fdTileProviderIdx = 0;
+    let fdGridFallbackLayer = null;
+
+    const FD_TILE_PROVIDERS = [
+      {
+        name: 'OSM',
+        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        opts: { maxZoom: 19, subdomains: 'abc' }
+      },
+      {
+        name: 'Carto',
+        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        opts: { maxZoom: 20, subdomains: 'abcd' }
+      },
+      {
+        name: 'HOT',
+        url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
+        opts: { maxZoom: 19, subdomains: 'abc' }
+      }
+    ];
+
+    function renderFallbackStreetCanvas(map) {
+      if (!map || typeof window.L === 'undefined') return;
+      if (fdGridFallbackLayer) {
+        map.removeLayer(fdGridFallbackLayer);
+      }
+      const FallbackGridLayer = L.GridLayer.extend({
+        createTile: function (coords) {
+          const tile = document.createElement('canvas');
+          const size = this.getTileSize();
+          tile.width = size.x;
+          tile.height = size.y;
+          const ctx = tile.getContext('2d');
+
+          // Soft pastel street map fallback so it is never a flat grey void
+          const grad = ctx.createLinearGradient(0, 0, size.x, size.y);
+          grad.addColorStop(0, '#fff9fb');
+          grad.addColorStop(0.55, '#fff3f7');
+          grad.addColorStop(1, '#fcebf2');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size.x, size.y);
+
+          // Park / green pastel patch
+          ctx.fillStyle = 'rgba(218, 243, 228, 0.72)';
+          ctx.beginPath();
+          ctx.roundRect(size.x * 0.12, size.y * 0.58, size.x * 0.28, size.y * 0.24, 14);
+          ctx.fill();
+
+          // Secondary & main avenues
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(0, size.y * 0.34);
+          ctx.lineTo(size.x, size.y * 0.38);
+          ctx.moveTo(size.x * 0.46, 0);
+          ctx.lineTo(size.x * 0.52, size.y);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(240, 138, 176, 0.34)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, size.y * 0.34);
+          ctx.lineTo(size.x, size.y * 0.38);
+          ctx.moveTo(size.x * 0.46, 0);
+          ctx.lineTo(size.x * 0.52, size.y);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.lineWidth = 3.5;
+          for (let i = 1; i <= 3; i++) {
+            const p = (size.x / 4) * i;
+            ctx.beginPath();
+            ctx.moveTo(p, 0);
+            ctx.lineTo(p, size.y);
+            ctx.stroke();
+          }
+          for (let j = 1; j <= 3; j++) {
+            const q = (size.y / 4) * j;
+            ctx.beginPath();
+            ctx.moveTo(0, q);
+            ctx.lineTo(size.x, q);
+            ctx.stroke();
+          }
+
+          return tile;
+        }
+      });
+      fdGridFallbackLayer = new FallbackGridLayer({ tileSize: 256, opacity: 0.95 });
+      fdGridFallbackLayer.addTo(map);
+      fdGridFallbackLayer.bringToBack();
+    }
+
+    function attachTileProvider(map, providerIdx = 0) {
+      if (!map || typeof window.L === 'undefined') return;
+      const spec = FD_TILE_PROVIDERS[providerIdx % FD_TILE_PROVIDERS.length];
+      fdTileProviderIdx = providerIdx % FD_TILE_PROVIDERS.length;
+
+      const badge = document.getElementById('foodMapProviderBadge');
+      if (badge) badge.textContent = spec.name;
+
+      if (fdTileLayer) {
+        map.removeLayer(fdTileLayer);
+        fdTileLayer = null;
+      }
+
+      let errorCount = 0;
+      let loadedCount = 0;
+
+      fdTileLayer = L.tileLayer(spec.url, spec.opts);
+      fdTileLayer.on('tileload', () => {
+        loadedCount += 1;
+        if (fdGridFallbackLayer && loadedCount >= 2) {
+          map.removeLayer(fdGridFallbackLayer);
+          fdGridFallbackLayer = null;
+        }
+      });
+      fdTileLayer.on('tileerror', () => {
+        errorCount += 1;
+        renderFallbackStreetCanvas(map);
+        if (errorCount >= 4 && loadedCount === 0) {
+          const nextIdx = fdTileProviderIdx + 1;
+          if (nextIdx < FD_TILE_PROVIDERS.length) {
+            attachTileProvider(map, nextIdx);
+          }
+        }
+      });
+
+      fdTileLayer.addTo(map);
+
+      // Safety check after 2.2s if tiles are still blocked or slow
+      setTimeout(() => {
+        if (loadedCount === 0 && fdLeafletMap) {
+          renderFallbackStreetCanvas(fdLeafletMap);
+        }
+      }, 2200);
+    }
+
     function ensureFoodLeafletMap() {
       const el = document.getElementById('fdLeafletMap');
       if (!el || typeof window.L === 'undefined') return null;
@@ -8722,17 +8860,18 @@
           attributionControl: false
         });
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19
-        }).addTo(fdLeafletMap);
+        renderFallbackStreetCanvas(fdLeafletMap);
+        attachTileProvider(fdLeafletMap, 0);
 
         fdMarkersLayer = L.layerGroup().addTo(fdLeafletMap);
         fdRouteLayer = L.layerGroup().addTo(fdLeafletMap);
       }
 
-      setTimeout(() => {
-        if (fdLeafletMap) fdLeafletMap.invalidateSize();
-      }, 80);
+      [60, 220, 500].forEach((ms) => {
+        setTimeout(() => {
+          if (fdLeafletMap) fdLeafletMap.invalidateSize();
+        }, ms);
+      });
 
       return fdLeafletMap;
     }
