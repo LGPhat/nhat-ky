@@ -1597,6 +1597,212 @@
       opacity: 0.72;
     }
 
+
+/* ===== CHUYÊN MỤC ĂN UỐNG (FOOD JOURNAL, WISHLIST & HÔM NAY ĂN GÌ) ===== */
+    .fd-sheet {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(249, 207, 224, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 86%, rgba(253, 224, 236, 0.55) 0%, transparent 48%),
+        linear-gradient(180deg, #fffafd 0%, #fff3f8 100%);
+    }
+    .fd-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      border-radius: 22px;
+      padding: 5px;
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.08);
+      transition: transform 0.15s ease, border-color 0.16s ease;
+    }
+    .fd-card-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+    }
+    .fd-tape {
+      position: absolute;
+      top: -8px;
+      right: 12px;
+      width: 54px;
+      height: 15px;
+      transform: rotate(14deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(249, 198, 219, 0.92),
+        rgba(249, 198, 219, 0.92) 5px,
+        rgba(253, 224, 236, 0.96) 5px,
+        rgba(253, 224, 236, 0.96) 10px
+      );
+      border-left: 1.5px dotted rgba(255, 255, 255, 0.9);
+      border-right: 1.5px dotted rgba(255, 255, 255, 0.9);
+      z-index: 8;
+      pointer-events: none;
+    }
+    .fd-cat-pill {
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1.5px dashed var(--pink-mid);
+      background: #ffffff;
+      color: var(--pink-ink);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .fd-cat-pill.active {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 5px 14px rgba(216, 101, 145, 0.28);
+    }
+    @keyframes fdSpinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .fd-spin-box.is-spinning {
+      animation: fdSpinPulse 0.25s ease-in-out infinite;
+    }
+    .fd-star-btn {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.12s ease;
+      cursor: pointer;
+    }
+    .fd-star-btn:active {
+      transform: scale(1.22);
+    }
+
+
+/* ===== BẢN ĐỒ ĂN UỐNG (INTERACTIVE COUPLE FOOD MAP & LIST) ===== */
+    .fd-seg-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      border-radius: 9999px;
+      padding: 4px;
+      box-shadow: 0 4px 14px rgba(216, 101, 145, 0.06);
+    }
+    .fd-seg-btn {
+      padding: 7px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--pink-ink);
+      background: transparent;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .fd-seg-btn.active {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.25);
+    }
+    .fd-map-canvas {
+      position: relative;
+      width: 100%;
+      height: 256px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid var(--pink-mid);
+      background:
+        linear-gradient(135deg, rgba(255, 250, 224, 0.9) 0%, rgba(254, 244, 232, 0.92) 55%, rgba(244, 238, 255, 0.9) 100%);
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.10);
+      user-select: none;
+    }
+    .fd-map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.72) 8px, transparent 8px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.72) 8px, transparent 8px),
+        radial-gradient(circle at 75% 78%, rgba(196, 226, 255, 0.55) 0%, transparent 45%);
+      background-size: 64px 64px, 64px 64px, 100% 100%;
+      transition: transform 0.24s ease;
+    }
+    .fd-map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 9px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-main);
+      color: var(--pink-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(86, 55, 71, 0.14);
+      white-space: nowrap;
+      max-width: 132px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+      z-index: 4;
+    }
+    .fd-map-pin.is-selected {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      transform: translate(-50%, -58%) scale(1.06);
+      z-index: 6;
+    }
+    .fd-map-couple-badge {
+      position: absolute;
+      left: 22%;
+      top: 34%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2.5px solid var(--pink-main);
+      box-shadow: 0 6px 16px rgba(216, 101, 145, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .fd-map-callout {
+      position: absolute;
+      left: 36%;
+      top: 12%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--pink-mid);
+      border-radius: 16px;
+      padding: 8px 11px;
+      box-shadow: 0 8px 20px rgba(86, 55, 71, 0.12);
+      max-width: 210px;
+      z-index: 7;
+    }
+    .fd-floating-add-btn {
+      position: fixed;
+      right: 18px;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 65;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #f392b5 0%, var(--pink-deep) 100%);
+      box-shadow: 0 10px 24px rgba(216, 101, 145, 0.36);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .fd-floating-add-btn:active {
+      transform: scale(0.95);
+    }
+
 </style>
 </head>
 <body>
@@ -2177,6 +2383,29 @@
             <span class="text-lg leading-none mb-1.5">📝</span>
             <span id="statBucket" class="text-[18px] font-bold text-ink leading-tight">0/0</span>
             <span class="text-[11px] font-medium text-sub mt-0.5">Cùng làm</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Quick 2-Card Strip: Chuyên mục Ăn Uống & Xả Giận -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="openFoodModal()" class="hm-stat-card text-left">
+          <div class="hm-stat-inner !flex-row !justify-between !text-left !px-3.5 !py-3 gap-2">
+            <div class="min-w-0">
+              <p class="text-[13px] font-bold text-ink truncate">🍜 Ăn uống</p>
+              <p id="homeFoodSubText" class="text-[10.5px] font-medium text-sub truncate mt-0.5">0 quán đã lưu</p>
+            </div>
+            <span class="w-7 h-7 rounded-full bg-blush text-berryDark text-xs font-bold flex items-center justify-center shrink-0">›</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openVentModal()" class="hm-stat-card text-left">
+          <div class="hm-stat-inner !flex-row !justify-between !text-left !px-3.5 !py-3 gap-2">
+            <div class="min-w-0">
+              <p class="text-[13px] font-bold text-ink truncate">🧸 Xả giận</p>
+              <p id="homeVentSubText" class="text-[10.5px] font-medium text-sub truncate mt-0.5">Đấm gấu &amp; làm hòa</p>
+            </div>
+            <span class="w-7 h-7 rounded-full bg-blush text-berryDark text-xs font-bold flex items-center justify-center shrink-0">›</span>
           </div>
         </button>
       </div>
@@ -2897,6 +3126,7 @@
         <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark">Kỷ niệm</button>
         <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Thư viện ảnh</button>
         <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">✨ Daily</button>
+        <button type="button" onclick="closeAddModal(); openFoodModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🍜 Ăn uống</button>
         <button type="button" onclick="closeAddModal(); openVentModal();" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🧸 Xả giận</button>
       </div>
 
@@ -3409,7 +3639,238 @@
     </div>
   </div>
 
-    <!-- MODAL ĐỌC THƯ -->
+  <!-- TRANG FULL-SCREEN: BẢN ĐỒ ĂN UỐNG (ĐỊA ĐIỂM HAI ĐỨA ĐÃ ĐI & MUỐN THỬ) -->
+  <div id="foodModal" class="hidden fixed inset-0 z-[60] w-full h-[100dvh] fd-sheet flex flex-col overflow-hidden soft-in">
+    <!-- Top Fixed Header -->
+    <div class="shrink-0 bg-white/90 backdrop-blur-md border-b border-line/80 px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-3">
+      <div class="max-w-[460px] mx-auto flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="closeFoodModal()" aria-label="Quay lại" class="w-9 h-9 rounded-full bg-blush text-berryDark flex items-center justify-center shrink-0 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h3 class="text-[19px] font-bold text-ink tracking-tight leading-tight flex items-center gap-1.5">
+              <span>Bản Đồ Ăn Uống</span>
+              <span class="text-berry text-sm">💕</span>
+            </h3>
+            <p id="foodHeaderSub" class="text-[11px] text-sub truncate mt-0.5">Địa điểm hai đứa đã đi &amp; muốn thử</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div id="foodHeaderAvatars" class="flex -space-x-2">
+            <span id="fdHdrAv1" class="w-8 h-8 rounded-full bg-blush border-2 border-white text-berryDark text-xs font-bold flex items-center justify-center overflow-hidden">P</span>
+            <span id="fdHdrAv2" class="w-8 h-8 rounded-full bg-blush border-2 border-white text-berryDark text-xs font-bold flex items-center justify-center overflow-hidden">V</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div id="foodModalScroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden studio-grid-bg px-4 py-3.5">
+      <div class="max-w-[460px] mx-auto space-y-4 text-sm pb-20">
+
+        <!-- Segmented Switch: Bản đồ (Gần đây) | Danh sách -->
+        <div class="fd-seg-bar">
+          <button type="button" id="fdSegMapBtn" onclick="setFoodViewMode('map')" class="fd-seg-btn active">
+            <span>🗺️</span>
+            <span>Bản đồ (Gần đây)</span>
+          </button>
+          <button type="button" id="fdSegListBtn" onclick="setFoodViewMode('list')" class="fd-seg-btn">
+            <span>📋</span>
+            <span>Danh sách</span>
+          </button>
+        </div>
+
+        <!-- Form Thêm / Sửa Quán Ngon (Mở khi bấm + Thêm quán hoặc Sửa) -->
+        <div id="foodComposerCard" class="hidden cp-dashed-box !mt-3 soft-in">
+          <span id="foodComposerRibbon" class="cp-ribbon">THÊM QUÁN NGON / ĐỊA ĐIỂM</span>
+          <form onsubmit="handleSaveFoodItem(event)" class="cp-dashed-inner pt-4 space-y-3">
+            <input id="foodPhotoFile" type="file" accept="image/*" onchange="previewFoodPhoto(this)" class="hidden" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="min-w-0">
+                <label class="block text-xs text-sub mb-1">Tên quán / Món ăn *</label>
+                <input id="foodNameInput" type="text" required placeholder="VD: Lẩu Bò Nhà Gỗ, Trà sữa..." class="px-3 py-2 text-sm" />
+              </div>
+              <div class="min-w-0">
+                <label class="block text-xs text-sub mb-1">Phân loại</label>
+                <select id="foodCategoryInput" class="px-3 py-2 text-sm">
+                  <option value="🍜 Món chính">🍜 Món chính</option>
+                  <option value="🧋 Trà sữa & Cà phê">🧋 Trà sữa &amp; Cà phê</option>
+                  <option value="🍢 Ăn vặt">🍢 Ăn vặt</option>
+                  <option value="🍲 Lẩu & Nướng">🍲 Lẩu &amp; Nướng</option>
+                  <option value="🍰 Bánh & Tráng miệng">🍰 Bánh &amp; Tráng miệng</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="min-w-0">
+                <label class="block text-xs text-sub mb-1">Địa chỉ / Khu vực</label>
+                <input id="foodAddressInput" type="text" placeholder="VD: Gò Vấp, Quận 1..." class="px-3 py-2 text-sm" />
+              </div>
+              <div class="min-w-0">
+                <label class="block text-xs text-sub mb-1">Mức giá / Khoảng cách</label>
+                <input id="foodPriceInput" type="text" placeholder="VD: Cách 1.2km • 150k" class="px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <!-- Trạng thái & Đánh giá sao -->
+            <div class="flex items-center justify-between gap-2 flex-wrap bg-paper/90 border border-line rounded-2xl px-3 py-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="foodStatusTriedBtn" onclick="selectFoodStatus('tried')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-berry text-white transition">✓ Đã ăn</button>
+                <button type="button" id="foodStatusWishBtn" onclick="selectFoodStatus('wishlist')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-line text-sub transition">📌 Muốn thử</button>
+              </div>
+
+              <div class="flex items-center gap-1" id="foodRatingStars">
+                <button type="button" data-star="1" onclick="selectFoodRating(1)" class="fd-star-btn text-amber-400">★</button>
+                <button type="button" data-star="2" onclick="selectFoodRating(2)" class="fd-star-btn text-amber-400">★</button>
+                <button type="button" data-star="3" onclick="selectFoodRating(3)" class="fd-star-btn text-amber-400">★</button>
+                <button type="button" data-star="4" onclick="selectFoodRating(4)" class="fd-star-btn text-amber-400">★</button>
+                <button type="button" data-star="5" onclick="selectFoodRating(5)" class="fd-star-btn text-amber-400">★</button>
+              </div>
+            </div>
+
+            <!-- Ảnh món ăn -->
+            <div class="rounded-2xl bg-paper/90 border border-dashed border-pink-300 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ink">📷 Ảnh món ăn / check-in quán</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="document.getElementById('foodPhotoFile').click()" class="px-2.5 py-1 rounded-full bg-blush text-berryDark text-[11px] font-bold hover:bg-berry hover:text-white transition">Chọn ảnh</button>
+                  <button type="button" id="foodPhotoRemoveBtn" onclick="clearFoodPhotoDraft()" class="hidden px-2 py-1 rounded-full bg-white border border-line text-[11px] text-sub hover:text-red-500">Xóa</button>
+                </div>
+              </div>
+              <div id="foodPhotoPreviewWrap" onclick="document.getElementById('foodPhotoFile').click()" class="cursor-pointer rounded-xl overflow-hidden bg-white border border-line aspect-[16/9] flex items-center justify-center">
+                <img id="foodPhotoPreviewImg" src="" alt="Ảnh món ăn" class="hidden w-full h-full object-cover" />
+                <div id="foodPhotoPlaceholder" class="text-center p-3">
+                  <span class="text-xl block">📸</span>
+                  <p class="text-[11px] text-sub mt-0.5">Chạm để thêm ảnh đồ ăn của hai đứa</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-sub mb-1">Ghi chú món tủ / lý do thèm</label>
+              <textarea id="foodNoteInput" rows="2" placeholder="VD: Vy thích bắp phô mai • Đã ghé 8 lần..." class="px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="closeFoodComposer()" class="py-2.5 rounded-full bg-blush/85 text-berryDark font-semibold text-xs border border-pink-200 active:scale-95 transition">Thu gọn</button>
+              <button id="foodSaveBtn" type="submit" class="py-2.5 rounded-full text-white font-semibold text-xs shadow-[0_6px_16px_rgba(216,101,145,0.28)] active:scale-95 transition inline-flex items-center justify-center gap-1" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+                <span>♥</span>
+                <span>Lưu quán ăn</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PHẦN 1: CHẾ ĐỘ BẢN ĐỒ (GẦN ĐÂY) -->
+        <div id="foodMapSection" class="space-y-4">
+          <!-- Khung bản đồ tương tác + Zoom & Filter -->
+          <div id="foodMapCanvas" class="fd-map-canvas">
+            <div id="foodMapGrid" class="fd-map-grid"></div>
+
+            <!-- Callout nổi danh sách món / quán gần nhau -->
+            <div id="foodMapCallout" class="fd-map-callout space-y-1">
+              <p class="text-[10.5px] font-bold text-berryDark">♥ Góc quán ngon của 2 đứa</p>
+              <div id="foodMapCalloutLines" class="space-y-0.5 text-[10px] text-ink leading-tight"></div>
+            </div>
+
+            <!-- Huy hiệu vị trí 2 đứa -->
+            <div class="fd-map-couple-badge" title="Vị trí 2 đứa">💑</div>
+            <span class="absolute left-[22%] top-[53%] -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/95 border border-line text-[10px] font-bold text-ink shadow-2xs pointer-events-none z-5">Vị trí 2 đứa</span>
+
+            <!-- Các pin địa điểm động -->
+            <div id="foodMapPinsLayer"></div>
+
+            <!-- Nút + / - Zoom góc trên phải -->
+            <div class="absolute top-2.5 right-2.5 flex flex-col gap-1 z-10">
+              <button type="button" onclick="stepFoodMapZoom(1)" class="w-7 h-7 rounded-lg bg-white/95 border border-line text-ink font-bold text-xs flex items-center justify-center shadow-xs active:scale-90">+</button>
+              <button type="button" onclick="stepFoodMapZoom(-1)" class="w-7 h-7 rounded-lg bg-white/95 border border-line text-ink font-bold text-xs flex items-center justify-center shadow-xs active:scale-90">−</button>
+            </div>
+
+            <!-- Nút Định vị góc dưới trái & Filter góc dưới phải -->
+            <button type="button" onclick="resetFoodMapFocus()" class="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-xs active:scale-95">
+              <span>◎</span>
+              <span>Định vị</span>
+            </button>
+
+            <button type="button" onclick="toggleFoodQuickFilterRow()" class="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-xs active:scale-95">
+              <span>Filter</span>
+              <span>⚙</span>
+            </button>
+          </div>
+
+          <!-- Dải lọc nhanh ẩn/hiện khi bấm Filter -->
+          <div id="foodMapFilterDrawer" class="hidden space-y-2 bg-white/90 border border-line rounded-2xl p-3 soft-in">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-fd-status="all" onclick="setFoodStatusFilter('all')" class="fd-cat-pill active shrink-0">♥ Tất cả</button>
+              <button type="button" data-fd-status="tried" onclick="setFoodStatusFilter('tried')" class="fd-cat-pill shrink-0">✓ Đã ăn</button>
+              <button type="button" data-fd-status="wishlist" onclick="setFoodStatusFilter('wishlist')" class="fd-cat-pill shrink-0">📌 Muốn thử</button>
+            </div>
+            <div id="foodCatFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+
+          <!-- Địa điểm gần hai đứa (Horizontal Scroll Cards) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <div>
+                <h4 class="text-[15px] font-bold text-ink leading-tight">Địa điểm gần hai đứa</h4>
+                <p id="foodNearbyCountSub" class="text-[11px] text-sub">Địa điểm đã lưu của hai bạn</p>
+              </div>
+              <button type="button" onclick="spinRandomFood()" class="text-xs font-bold text-berryDark hover:underline">🎲 Quay món</button>
+            </div>
+            <div id="foodNearbyCarousel" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <!-- Đang thèm hôm nay (Vertical Cards List) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h4 class="text-[15px] font-bold text-ink">Đang thèm hôm nay</h4>
+              <button type="button" onclick="setFoodViewMode('list')" class="text-xs font-semibold text-berryDark hover:underline">Xem tất cả ›</button>
+            </div>
+            <div id="foodCravingList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- PHẦN 2: CHẾ ĐỘ DANH SÁCH (TÌM KIẾM, LỌC & QUAY MÓN) -->
+        <div id="foodListSection" class="hidden space-y-3.5">
+          <!-- Hôm nay ăn gì? -->
+          <div class="hm-ribbon-card !mt-2">
+            <span class="hm-ribbon-center">HÔM NAY ĂN GÌ?</span>
+            <div class="hm-ribbon-inner text-center space-y-2 pt-5 pb-3">
+              <div id="foodSpinDisplay" class="fd-spin-box py-1.5 px-3 rounded-2xl bg-blush/65 border border-dashed border-pink-300">
+                <p id="foodSpinDishName" class="text-[15px] font-bold text-ink">Bấm quay để chọn món cho hai đứa ♥</p>
+                <p id="foodSpinDishMeta" class="text-[10.5px] text-sub mt-0.5">Lấy ngẫu nhiên từ danh sách quán của hai bạn</p>
+              </div>
+              <button type="button" onclick="spinRandomFood()" class="px-4 py-1.5 rounded-full text-white text-xs font-bold shadow-[0_5px_14px_rgba(216,101,145,0.28)] active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">🎲 Quay món ngẫu nhiên</button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <svg class="w-4 h-4 text-sub absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input id="foodSearchInput" oninput="renderFoodList()" type="text" placeholder="Tìm tên quán, món ăn, địa chỉ..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
+          </div>
+
+          <div id="foodListContainer" class="space-y-2.5"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Nút nổi "+ Thêm quán 📍" góc dưới phải -->
+    <button type="button" onclick="openFoodComposer()" class="fd-floating-add-btn">
+      <span>+ Thêm quán</span>
+      <span>📍</span>
+    </button>
+  </div>
+
+  <!-- MODAL ĐỌC THƯ -->
   <div id="letterReadModal" onclick="if(event.target===this) closeLetterReadModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
       <div id="letterReadContent"></div>
@@ -3491,7 +3952,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.10.25';
+    const APP_BUILD_VERSION = '2026.12.11.27';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -3584,7 +4045,8 @@
       album: [],
       bucketList: [],
       letters: [],
-      daily: []
+      daily: [],
+      food: []
     };
     let lastServerSyncStamp = '';
     let pendingNotifTarget = null;
@@ -3989,6 +4451,11 @@
         openDailyModal();
         return;
       }
+      if (actionTab === 'food') {
+        switchTab('home');
+        openFoodModal();
+        return;
+      }
       if (letterId) {
         const ltr = (appData.letters || []).find((x) => x.id === letterId);
         if (ltr && isLetterUnlocked(ltr.unlock_date)) {
@@ -4370,6 +4837,7 @@
       const lastAlb = (appData.album && appData.album[0]) ? (appData.album[0].id + '|' + (appData.album[0].date || '')) : '';
       const lastLtr = (appData.letters && appData.letters.length) ? (appData.letters[appData.letters.length - 1].id + '|' + (appData.letters[appData.letters.length - 1].unlock_date || '')) : '';
       const lastDly = (appData.daily && appData.daily[0]) ? (appData.daily[0].id + '|' + (appData.daily[0].updated_at || '')) : '';
+      const lastFd = (appData.food && appData.food[0]) ? (appData.food[0].id + '|' + (appData.food[0].updated_at || '')) : '';
       const doneBucket = (appData.bucketList || []).filter(i => i.done).length;
       return [
         cfg.updated_at || cfg.last_sync_at || '',
@@ -4380,11 +4848,13 @@
         (appData.album || []).length,
         (appData.letters || []).length,
         (appData.daily || []).length,
+        (appData.food || []).length,
         (appData.bucketList || []).length + ':' + doneBucket,
         lastMem,
         lastAlb,
         lastLtr,
-        lastDly
+        lastDly,
+        lastFd
       ].join('||');
     }
 
@@ -4464,6 +4934,7 @@
       const prevAlbIds = new Set((appData.album || []).map(x => x.id));
       const prevLtrIds = new Set((appData.letters || []).map(x => x.id));
       const prevDailyMap = new Map((appData.daily || []).map(x => [x.id, x.updated_at || '']));
+      const prevFoodMap = new Map((appData.food || []).map(x => [x.id, x.updated_at || '']));
       const prevBucketMap = new Map((appData.bucketList || []).map(x => [x.id, Boolean(x.done)]));
 
       try {
@@ -4484,13 +4955,15 @@
           album: res.album || [],
           bucketList: res.bucketList || [],
           letters: res.letters || [],
-          daily: res.daily || []
+          daily: res.daily || [],
+          food: res.food || []
         };
 
         const newMemories = nextData.memories.filter(x => !prevMemIds.has(x.id));
         const newPhotos = nextData.album.filter(x => !prevAlbIds.has(x.id));
         const newLetters = nextData.letters.filter(x => !prevLtrIds.has(x.id));
         const newDaily = nextData.daily.filter(x => !prevDailyMap.has(x.id) || prevDailyMap.get(x.id) !== (x.updated_at || ''));
+        const newFood = nextData.food.filter(x => !prevFoodMap.has(x.id) || prevFoodMap.get(x.id) !== (x.updated_at || ''));
         const newBucketAdded = nextData.bucketList.filter(x => !prevBucketMap.has(x.id));
         const newBucketDone = nextData.bucketList.filter(x => prevBucketMap.has(x.id) && !prevBucketMap.get(x.id) && x.done);
 
@@ -4519,6 +4992,10 @@
               renderDailyWeekStrip();
               renderDailyPairCards();
               renderDailyHistory();
+            }
+            const foodModalEl = document.getElementById('foodModal');
+            if (foodModalEl && !foodModalEl.classList.contains('hidden')) {
+              renderFoodList();
             }
           }
 
@@ -4598,6 +5075,20 @@
               toastParts.push('mục Cùng làm');
             }
 
+            if (newFood.length > 0) {
+              const f0 = newFood[0];
+              pushNotifFeedItem({
+                key: 'live_sync_food_' + f0.id + '_' + (f0.updated_at || Date.now()),
+                tag: 'Ăn uống',
+                title: `Quán mới: ${f0.name}`,
+                body: `${f0.category || '🍜 Món ngon'}${f0.address ? ' • ' + f0.address : ''}`,
+                dateLabel: formatVNDate(todayISO()),
+                actionTab: 'food'
+              });
+              sendLocalNotification('Chuyên mục Ăn uống 🍜', `Vừa cập nhật: ${f0.name}`, { tab: 'food' });
+              toastParts.push('mục Ăn uống');
+            }
+
             if (toastParts.length > 0) {
               updateNotificationUI();
               showToast('Đã đồng bộ: ' + toastParts.join(', '));
@@ -4654,7 +5145,8 @@
         album: res.album || [],
         bucketList: res.bucketList || [],
         letters: res.letters || [],
-        daily: res.daily || appData.daily || []
+        daily: res.daily || appData.daily || [],
+        food: res.food || appData.food || []
       };
       lastServerSyncStamp = String(stamp);
       loadAppearance();
@@ -5083,7 +5575,7 @@
     }
 
     function closeAllModalsSafe() {
-      ['coupleProfileModal', 'dailyModal', 'ventModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
+      ['coupleProfileModal', 'dailyModal', 'ventModal', 'foodModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -5275,6 +5767,7 @@
       document.getElementById('statMemories').textContent = appData.memories.length;
       document.getElementById('statPhotos').textContent = appData.album.length;
       document.getElementById('statBucket').textContent = `${doneCount}/${appData.bucketList.length}`;
+      syncHomeFoodSummary();
 
       checkRemindersAndNotify();
     }
@@ -7819,6 +8312,607 @@
       showToast('🕊️ Đã làm hòa thành công ♥');
     }
 
+    const FOOD_LOCAL_KEY = 'phat_vy_food_journal_v1';
+    let foodViewMode = 'map'; // 'map' | 'list'
+    let foodStatusFilter = 'all';
+    let foodCatFilter = 'Tất cả';
+    let foodEditingId = '';
+    let foodFormStatus = 'tried';
+    let foodFormRating = 5;
+    let foodDraftPhotoDataUrl = '';
+    let foodDraftExistingUrl = '';
+    let foodMapZoomLevel = 1;
+    let foodSelectedPinId = '';
+
+    const FOOD_PIN_COORDS = [
+      { left: '66%', top: '34%' },
+      { left: '69%', top: '47%' },
+      { left: '54%', top: '57%' },
+      { left: '43%', top: '69%' },
+      { left: '74%', top: '65%' },
+      { left: '34%', top: '24%' }
+    ];
+
+    function getFoodItemsList() {
+      if (Array.isArray(appData.food) && appData.food.length > 0) {
+        return [...appData.food].sort((a, b) => String(b.updated_at || b.date || '').localeCompare(String(a.updated_at || a.date || '')));
+      }
+      try {
+        const raw = JSON.parse(localStorage.getItem(FOOD_LOCAL_KEY) || '[]');
+        if (Array.isArray(raw) && raw.length > 0) return raw;
+      } catch (e) {}
+
+      const cfg = (appData && appData.config) || {};
+      if (cfg.food_journal_json) {
+        try {
+          const parsed = JSON.parse(cfg.food_journal_json);
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+      }
+      return [];
+    }
+
+    function saveFoodItemsLocal(list) {
+      try {
+        localStorage.setItem(FOOD_LOCAL_KEY, JSON.stringify(list.slice(0, 80)));
+      } catch (e) {}
+    }
+
+    function syncHomeFoodSummary() {
+      const list = getFoodItemsList();
+      const subEl = document.getElementById('homeFoodSubText');
+      if (subEl) {
+        if (list.length === 0) {
+          subEl.textContent = 'Bản đồ quán ngon';
+        } else {
+          const triedCnt = list.filter(x => x.status !== 'wishlist').length;
+          subEl.textContent = `${list.length} quán (${triedCnt} đã ăn)`;
+        }
+      }
+    }
+
+    function syncFoodHeaderAvatars() {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const av1 = document.getElementById('fdHdrAv1');
+      const av2 = document.getElementById('fdHdrAv2');
+      if (av1) {
+        av1.innerHTML = cfg.avatar_1
+          ? `<img src="${esc(cfg.avatar_1)}" alt="${esc(n1)}" class="w-full h-full object-cover" />`
+          : n1.charAt(0).toUpperCase();
+      }
+      if (av2) {
+        av2.innerHTML = cfg.avatar_2
+          ? `<img src="${esc(cfg.avatar_2)}" alt="${esc(n2)}" class="w-full h-full object-cover" />`
+          : n2.charAt(0).toUpperCase();
+      }
+    }
+
+    function setFoodViewMode(mode) {
+      foodViewMode = mode === 'list' ? 'list' : 'map';
+      const bMap = document.getElementById('fdSegMapBtn');
+      const bList = document.getElementById('fdSegListBtn');
+      const secMap = document.getElementById('foodMapSection');
+      const secList = document.getElementById('foodListSection');
+      if (bMap) bMap.classList.toggle('active', foodViewMode === 'map');
+      if (bList) bList.classList.toggle('active', foodViewMode === 'list');
+      if (secMap) secMap.classList.toggle('hidden', foodViewMode !== 'map');
+      if (secList) secList.classList.toggle('hidden', foodViewMode !== 'list');
+      renderFoodList();
+    }
+
+    function openFoodModal(openAddFormNow = false) {
+      closeFoodComposer();
+      syncFoodHeaderAvatars();
+      setFoodViewMode(foodViewMode);
+      const modal = document.getElementById('foodModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const sc = document.getElementById('foodModalScroll');
+        if (sc) sc.scrollTop = 0;
+      }
+      if (openAddFormNow) {
+        openFoodComposer();
+      }
+    }
+
+    function closeFoodModal() {
+      const modal = document.getElementById('foodModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function toggleFoodQuickFilterRow() {
+      const drawer = document.getElementById('foodMapFilterDrawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+
+    function stepFoodMapZoom(delta) {
+      foodMapZoomLevel = Math.max(0.9, Math.min(1.25, Number((foodMapZoomLevel + delta * 0.1).toFixed(2))));
+      const grid = document.getElementById('foodMapGrid');
+      if (grid) grid.style.transform = `scale(${foodMapZoomLevel})`;
+      showToast(foodMapZoomLevel > 1 ? `Thu phóng bản đồ ${Math.round(foodMapZoomLevel * 100)}%` : 'Khung nhìn bản đồ mặc định');
+    }
+
+    function resetFoodMapFocus() {
+      foodMapZoomLevel = 1;
+      foodSelectedPinId = '';
+      const grid = document.getElementById('foodMapGrid');
+      if (grid) grid.style.transform = 'scale(1)';
+      renderFoodMapWidgets(getFoodItemsList());
+      showToast('Đã căn lại vị trí bản đồ của hai đứa ♥');
+    }
+
+    function selectFoodMapPin(id) {
+      foodSelectedPinId = foodSelectedPinId === id ? '' : id;
+      renderFoodMapWidgets(getFoodItemsList());
+    }
+
+    function selectFoodStatus(st) {
+      foodFormStatus = st === 'wishlist' ? 'wishlist' : 'tried';
+      const bTried = document.getElementById('foodStatusTriedBtn');
+      const bWish = document.getElementById('foodStatusWishBtn');
+      if (bTried) {
+        bTried.className = foodFormStatus === 'tried'
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-berry text-white transition'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-line text-sub transition';
+      }
+      if (bWish) {
+        bWish.className = foodFormStatus === 'wishlist'
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-berry text-white transition'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-line text-sub transition';
+      }
+    }
+
+    function selectFoodRating(stars) {
+      foodFormRating = Math.max(1, Math.min(5, Number(stars) || 5));
+      document.querySelectorAll('#foodRatingStars [data-star]').forEach(btn => {
+        const val = Number(btn.dataset.star);
+        btn.classList.toggle('text-amber-400', val <= foodFormRating);
+        btn.classList.toggle('text-gray-300', val > foodFormRating);
+      });
+    }
+
+    function syncFoodPhotoPreviewUI() {
+      const img = document.getElementById('foodPhotoPreviewImg');
+      const ph = document.getElementById('foodPhotoPlaceholder');
+      const rm = document.getElementById('foodPhotoRemoveBtn');
+      const src = foodDraftPhotoDataUrl || foodDraftExistingUrl;
+      if (img && ph) {
+        if (src) {
+          img.src = src;
+          img.classList.remove('hidden');
+          ph.classList.add('hidden');
+          if (rm) rm.classList.remove('hidden');
+        } else {
+          img.src = '';
+          img.classList.add('hidden');
+          ph.classList.remove('hidden');
+          if (rm) rm.classList.add('hidden');
+        }
+      }
+    }
+
+    async function previewFoodPhoto(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      try {
+        foodDraftPhotoDataUrl = await compressImage(file, 1080, 0.8);
+        syncFoodPhotoPreviewUI();
+      } catch (err) {
+        showToast('Lỗi chọn ảnh: ' + err.message);
+      }
+    }
+
+    function clearFoodPhotoDraft() {
+      foodDraftPhotoDataUrl = '';
+      foodDraftExistingUrl = '';
+      const f = document.getElementById('foodPhotoFile');
+      if (f) f.value = '';
+      syncFoodPhotoPreviewUI();
+    }
+
+    function openFoodComposer(editId = '') {
+      foodEditingId = editId || '';
+      const list = getFoodItemsList();
+      const existing = editId ? list.find(x => x.id === editId) : null;
+
+      const rib = document.getElementById('foodComposerRibbon');
+      if (rib) rib.textContent = existing ? 'SỬA THÔNG TIN QUÁN / MÓN' : 'THÊM QUÁN NGON / ĐỊA ĐIỂM';
+
+      document.getElementById('foodNameInput').value = existing ? (existing.name || '') : '';
+      document.getElementById('foodCategoryInput').value = existing ? (existing.category || '🍜 Món chính') : '🍜 Món chính';
+      document.getElementById('foodAddressInput').value = existing ? (existing.address || '') : '';
+      document.getElementById('foodPriceInput').value = existing ? (existing.price || '') : '';
+      document.getElementById('foodNoteInput').value = existing ? (existing.note || '') : '';
+
+      selectFoodStatus(existing ? (existing.status || 'tried') : 'tried');
+      selectFoodRating(existing ? (existing.rating || 5) : 5);
+
+      foodDraftPhotoDataUrl = '';
+      foodDraftExistingUrl = existing ? (existing.photo_url || '') : '';
+      const f = document.getElementById('foodPhotoFile');
+      if (f) f.value = '';
+      syncFoodPhotoPreviewUI();
+
+      const card = document.getElementById('foodComposerCard');
+      if (card) {
+        card.classList.remove('hidden');
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      }
+    }
+
+    function closeFoodComposer() {
+      const card = document.getElementById('foodComposerCard');
+      if (card) card.classList.add('hidden');
+      foodEditingId = '';
+    }
+
+    function setFoodStatusFilter(mode) {
+      foodStatusFilter = ['all', 'tried', 'wishlist'].includes(mode) ? mode : 'all';
+      document.querySelectorAll('#foodModal [data-fd-status]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fdStatus === foodStatusFilter);
+      });
+      renderFoodList();
+    }
+
+    function setFoodCatFilter(cat) {
+      foodCatFilter = cat;
+      renderFoodList();
+    }
+
+    function spinRandomFood(onlyStatus = '') {
+      const list = getFoodItemsList();
+      const pool = onlyStatus ? list.filter(x => x.status === onlyStatus) : list;
+      setFoodViewMode('list');
+      const box = document.getElementById('foodSpinDisplay');
+      const dishEl = document.getElementById('foodSpinDishName');
+      const metaEl = document.getElementById('foodSpinDishMeta');
+      if (!dishEl || !metaEl) return;
+
+      if (pool.length === 0) {
+        dishEl.textContent = 'Chưa có quán nào — bấm "+ Thêm quán" để thêm nhé!';
+        metaEl.textContent = 'Thêm vài quán yêu thích của hai đứa để quay món nha 🍜';
+        return;
+      }
+
+      if (box) box.classList.add('is-spinning');
+      let ticks = 0;
+      const timer = setInterval(() => {
+        const rand = pool[Math.floor(Math.random() * pool.length)];
+        dishEl.textContent = `🎲 ${rand.name}`;
+        metaEl.textContent = `${rand.category || '🍜 Món ngon'}${rand.address ? ' • 📍 ' + rand.address : ''}`;
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(timer);
+          if (box) box.classList.remove('is-spinning');
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          dishEl.textContent = `🎉 Hôm nay ăn: ${chosen.name}`;
+          metaEl.textContent = `${chosen.category || '🍜 Món ngon'}${chosen.address ? ' • 📍 ' + chosen.address : ''}${chosen.price ? ' • 💸 ' + chosen.price : ''}`;
+        }
+      }, 75);
+    }
+
+    function openDirectionsToFood(addressOrName) {
+      const query = encodeURIComponent(addressOrName || '');
+      if (!query) {
+        showToast('Chưa có địa chỉ quán để chỉ đường');
+        return;
+      }
+      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank', 'noopener');
+    }
+
+    function renderFoodMapWidgets(filtered) {
+      const pinsLayer = document.getElementById('foodMapPinsLayer');
+      const calloutLines = document.getElementById('foodMapCalloutLines');
+      const nearbyCarousel = document.getElementById('foodNearbyCarousel');
+      const cravingList = document.getElementById('foodCravingList');
+      const nearbySub = document.getElementById('foodNearbyCountSub');
+
+      if (calloutLines) {
+        const topPreview = filtered.slice(0, 4);
+        calloutLines.innerHTML = topPreview.length
+          ? topPreview.map(it => `<p class="truncate">${it.status === 'wishlist' ? '📌 Muốn thử:' : '🍽️'} ${esc(it.name)}</p>`).join('')
+          : '<p class="text-sub">Chưa có địa điểm nào trên bản đồ</p>';
+      }
+
+      if (pinsLayer) {
+        pinsLayer.innerHTML = filtered.slice(0, 6).map((it, idx) => {
+          const coord = FOOD_PIN_COORDS[idx % FOOD_PIN_COORDS.length];
+          const sel = foodSelectedPinId === it.id;
+          return `
+            <button type="button" onclick="selectFoodMapPin('${esc(it.id)}')" style="left:${coord.left};top:${coord.top}" class="fd-map-pin ${sel ? 'is-selected' : ''}" title="${esc(it.name)}">
+              ${it.status === 'wishlist' ? '📌' : '🍜'} ${esc(it.name)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const ordered = foodSelectedPinId
+        ? [...filtered.filter(x => x.id === foodSelectedPinId), ...filtered.filter(x => x.id !== foodSelectedPinId)]
+        : filtered;
+
+      if (nearbySub) {
+        nearbySub.textContent = ordered.length > 0
+          ? `${ordered.length} địa điểm đã lưu của hai bạn`
+          : 'Chưa có địa điểm nào trong khu vực';
+      }
+
+      if (nearbyCarousel) {
+        if (ordered.length === 0) {
+          nearbyCarousel.innerHTML = '<div class="v6-card p-4 w-full text-center text-xs text-sub">Chưa có quán nào — bấm "+ Thêm quán" ở góc dưới để thêm nhé ♥</div>';
+        } else {
+          nearbyCarousel.innerHTML = ordered.slice(0, 6).map(item => {
+            const stars = Number(item.rating) || 5;
+            const targetPlace = item.address || item.name;
+            return `
+              <div class="bg-white border border-line rounded-2xl p-2.5 flex items-center gap-2.5 min-w-[270px] max-w-[295px] shrink-0 shadow-xs">
+                ${item.photo_url
+                  ? `<img src="${esc(item.photo_url)}" loading="lazy" alt="${esc(item.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-line/70" />`
+                  : `<div class="w-16 h-16 rounded-xl bg-blush/80 flex items-center justify-center text-2xl shrink-0">${(item.category || '🍜').split(' ')[0]}</div>`
+                }
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <p class="text-xs font-bold text-ink truncate">${esc(item.name)}</p>
+                  <p class="text-[10.5px] font-semibold text-amber-500">★ ${stars.toFixed(1)} • ${item.status === 'wishlist' ? '📌 Muốn thử' : '✓ Đã ăn'}</p>
+                  <p class="text-[10px] text-berryDark font-semibold truncate">${esc(item.address || item.category || 'Quán ngon của hai đứa')}</p>
+                  <button type="button" onclick="openDirectionsToFood('${esc(targetPlace)}')" class="text-[10.5px] font-bold text-ink hover:text-berryDark inline-flex items-center gap-1 pt-0.5">
+                    <span>Chỉ đường</span>
+                    <span>🚗</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      if (cravingList) {
+        const listForCraving = ordered.slice(0, 5);
+        if (listForCraving.length === 0) {
+          cravingList.innerHTML = '';
+        } else {
+          cravingList.innerHTML = listForCraving.map(item => {
+            const isWish = item.status === 'wishlist';
+            const stars = Number(item.rating) || 5;
+            return `
+              <div onclick="openFoodComposer('${esc(item.id)}')" class="bg-white border border-line rounded-2xl p-2.5 flex items-center gap-3 shadow-xs cursor-pointer hover:border-berry transition">
+                ${item.photo_url
+                  ? `<img src="${esc(item.photo_url)}" loading="lazy" alt="${esc(item.name)}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-line/70" />`
+                  : `<div class="w-14 h-14 rounded-xl bg-blush/80 flex items-center justify-center text-xl shrink-0">${(item.category || '🍜').split(' ')[0]}</div>`
+                }
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <p class="text-[13px] font-bold text-ink truncate">${esc(item.name)}${item.price ? ` • ${esc(item.price)}` : ''}</p>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isWish ? 'bg-blush text-berryDark' : 'bg-emerald-50 text-emerald-700'}">${isWish ? '📌 Muốn thử' : '✓ Đã ăn'}</span>
+                  </div>
+                  <p class="text-[11px] text-sub truncate">★ ${stars.toFixed(1)}${item.address ? ` • ${esc(item.address)}` : ''}</p>
+                  ${item.note ? `<span class="inline-block px-2 py-0.5 rounded-full bg-paper border border-line text-[10px] font-medium text-ink truncate max-w-full">💬 ${esc(item.note)}</span>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function renderFoodList() {
+      const all = getFoodItemsList();
+      syncFoodHeaderAvatars();
+
+      const subEl = document.getElementById('foodHeaderSub');
+      if (subEl) {
+        const triedCnt = all.filter(x => x.status !== 'wishlist').length;
+        const wishCnt = all.filter(x => x.status === 'wishlist').length;
+        subEl.textContent = all.length > 0
+          ? `Địa điểm hai đứa đã đi & muốn thử • ${triedCnt} đã ăn, ${wishCnt} muốn thử`
+          : 'Địa điểm hai đứa đã đi & muốn thử';
+      }
+
+      const cats = ['Tất cả', ...new Set(all.map(x => x.category).filter(Boolean))];
+      if (!cats.includes(foodCatFilter)) foodCatFilter = 'Tất cả';
+
+      const catBar = document.getElementById('foodCatFilterBar');
+      if (catBar) {
+        catBar.innerHTML = cats.map(c => {
+          const active = foodCatFilter === c;
+          return `<button type="button" onclick="setFoodCatFilter('${esc(c)}')" class="px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-2xs' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${esc(c)}</button>`;
+        }).join('');
+      }
+
+      const q = ((document.getElementById('foodSearchInput') && document.getElementById('foodSearchInput').value) || '').trim().toLowerCase();
+      const filtered = all.filter(item => {
+        const st = item.status || 'tried';
+        const matchSt = foodStatusFilter === 'all' || st === foodStatusFilter;
+        const matchCat = foodCatFilter === 'Tất cả' || item.category === foodCatFilter;
+        const matchQ = !q ||
+          String(item.name || '').toLowerCase().includes(q) ||
+          String(item.address || '').toLowerCase().includes(q) ||
+          String(item.note || '').toLowerCase().includes(q) ||
+          String(item.category || '').toLowerCase().includes(q);
+        return matchSt && matchCat && matchQ;
+      });
+
+      renderFoodMapWidgets(filtered);
+
+      const box = document.getElementById('foodListContainer');
+      if (!box) return;
+
+      if (filtered.length === 0) {
+        box.innerHTML = `
+          <div class="v6-card p-6 text-center space-y-2.5">
+            <p class="text-xs text-sub">${all.length === 0 ? 'Chưa có quán ngon nào được lưu — bấm "+ Thêm quán" ở góc dưới để thêm nhé 🍜' : 'Không tìm thấy quán nào khớp bộ lọc hiện tại.'}</p>
+            <button type="button" onclick="openFoodComposer()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Thêm quán ngay</button>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = filtered.map(item => {
+        const isWish = item.status === 'wishlist';
+        const starsCount = Math.max(1, Math.min(5, Number(item.rating) || 5));
+        const starsStr = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+        const lbKey = item.photo_url
+          ? registerLightboxPayload([{ url: item.photo_url, caption: `${item.name} • ${item.address || ''}`, date: item.date || todayISO() }])
+          : '';
+
+        return `
+          <article class="fd-card">
+            ${!isWish ? '<span class="fd-tape"></span>' : ''}
+            <div class="fd-card-inner space-y-2.5">
+              <div class="flex items-start gap-3">
+                ${item.photo_url ? `
+                  <div onclick="openRegisteredLightbox('${lbKey}', 0)" class="w-16 h-16 rounded-2xl overflow-hidden bg-blush/70 border border-line shrink-0 cursor-pointer">
+                    <img src="${esc(item.photo_url)}" loading="lazy" alt="${esc(item.name)}" class="w-full h-full object-cover" />
+                  </div>
+                ` : `
+                  <div class="w-16 h-16 rounded-2xl bg-blush/75 border border-line shrink-0 flex flex-col items-center justify-center">
+                    <span class="text-2xl leading-none">${(item.category || '🍜').split(' ')[0]}</span>
+                  </div>
+                `}
+
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <h4 class="text-[15px] font-bold text-ink truncate">${esc(item.name)}</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isWish ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-blush text-berryDark'}">${isWish ? '📌 Muốn thử' : '✓ Đã ăn'}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2 flex-wrap text-[11px]">
+                    <span class="text-amber-400 font-bold tracking-tight">${starsStr}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-paper border border-line text-ink/80 font-medium">${esc(item.category || '🍜 Món chính')}</span>
+                    ${item.price ? `<span class="text-berryDark font-semibold">💸 ${esc(item.price)}</span>` : ''}
+                  </div>
+
+                  ${item.address ? `<p class="text-[11px] text-sub truncate">📍 ${esc(item.address)}</p>` : ''}
+                </div>
+              </div>
+
+              ${item.note ? `<p class="text-xs text-ink/90 bg-paper/80 rounded-xl px-3 py-2 border border-line/70 leading-relaxed">${esc(item.note)}</p>` : ''}
+
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-dashed border-pink-200/80 text-[11px]">
+                <button type="button" onclick="handleToggleFoodStatus('${esc(item.id)}')" class="font-bold text-berryDark hover:underline">
+                  ${isWish ? '✓ Đánh dấu đã ăn' : '📌 Chuyển sang Muốn thử'}
+                </button>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="openFoodComposer('${esc(item.id)}')" class="px-2.5 py-1 rounded-full bg-blush/80 text-berryDark font-semibold hover:bg-berry hover:text-white transition">Sửa</button>
+                  <button type="button" onclick="handleDeleteFoodItem('${esc(item.id)}')" class="w-6 h-6 rounded-full hover:bg-red-50 text-sub hover:text-red-500 flex items-center justify-center transition" title="Xóa quán">✕</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function handleSaveFoodItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('foodNameInput').value.trim();
+      if (!name) return;
+
+      const btn = document.getElementById('foodSaveBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = foodDraftPhotoDataUrl ? 'Đang tải ảnh...' : 'Đang lưu...';
+      }
+
+      try {
+        let finalPhotoUrl = foodDraftExistingUrl || '';
+        if (foodDraftPhotoDataUrl) {
+          const up = await apiPost({
+            action: 'uploadImage',
+            pin: currentPin,
+            dataUrl: foodDraftPhotoDataUrl,
+            fileName: `food_${Date.now()}.jpg`
+          });
+          if (!up.ok) throw new Error(up.error || 'Tải ảnh món ăn thất bại');
+          finalPhotoUrl = up.url;
+        }
+
+        const payload = {
+          id: foodEditingId || ('food_' + Date.now()),
+          name: name,
+          category: document.getElementById('foodCategoryInput').value,
+          address: document.getElementById('foodAddressInput').value.trim(),
+          price: document.getElementById('foodPriceInput').value.trim(),
+          rating: foodFormRating,
+          status: foodFormStatus,
+          note: document.getElementById('foodNoteInput').value.trim(),
+          photo_url: finalPhotoUrl,
+          date: todayISO(),
+          updated_at: new Date().toISOString()
+        };
+
+        const res = await apiPost({
+          action: 'saveFoodItem',
+          pin: currentPin,
+          payload: payload
+        });
+        if (!res.ok) throw new Error(res.error || 'Không thể lưu quán ăn');
+
+        appData.food = res.food || getFoodItemsList();
+        saveFoodItemsLocal(appData.food);
+        recordServerStamp(res.updated_at);
+
+        foodDraftPhotoDataUrl = '';
+        foodDraftExistingUrl = '';
+        closeFoodComposer();
+        renderAll();
+        renderFoodList();
+        showToast('Đã lưu vào Bản Đồ Ăn Uống ♥');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>♥</span><span>Lưu quán ăn</span>';
+        }
+      }
+    }
+
+    async function handleToggleFoodStatus(id) {
+      const list = getFoodItemsList();
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+      const nextStatus = target.status === 'wishlist' ? 'tried' : 'wishlist';
+      const updated = { ...target, status: nextStatus, updated_at: new Date().toISOString() };
+
+      try {
+        const res = await apiPost({
+          action: 'saveFoodItem',
+          pin: currentPin,
+          payload: updated
+        });
+        if (res.ok) {
+          appData.food = res.food || list.map(x => x.id === id ? updated : x);
+          saveFoodItemsLocal(appData.food);
+          recordServerStamp(res.updated_at);
+          renderAll();
+          renderFoodList();
+          showToast(nextStatus === 'tried' ? 'Đã đánh dấu Đã ăn ✓' : 'Đã chuyển sang Muốn thử 📌');
+        }
+      } catch (err) {
+        showToast('Lỗi cập nhật: ' + err.message);
+      }
+    }
+
+    async function handleDeleteFoodItem(id) {
+      if (!confirm('Xóa quán này khỏi danh sách ăn uống?')) return;
+      try {
+        const res = await apiPost({ action: 'deleteFoodItem', pin: currentPin, id: id });
+        if (res.ok) {
+          appData.food = res.food || getFoodItemsList().filter(x => x.id !== id);
+          saveFoodItemsLocal(appData.food);
+          recordServerStamp(res.updated_at);
+          renderAll();
+          renderFoodList();
+          showToast('Đã xóa quán ăn');
+        }
+      } catch (err) {
+        showToast('Lỗi xóa: ' + err.message);
+      }
+    }
+
     function openLetterRead(id) {
       const ltr = (appData.letters || []).find(item => item.id === id);
       if (!ltr || !isLetterUnlocked(ltr.unlock_date)) return;
@@ -8316,6 +9410,7 @@
         else if (!document.getElementById('notifCenterModal').classList.contains('hidden')) closeNotifCenterModal();
         else if (!document.getElementById('dailyModal').classList.contains('hidden')) closeDailyModal();
         else if (!document.getElementById('ventModal').classList.contains('hidden')) closeVentModal();
+        else if (!document.getElementById('foodModal').classList.contains('hidden')) closeFoodModal();
         else if (!document.getElementById('letterWriteModal').classList.contains('hidden')) closeLetterWriteModal();
         else if (!document.getElementById('coupleProfileModal').classList.contains('hidden')) closeCoupleProfileModal();
       }
