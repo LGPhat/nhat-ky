@@ -17,6 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -1802,6 +1804,144 @@
     }
     .fd-floating-add-btn:active {
       transform: scale(0.95);
+    }
+
+
+    #fdLeafletMap {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .fd-leaflet-map.is-pastel-tint .leaflet-tile-pane {
+      filter: hue-rotate(-14deg) saturate(0.78) brightness(1.04) contrast(0.95);
+    }
+    .fd-pin-marker-icon {
+      background: transparent !important;
+      border: none !important;
+    }
+    .fd-pin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-main);
+      color: var(--pink-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(86, 55, 71, 0.16);
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .fd-pin-pill.is-selected {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      transform: translate(-50%, -112%) scale(1.08);
+    }
+    .fd-couple-marker-icon {
+      background: transparent !important;
+      border: none !important;
+    }
+    .fd-couple-pin-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -85%);
+      pointer-events: none;
+    }
+    .fd-couple-pin-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2.5px solid var(--pink-main);
+      box-shadow: 0 6px 16px rgba(216, 101, 145, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .fd-couple-pin-label {
+      margin-top: 2px;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--pink-line);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--pink-ink);
+      box-shadow: 0 2px 6px rgba(86, 55, 71, 0.1);
+      white-space: nowrap;
+    }
+    .fd-map-hud-btn {
+      z-index: 420;
+    }
+    .fd-map-callout {
+      z-index: 430;
+    }
+
+
+    .fd-map-canvas {
+      height: 310px;
+    }
+    .fd-place-sheet {
+      background: rgba(255, 255, 255, 0.98);
+      border: 1.5px solid var(--pink-main);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(216, 101, 145, 0.18);
+    }
+    .fd-route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-mid);
+      color: var(--pink-deep);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+
+    .fd-ai-chip {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--pink-mid);
+      background: #ffffff;
+      color: var(--pink-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fd-ai-chip:hover {
+      border-color: var(--pink-main);
+      background: var(--pink-soft);
+    }
+    .fd-ai-chip.active {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 10px rgba(216, 101, 145, 0.25);
+    }
+    .fd-ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #fce7f3 0%, #f3e8ff 100%);
+      border: 1px solid #f5c2e7;
+      color: #86198f;
+      font-size: 10px;
+      font-weight: 800;
     }
 
 </style>
@@ -3691,6 +3831,24 @@
           <form onsubmit="handleSaveFoodItem(event)" class="cp-dashed-inner pt-4 space-y-3">
             <input id="foodPhotoFile" type="file" accept="image/*" onchange="previewFoodPhoto(this)" class="hidden" />
 
+            <!-- AI Gợi Ý Nhanh & Tự Điền Thông Minh -->
+            <div class="rounded-2xl bg-gradient-to-r from-[#fff5f9] via-[#fdf2ff] to-[#fff5f9] border border-pink-200/90 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="fd-ai-badge">✨ AI Gợi ý nhanh</span>
+                <button type="button" onclick="aiAutoFillFoodForm()" class="px-2.5 py-1 rounded-full bg-white border border-pink-200 text-berryDark text-[11px] font-bold shadow-2xs hover:bg-berry hover:text-white active:scale-95 transition">
+                  🪄 AI tự điền từ tên quán
+                </button>
+              </div>
+              <div id="foodFormQuickChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" onclick="applyFoodPresetChip('Lẩu Bò Nhà Gỗ', '🍲 Lẩu & Nướng', 'Gò Vấp', '180k - 250k', 'Quán tủ của hai đứa, nước lẩu đậm đà nhiều thịt ♥')" class="fd-ai-chip shrink-0">🍲 Lẩu bò Gò Vấp</button>
+                <button type="button" onclick="applyFoodPresetChip('Bún Đậu Mắm Tôm', '🍜 Món chính', 'Gò Vấp', '65k - 90k', 'Đậu giòn rụm, chả cốm thơm, hai đứa đều mê')" class="fd-ai-chip shrink-0">🍜 Bún đậu mắm tôm</button>
+                <button type="button" onclick="applyFoodPresetChip('Tiệm Trà An Nguyên', '🧋 Trà sữa & Cà phê', 'Gò Vấp', '35k - 55k', 'Trà sữa & trà trái cây thanh mát hẹn hò cuối tuần 🧋')" class="fd-ai-chip shrink-0">🧋 Trà sữa An Nguyên</button>
+                <button type="button" onclick="applyFoodPresetChip('Nướng Ngói & Bắp Phô Mai', '🍲 Lẩu & Nướng', 'Gò Vấp', '160k - 220k', 'Thịt nướng xèo xèo, Vy cực thích bắp phô mai 🌽')" class="fd-ai-chip shrink-0">🥩 Nướng ngói</button>
+                <button type="button" onclick="applyFoodPresetChip('Bánh Tráng Nướng & Trà Dâu', '🍢 Ăn vặt', 'Gần nhà', '35k - 60k', 'Ăn vặt buổi tối nhẹ nhàng cùng nhau')" class="fd-ai-chip shrink-0">🍢 Ăn vặt tối</button>
+                <button type="button" onclick="applyFoodPresetChip('Bingsu Dâu & Bánh Ngọt', '🍰 Bánh & Tráng miệng', 'Quận 1 / Gò Vấp', '75k - 120k', 'Tráng miệng ngọt ngào sau bữa tối 🍓')" class="fd-ai-chip shrink-0">🍓 Bingsu &amp; Bánh</button>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="min-w-0">
                 <label class="block text-xs text-sub mb-1">Tên quán / Món ăn *</label>
@@ -3714,8 +3872,22 @@
                 <input id="foodAddressInput" type="text" placeholder="VD: Gò Vấp, Quận 1..." class="px-3 py-2 text-sm" />
               </div>
               <div class="min-w-0">
-                <label class="block text-xs text-sub mb-1">Mức giá / Khoảng cách</label>
-                <input id="foodPriceInput" type="text" placeholder="VD: Cách 1.2km • 150k" class="px-3 py-2 text-sm" />
+                <label class="block text-xs text-sub mb-1">Mức giá tham khảo</label>
+                <input id="foodPriceInput" type="text" placeholder="VD: 150k / 2 người" class="px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="min-w-0">
+                <label class="block text-xs text-sub mb-1">Tọa độ bản đồ (Lat, Lng - tùy chọn)</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="foodCoordsInput" type="text" placeholder="VD: 10.8385, 106.6650" class="px-3 py-2 text-sm flex-1 min-w-0" />
+                  <button type="button" onclick="fillCurrentGpsToFoodForm()" title="Lấy tọa độ GPS hiện tại" class="px-2.5 py-2 rounded-xl bg-blush text-berryDark text-xs font-bold shrink-0 hover:bg-berry hover:text-white transition">GPS</button>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <label class="block text-xs text-sub mb-1">Link Google Maps (tùy chọn)</label>
+                <input id="foodMapsUrlInput" type="url" placeholder="https://maps.google.com/..." class="px-3 py-2 text-sm" />
               </div>
             </div>
 
@@ -3754,7 +3926,10 @@
             </div>
 
             <div>
-              <label class="block text-xs text-sub mb-1">Ghi chú món tủ / lý do thèm</label>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label class="block text-xs text-sub">Ghi chú món tủ / lý do thèm</label>
+                <button type="button" onclick="aiGenerateFoodNote()" class="text-[11px] font-bold text-berryDark hover:underline">✨ AI viết review ngắn</button>
+              </div>
               <textarea id="foodNoteInput" rows="2" placeholder="VD: Vy thích bắp phô mai • Đã ghé 8 lần..." class="px-3 py-2 text-sm"></textarea>
             </div>
 
@@ -3770,39 +3945,70 @@
 
         <!-- PHẦN 1: CHẾ ĐỘ BẢN ĐỒ (GẦN ĐÂY) -->
         <div id="foodMapSection" class="space-y-4">
-          <!-- Khung bản đồ tương tác + Zoom & Filter -->
+          <!-- Khung bản đồ thật tương tác (Leaflet + OpenStreetMap / GPS / Chỉ đường) -->
           <div id="foodMapCanvas" class="fd-map-canvas">
-            <div id="foodMapGrid" class="fd-map-grid"></div>
+            <div id="fdLeafletMap" class="fd-leaflet-map is-pastel-tint"></div>
 
             <!-- Callout nổi danh sách món / quán gần nhau -->
             <div id="foodMapCallout" class="fd-map-callout space-y-1">
-              <p class="text-[10.5px] font-bold text-berryDark">♥ Góc quán ngon của 2 đứa</p>
+              <div class="flex items-center justify-between gap-1.5">
+                <p class="text-[10.5px] font-bold text-berryDark">♥ Góc quán ngon của 2 đứa</p>
+                <span id="foodMapProviderBadge" class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-blush text-berryDark">OSM</span>
+              </div>
               <div id="foodMapCalloutLines" class="space-y-0.5 text-[10px] text-ink leading-tight"></div>
             </div>
 
-            <!-- Huy hiệu vị trí 2 đứa -->
-            <div class="fd-map-couple-badge" title="Vị trí 2 đứa">💑</div>
-            <span class="absolute left-[22%] top-[53%] -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/95 border border-line text-[10px] font-bold text-ink shadow-2xs pointer-events-none z-5">Vị trí 2 đứa</span>
-
-            <!-- Các pin địa điểm động -->
-            <div id="foodMapPinsLayer"></div>
-
             <!-- Nút + / - Zoom góc trên phải -->
-            <div class="absolute top-2.5 right-2.5 flex flex-col gap-1 z-10">
-              <button type="button" onclick="stepFoodMapZoom(1)" class="w-7 h-7 rounded-lg bg-white/95 border border-line text-ink font-bold text-xs flex items-center justify-center shadow-xs active:scale-90">+</button>
-              <button type="button" onclick="stepFoodMapZoom(-1)" class="w-7 h-7 rounded-lg bg-white/95 border border-line text-ink font-bold text-xs flex items-center justify-center shadow-xs active:scale-90">−</button>
+            <div class="fd-map-hud-btn absolute top-2.5 right-2.5 flex flex-col gap-1">
+              <button type="button" onclick="stepFoodMapZoom(1)" aria-label="Phóng to bản đồ" class="w-7 h-7 rounded-lg bg-white/95 border border-line text-ink font-bold text-xs flex items-center justify-center shadow-xs active:scale-90">+</button>
+              <button type="button" onclick="stepFoodMapZoom(-1)" aria-label="Thu nhỏ bản đồ" class="w-7 h-7 rounded-lg bg-white/95 border border-line text-ink font-bold text-xs flex items-center justify-center shadow-xs active:scale-90">−</button>
             </div>
 
-            <!-- Nút Định vị góc dưới trái & Filter góc dưới phải -->
-            <button type="button" onclick="resetFoodMapFocus()" class="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-xs active:scale-95">
+            <!-- Nút Định vị GPS góc dưới trái & Filter góc dưới phải -->
+            <button type="button" onclick="locateUserGpsOnMap()" class="fd-map-hud-btn absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-xs active:scale-95">
               <span>◎</span>
-              <span>Định vị</span>
+              <span id="foodLocateBtnLabel">Định vị</span>
             </button>
 
-            <button type="button" onclick="toggleFoodQuickFilterRow()" class="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-xs active:scale-95">
+            <button type="button" onclick="toggleFoodQuickFilterRow()" class="fd-map-hud-btn absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-xs active:scale-95">
               <span>Filter</span>
               <span>⚙</span>
             </button>
+          </div>
+
+          <!-- Thẻ thông tin quán & chỉ đường trực tiếp khi chạm ghim -->
+          <div id="foodPlaceSheet" class="hidden fd-place-sheet space-y-2.5 soft-in">
+            <div class="flex items-start gap-3">
+              <div id="fdSheetThumbWrap" class="w-16 h-16 rounded-2xl overflow-hidden bg-blush/80 border border-line shrink-0 flex items-center justify-center"></div>
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-start justify-between gap-1.5">
+                  <h4 id="fdSheetTitle" class="text-[15px] font-bold text-ink truncate">Tên quán</h4>
+                  <button type="button" onclick="closeFoodPlaceSheet()" aria-label="Đóng thẻ quán" class="w-6 h-6 rounded-full bg-blush text-berryDark text-[11px] font-bold flex items-center justify-center shrink-0">✕</button>
+                </div>
+                <p id="fdSheetMeta" class="text-[11px] font-semibold text-amber-500 truncate">★ 5.0 • ✓ Đã ăn</p>
+                <p id="fdSheetAddress" class="text-[11px] text-sub truncate">📍 Địa chỉ quán</p>
+              </div>
+            </div>
+
+            <div id="fdSheetRouteBar" class="hidden flex items-center justify-between gap-2 bg-paper border border-line rounded-xl px-3 py-1.5">
+              <span id="fdSheetRouteText" class="text-[11.5px] font-bold text-berryDark truncate">🚗 Đang tính tuyến đường...</span>
+              <button type="button" onclick="clearFoodMapRoute()" class="text-[10.5px] font-semibold text-sub hover:text-berryDark shrink-0">Xóa đường</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-0.5">
+              <button type="button" id="fdSheetInAppRouteBtn" onclick="drawInAppRouteToSelectedFood()" class="py-2 px-2.5 rounded-full text-white text-[11.5px] font-bold shadow-xs active:scale-95 transition flex items-center justify-center gap-1" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+                <span>🧭</span>
+                <span>Vẽ đường</span>
+              </button>
+              <button type="button" id="fdSheetGoogleMapsBtn" onclick="openSelectedFoodInGoogleMaps()" class="py-2 px-2.5 rounded-full bg-blush text-berryDark border border-pink-200 text-[11.5px] font-bold active:scale-95 transition flex items-center justify-center gap-1">
+                <span>🚗</span>
+                <span>Google Maps</span>
+              </button>
+              <button type="button" id="fdSheetEditBtn" onclick="editSelectedFoodFromSheet()" class="py-2 px-2.5 rounded-full bg-paper text-ink border border-line text-[11.5px] font-bold active:scale-95 transition flex items-center justify-center gap-1">
+                <span>✎</span>
+                <span>Sửa</span>
+              </button>
+            </div>
           </div>
 
           <!-- Dải lọc nhanh ẩn/hiện khi bấm Filter -->
@@ -3839,15 +4045,32 @@
 
         <!-- PHẦN 2: CHẾ ĐỘ DANH SÁCH (TÌM KIẾM, LỌC & QUAY MÓN) -->
         <div id="foodListSection" class="hidden space-y-3.5">
-          <!-- Hôm nay ăn gì? -->
+          <!-- Hôm nay ăn gì? (AI Tư Vấn & Vòng Quay Ngẫu Nhiên) -->
           <div class="hm-ribbon-card !mt-2">
-            <span class="hm-ribbon-center">HÔM NAY ĂN GÌ?</span>
-            <div class="hm-ribbon-inner text-center space-y-2 pt-5 pb-3">
-              <div id="foodSpinDisplay" class="fd-spin-box py-1.5 px-3 rounded-2xl bg-blush/65 border border-dashed border-pink-300">
-                <p id="foodSpinDishName" class="text-[15px] font-bold text-ink">Bấm quay để chọn món cho hai đứa ♥</p>
-                <p id="foodSpinDishMeta" class="text-[10.5px] text-sub mt-0.5">Lấy ngẫu nhiên từ danh sách quán của hai bạn</p>
+            <span class="hm-ribbon-center">✨ AI HÔM NAY ĂN GÌ?</span>
+            <div class="hm-ribbon-inner text-center space-y-2.5 pt-5 pb-3.5">
+              <!-- Bộ lọc tâm trạng / thời tiết cho AI -->
+              <div id="foodAiMoodBar" class="flex items-center justify-center gap-1.5 flex-wrap">
+                <button type="button" data-ai-mood="auto" onclick="setFoodAiMood('auto')" class="fd-ai-chip active">✨ Theo giờ hiện tại</button>
+                <button type="button" data-ai-mood="rainy" onclick="setFoodAiMood('rainy')" class="fd-ai-chip">🌧️ Trời mưa / Ấm bụng</button>
+                <button type="button" data-ai-mood="light" onclick="setFoodAiMood('light')" class="fd-ai-chip">🥗 Nhẹ nhàng / Thanh mát</button>
+                <button type="button" data-ai-mood="date" onclick="setFoodAiMood('date')" class="fd-ai-chip">💕 Hẹn hò / Đổi gió</button>
+                <button type="button" data-ai-mood="snack" onclick="setFoodAiMood('snack')" class="fd-ai-chip">🧋 Ăn vặt &amp; Trà sữa</button>
               </div>
-              <button type="button" onclick="spinRandomFood()" class="px-4 py-1.5 rounded-full text-white text-xs font-bold shadow-[0_5px_14px_rgba(216,101,145,0.28)] active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">🎲 Quay món ngẫu nhiên</button>
+
+              <div id="foodSpinDisplay" class="fd-spin-box py-2.5 px-3 rounded-2xl bg-blush/65 border border-dashed border-pink-300 space-y-1">
+                <p id="foodSpinDishName" class="text-[15.5px] font-bold text-ink">Bấm quay để AI chọn món cho hai đứa ♥</p>
+                <p id="foodSpinDishMeta" class="text-[11px] text-sub">Kết hợp danh sách quán đã lưu &amp; gợi ý thông minh theo khung giờ</p>
+                <p id="foodSpinAiReason" class="hidden text-[11px] font-semibold text-berryDark bg-white/90 rounded-xl px-2.5 py-1 border border-pink-200/80 mt-1"></p>
+              </div>
+
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <button type="button" onclick="spinRandomFood('saved')" class="px-3.5 py-1.5 rounded-full text-white text-xs font-bold shadow-[0_5px_14px_rgba(216,101,145,0.28)] active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">🎲 Quay quán đã lưu</button>
+                <button type="button" onclick="spinRandomFood('ai_discover')" class="px-3.5 py-1.5 rounded-full bg-white border border-pink-300 text-berryDark text-xs font-bold hover:bg-blush active:scale-95 transition">✨ AI gợi ý món mới</button>
+              </div>
+
+              <!-- Gợi ý nhanh 3 món AI đề xuất ngay bên dưới -->
+              <div id="foodAiQuickPicks" class="pt-1 flex items-center justify-center gap-1.5 flex-wrap"></div>
             </div>
           </div>
 
@@ -3904,6 +4127,35 @@
   </div>
 
 
+  <!-- MODAL XIN QUYỀN ĐỊNH VỊ GPS -->
+  <div id="gpsPermissionModal" onclick="if(event.target===this) closeGpsPermissionModal()" class="hidden fixed inset-0 z-[72] bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-surface w-full max-w-[360px] rounded-3xl p-5 border border-line shadow-[0_20px_50px_rgba(86,55,71,0.22)] space-y-4 text-center soft-in">
+      <div class="w-14 h-14 rounded-2xl bg-blush text-berryDark mx-auto flex items-center justify-center text-2xl shadow-xs">
+        📍
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="text-[17px] font-bold text-ink leading-snug">Bạn có cho phép định vị không?</h3>
+        <p id="gpsPermissionDesc" class="text-xs text-sub leading-relaxed">
+          Ứng dụng sẽ dùng vị trí GPS hiện tại để đặt mốc <span class="font-semibold text-ink">“Vị trí 2 đứa”</span>, tính khoảng cách chính xác và vẽ đường đến quán ăn.
+        </p>
+      </div>
+
+      <div id="gpsDeniedHelpBox" class="hidden text-left bg-paper border border-line rounded-2xl p-3 text-[11px] text-sub space-y-1">
+        <p class="font-bold text-berryDark">Trình duyệt đang chặn quyền vị trí:</p>
+        <p>• Mở <b>Cài đặt trình duyệt / Cài đặt iPhone</b> → <b>Vị trí (Location)</b> → chọn <b>Cho phép (Allow)</b> rồi thử lại nhé.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="denyGpsPermissionChoice()" class="py-2.5 px-3 rounded-full bg-paper border border-line text-sub text-xs font-bold hover:text-ink active:scale-95 transition">
+          Không cho phép
+        </button>
+        <button type="button" id="gpsAllowConfirmBtn" onclick="confirmAllowGpsPermission()" class="py-2.5 px-3 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.3)] active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+          Cho phép định vị
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL CHI TIẾT KỶ NIỆM -->
   <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto border border-line soft-in">
@@ -3953,7 +4205,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.11.28';
+    const APP_BUILD_VERSION = '2026.12.11.32';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -8314,6 +8566,7 @@
     }
 
     const FOOD_LOCAL_KEY = 'phat_vy_food_journal_v1';
+    const DEFAULT_COUPLE_LATLNG = [10.8385, 106.6650]; // Gò Vấp, TP.HCM mặc định
     let foodViewMode = 'map'; // 'map' | 'list'
     let foodStatusFilter = 'all';
     let foodCatFilter = 'Tất cả';
@@ -8322,17 +8575,15 @@
     let foodFormRating = 5;
     let foodDraftPhotoDataUrl = '';
     let foodDraftExistingUrl = '';
-    let foodMapZoomLevel = 1;
     let foodSelectedPinId = '';
 
-    const FOOD_PIN_COORDS = [
-      { left: '66%', top: '34%' },
-      { left: '69%', top: '47%' },
-      { left: '54%', top: '57%' },
-      { left: '43%', top: '69%' },
-      { left: '74%', top: '65%' },
-      { left: '34%', top: '24%' }
-    ];
+    let fdLeafletMap = null;
+    let fdMarkersLayer = null;
+    let fdRouteLayer = null;
+    let fdUserLatLng = [...DEFAULT_COUPLE_LATLNG];
+    let fdHasRealGps = false;
+    let fdGeocodeCache = {};
+    let fdActiveRouteFoodId = '';
 
     function getFoodItemsList() {
       if (Array.isArray(appData.food) && appData.food.length > 0) {
@@ -8390,6 +8641,102 @@
       }
     }
 
+    function parseLatLngString(raw) {
+      if (!raw) return null;
+      const parts = String(raw).split(',').map(s => parseFloat(s.trim()));
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        if (Math.abs(parts[0]) <= 90 && Math.abs(parts[1]) <= 180) {
+          return [parts[0], parts[1]];
+        }
+      }
+      return null;
+    }
+
+    function computeDistanceKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function getItemLatLng(item, idx = 0) {
+      const explicit = parseLatLngString(item.coords || `${item.lat || ''}, ${item.lng || ''}`);
+      if (explicit) return explicit;
+      const addrKey = String(item.address || item.name || '').trim().toLowerCase();
+      if (addrKey && fdGeocodeCache[addrKey]) {
+        return fdGeocodeCache[addrKey];
+      }
+      // Deterministic gentle spread around couple position when address has no coordinates yet
+      const angle = (idx * 1.15) + 0.4;
+      const radius = 0.004 + ((idx % 4) * 0.0022);
+      return [
+        fdUserLatLng[0] + Math.sin(angle) * radius,
+        fdUserLatLng[1] + Math.cos(angle) * radius * 1.15
+      ];
+    }
+
+    async function geocodeFoodAddressesInBackground(items) {
+      if (!Array.isArray(items) || typeof fetch !== 'function') return;
+      const pending = items.filter(it => {
+        if (parseLatLngString(it.coords)) return false;
+        const q = String(it.address || it.name || '').trim();
+        if (!q || q.length < 3) return false;
+        const key = q.toLowerCase();
+        return !fdGeocodeCache[key];
+      }).slice(0, 3);
+
+      for (const it of pending) {
+        const q = String(it.address || it.name || '').trim();
+        const key = q.toLowerCase();
+        try {
+          const fullQ = /hồ chí minh|tp\.?\s*hcm|sài gòn|hà nội|đà nẵng|việt nam/i.test(q) ? q : `${q}, TP. Hồ Chí Minh`;
+          const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(fullQ)}`, {
+            headers: { 'Accept': 'application/json' }
+          });
+          if (!resp.ok) continue;
+          const arr = await resp.json();
+          if (Array.isArray(arr) && arr.length > 0 && arr[0].lat && arr[0].lon) {
+            fdGeocodeCache[key] = [parseFloat(arr[0].lat), parseFloat(arr[0].lon)];
+            if (foodViewMode === 'map') {
+              renderFoodMapWidgets(getFoodItemsList());
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function ensureFoodLeafletMap() {
+      const el = document.getElementById('fdLeafletMap');
+      if (!el || typeof window.L === 'undefined') return null;
+
+      if (!fdLeafletMap) {
+        fdLeafletMap = L.map(el, {
+          center: fdUserLatLng,
+          zoom: 15,
+          zoomControl: false,
+          attributionControl: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19
+        }).addTo(fdLeafletMap);
+
+        fdMarkersLayer = L.layerGroup().addTo(fdLeafletMap);
+        fdRouteLayer = L.layerGroup().addTo(fdLeafletMap);
+      }
+
+      setTimeout(() => {
+        if (fdLeafletMap) fdLeafletMap.invalidateSize();
+      }, 80);
+
+      return fdLeafletMap;
+    }
+
     function setFoodViewMode(mode) {
       foodViewMode = mode === 'list' ? 'list' : 'map';
       const bMap = document.getElementById('fdSegMapBtn');
@@ -8401,12 +8748,14 @@
       if (secMap) secMap.classList.toggle('hidden', foodViewMode !== 'map');
       if (secList) secList.classList.toggle('hidden', foodViewMode !== 'list');
       renderFoodList();
+      if (foodViewMode === 'map') {
+        ensureFoodLeafletMap();
+      }
     }
 
     function openFoodModal(openAddFormNow = false) {
       closeFoodComposer();
       syncFoodHeaderAvatars();
-      setFoodViewMode(foodViewMode);
       const modal = document.getElementById('foodModal');
       if (modal) {
         modal.classList.remove('hidden');
@@ -8414,6 +8763,9 @@
         const sc = document.getElementById('foodModalScroll');
         if (sc) sc.scrollTop = 0;
       }
+      setFoodViewMode(foodViewMode);
+      const list = getFoodItemsList();
+      geocodeFoodAddressesInBackground(list);
       if (openAddFormNow) {
         openFoodComposer();
       }
@@ -8431,24 +8783,250 @@
     }
 
     function stepFoodMapZoom(delta) {
-      foodMapZoomLevel = Math.max(0.9, Math.min(1.25, Number((foodMapZoomLevel + delta * 0.1).toFixed(2))));
-      const grid = document.getElementById('foodMapGrid');
-      if (grid) grid.style.transform = `scale(${foodMapZoomLevel})`;
-      showToast(foodMapZoomLevel > 1 ? `Thu phóng bản đồ ${Math.round(foodMapZoomLevel * 100)}%` : 'Khung nhìn bản đồ mặc định');
+      const map = ensureFoodLeafletMap();
+      if (!map) return;
+      map.setZoom(map.getZoom() + delta);
+    }
+
+    let gpsPromptPurpose = 'map'; // 'map' | 'form'
+
+    function openGpsPermissionModal(purpose = 'map') {
+      gpsPromptPurpose = purpose;
+      const modal = document.getElementById('gpsPermissionModal');
+      const helpBox = document.getElementById('gpsDeniedHelpBox');
+      const allowBtn = document.getElementById('gpsAllowConfirmBtn');
+      if (helpBox) helpBox.classList.add('hidden');
+      if (allowBtn) {
+        allowBtn.disabled = false;
+        allowBtn.textContent = 'Cho phép định vị';
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeGpsPermissionModal() {
+      const modal = document.getElementById('gpsPermissionModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function denyGpsPermissionChoice() {
+      closeGpsPermissionModal();
+      const lbl = document.getElementById('foodLocateBtnLabel');
+      if (lbl && !fdHasRealGps) lbl.textContent = 'Định vị';
+      showToast('Bạn đã chọn không chia sẻ vị trí hiện tại');
+    }
+
+    function confirmAllowGpsPermission() {
+      const allowBtn = document.getElementById('gpsAllowConfirmBtn');
+      const helpBox = document.getElementById('gpsDeniedHelpBox');
+      const lbl = document.getElementById('foodLocateBtnLabel');
+
+      if (!navigator.geolocation) {
+        closeGpsPermissionModal();
+        showToast('Trình duyệt này không hỗ trợ định vị GPS');
+        return;
+      }
+
+      if (allowBtn) {
+        allowBtn.disabled = true;
+        allowBtn.textContent = 'Đang định vị...';
+      }
+      if (lbl && gpsPromptPurpose === 'map') lbl.textContent = 'Đang tìm...';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          fdUserLatLng = [lat, lng];
+          fdHasRealGps = true;
+          closeGpsPermissionModal();
+
+          if (lbl) lbl.textContent = 'GPS bật';
+
+          if (gpsPromptPurpose === 'form') {
+            const inp = document.getElementById('foodCoordsInput');
+            if (inp) inp.value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+            showToast('Đã điền tọa độ GPS hiện tại ♥');
+          } else {
+            const map = ensureFoodLeafletMap();
+            if (map) {
+              map.setView(fdUserLatLng, 16, { animate: true });
+            }
+            renderFoodMapWidgets(getFoodItemsList());
+            if (fdActiveRouteFoodId) {
+              drawInAppRouteToSelectedFood();
+            }
+            showToast('Đã cập nhật vị trí GPS của hai đứa ♥');
+          }
+        },
+        (err) => {
+          if (allowBtn) {
+            allowBtn.disabled = false;
+            allowBtn.textContent = 'Thử lại';
+          }
+          if (lbl && !fdHasRealGps) lbl.textContent = 'Định vị';
+          if (err && err.code === 1) {
+            if (helpBox) helpBox.classList.remove('hidden');
+            showToast('Quyền vị trí đang bị từ chối trên trình duyệt');
+          } else {
+            closeGpsPermissionModal();
+            showToast('Không lấy được tín hiệu GPS, thử lại ở nơi thoáng hơn nhé');
+          }
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+      );
+    }
+
+    function locateUserGpsOnMap() {
+      openGpsPermissionModal('map');
+    }
+
+    function fillCurrentGpsToFoodForm() {
+      openGpsPermissionModal('form');
+    }
+
+    function clearFoodMapRoute() {
+      fdActiveRouteFoodId = '';
+      if (fdRouteLayer) fdRouteLayer.clearLayers();
+      const bar = document.getElementById('fdSheetRouteBar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    function closeFoodPlaceSheet() {
+      foodSelectedPinId = '';
+      clearFoodMapRoute();
+      const sheet = document.getElementById('foodPlaceSheet');
+      if (sheet) sheet.classList.add('hidden');
+      renderFoodMapWidgets(getFoodItemsList());
+    }
+
+    function renderFoodPlaceSheet(item, idx = 0) {
+      const sheet = document.getElementById('foodPlaceSheet');
+      if (!sheet) return;
+      if (!item) {
+        sheet.classList.add('hidden');
+        return;
+      }
+
+      const ll = getItemLatLng(item, idx);
+      const distKm = computeDistanceKm(fdUserLatLng[0], fdUserLatLng[1], ll[0], ll[1]);
+      const distText = distKm < 1 ? `${Math.max(100, Math.round(distKm * 1000))}m` : `${distKm.toFixed(1)}km`;
+      const stars = Number(item.rating) || 5;
+      const isWish = item.status === 'wishlist';
+
+      const thumbWrap = document.getElementById('fdSheetThumbWrap');
+      if (thumbWrap) {
+        thumbWrap.innerHTML = item.photo_url
+          ? `<img src="${esc(item.photo_url)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />`
+          : `<span class="text-2xl leading-none">${(item.category || '🍜').split(' ')[0]}</span>`;
+      }
+
+      document.getElementById('fdSheetTitle').textContent = item.name || 'Quán ăn';
+      document.getElementById('fdSheetMeta').textContent = `★ ${stars.toFixed(1)} • ${distText} • ${isWish ? '📌 Muốn thử' : '✓ Đã ăn'}${item.price ? ' • ' + item.price : ''}`;
+      document.getElementById('fdSheetAddress').textContent = `📍 ${item.address || item.category || 'Chưa cập nhật địa chỉ chi tiết'}`;
+
+      sheet.classList.remove('hidden');
+    }
+
+    async function drawInAppRouteToFood(item, idx = 0) {
+      if (!item) return;
+      const map = ensureFoodLeafletMap();
+      if (!map || !fdRouteLayer || typeof window.L === 'undefined') return;
+
+      fdActiveRouteFoodId = item.id;
+      const bar = document.getElementById('fdSheetRouteBar');
+      const txt = document.getElementById('fdSheetRouteText');
+      if (bar) bar.classList.remove('hidden');
+      if (txt) txt.textContent = '🧭 Đang tìm tuyến đường thực tế...';
+
+      const destLl = getItemLatLng(item, idx);
+      const startLl = fdUserLatLng;
+      fdRouteLayer.clearLayers();
+
+      try {
+        // OSRM public routing (lng,lat order)
+        const url = `https://router.project-osrm.org/route/v1/driving/${startLl[1]},${startLl[0]};${destLl[1]},${destLl[0]}?overview=full&geometries=geojson`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('OSRM HTTP ' + resp.status);
+        const data = await resp.json();
+        if (!data || !data.routes || !data.routes.length) throw new Error('No route');
+
+        const route = data.routes[0];
+        const coords = (route.geometry && route.geometry.coordinates) || [];
+        const latLngs = coords.map(c => [c[1], c[0]]);
+
+        if (latLngs.length >= 2) {
+          // Outer soft glow + inner deep pink route line
+          L.polyline(latLngs, { color: '#f9cfe0', weight: 9, opacity: 0.9 }).addTo(fdRouteLayer);
+          const line = L.polyline(latLngs, { color: '#d86591', weight: 5, opacity: 0.95 }).addTo(fdRouteLayer);
+          map.fitBounds(line.getBounds(), { padding: [36, 36] });
+        }
+
+        const km = (route.distance || 0) / 1000;
+        const mins = Math.max(1, Math.round((route.duration || 0) / 60));
+        const distLabel = km < 1 ? `${Math.round(route.distance || 0)}m` : `${km.toFixed(1)} km`;
+        if (txt) txt.textContent = `🛵 Tuyến đường: ${distLabel} • Khoảng ${mins} phút đi xe`;
+      } catch (e) {
+        // Fallback straight dashed line if offline / OSRM unreachable
+        const fallbackLine = L.polyline([startLl, destLl], {
+          color: '#d86591',
+          weight: 4,
+          dashArray: '8, 8',
+          opacity: 0.9
+        }).addTo(fdRouteLayer);
+        map.fitBounds(fallbackLine.getBounds(), { padding: [40, 40] });
+        const distKm = computeDistanceKm(startLl[0], startLl[1], destLl[0], destLl[1]);
+        const distLabel = distKm < 1 ? `${Math.round(distKm * 1000)}m` : `${distKm.toFixed(1)} km`;
+        if (txt) txt.textContent = `📍 Đường chim bay: ~${distLabel} (bấm Google Maps để dẫn đường)`;
+      }
+    }
+
+    function drawInAppRouteToSelectedFood() {
+      const list = getFoodItemsList();
+      const idx = list.findIndex(x => x.id === foodSelectedPinId);
+      if (idx === -1) return;
+      drawInAppRouteToFood(list[idx], idx);
+    }
+
+    function openSelectedFoodInGoogleMaps() {
+      const list = getFoodItemsList();
+      const item = list.find(x => x.id === foodSelectedPinId);
+      if (!item) return;
+      openDirectionsToFood(item);
+    }
+
+    function editSelectedFoodFromSheet() {
+      if (!foodSelectedPinId) return;
+      openFoodComposer(foodSelectedPinId);
     }
 
     function resetFoodMapFocus() {
-      foodMapZoomLevel = 1;
       foodSelectedPinId = '';
-      const grid = document.getElementById('foodMapGrid');
-      if (grid) grid.style.transform = 'scale(1)';
+      clearFoodMapRoute();
+      const sheet = document.getElementById('foodPlaceSheet');
+      if (sheet) sheet.classList.add('hidden');
+      const map = ensureFoodLeafletMap();
+      if (map) {
+        map.setView(fdUserLatLng, 15, { animate: true });
+      }
       renderFoodMapWidgets(getFoodItemsList());
-      showToast('Đã căn lại vị trí bản đồ của hai đứa ♥');
     }
 
-    function selectFoodMapPin(id) {
-      foodSelectedPinId = foodSelectedPinId === id ? '' : id;
-      renderFoodMapWidgets(getFoodItemsList());
+    function selectFoodMapPin(id, autoDrawRoute = true) {
+      const list = getFoodItemsList();
+      if (foodSelectedPinId === id) {
+        closeFoodPlaceSheet();
+        return;
+      }
+      foodSelectedPinId = id;
+      const idx = list.findIndex(x => x.id === id);
+      const target = idx !== -1 ? list[idx] : null;
+      renderFoodMapWidgets(list);
+      if (target) {
+        renderFoodPlaceSheet(target, idx);
+        if (autoDrawRoute) {
+          drawInAppRouteToFood(target, idx);
+        }
+      }
     }
 
     function selectFoodStatus(st) {
@@ -8527,6 +9105,8 @@
       document.getElementById('foodCategoryInput').value = existing ? (existing.category || '🍜 Món chính') : '🍜 Món chính';
       document.getElementById('foodAddressInput').value = existing ? (existing.address || '') : '';
       document.getElementById('foodPriceInput').value = existing ? (existing.price || '') : '';
+      document.getElementById('foodCoordsInput').value = existing ? (existing.coords || '') : '';
+      document.getElementById('foodMapsUrlInput').value = existing ? (existing.maps_url || '') : '';
       document.getElementById('foodNoteInput').value = existing ? (existing.note || '') : '';
 
       selectFoodStatus(existing ? (existing.status || 'tried') : 'tried');
@@ -8564,22 +9144,205 @@
       renderFoodList();
     }
 
-    function spinRandomFood(onlyStatus = '') {
-      const list = getFoodItemsList();
-      const pool = onlyStatus ? list.filter(x => x.status === onlyStatus) : list;
+    let foodAiMood = 'auto';
+
+    const AI_FOOD_DISCOVERY_BANK = [
+      { name: 'Lẩu Bò Nhà Gỗ', category: '🍲 Lẩu & Nướng', address: 'Gò Vấp', price: '180k - 250k', moods: ['rainy', 'date', 'auto'], reason: 'Nồi lẩu bò nóng hổi, thịt mềm thơm rất hợp buổi tối đi ăn cùng nhau.' },
+      { name: 'Bún Đậu Mắm Tôm Mẹt Tá Lả', category: '🍜 Món chính', address: 'Gò Vấp', price: '70k - 110k', moods: ['light', 'auto'], reason: 'Đậu rán giòn, chả cốm dẻo thơm và thịt luộc chấm mắm tôm đậm đà.' },
+      { name: 'Trà Sữa & Trà Trái Cây Tiệm Trà An Nguyên', category: '🧋 Trà sữa & Cà phê', address: 'Gò Vấp', price: '35k - 55k', moods: ['snack', 'light', 'auto'], reason: 'Ly trà sữa béo nhẹ hoặc trà trái cây thanh mát để hai đứa vừa uống vừa tâm sự.' },
+      { name: 'Nướng Ngói & Bắp Phô Mai Kéo Sợi', category: '🍲 Lẩu & Nướng', address: 'Gò Vấp', price: '160k - 220k', moods: ['rainy', 'date', 'auto'], reason: 'Thịt nướng xèo xèo trên ngói kèm bắp phô mai béo ngậy mà Vy cực thích.' },
+      { name: 'Cơm Tấm Sườn Bì Chả Đêm', category: '🍜 Món chính', address: 'Gò Vấp', price: '45k - 65k', moods: ['auto', 'rainy'], reason: 'Sườn nướng mật ong thơm lừng, chắc bụng cho những buổi đi chơi về muộn.' },
+      { name: 'Bánh Tráng Nướng Đà Lạt & Trà Dâu', category: '🍢 Ăn vặt', address: 'Gần nhà', price: '35k - 60k', moods: ['snack', 'auto'], reason: 'Món ăn vặt giòn rụm ấm tay, nhâm nhi cùng trà dâu chua ngọt.' },
+      { name: 'Mì Cay Hải Sản 7 Cấp Độ', category: '🍜 Món chính', address: 'Gò Vấp', price: '55k - 75k', moods: ['rainy', 'snack'], reason: 'Nước dùng chua cay xuýt xoa cực đã khi trời se lạnh hoặc mưa.' },
+      { name: 'Bingsu Dâu Tây & Bánh Kem Tươi', category: '🍰 Bánh & Tráng miệng', address: 'Quận 1 / Gò Vấp', price: '80k - 130k', moods: ['date', 'snack', 'light'], reason: 'Đá bào sữa mịn mát lạnh phủ dâu tươi ngọt ngào cho buổi hẹn hò.' },
+      { name: 'Bò Né 3 Ngon & Ốp La Pate', category: '🍜 Món chính', address: 'Gò Vấp', price: '50k - 70k', moods: ['auto', 'light'], reason: 'Chảo gang nóng hổi ăn kèm bánh mì giòn rụm cho bữa sáng hoặc xế chiều.' },
+      { name: 'Gỏi Cuốn Tôm Thịt & Trà Tắc', category: '🥗 Nhẹ nhàng', address: 'Gần nhà', price: '30k - 50k', moods: ['light', 'snack'], reason: 'Thanh đạm, nhiều rau tươi, chấm tương đậu phộng bùi béo không sợ ngấy.' }
+    ];
+
+    function getAutoTimeMoodContext() {
+      const hr = new Date().getHours();
+      if (hr >= 6 && hr < 10) return { key: 'light', label: 'bữa sáng nhẹ nhàng' };
+      if (hr >= 10 && hr < 14) return { key: 'auto', label: 'bữa trưa chắc bụng' };
+      if (hr >= 14 && hr < 17) return { key: 'snack', label: 'xế chiều ăn vặt & trà sữa' };
+      if (hr >= 17 && hr < 21) return { key: 'date', label: 'bữa tối hẹn hò' };
+      return { key: 'rainy', label: 'bữa khuya ấm bụng' };
+    }
+
+    function setFoodAiMood(mood) {
+      foodAiMood = mood || 'auto';
+      document.querySelectorAll('#foodAiMoodBar [data-ai-mood]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.aiMood === foodAiMood);
+      });
+      renderFoodAiQuickPicks();
+    }
+
+    function renderFoodAiQuickPicks() {
+      const box = document.getElementById('foodAiQuickPicks');
+      if (!box) return;
+      const effectiveMood = foodAiMood === 'auto' ? getAutoTimeMoodContext().key : foodAiMood;
+      const matches = AI_FOOD_DISCOVERY_BANK.filter(x => x.moods.includes(effectiveMood));
+      const picks = (matches.length ? matches : AI_FOOD_DISCOVERY_BANK).slice(0, 3);
+      box.innerHTML = picks.map(p => `
+        <button type="button" onclick="quickSaveAiSuggestion('${esc(p.name)}')" class="text-[10.5px] font-semibold px-2.5 py-1 rounded-full bg-white/90 border border-line text-ink hover:border-berry transition" title="Bấm để thêm vào danh sách Muốn thử">
+          + 📌 ${esc(p.name)}
+        </button>
+      `).join('');
+    }
+
+    function quickSaveAiSuggestion(dishName) {
+      const found = AI_FOOD_DISCOVERY_BANK.find(x => x.name === dishName);
+      openFoodComposer('');
+      if (found) {
+        applyFoodPresetChip(found.name, found.category, found.address, found.price, found.reason);
+        selectFoodStatus('wishlist');
+      } else {
+        document.getElementById('foodNameInput').value = dishName;
+        selectFoodStatus('wishlist');
+      }
+      showToast('AI đã điền sẵn gợi ý — bấm Lưu quán ăn nhé ♥');
+    }
+
+    function applyFoodPresetChip(name, category, address, price, note) {
+      const nameEl = document.getElementById('foodNameInput');
+      const catEl = document.getElementById('foodCategoryInput');
+      const addrEl = document.getElementById('foodAddressInput');
+      const priceEl = document.getElementById('foodPriceInput');
+      const noteEl = document.getElementById('foodNoteInput');
+      if (nameEl) nameEl.value = name || '';
+      if (catEl && category) {
+        const hasOpt = Array.from(catEl.options).some(o => o.value === category);
+        if (hasOpt) catEl.value = category;
+      }
+      if (addrEl) addrEl.value = address || '';
+      if (priceEl) priceEl.value = price || '';
+      if (noteEl) noteEl.value = note || '';
+      showToast(`Đã chọn gợi ý: ${name} ✨`);
+    }
+
+    function aiInferFoodDetailsFromName(rawName) {
+      const lower = String(rawName || '').toLowerCase();
+      if (/trà sữa|trà|cà phê|coffee|cafe|matcha|an nguyên|phúc long|highlands|katina/i.test(lower)) {
+        return {
+          category: '🧋 Trà sữa & Cà phê',
+          price: '35k - 60k',
+          note: 'Đồ uống thanh mát, vị vừa miệng, rất hợp để hai đứa ngồi chill cuối tuần 🧋♥'
+        };
+      }
+      if (/lẩu|nướng|bbq|k-pub|gogi|kichi|bò nhúng/i.test(lower)) {
+        return {
+          category: '🍲 Lẩu & Nướng',
+          price: '160k - 250k',
+          note: 'Đồ ăn nóng hổi thơm phức, nhiều topping, hợp đi ăn buổi tối cùng nhau 🍲💕'
+        };
+      }
+      if (/bánh tráng|ăn vặt|xiên|cá viên|mì cay|tokbokki|gà rán|khoai/i.test(lower)) {
+        return {
+          category: '🍢 Ăn vặt',
+          price: '35k - 75k',
+          note: 'Món ăn vặt vui miệng, giá hạt dẻ, hai đứa ăn hoài không chán 🍢✨'
+        };
+      }
+      if (/bingsu|kem|bánh|chè|tàu hũ|tráng miệng|flan/i.test(lower)) {
+        return {
+          category: '🍰 Bánh & Tráng miệng',
+          price: '50k - 110k',
+          note: 'Ngọt thanh mát lạnh, tráng miệng siêu hợp sau khi đi ăn tối 🍓'
+        };
+      }
+      return {
+        category: '🍜 Món chính',
+        price: '50k - 120k',
+        note: 'Món ngon đậm đà, no bụng, đáng để hai đứa ghé thưởng thức cùng nhau 🍜♥'
+      };
+    }
+
+    function aiAutoFillFoodForm() {
+      const nameEl = document.getElementById('foodNameInput');
+      const rawName = (nameEl && nameEl.value.trim()) || '';
+      if (!rawName) {
+        const sample = AI_FOOD_DISCOVERY_BANK[Math.floor(Math.random() * AI_FOOD_DISCOVERY_BANK.length)];
+        applyFoodPresetChip(sample.name, sample.category, sample.address, sample.price, sample.reason);
+        return;
+      }
+      const inferred = aiInferFoodDetailsFromName(rawName);
+      const catEl = document.getElementById('foodCategoryInput');
+      const addrEl = document.getElementById('foodAddressInput');
+      const priceEl = document.getElementById('foodPriceInput');
+      const noteEl = document.getElementById('foodNoteInput');
+
+      if (catEl) catEl.value = inferred.category;
+      if (addrEl && !addrEl.value.trim()) addrEl.value = 'Gò Vấp';
+      if (priceEl && !priceEl.value.trim()) priceEl.value = inferred.price;
+      if (noteEl && !noteEl.value.trim()) noteEl.value = inferred.note;
+      showToast('🪄 AI đã tự điền phân loại, mức giá & gợi ý!');
+    }
+
+    function aiGenerateFoodNote() {
+      const name = (document.getElementById('foodNameInput') && document.getElementById('foodNameInput').value.trim()) || 'Quán này';
+      const cat = (document.getElementById('foodCategoryInput') && document.getElementById('foodCategoryInput').value) || '🍜 Món chính';
+      const addr = (document.getElementById('foodAddressInput') && document.getElementById('foodAddressInput').value.trim()) || '';
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const isWish = foodFormStatus === 'wishlist';
+
+      const templates = isWish
+        ? [
+            `Lưu lại để cuối tuần ${n1} & ${n2} cùng ghé thử ${name}${addr ? ' ở ' + addr : ''} nha 📌♥`,
+            `Thấy review ${name} hấp dẫn quá, hôm nào rảnh hai đứa đi ăn liền 🍽️✨`
+          ]
+        : [
+            `${name}${addr ? ' (' + addr + ')' : ''} đồ ăn vừa miệng, phục vụ nhanh, ${n2} rất thích ♥`,
+            `Món tủ ${cat.replace(/^[^\s]+\s*/, '')} của ${n1} & ${n2}, lần sau sẽ quay lại tiếp 🥰`
+          ];
+      const noteEl = document.getElementById('foodNoteInput');
+      if (noteEl) {
+        noteEl.value = templates[Math.floor(Math.random() * templates.length)];
+      }
+      showToast('✨ AI đã gợi ý lời review ngắn');
+    }
+
+    function buildAiReasonForFood(chosen, mode) {
+      const timeCtx = getAutoTimeMoodContext();
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      if (chosen.reason) {
+        return `✨ AI gợi ý cho ${timeCtx.label}: ${chosen.reason}`;
+      }
+      const statusHint = chosen.status === 'wishlist'
+        ? `quán này đang nằm trong danh sách 📌 Muốn thử của ${n1} & ${n2}, chốt đi thử hôm nay luôn nha!`
+        : `quán quen ${chosen.rating ? chosen.rating + '★ ' : ''}đã được kiểm chứng độ ngon, hợp cho ${timeCtx.label}.`;
+      return `✨ AI gợi ý: ${statusHint}`;
+    }
+
+    function spinRandomFood(mode = 'saved') {
+      const savedList = getFoodItemsList();
+      const effectiveMood = foodAiMood === 'auto' ? getAutoTimeMoodContext().key : foodAiMood;
+
+      let pool = [];
+      if (mode === 'ai_discover') {
+        const moodMatches = AI_FOOD_DISCOVERY_BANK.filter(x => x.moods.includes(effectiveMood));
+        pool = moodMatches.length ? moodMatches : AI_FOOD_DISCOVERY_BANK;
+      } else if (mode === 'wishlist' || mode === 'tried') {
+        pool = savedList.filter(x => (x.status || 'tried') === mode);
+      } else {
+        // 'saved' -> ưu tiên quán đã lưu, nếu chưa có thì tự chuyển sang kho gợi ý AI
+        pool = savedList.length > 0 ? savedList : AI_FOOD_DISCOVERY_BANK;
+      }
+
       setFoodViewMode('list');
+      renderFoodAiQuickPicks();
+
       const box = document.getElementById('foodSpinDisplay');
       const dishEl = document.getElementById('foodSpinDishName');
       const metaEl = document.getElementById('foodSpinDishMeta');
+      const reasonEl = document.getElementById('foodSpinAiReason');
       if (!dishEl || !metaEl) return;
 
-      if (pool.length === 0) {
-        dishEl.textContent = 'Chưa có quán nào — bấm "+ Thêm quán" để thêm nhé!';
-        metaEl.textContent = 'Thêm vài quán yêu thích của hai đứa để quay món nha 🍜';
-        return;
-      }
-
       if (box) box.classList.add('is-spinning');
+      if (reasonEl) reasonEl.classList.add('hidden');
+
       let ticks = 0;
       const timer = setInterval(() => {
         const rand = pool[Math.floor(Math.random() * pool.length)];
@@ -8590,23 +9353,46 @@
           clearInterval(timer);
           if (box) box.classList.remove('is-spinning');
           const chosen = pool[Math.floor(Math.random() * pool.length)];
-          dishEl.textContent = `🎉 Hôm nay ăn: ${chosen.name}`;
+          dishEl.textContent = `🎉 AI chốt món: ${chosen.name}`;
           metaEl.textContent = `${chosen.category || '🍜 Món ngon'}${chosen.address ? ' • 📍 ' + chosen.address : ''}${chosen.price ? ' • 💸 ' + chosen.price : ''}`;
+          if (reasonEl) {
+            reasonEl.textContent = buildAiReasonForFood(chosen, mode);
+            reasonEl.classList.remove('hidden');
+          }
         }
       }, 75);
     }
 
-    function openDirectionsToFood(addressOrName) {
-      const query = encodeURIComponent(addressOrName || '');
-      if (!query) {
+    function openDirectionsToFood(itemOrQuery) {
+      if (itemOrQuery && typeof itemOrQuery === 'object') {
+        if (itemOrQuery.maps_url && /^https?:\/\//i.test(itemOrQuery.maps_url)) {
+          window.open(itemOrQuery.maps_url, '_blank', 'noopener');
+          return;
+        }
+        const ll = parseLatLngString(itemOrQuery.coords);
+        if (ll) {
+          const originParam = fdHasRealGps ? `&origin=${fdUserLatLng[0]},${fdUserLatLng[1]}` : '';
+          window.open(`https://www.google.com/maps/dir/?api=1${originParam}&destination=${ll[0]},${ll[1]}`, '_blank', 'noopener');
+          return;
+        }
+        const q = encodeURIComponent(itemOrQuery.address || itemOrQuery.name || '');
+        if (!q) {
+          showToast('Chưa có địa chỉ quán để chỉ đường');
+          return;
+        }
+        window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener');
+        return;
+      }
+
+      const q = encodeURIComponent(String(itemOrQuery || ''));
+      if (!q) {
         showToast('Chưa có địa chỉ quán để chỉ đường');
         return;
       }
-      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank', 'noopener');
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener');
     }
 
     function renderFoodMapWidgets(filtered) {
-      const pinsLayer = document.getElementById('foodMapPinsLayer');
       const calloutLines = document.getElementById('foodMapCalloutLines');
       const nearbyCarousel = document.getElementById('foodNearbyCarousel');
       const cravingList = document.getElementById('foodCravingList');
@@ -8619,25 +9405,45 @@
           : '<p class="text-sub">Chưa có địa điểm nào trên bản đồ</p>';
       }
 
-      if (pinsLayer) {
-        pinsLayer.innerHTML = filtered.slice(0, 6).map((it, idx) => {
-          const coord = FOOD_PIN_COORDS[idx % FOOD_PIN_COORDS.length];
+      const map = ensureFoodLeafletMap();
+      if (map && fdMarkersLayer && typeof window.L !== 'undefined') {
+        fdMarkersLayer.clearLayers();
+
+        // Couple marker at current / default position
+        const coupleIcon = L.divIcon({
+          className: 'fd-couple-marker-icon',
+          html: '<div class="fd-couple-pin-wrap"><div class="fd-couple-pin-circle">💑</div><span class="fd-couple-pin-label">Vị trí 2 đứa</span></div>',
+          iconSize: [0, 0]
+        });
+        L.marker(fdUserLatLng, { icon: coupleIcon, interactive: false }).addTo(fdMarkersLayer);
+
+        // Place markers
+        filtered.slice(0, 12).forEach((it, idx) => {
+          const ll = getItemLatLng(it, idx);
           const sel = foodSelectedPinId === it.id;
-          return `
-            <button type="button" onclick="selectFoodMapPin('${esc(it.id)}')" style="left:${coord.left};top:${coord.top}" class="fd-map-pin ${sel ? 'is-selected' : ''}" title="${esc(it.name)}">
-              ${it.status === 'wishlist' ? '📌' : '🍜'} ${esc(it.name)}
-            </button>
-          `;
-        }).join('');
+          const icon = L.divIcon({
+            className: 'fd-pin-marker-icon',
+            html: `<div class="fd-pin-pill ${sel ? 'is-selected' : ''}">${it.status === 'wishlist' ? '📌' : '🍜'} ${esc(it.name)}</div>`,
+            iconSize: [0, 0]
+          });
+          const marker = L.marker(ll, { icon: icon }).addTo(fdMarkersLayer);
+          marker.on('click', () => selectFoodMapPin(it.id));
+        });
       }
 
+      const withDist = filtered.map((it, idx) => {
+        const ll = getItemLatLng(it, idx);
+        const distKm = computeDistanceKm(fdUserLatLng[0], fdUserLatLng[1], ll[0], ll[1]);
+        return { ...it, _distKm: distKm, _latLng: ll };
+      });
+
       const ordered = foodSelectedPinId
-        ? [...filtered.filter(x => x.id === foodSelectedPinId), ...filtered.filter(x => x.id !== foodSelectedPinId)]
-        : filtered;
+        ? [...withDist.filter(x => x.id === foodSelectedPinId), ...withDist.filter(x => x.id !== foodSelectedPinId)]
+        : withDist;
 
       if (nearbySub) {
         nearbySub.textContent = ordered.length > 0
-          ? `${ordered.length} địa điểm đã lưu của hai bạn`
+          ? `${ordered.length} địa điểm • Tính từ vị trí hai đứa`
           : 'Chưa có địa điểm nào trong khu vực';
       }
 
@@ -8645,22 +9451,24 @@
         if (ordered.length === 0) {
           nearbyCarousel.innerHTML = '<div class="v6-card p-4 w-full text-center text-xs text-sub">Chưa có quán nào — bấm "+ Thêm quán" ở góc dưới để thêm nhé ♥</div>';
         } else {
-          nearbyCarousel.innerHTML = ordered.slice(0, 6).map(item => {
+          nearbyCarousel.innerHTML = ordered.slice(0, 8).map(item => {
             const stars = Number(item.rating) || 5;
-            const targetPlace = item.address || item.name;
+            const distText = item._distKm < 1
+              ? `${Math.max(100, Math.round(item._distKm * 1000))}m`
+              : `${item._distKm.toFixed(1)}km`;
             return `
-              <div class="bg-white border border-line rounded-2xl p-2.5 flex items-center gap-2.5 min-w-[270px] max-w-[295px] shrink-0 shadow-xs">
+              <div class="bg-white border border-line rounded-2xl p-2.5 flex items-center gap-2.5 min-w-[275px] max-w-[300px] shrink-0 shadow-xs">
                 ${item.photo_url
                   ? `<img src="${esc(item.photo_url)}" loading="lazy" alt="${esc(item.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-line/70" />`
                   : `<div class="w-16 h-16 rounded-xl bg-blush/80 flex items-center justify-center text-2xl shrink-0">${(item.category || '🍜').split(' ')[0]}</div>`
                 }
                 <div class="min-w-0 flex-1 space-y-0.5">
-                  <p class="text-xs font-bold text-ink truncate">${esc(item.name)}</p>
+                  <p class="text-xs font-bold text-ink truncate">${esc(item.name)} • ${distText}</p>
                   <p class="text-[10.5px] font-semibold text-amber-500">★ ${stars.toFixed(1)} • ${item.status === 'wishlist' ? '📌 Muốn thử' : '✓ Đã ăn'}</p>
                   <p class="text-[10px] text-berryDark font-semibold truncate">${esc(item.address || item.category || 'Quán ngon của hai đứa')}</p>
-                  <button type="button" onclick="openDirectionsToFood('${esc(targetPlace)}')" class="text-[10.5px] font-bold text-ink hover:text-berryDark inline-flex items-center gap-1 pt-0.5">
-                    <span>Chỉ đường</span>
-                    <span>🚗</span>
+                  <button type="button" onclick="selectFoodMapPin('${esc(item.id)}', true)" class="text-[10.5px] font-bold text-berryDark hover:underline inline-flex items-center gap-1 pt-0.5">
+                    <span>Chỉ đường trên bản đồ</span>
+                    <span>🧭</span>
                   </button>
                 </div>
               </div>
@@ -8670,13 +9478,16 @@
       }
 
       if (cravingList) {
-        const listForCraving = ordered.slice(0, 5);
+        const listForCraving = ordered.slice(0, 6);
         if (listForCraving.length === 0) {
           cravingList.innerHTML = '';
         } else {
           cravingList.innerHTML = listForCraving.map(item => {
             const isWish = item.status === 'wishlist';
             const stars = Number(item.rating) || 5;
+            const distText = item._distKm < 1
+              ? `${Math.max(100, Math.round(item._distKm * 1000))}m`
+              : `${item._distKm.toFixed(1)}km`;
             return `
               <div onclick="openFoodComposer('${esc(item.id)}')" class="bg-white border border-line rounded-2xl p-2.5 flex items-center gap-3 shadow-xs cursor-pointer hover:border-berry transition">
                 ${item.photo_url
@@ -8685,10 +9496,10 @@
                 }
                 <div class="min-w-0 flex-1 space-y-0.5">
                   <div class="flex items-center justify-between gap-1.5">
-                    <p class="text-[13px] font-bold text-ink truncate">${esc(item.name)}${item.price ? ` • ${esc(item.price)}` : ''}</p>
+                    <p class="text-[13px] font-bold text-ink truncate">${esc(item.name)} • ${distText}</p>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isWish ? 'bg-blush text-berryDark' : 'bg-emerald-50 text-emerald-700'}">${isWish ? '📌 Muốn thử' : '✓ Đã ăn'}</span>
                   </div>
-                  <p class="text-[11px] text-sub truncate">★ ${stars.toFixed(1)}${item.address ? ` • ${esc(item.address)}` : ''}</p>
+                  <p class="text-[11px] text-sub truncate">★ ${stars.toFixed(1)}${item.price ? ` • ${esc(item.price)}` : ''}${item.address ? ` • ${esc(item.address)}` : ''}</p>
                   ${item.note ? `<span class="inline-block px-2 py-0.5 rounded-full bg-paper border border-line text-[10px] font-medium text-ink truncate max-w-full">💬 ${esc(item.note)}</span>` : ''}
                 </div>
               </div>
@@ -8736,6 +9547,7 @@
       });
 
       renderFoodMapWidgets(filtered);
+      renderFoodAiQuickPicks();
 
       const box = document.getElementById('foodListContainer');
       if (!box) return;
@@ -8796,6 +9608,7 @@
                   ${isWish ? '✓ Đánh dấu đã ăn' : '📌 Chuyển sang Muốn thử'}
                 </button>
                 <div class="flex items-center gap-2">
+                  <button type="button" onclick='openDirectionsToFood(${JSON.stringify({ name: item.name, address: item.address || '', coords: item.coords || '', maps_url: item.maps_url || '' }).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-full bg-paper border border-line text-ink font-semibold hover:border-berry transition">🚗 Chỉ đường</button>
                   <button type="button" onclick="openFoodComposer('${esc(item.id)}')" class="px-2.5 py-1 rounded-full bg-blush/80 text-berryDark font-semibold hover:bg-berry hover:text-white transition">Sửa</button>
                   <button type="button" onclick="handleDeleteFoodItem('${esc(item.id)}')" class="w-6 h-6 rounded-full hover:bg-red-50 text-sub hover:text-red-500 flex items-center justify-center transition" title="Xóa quán">✕</button>
                 </div>
@@ -8836,6 +9649,8 @@
           category: document.getElementById('foodCategoryInput').value,
           address: document.getElementById('foodAddressInput').value.trim(),
           price: document.getElementById('foodPriceInput').value.trim(),
+          coords: document.getElementById('foodCoordsInput').value.trim(),
+          maps_url: document.getElementById('foodMapsUrlInput').value.trim(),
           rating: foodFormRating,
           status: foodFormStatus,
           note: document.getElementById('foodNoteInput').value.trim(),
@@ -8860,6 +9675,7 @@
         closeFoodComposer();
         renderAll();
         renderFoodList();
+        geocodeFoodAddressesInBackground(appData.food);
         showToast('Đã lưu vào Bản Đồ Ăn Uống ♥');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
