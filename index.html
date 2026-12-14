@@ -1944,6 +1944,441 @@
       font-weight: 800;
     }
 
+
+/* ===== THÊM DAILY MỚI (PASTEL SCRAPBOOK STUDIO - FULL SCREEN) ===== */
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .dl4-sheet {
+      background-color: #fff8fb;
+      background-image:
+        linear-gradient(to right, rgba(240, 138, 176, 0.095) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 138, 176, 0.095) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dl4-topbar {
+      background: linear-gradient(180deg, rgba(255, 240, 246, 0.96) 0%, rgba(255, 247, 250, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px dashed var(--pink-mid);
+    }
+    .dl4-seg-wrap {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-mid);
+      box-shadow: 0 2px 8px rgba(216, 101, 145, 0.08);
+    }
+    .dl4-seg-btn {
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-muted);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .dl4-seg-btn.active {
+      background: linear-gradient(180deg, #ffe2ee 0%, #fbd0e2 100%);
+      color: var(--pink-deep);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .dl4-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px dashed var(--pink-main);
+      color: var(--pink-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(216, 101, 145, 0.08);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .dl4-date-pill:active {
+      transform: scale(0.96);
+    }
+    .dl4-date-pill.is-open {
+      background: var(--pink-soft);
+      border-style: solid;
+    }
+    .dl4-dt-drawer {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.10);
+    }
+    .dl4-dt-input {
+      min-height: 38px !important;
+      padding: 6px 10px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      border-radius: 12px !important;
+      border: 1.5px solid var(--pink-mid) !important;
+      background-color: #fffafd !important;
+      color: var(--pink-ink) !important;
+    }
+    .dl4-dt-input:focus {
+      background-color: #ffffff !important;
+      border-color: var(--pink-main) !important;
+      box-shadow: 0 0 0 3px rgba(240, 138, 176, 0.16);
+    }
+    .dl4-quick-chip {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid var(--pink-mid);
+      color: var(--pink-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .dl4-quick-chip:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-main);
+      color: var(--pink-deep);
+    }
+    .dl4-ribbon-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 2px;
+    }
+    .dl4-ribbon-line {
+      flex: 1;
+      height: 0;
+      border-top: 1.5px dashed var(--pink-main);
+      opacity: 0.55;
+    }
+    .dl4-ribbon-tag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 18px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #fdd5e5 0%, #fbc2da 50%, #fdd5e5 100%);
+      border: 1px solid #f2a2c4;
+      color: var(--pink-ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 10px rgba(216, 101, 145, 0.14);
+      white-space: nowrap;
+    }
+    .dl4-ribbon-tag::before,
+    .dl4-ribbon-tag::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      width: 12px;
+      height: calc(100% - 2px);
+      background: #f5b3cf;
+      z-index: -1;
+    }
+    .dl4-ribbon-tag::before {
+      left: -8px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 42% 50%);
+    }
+    .dl4-ribbon-tag::after {
+      right: -8px;
+      clip-path: polygon(0 0, 100% 0, 58% 50%, 100% 100%, 0 100%);
+    }
+    .dl4-mood-card {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 8px 6px 7px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-line);
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .dl4-mood-card:active {
+      transform: scale(0.95);
+    }
+    .dl4-mood-card.active {
+      background: linear-gradient(180deg, #fff2f7 0%, #fde1ed 100%);
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--pink-main), 0 6px 14px rgba(216, 101, 145, 0.22);
+      transform: translateY(-2px);
+    }
+    .dl4-topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-line);
+      color: var(--pink-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(216, 101, 145, 0.05);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .dl4-topic-pill:active {
+      transform: scale(0.95);
+    }
+    .dl4-topic-pill.active {
+      background: linear-gradient(90deg, #f395b8 0%, #e16e9a 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(216, 101, 145, 0.28);
+    }
+    .dl4-msg-box {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 6px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 8px 24px rgba(216, 101, 145, 0.09);
+    }
+    .dl4-msg-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 13px 13px 11px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+    }
+    .dl4-washi-tr {
+      position: absolute;
+      top: -8px;
+      right: 10px;
+      width: 72px;
+      height: 20px;
+      transform: rotate(22deg);
+      background: linear-gradient(90deg, rgba(251, 200, 220, 0.9) 0%, rgba(254, 224, 236, 0.95) 50%, rgba(251, 200, 220, 0.9) 100%);
+      border-left: 2px dotted rgba(255, 255, 255, 0.9);
+      border-right: 2px dotted rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #e4749f;
+      font-size: 8px;
+      z-index: 8;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(216, 101, 145, 0.14);
+    }
+    .dl4-textarea {
+      background: #ffffff !important;
+      border: 1.5px solid #f6dce7 !important;
+      border-radius: 15px !important;
+      padding: 11px 12px !important;
+      font-size: 14px !important;
+      line-height: 1.55 !important;
+      color: var(--pink-ink) !important;
+      resize: none;
+      box-shadow: inset 0 1px 3px rgba(216, 101, 145, 0.05);
+    }
+    .dl4-textarea:focus {
+      border-color: var(--pink-main) !important;
+      box-shadow: 0 0 0 3px rgba(240, 138, 176, 0.14);
+    }
+    .dl4-photo-slot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .dl4-photo-slot.is-empty {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px dashed var(--pink-main);
+      color: var(--pink-deep);
+      cursor: pointer;
+    }
+    .dl4-photo-slot.is-empty:active {
+      transform: scale(0.95);
+      background: var(--pink-soft);
+    }
+    .dl4-photo-slot.is-filled {
+      background: #ffffff;
+      padding: 3px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 6px 14px rgba(86, 55, 71, 0.10);
+    }
+    .dl4-slot-tape {
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      width: 30px;
+      height: 10px;
+      transform: rotate(-34deg);
+      background: rgba(250, 198, 220, 0.88);
+      border-left: 1.5px dotted rgba(255, 255, 255, 0.9);
+      border-right: 1.5px dotted rgba(255, 255, 255, 0.9);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .dl4-slot-remove {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 21px;
+      height: 21px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f395b8 0%, #d86591 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(216, 101, 145, 0.3);
+      z-index: 8;
+      cursor: pointer;
+    }
+    .dl4-opt-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 5px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.07);
+    }
+    .dl4-opt-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 15px;
+      padding: 8px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+    }
+    .dl4-opt-heart {
+      position: absolute;
+      top: -10px;
+      left: -6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-mid);
+      color: #f08ab0;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(216, 101, 145, 0.2);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .dl4-sticker-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+      box-shadow: 0 2px 6px rgba(216, 101, 145, 0.06);
+    }
+    .dl4-sticker-btn:hover {
+      border-color: var(--pink-main);
+      background: var(--pink-soft);
+    }
+    .dl4-sticker-btn:active {
+      transform: scale(1.16);
+    }
+    .dl4-submit-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #f8a9c6 0%, #f08ab0 52%, #e06d99 100%);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 10px 24px rgba(216, 101, 145, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.16s ease;
+    }
+    .dl4-submit-btn:active {
+      transform: scale(0.985);
+    }
+    .dl4-submit-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+    .dl4-mini-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .dl4-mini-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .dl4-mini-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #e7dce1;
+      transition: background-color 0.2s ease;
+    }
+    .dl4-mini-switch-track::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s ease;
+    }
+    .dl4-mini-switch input:checked + .dl4-mini-switch-track {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+    }
+    .dl4-mini-switch input:checked + .dl4-mini-switch-track::before {
+      transform: translateX(18px);
+    }
+
 </style>
 </head>
 <body>
@@ -3343,7 +3778,7 @@
     </div>
   </div>
 
-  <!-- TRANG FULL-SCREEN: GÓC DAILY (MẪU 02: LỊCH CẢM XÚC TUẦN & 2 THẺ ẢNH SONG SONG) -->
+  <!-- TRANG FULL-SCREEN: GÓC DAILY (LỊCH CẢM XÚC TUẦN & 2 THẺ ẢNH SONG SONG) -->
   <div id="dailyModal" class="hidden fixed inset-0 z-[60] w-full h-[100dvh] studio-sheet flex flex-col overflow-hidden soft-in">
     <!-- Top Fixed Header -->
     <div class="shrink-0 bg-white/88 backdrop-blur-md border-b border-line/80 px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-3">
@@ -3364,7 +3799,7 @@
         </div>
 
         <button type="button" onclick="openDailyComposer()" class="px-3.5 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
-          + Ghi hôm nay
+          + Thêm Daily
         </button>
       </div>
     </div>
@@ -3373,11 +3808,15 @@
     <div id="dailyModalScroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden studio-grid-bg px-4 py-4">
       <div class="max-w-[460px] mx-auto space-y-5 text-sm pb-8">
 
-        <!-- 1. Cảm xúc tuần này (Weekly Mood Strip) -->
+        <!-- 1. Cảm xúc theo tuần (Weekly Mood Strip + Chuyển tuần) -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between px-0.5">
-            <h4 class="text-[15px] font-bold text-ink">Cảm xúc tuần này</h4>
-            <span id="dailyWeekLabel" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-semibold">Tuần này</span>
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <h4 class="text-[15px] font-bold text-ink truncate">Cảm xúc theo tuần</h4>
+            <div class="inline-flex items-center gap-1 shrink-0">
+              <button type="button" onclick="shiftDailySelectedDate(-7)" aria-label="Tuần trước" class="w-7 h-7 rounded-full bg-white border border-line text-berryDark text-xs font-bold flex items-center justify-center active:scale-90 transition">‹</button>
+              <button type="button" id="dailyWeekLabel" onclick="jumpDailyToToday()" class="px-2.5 py-1 rounded-full bg-blush text-berryDark text-[11px] font-bold active:scale-95 transition">Tuần này</button>
+              <button type="button" onclick="shiftDailySelectedDate(7)" aria-label="Tuần sau" class="w-7 h-7 rounded-full bg-white border border-line text-berryDark text-xs font-bold flex items-center justify-center active:scale-90 transition">›</button>
+            </div>
           </div>
           <div id="dailyWeekStrip" class="grid grid-cols-7 gap-1.5"></div>
         </div>
@@ -3385,108 +3824,7 @@
         <!-- 2. Hai thẻ ảnh dán băng keo song song cho Phát & Vy -->
         <div class="grid grid-cols-2 gap-3 pt-2" id="dailyPairCards"></div>
 
-        <!-- 3. Form Ghi Daily có ảnh (Mở khi bấm + Ghi hôm nay hoặc chạm thẻ) -->
-        <div id="dailyComposerCard" class="hidden cp-dashed-box !mt-5 soft-in">
-          <span class="cp-ribbon">GHI DAILY &amp; ẢNH HÔM NAY</span>
-          <form onsubmit="handleSaveDailyStudio(event)" class="cp-dashed-inner pt-4 space-y-3.5">
-            <input id="dailyPhotoFile" type="file" accept="image/*" onchange="previewDailyPhoto(this)" class="hidden" />
-
-            <!-- Chọn người viết -->
-            <div class="flex items-center gap-2">
-              <button type="button" id="dailySenderBtn1" onclick="selectDailySender(1)" class="sender-pill active">
-                <span>🐻</span>
-                <span id="dailySenderLabel1">Phát</span>
-              </button>
-              <button type="button" id="dailySenderBtn2" onclick="selectDailySender(2)" class="sender-pill">
-                <span>🐰</span>
-                <span id="dailySenderLabel2">Vy</span>
-              </button>
-            </div>
-
-            <!-- Chọn tâm trạng -->
-            <div id="dailyMoodGrid" class="grid grid-cols-3 gap-2">
-              <button type="button" data-mood="🥰 Hạnh phúc" onclick="selectDailyMood('🥰 Hạnh phúc')" class="mood-chip active">
-                <span class="text-xl leading-none">🥰</span><span>Hạnh phúc</span>
-              </button>
-              <button type="button" data-mood="😊 Bình yên" onclick="selectDailyMood('😊 Bình yên')" class="mood-chip">
-                <span class="text-xl leading-none">😊</span><span>Bình yên</span>
-              </button>
-              <button type="button" data-mood="🥺 Nhớ thương" onclick="selectDailyMood('🥺 Nhớ thương')" class="mood-chip">
-                <span class="text-xl leading-none">🥺</span><span>Nhớ thương</span>
-              </button>
-              <button type="button" data-mood="🥳 Hào hứng" onclick="selectDailyMood('🥳 Hào hứng')" class="mood-chip">
-                <span class="text-xl leading-none">🥳</span><span>Hào hứng</span>
-              </button>
-              <button type="button" data-mood="😴 Hơi mệt xíu" onclick="selectDailyMood('😴 Hơi mệt xíu')" class="mood-chip">
-                <span class="text-xl leading-none">😴</span><span>Hơi mệt xíu</span>
-              </button>
-              <button type="button" data-mood="🌧️ Cần ôm" onclick="selectDailyMood('🌧️ Cần ôm')" class="mood-chip">
-                <span class="text-xl leading-none">🌧️</span><span>Cần ôm</span>
-              </button>
-            </div>
-
-            <!-- Khu vực chọn ảnh Daily -->
-            <div class="rounded-2xl bg-paper/90 border border-dashed border-pink-300 p-3 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-ink">📷 Ảnh khoảnh khắc hôm nay</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="document.getElementById('dailyPhotoFile').click()" class="px-2.5 py-1 rounded-full bg-blush text-berryDark text-[11px] font-bold hover:bg-berry hover:text-white transition">Chọn ảnh</button>
-                  <button type="button" id="dailyPhotoRemoveBtn" onclick="clearDailyPhotoDraft()" class="hidden px-2 py-1 rounded-full bg-white border border-line text-[11px] text-sub hover:text-red-500">Xóa</button>
-                </div>
-              </div>
-
-              <div id="dailyPhotoPreviewWrap" onclick="document.getElementById('dailyPhotoFile').click()" class="cursor-pointer rounded-2xl overflow-hidden bg-white border border-line aspect-[16/10] flex items-center justify-center relative">
-                <img id="dailyPhotoPreviewImg" src="" alt="Xem trước ảnh Daily" class="hidden w-full h-full object-cover" />
-                <div id="dailyPhotoPlaceholder" class="text-center p-4 space-y-1">
-                  <span class="text-2xl block">📸</span>
-                  <p class="text-xs font-semibold text-ink">Chạm để thêm ảnh Daily hôm nay</p>
-                  <p class="text-[10.5px] text-sub">Ly trà sữa, bữa ăn tối hay khoảnh khắc dễ thương...</p>
-                </div>
-              </div>
-
-              <label class="flex items-center gap-2 text-[11.5px] text-sub cursor-pointer">
-                <input id="dailySyncAlbum" type="checkbox" checked class="accent-berry" />
-                <span>Lưu thêm ảnh này vào Thư viện ảnh</span>
-              </label>
-            </div>
-
-            <!-- Gợi ý nhanh & ô nhập lời nhắn -->
-            <div class="space-y-2">
-              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <button type="button" onclick="insertDailyTemplate('Chúc bé một ngày thật vui vẻ nhé! Tối nay anh qua chở đi ăn nha ♥')" class="quick-date-pill shrink-0">Chúc ngày mới ♥</button>
-                <button type="button" onclick="insertDailyTemplate('Hôm nay đi uống trà sữa với bé vui quá trời 🧋💕')" class="quick-date-pill shrink-0">Uống trà sữa 🧋</button>
-                <button type="button" onclick="insertDailyTemplate('Nhớ người thương quá, mau gặp nhau nha! 🥺♥')" class="quick-date-pill shrink-0">Nhớ thương 🥺</button>
-              </div>
-
-              <textarea id="dailyStudioInput" rows="3" oninput="updateDailyCharCount()" placeholder="Viết đôi dòng nhắn gửi cho hôm nay..." class="lined-paper-area text-[14px]"></textarea>
-
-              <div class="flex items-center justify-between text-[11px] text-sub px-0.5">
-                <span>Hiển thị trên Trang chủ &amp; Góc Daily</span>
-                <span id="dailyCharCount">0 ký tự</span>
-              </div>
-            </div>
-
-            <!-- Việc nhỏ / Khoảnh khắc hôm nay -->
-            <div id="dailyCheckinTags" class="flex flex-wrap gap-1.5">
-              <button type="button" data-tag="🧋 Uống trà sữa" onclick="toggleDailyCheckin('🧋 Uống trà sữa')" class="checkin-chip">🧋 Uống trà sữa</button>
-              <button type="button" data-tag="🍽️ Ăn cùng nhau" onclick="toggleDailyCheckin('🍽️ Ăn cùng nhau')" class="checkin-chip">🍽️ Ăn cùng nhau</button>
-              <button type="button" data-tag="📞 Gọi điện tâm sự" onclick="toggleDailyCheckin('📞 Gọi điện tâm sự')" class="checkin-chip">📞 Gọi điện tâm sự</button>
-              <button type="button" data-tag="🛵 Đi dạo hóng gió" onclick="toggleDailyCheckin('🛵 Đi dạo hóng gió')" class="checkin-chip">🛵 Đi dạo hóng gió</button>
-              <button type="button" data-tag="🎱 Đi đánh bida" onclick="toggleDailyCheckin('🎱 Đi đánh bida')" class="checkin-chip">🎱 Đi đánh bida</button>
-            </div>
-
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" id="dailyDeleteBtn" onclick="handleDeleteDaily()" class="hidden px-3.5 py-2.5 rounded-full bg-red-50 text-red-500 border border-red-200 font-semibold text-xs active:scale-95 transition shrink-0">Xóa</button>
-              <button type="button" onclick="closeDailyComposer()" class="flex-1 py-2.5 rounded-full bg-blush/85 text-berryDark font-semibold text-xs border border-pink-200 active:scale-95 transition">Thu gọn</button>
-              <button id="dailyStudioSaveBtn" type="submit" class="flex-1 py-2.5 rounded-full text-white font-semibold text-xs shadow-[0_6px_16px_rgba(216,101,145,0.28)] active:scale-95 transition inline-flex items-center justify-center gap-1" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
-                <span>♥</span>
-                <span>Lưu Daily</span>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- 4. Nhật ký Daily gần đây (có ảnh thu nhỏ bên trái) -->
+        <!-- 3. Nhật ký Daily gần đây (có ảnh thu nhỏ bên trái, chạm để sửa) -->
         <div class="space-y-2.5 pt-1">
           <div class="flex items-center justify-between px-0.5">
             <h4 class="text-[15px] font-bold text-ink">Nhật ký Daily gần đây</h4>
@@ -3496,6 +3834,281 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- TRANG FULL-SCREEN: THÊM DAILY MỚI (SCRAPBOOK PASTEL STUDIO + CHỌN NGÀY GIỜ + TỐI ĐA 4 ẢNH) -->
+  <div id="dailyComposerModal" class="hidden fixed inset-0 z-[64] w-full h-[100dvh] dl4-sheet flex flex-col overflow-hidden soft-in">
+    <form id="dailyComposerCard" onsubmit="handleSaveDailyStudio(event)" class="flex flex-col w-full h-full min-h-0">
+      <input id="dailyPhotoFile" type="file" accept="image/*" multiple onchange="previewDailyPhoto(this)" class="hidden" />
+
+      <!-- Top Header Bar -->
+      <div class="shrink-0 dl4-topbar px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-3">
+        <div class="max-w-[460px] mx-auto flex items-center justify-between gap-2">
+          <button type="button" onclick="closeDailyComposer()" class="inline-flex items-center gap-1 text-berryDark font-bold text-[13.5px] active:scale-95 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Quay lại</span>
+            <span class="text-[10px] text-berry -mt-2">♥</span>
+          </button>
+
+          <h3 id="dailyComposerTitle" class="text-[17.5px] font-bold text-ink tracking-tight flex items-center gap-1.5 truncate">
+            <span>💕</span>
+            <span>Thêm Daily Mới</span>
+            <span>✨</span>
+          </h3>
+
+          <button type="button" onclick="closeDailyComposer()" class="text-[13.5px] font-semibold text-sub hover:text-berryDark active:scale-95 transition shrink-0">
+            Hủy
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Studio Body -->
+      <div id="dailyComposerScroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-3.5">
+        <div class="max-w-[460px] mx-auto space-y-4 text-sm pb-5">
+
+          <!-- 1. Hàng Người đăng & Pill Ngày / Giờ -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[12.5px] font-bold text-ink shrink-0">Người đăng:</span>
+                <div class="dl4-seg-wrap">
+                  <button type="button" id="dailySenderBtn1" onclick="selectDailySender(1)" class="dl4-seg-btn active">
+                    <span id="dailySenderLabel1">Phát</span>
+                    <span class="text-[10px]">♥</span>
+                  </button>
+                  <button type="button" id="dailySenderBtn2" onclick="selectDailySender(2)" class="dl4-seg-btn">
+                    <span id="dailySenderLabel2">Vy</span>
+                    <span class="text-[10px]">♥</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" id="dailyDatePillBtn" onclick="toggleDailyDateTimeDrawer()" class="dl4-date-pill shrink-0">
+                <span>📅</span>
+                <span id="dailyDatePillText">14/12/2026 • Hôm nay</span>
+                <span id="dailyDatePillCaret" class="text-[10px] text-berryDark">▾</span>
+              </button>
+            </div>
+
+            <!-- Ngăn chọn Ngày & Giờ chi tiết (Chạm pill ngày giờ để mở/đóng) -->
+            <div id="dailyDateTimeDrawer" class="hidden dl4-dt-drawer space-y-2.5 soft-in">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ink flex items-center gap-1.5">
+                  <span>🕒</span>
+                  <span>Chọn ngày &amp; giờ ghi nhận</span>
+                </span>
+                <button type="button" onclick="setDailyDateTimeNow()" class="text-[11px] font-bold text-berryDark hover:underline">↻ Hiện tại</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="min-w-0">
+                  <label for="dailyDateInput" class="block text-[10.5px] font-semibold text-sub mb-1">Ngày</label>
+                  <input id="dailyDateInput" type="date" required onchange="onDailyDateInputChange(this.value)" class="dl4-dt-input" />
+                </div>
+                <div class="min-w-0">
+                  <label for="dailyTimeInput" class="block text-[10.5px] font-semibold text-sub mb-1">Giờ</label>
+                  <input id="dailyTimeInput" type="time" required oninput="updateDailyComposerHeaderPreview()" class="dl4-dt-input" />
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <button type="button" onclick="setDailyQuickDateOffset(0)" class="dl4-quick-chip shrink-0">Hôm nay</button>
+                <button type="button" onclick="setDailyQuickDateOffset(-1)" class="dl4-quick-chip shrink-0">Hôm qua</button>
+                <button type="button" onclick="setDailyQuickTime('08:30')" class="dl4-quick-chip shrink-0">☀️ 08:30</button>
+                <button type="button" onclick="setDailyQuickTime('12:00')" class="dl4-quick-chip shrink-0">🍱 12:00</button>
+                <button type="button" onclick="setDailyQuickTime('19:30')" class="dl4-quick-chip shrink-0">🍽️ 19:30</button>
+                <button type="button" onclick="setDailyQuickTime('22:00')" class="dl4-quick-chip shrink-0">🌙 22:00</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Ruy-băng phân cách TÂM TRẠNG HÔM NAY -->
+          <div class="dl4-ribbon-row">
+            <span class="dl4-ribbon-line"></span>
+            <span class="dl4-ribbon-tag">
+              <span>TÂM TRẠNG HÔM NAY</span>
+              <span id="dailyRibbonMoodEmoji" class="text-sm leading-none">🥰</span>
+            </span>
+            <span class="dl4-ribbon-line"></span>
+          </div>
+
+          <!-- 3. Chọn tâm trạng (Hàng thẻ vuông pastel) -->
+          <div class="space-y-2">
+            <p class="text-[13px] font-bold text-ink px-0.5">Hôm nay đối với hai đứa thế nào?</p>
+            <div id="dailyMoodGrid" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 px-0.5">
+              <button type="button" data-mood="🥰 Hạnh phúc" onclick="selectDailyMood('🥰 Hạnh phúc')" class="dl4-mood-card active">
+                <span class="text-[24px] leading-none">🥰</span>
+                <span class="text-[11px] font-bold text-ink">Hạnh phúc</span>
+              </button>
+              <button type="button" data-mood="😍 Siêu yêu" onclick="selectDailyMood('😍 Siêu yêu')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">😍</span>
+                <span class="text-[11px] font-bold text-ink">Siêu yêu</span>
+              </button>
+              <button type="button" data-mood="🥺 Nhớ bé" onclick="selectDailyMood('🥺 Nhớ bé')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">🥺</span>
+                <span class="text-[11px] font-bold text-ink">Nhớ bé</span>
+              </button>
+              <button type="button" data-mood="🌸 Bình yên" onclick="selectDailyMood('🌸 Bình yên')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">🌸</span>
+                <span class="text-[11px] font-bold text-ink">Bình yên</span>
+              </button>
+              <button type="button" data-mood="🧸 Nhõng nhẽo" onclick="selectDailyMood('🧸 Nhõng nhẽo')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">🧸</span>
+                <span class="text-[11px] font-bold text-ink">Nhõng nhẽo</span>
+              </button>
+              <button type="button" data-mood="🍜 Đang đói" onclick="selectDailyMood('🍜 Đang đói')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">🍜</span>
+                <span class="text-[11px] font-bold text-ink">Đang đói</span>
+              </button>
+              <button type="button" data-mood="🍿 Hẹn hò" onclick="selectDailyMood('🍿 Hẹn hò')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">🍿</span>
+                <span class="text-[11px] font-bold text-ink">Hẹn hò</span>
+              </button>
+              <button type="button" data-mood="😴 Hơi mệt" onclick="selectDailyMood('😴 Hơi mệt')" class="dl4-mood-card">
+                <span class="text-[24px] leading-none">😴</span>
+                <span class="text-[11px] font-bold text-ink">Hơi mệt</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Chủ đề / Nhãn -->
+          <div class="space-y-2">
+            <p class="text-[13px] font-bold text-ink px-0.5">Chủ đề / Nhãn ✨</p>
+            <div id="dailyCheckinTags" class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-tag="✨ Góc Daily" onclick="toggleDailyCheckin('✨ Góc Daily')" class="dl4-topic-pill active">✨ Góc Daily</button>
+              <button type="button" data-tag="💌 Lời nhắn" onclick="toggleDailyCheckin('💌 Lời nhắn')" class="dl4-topic-pill">💌 Lời nhắn</button>
+              <button type="button" data-tag="🍜 Ăn uống" onclick="toggleDailyCheckin('🍜 Ăn uống')" class="dl4-topic-pill">🍜 Ăn uống</button>
+              <button type="button" data-tag="🧸 Xả giận" onclick="toggleDailyCheckin('🧸 Xả giận')" class="dl4-topic-pill">🧸 Xả giận</button>
+              <button type="button" data-tag="🎬 Hẹn hò" onclick="toggleDailyCheckin('🎬 Hẹn hò')" class="dl4-topic-pill">🎬 Hẹn hò</button>
+              <button type="button" data-tag="🎁 Kỷ niệm" onclick="toggleDailyCheckin('🎁 Kỷ niệm')" class="dl4-topic-pill">🎁 Kỷ niệm</button>
+            </div>
+          </div>
+
+          <!-- 5. Hộp Lời nhắn cho đối phương (dán băng keo & gấu ngủ dễ thương) -->
+          <div class="dl4-msg-box !mt-5">
+            <span class="dl4-washi-tr"><span>♥</span><span>♥</span><span>♥</span></span>
+            <div class="dl4-msg-inner space-y-2.5 relative">
+              <div>
+                <p class="text-[13.5px] font-bold text-ink flex items-center gap-1.5">
+                  <span>Lời nhắn cho đối phương</span>
+                  <span>📝</span>
+                </p>
+                <p class="text-[11px] text-sub mt-0.5">Viết bằng cả yêu thương... ♥</p>
+              </div>
+
+              <textarea id="dailyStudioInput" rows="4" maxlength="500" oninput="updateDailyCharCount()" placeholder="Hôm nay có chuyện gì vui, kể cho người thương nghe nha..." class="dl4-textarea"></textarea>
+
+              <div class="flex items-center justify-between gap-2 pr-12">
+                <span id="dailyCharCount" class="text-[11px] font-semibold text-sub">0 / 500 ký tự</span>
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                  <button type="button" onclick="insertDailyTemplate('Chúc bé một ngày thật vui vẻ nhé! Tối nay anh qua chở đi ăn nha ♥')" class="dl4-quick-chip shrink-0">Chúc ngày mới</button>
+                  <button type="button" onclick="insertDailyTemplate('Hôm nay bên người thương vui quá trời, mong ngày nào cũng ngọt ngào thế này ♥')" class="dl4-quick-chip shrink-0">Ngọt ngào ♥</button>
+                </div>
+              </div>
+
+              <!-- Cute Sleeping Teddy Bear Sticker -->
+              <div class="absolute -bottom-3 -right-2 w-14 h-12 pointer-events-none select-none drop-shadow-xs">
+                <svg viewBox="0 0 76 62" fill="none">
+                  <ellipse cx="40" cy="44" rx="23" ry="13" fill="#dca988" stroke="#6c4539" stroke-width="1.8"/>
+                  <circle cx="24" cy="24" r="6" fill="#d29c7a" stroke="#6c4539" stroke-width="1.8"/>
+                  <circle cx="48" cy="23" r="6" fill="#d29c7a" stroke="#6c4539" stroke-width="1.8"/>
+                  <circle cx="36" cy="31" r="14" fill="#e5b697" stroke="#6c4539" stroke-width="1.8"/>
+                  <ellipse cx="36" cy="35" rx="5.5" ry="3.8" fill="#fbe6d8"/>
+                  <ellipse cx="36" cy="33.5" rx="2.1" ry="1.4" fill="#6c4539"/>
+                  <path d="M28.5 30.5c1.2 1.2 2.8 1.2 4 0" stroke="#6c4539" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M39.5 30.5c1.2 1.2 2.8 1.2 4 0" stroke="#6c4539" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="27" cy="34" rx="2.5" ry="1.4" fill="#f395b8" fill-opacity="0.65"/>
+                  <ellipse cx="45" cy="34" rx="2.5" ry="1.4" fill="#f395b8" fill-opacity="0.65"/>
+                  <ellipse cx="26" cy="45" rx="6" ry="4" fill="#e5b697" stroke="#6c4539" stroke-width="1.7"/>
+                  <ellipse cx="47" cy="45" rx="6" ry="4" fill="#e5b697" stroke="#6c4539" stroke-width="1.7"/>
+                  <ellipse cx="59" cy="45" rx="4.5" ry="3.5" fill="#d29c7a" stroke="#6c4539" stroke-width="1.6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Thêm hình ảnh / khoảnh khắc (Lưới 4 ô vuông tối đa 4 ảnh) -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <div>
+                <p class="text-[13.5px] font-bold text-ink">Thêm hình ảnh / khoảnh khắc 📷</p>
+                <p id="dailyPhotoCountHint" class="text-[11px] text-sub">Ảnh hôm nay (Tối đa 4 ảnh)</p>
+              </div>
+              <button type="button" id="dailyClearAllPhotosBtn" onclick="clearDailyPhotoDraft()" class="hidden text-[11px] font-semibold text-sub hover:text-red-500">Xóa hết ảnh</button>
+            </div>
+
+            <div id="dailyPhotoSlotsGrid" class="grid grid-cols-4 gap-2.5 pt-1"></div>
+          </div>
+
+          <!-- 7. Hộp tùy chọn Ghim / Thông báo / Lưu thư viện -->
+          <div class="dl4-opt-card !mt-5">
+            <span class="dl4-opt-heart">♥</span>
+            <div class="dl4-opt-inner divide-y divide-line/65">
+              <div class="py-2 flex items-center justify-between gap-2.5">
+                <span class="text-[12.5px] font-semibold text-ink leading-snug">📌 Ghim lên Màn hình chính (Lời nhắn hôm nay)</span>
+                <label class="dl4-mini-switch">
+                  <input id="dailyPinHomeToggle" type="checkbox" checked />
+                  <span class="dl4-mini-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="py-2 flex items-center justify-between gap-2.5">
+                <span class="text-[12.5px] font-semibold text-ink leading-snug">🔔 Gửi thông báo cho <span id="dailyNotifyPartnerName">Vy</span> ngay lập tức</span>
+                <label class="dl4-mini-switch">
+                  <input id="dailyNotifyPartnerToggle" type="checkbox" checked />
+                  <span class="dl4-mini-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="py-2 flex items-center justify-between gap-2.5">
+                <span class="text-[12.5px] font-semibold text-ink leading-snug">🖼️ Lưu thêm ảnh vào Thư viện ảnh</span>
+                <label class="dl4-mini-switch">
+                  <input id="dailySyncAlbum" type="checkbox" checked />
+                  <span class="dl4-mini-switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Sticky Dock: Stickers + Đăng Lời Nhắn + Lưu nháp / Xóa -->
+      <div class="shrink-0 bg-white/94 backdrop-blur-md border-t border-dashed border-pink-200 px-4 pt-2.5 pb-[calc(0.85rem+env(safe-area-inset-bottom))]">
+        <div class="max-w-[460px] mx-auto space-y-2.5">
+          <!-- Dải dán sticker nhanh -->
+          <div class="flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span class="text-[11.5px] font-bold text-ink shrink-0 mr-0.5">Dán sticker:</span>
+            <button type="button" onclick="insertDailySticker('🧸')" class="dl4-sticker-btn shrink-0" title="Gấu bông">🧸</button>
+            <button type="button" onclick="insertDailySticker('❤️')" class="dl4-sticker-btn shrink-0" title="Trái tim">❤️</button>
+            <button type="button" onclick="insertDailySticker('✨')" class="dl4-sticker-btn shrink-0" title="Lấp lánh">✨</button>
+            <button type="button" onclick="insertDailySticker('🐱')" class="dl4-sticker-btn shrink-0" title="Mèo cute">🐱</button>
+            <button type="button" onclick="insertDailySticker('🌸')" class="dl4-sticker-btn shrink-0" title="Hoa đào">🌸</button>
+            <button type="button" onclick="insertDailySticker('🍫')" class="dl4-sticker-btn shrink-0" title="Socola">🍫</button>
+            <button type="button" onclick="insertDailySticker('💌')" class="dl4-sticker-btn shrink-0" title="Thư tình">💌</button>
+          </div>
+
+          <!-- Nút Đăng Lời Nhắn chính -->
+          <button id="dailyStudioSaveBtn" type="submit" class="dl4-submit-btn">
+            <span class="absolute left-5 top-1.5 text-white/30 text-sm pointer-events-none select-none">♥</span>
+            <span class="absolute right-6 bottom-1 text-white/25 text-lg pointer-events-none select-none">♥</span>
+            <span id="dailyStudioSaveLabel">Đăng Lời Nhắn ♥</span>
+          </button>
+
+          <!-- Lưu nháp & Xóa bài -->
+          <div class="flex items-center justify-center gap-5">
+            <button type="button" onclick="saveDailyDraftLocal()" class="text-[12.5px] font-semibold text-sub hover:text-berryDark transition">
+              Lưu nháp
+            </button>
+            <button type="button" id="dailyDeleteBtn" onclick="handleDeleteDaily()" class="hidden text-[12.5px] font-semibold text-red-500 hover:underline transition">
+              Xóa bài này
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
   </div>
 
   <!-- TRANG FULL-SCREEN: VIẾT THƯ MỚI (MẪU 02: TRANG GIẤY THƯ TOÀN KHUNG DÁN BĂNG KEO & TEM THƯ) -->
@@ -4164,7 +4777,7 @@
   </div>
 
   <!-- LIGHTBOX -->
-  <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/95 flex flex-col justify-between p-4 text-white">
+  <div id="lightbox" class="hidden fixed inset-0 z-[68] bg-black/95 flex flex-col justify-between p-4 text-white">
     <div class="flex items-center justify-between">
       <span id="lbCounter" class="text-xs text-white/75"></span>
       <div class="flex items-center gap-2">
@@ -4205,7 +4818,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.13.35';
+    const APP_BUILD_VERSION = '2026.12.14.37';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -5077,7 +5690,7 @@
     }
 
     function isAnyEditorActive() {
-      const activeIds = ['coupleProfileModal', 'dailyComposerCard', 'letterWriteModal', 'addModal', 'detailModal'];
+      const activeIds = ['coupleProfileModal', 'dailyComposerModal', 'dailyComposerCard', 'letterWriteModal', 'addModal', 'detailModal'];
       return activeIds.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -5828,7 +6441,7 @@
     }
 
     function closeAllModalsSafe() {
-      ['coupleProfileModal', 'dailyModal', 'ventModal', 'foodModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
+      ['coupleProfileModal', 'dailyComposerModal', 'dailyModal', 'ventModal', 'foodModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -6206,13 +6819,24 @@
     }
 
     const DAILY_HISTORY_KEY = 'phat_vy_daily_history_v1';
+    const DAILY_DRAFT_KEY = 'phat_vy_daily_draft_v1';
     let dailyCurrentMood = '🥰 Hạnh phúc';
     let dailyCurrentSender = 'Phát';
-    let dailySelectedCheckins = [];
+    let dailySelectedCheckins = ['✨ Góc Daily'];
     let dailySelectedDateIso = '';
-    let dailyDraftPhotoDataUrl = '';
-    let dailyDraftExistingUrl = '';
+    let dailyPhotoItems = []; // [{ type: 'existing'|'new', src: string }] max 4
     let dailyEditingEntryId = '';
+
+    function parseDailyPhotoUrls(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) {
+        return raw.map(u => String(u || '').trim()).filter(Boolean).slice(0, 4);
+      }
+      const str = String(raw || '').trim();
+      if (!str) return [];
+      if (str.startsWith('data:image')) return [str];
+      return str.split(',').map(u => u.trim()).filter(Boolean).slice(0, 4);
+    }
 
     function getMoodEmojiOnly(moodStr) {
       const s = String(moodStr || '🥰 Hạnh phúc').trim();
@@ -6220,8 +6844,20 @@
       return parts[0] || '🥰';
     }
 
+    function nowTimeHHMM() {
+      const n = new Date();
+      return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function normalizeDailyTime(val) {
+      const m = String(val || '').trim().match(/^(\d{1,2}):(\d{2})/);
+      if (!m) return nowTimeHHMM();
+      const hh = Math.min(23, Math.max(0, parseInt(m[1], 10)));
+      const mm = Math.min(59, Math.max(0, parseInt(m[2], 10)));
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
     function getDailyHistory() {
-      // Ưu tiên dữ liệu đồng bộ từ sheet Daily trên Google Sheets
       if (Array.isArray(appData.daily) && appData.daily.length > 0) {
         return [...appData.daily].sort((a, b) => {
           const dateCmp = String(b.isoDate || b.date || '').localeCompare(String(a.isoDate || a.date || ''));
@@ -6230,7 +6866,6 @@
         });
       }
 
-      // Fallback tương thích với dữ liệu cũ (nếu chưa đồng bộ sheet Daily)
       let localList = [];
       try {
         const raw = JSON.parse(localStorage.getItem(DAILY_HISTORY_KEY) || '[]');
@@ -6275,8 +6910,9 @@
       const cfg = (appData && appData.config) || {};
       const hist = getDailyHistory();
       const todayItem = hist.find(x => (x.isoDate || x.date) === todayISO()) || hist[0];
-      const latestMood = (todayItem && todayItem.mood) || cfg.daily_mood || '🥰 Hạnh phúc';
-      const latestPhoto = (todayItem && todayItem.photo_url) || cfg.daily_photo_url || '';
+      const latestMood = cfg.daily_mood || (todayItem && todayItem.mood) || '🥰 Hạnh phúc';
+      const photos = parseDailyPhotoUrls(cfg.daily_photo_url || (todayItem && todayItem.photo_url) || '');
+      const latestPhoto = photos[0] || '';
 
       if (badge) badge.textContent = latestMood;
       if (thumb) {
@@ -6320,13 +6956,13 @@
       }
     }
 
-    function getCurrentWeekDays() {
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const dayOfWeek = today.getDay();
+    function getCurrentWeekDays(anchorIso) {
+      const baseDt = parseLocalDate(anchorIso || dailySelectedDateIso || todayISO()) || new Date();
+      const anchor = new Date(baseDt.getFullYear(), baseDt.getMonth(), baseDt.getDate());
+      const dayOfWeek = anchor.getDay();
       const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday = new Date(today);
-      monday.setDate(today.getDate() + diffToMonday);
+      const monday = new Date(anchor);
+      monday.setDate(anchor.getDate() + diffToMonday);
 
       const labels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
       const days = [];
@@ -6340,8 +6976,19 @@
       return days;
     }
 
+    function shiftDailySelectedDate(deltaDays) {
+      const baseDt = parseLocalDate(dailySelectedDateIso || todayISO()) || new Date();
+      baseDt.setDate(baseDt.getDate() + deltaDays);
+      const nextIso = `${baseDt.getFullYear()}-${String(baseDt.getMonth() + 1).padStart(2, '0')}-${String(baseDt.getDate()).padStart(2, '0')}`;
+      selectDailyWeekDay(nextIso);
+    }
+
+    function jumpDailyToToday() {
+      selectDailyWeekDay(todayISO());
+    }
+
     function selectDailyWeekDay(iso) {
-      dailySelectedDateIso = iso;
+      dailySelectedDateIso = iso || todayISO();
       renderDailyWeekStrip();
       renderDailyPairCards();
     }
@@ -6350,13 +6997,20 @@
       const box = document.getElementById('dailyWeekStrip');
       if (!box) return;
       const hist = getDailyHistory();
-      const week = getCurrentWeekDays();
+      const anchorIso = dailySelectedDateIso || todayISO();
+      const week = getCurrentWeekDays(anchorIso);
       const orbBgs = ['#fde6ef', '#fef3c7', '#ffe8dc', '#fce1ec', '#e3efff', '#f6efc7', '#fde3f0'];
+
+      const lblEl = document.getElementById('dailyWeekLabel');
+      if (lblEl) {
+        const hasToday = week.some(d => d.isToday);
+        lblEl.textContent = hasToday ? 'Tuần này' : `${week[0].ddmm} – ${week[6].ddmm}`;
+      }
 
       box.innerHTML = week.map((d, i) => {
         const dayEntries = hist.filter(x => (x.isoDate || x.date) === d.iso);
         const moodEmoji = dayEntries.length ? getMoodEmojiOnly(dayEntries[0].mood) : (d.isToday ? '💖' : '♡');
-        const selected = dailySelectedDateIso === d.iso;
+        const selected = anchorIso === d.iso;
         return `
           <button type="button" onclick="selectDailyWeekDay('${d.iso}')" class="dl2-week-cell ${selected ? 'is-selected' : ''}">
             <span class="text-[10.5px] font-bold ${selected ? 'text-berryDark' : 'text-sub'}">${d.label}</span>
@@ -6408,8 +7062,9 @@
           `;
         }
 
-        const lbKey = entry.photo_url
-          ? registerLightboxPayload([{ url: entry.photo_url, caption: `${name} • ${entry.note || ''}`, date: targetIso }])
+        const photos = parseDailyPhotoUrls(entry.photo_url);
+        const lbKey = photos.length
+          ? registerLightboxPayload(photos.map(u => ({ url: u, caption: `${name} • ${entry.note || ''}`, date: targetIso })))
           : '';
 
         return `
@@ -6420,9 +7075,10 @@
               <span class="px-1.5 py-0.5 rounded-full bg-white/90 text-[9.5px] font-bold text-berryDark truncate max-w-[58%] shadow-2xs">${esc(entry.mood || '🥰 Hạnh phúc')}</span>
             </div>
 
-            ${entry.photo_url ? `
-              <div onclick="event.stopPropagation(); openRegisteredLightbox('${lbKey}', 0)" class="rounded-xl overflow-hidden bg-white border border-white shadow-xs aspect-[4/3]">
-                <img src="${esc(entry.photo_url)}" loading="lazy" alt="Ảnh Daily ${esc(name)}" class="w-full h-full object-cover" />
+            ${photos.length ? `
+              <div onclick="event.stopPropagation(); openRegisteredLightbox('${lbKey}', 0)" class="relative rounded-xl overflow-hidden bg-white border border-white shadow-xs aspect-[4/3]">
+                <img src="${esc(photos[0])}" loading="lazy" alt="Ảnh Daily ${esc(name)}" class="w-full h-full object-cover" />
+                ${photos.length > 1 ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-full bg-black/55 text-white text-[9.5px] font-bold">+${photos.length - 1}</span>` : ''}
               </div>
             ` : `
               <div class="rounded-xl border border-dashed border-pink-200 bg-white/60 py-3 px-2 text-center">
@@ -6445,87 +7101,290 @@
         buildCard(2, n2, '🐰', 'card-p2', 'tape-cream', entry2);
     }
 
-    function openDailyComposer(preferredSlot) {
+    function updateDailyComposerHeaderPreview() {
       const cfg = (appData && appData.config) || {};
       const n1 = cfg.name_1 || 'Phát';
       const n2 = cfg.name_2 || 'Vy';
-      const slot = preferredSlot || (dailyCurrentSender === n2 ? 2 : 1);
-      selectDailySender(slot);
+      const partnerName = dailyCurrentSender === n1 ? n2 : n1;
 
+      const dateVal = (document.getElementById('dailyDateInput') && document.getElementById('dailyDateInput').value) || dailySelectedDateIso || todayISO();
+      const timeVal = (document.getElementById('dailyTimeInput') && document.getElementById('dailyTimeInput').value) || nowTimeHHMM();
+
+      const pillTxt = document.getElementById('dailyDatePillText');
+      if (pillTxt) {
+        const dayStr = dateVal === todayISO()
+          ? `${formatVNDate(dateVal)} • ${timeVal}`
+          : `${formatVNDate(dateVal)} • ${timeVal}`;
+        pillTxt.textContent = dayStr;
+      }
+
+      const titleEl = document.getElementById('dailyComposerTitle');
+      if (titleEl) {
+        titleEl.innerHTML = dailyEditingEntryId
+          ? '<span>💕</span><span>Sửa Daily</span><span>✨</span>'
+          : '<span>💕</span><span>Thêm Daily Mới</span><span>✨</span>';
+      }
+
+      const saveLbl = document.getElementById('dailyStudioSaveLabel');
+      if (saveLbl) {
+        saveLbl.textContent = dailyEditingEntryId ? 'Cập Nhật Lời Nhắn ♥' : 'Đăng Lời Nhắn ♥';
+      }
+
+      const notifySpan = document.getElementById('dailyNotifyPartnerName');
+      if (notifySpan) notifySpan.textContent = partnerName;
+
+      const ribEmoji = document.getElementById('dailyRibbonMoodEmoji');
+      if (ribEmoji) ribEmoji.textContent = getMoodEmojiOnly(dailyCurrentMood);
+    }
+
+    function toggleDailyDateTimeDrawer(forceOpen) {
+      const drawer = document.getElementById('dailyDateTimeDrawer');
+      const btn = document.getElementById('dailyDatePillBtn');
+      const caret = document.getElementById('dailyDatePillCaret');
+      if (!drawer) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      if (btn) btn.classList.toggle('is-open', shouldOpen);
+      if (caret) caret.textContent = shouldOpen ? '▴' : '▾';
+    }
+
+    function renderDailyPhotoSlots() {
+      const grid = document.getElementById('dailyPhotoSlotsGrid');
+      const hint = document.getElementById('dailyPhotoCountHint');
+      const clearBtn = document.getElementById('dailyClearAllPhotosBtn');
+      if (!grid) return;
+
+      if (hint) {
+        hint.textContent = dailyPhotoItems.length > 0
+          ? `Đã chọn ${dailyPhotoItems.length}/4 ảnh hôm nay`
+          : 'Ảnh hôm nay (Tối đa 4 ảnh)';
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', dailyPhotoItems.length === 0);
+      }
+
+      let slotsHtml = '';
+      for (let i = 0; i < 4; i++) {
+        const item = dailyPhotoItems[i];
+        if (item && item.src) {
+          slotsHtml += `
+            <div class="dl4-photo-slot is-filled">
+              ${i === 0 ? '<span class="dl4-slot-tape"></span>' : ''}
+              <button type="button" onclick="removeDailyPhotoAt(${i})" aria-label="Xóa ảnh ${i + 1}" class="dl4-slot-remove">✕</button>
+              <div class="w-full h-full rounded-[12px] overflow-hidden bg-paper">
+                <img src="${esc(item.src)}" alt="Ảnh Daily ${i + 1}" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          `;
+        } else {
+          const isPrimaryAdd = i === dailyPhotoItems.length;
+          slotsHtml += `
+            <button type="button" onclick="document.getElementById('dailyPhotoFile').click()" class="dl4-photo-slot is-empty">
+              <span class="text-xl leading-none font-light text-berry">+</span>
+              ${isPrimaryAdd ? '<span class="text-[10.5px] font-bold text-berryDark mt-1">Thêm ảnh</span>' : ''}
+            </button>
+          `;
+        }
+      }
+      grid.innerHTML = slotsHtml;
+    }
+
+    function removeDailyPhotoAt(idx) {
+      if (idx < 0 || idx >= dailyPhotoItems.length) return;
+      dailyPhotoItems.splice(idx, 1);
+      renderDailyPhotoSlots();
+    }
+
+    async function previewDailyPhoto(input) {
+      const files = Array.from((input && input.files) || []);
+      if (!files.length) return;
+      const remaining = 4 - dailyPhotoItems.length;
+      if (remaining <= 0) {
+        showToast('Tối đa 4 ảnh cho mỗi bài Daily nhé ♥');
+        input.value = '';
+        return;
+      }
+      try {
+        const toAdd = files.slice(0, remaining);
+        for (const file of toAdd) {
+          const compressed = await compressImage(file, 1080, 0.8);
+          dailyPhotoItems.push({ type: 'new', src: compressed });
+        }
+        if (files.length > remaining) {
+          showToast('Chỉ giữ tối đa 4 ảnh cho mỗi bài Daily');
+        }
+        renderDailyPhotoSlots();
+      } catch (err) {
+        showToast('Lỗi chọn ảnh: ' + err.message);
+      } finally {
+        if (input) input.value = '';
+      }
+    }
+
+    function clearDailyPhotoDraft() {
+      dailyPhotoItems = [];
+      const fileInput = document.getElementById('dailyPhotoFile');
+      if (fileInput) fileInput.value = '';
+      renderDailyPhotoSlots();
+    }
+
+    function saveDailyDraftLocal() {
+      const input = document.getElementById('dailyStudioInput');
+      const dateEl = document.getElementById('dailyDateInput');
+      const timeEl = document.getElementById('dailyTimeInput');
+      const draft = {
+        date: (dateEl && dateEl.value) || dailySelectedDateIso || todayISO(),
+        time: (timeEl && timeEl.value) || nowTimeHHMM(),
+        sender: dailyCurrentSender,
+        mood: dailyCurrentMood,
+        note: (input && input.value) || '',
+        checkins: [...dailySelectedCheckins],
+        savedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(DAILY_DRAFT_KEY, JSON.stringify(draft));
+        showToast('Đã lưu nháp lời nhắn Daily ♥');
+      } catch (e) {
+        showToast('Không thể lưu nháp trên thiết bị này');
+      }
+    }
+
+    function getDailyDraftLocal() {
+      try {
+        return JSON.parse(localStorage.getItem(DAILY_DRAFT_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearDailyDraftLocal() {
+      try { localStorage.removeItem(DAILY_DRAFT_KEY); } catch (e) {}
+    }
+
+    function loadDailyDraftForDateAndSender(targetIso, targetSender) {
       const hist = getDailyHistory();
-      const targetIso = dailySelectedDateIso || todayISO();
-      const targetSender = slot === 2 ? n2 : n1;
       const existing = hist.find(x => (x.isoDate || x.date) === targetIso && x.sender === targetSender);
+      const localDraft = !existing ? getDailyDraftLocal() : null;
+      const useDraft = localDraft && localDraft.date === targetIso && localDraft.sender === targetSender;
 
       dailyEditingEntryId = (existing && existing.id) || '';
       const delBtn = document.getElementById('dailyDeleteBtn');
       if (delBtn) delBtn.classList.toggle('hidden', !dailyEditingEntryId);
 
-      dailyCurrentMood = (existing && existing.mood) || '🥰 Hạnh phúc';
-      dailySelectedCheckins = (existing && Array.isArray(existing.checkins)) ? [...existing.checkins] : [];
-      selectDailyMood(dailyCurrentMood);
+      const dateEl = document.getElementById('dailyDateInput');
+      const timeEl = document.getElementById('dailyTimeInput');
+      if (dateEl) dateEl.value = targetIso;
+      if (timeEl) {
+        if (existing && existing.timeLabel && /^\d{1,2}:\d{2}/.test(existing.timeLabel)) {
+          timeEl.value = normalizeDailyTime(existing.timeLabel);
+        } else if (useDraft && localDraft.time) {
+          timeEl.value = normalizeDailyTime(localDraft.time);
+        } else {
+          timeEl.value = nowTimeHHMM();
+        }
+      }
+
+      const loadedMood = (existing && existing.mood) || (useDraft && localDraft.mood) || '🥰 Hạnh phúc';
+      dailySelectedCheckins = (existing && Array.isArray(existing.checkins) && existing.checkins.length)
+        ? [...existing.checkins]
+        : ((useDraft && Array.isArray(localDraft.checkins) && localDraft.checkins.length) ? [...localDraft.checkins] : ['✨ Góc Daily']);
+
+      selectDailyMood(loadedMood);
       syncDailyCheckinUI();
 
       const input = document.getElementById('dailyStudioInput');
-      if (input) input.value = (existing && existing.note) || '';
+      if (input) input.value = (existing && existing.note) || (useDraft && localDraft.note) || '';
       updateDailyCharCount();
 
-      dailyDraftPhotoDataUrl = '';
-      dailyDraftExistingUrl = (existing && existing.photo_url) || '';
+      const existingPhotos = parseDailyPhotoUrls(existing && existing.photo_url);
+      dailyPhotoItems = existingPhotos.map(url => ({ type: 'existing', src: url }));
       const fileInput = document.getElementById('dailyPhotoFile');
       if (fileInput) fileInput.value = '';
-      syncDailyPhotoPreviewUI();
+      renderDailyPhotoSlots();
+      updateDailyComposerHeaderPreview();
+    }
 
-      const card = document.getElementById('dailyComposerCard');
-      if (card) {
-        card.classList.remove('hidden');
-        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    function onDailyDateInputChange(val) {
+      if (!val) return;
+      dailySelectedDateIso = val;
+      renderDailyWeekStrip();
+      renderDailyPairCards();
+      loadDailyDraftForDateAndSender(val, dailyCurrentSender);
+    }
+
+    function setDailyDateTimeNow() {
+      const today = todayISO();
+      const nowT = nowTimeHHMM();
+      dailySelectedDateIso = today;
+      const dateEl = document.getElementById('dailyDateInput');
+      const timeEl = document.getElementById('dailyTimeInput');
+      if (dateEl) dateEl.value = today;
+      if (timeEl) timeEl.value = nowT;
+      renderDailyWeekStrip();
+      renderDailyPairCards();
+      loadDailyDraftForDateAndSender(today, dailyCurrentSender);
+      if (timeEl) timeEl.value = nowT;
+      updateDailyComposerHeaderPreview();
+    }
+
+    function setDailyQuickDateOffset(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      onDailyDateInputChange(iso);
+    }
+
+    function setDailyQuickTime(hhmm) {
+      const timeEl = document.getElementById('dailyTimeInput');
+      if (timeEl) {
+        timeEl.value = normalizeDailyTime(hhmm);
+        updateDailyComposerHeaderPreview();
+      }
+    }
+
+    function openDailyComposer(preferredSlot, overrideIso = '') {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const l1 = document.getElementById('dailySenderLabel1');
+      const l2 = document.getElementById('dailySenderLabel2');
+      if (l1) l1.textContent = n1;
+      if (l2) l2.textContent = n2;
+
+      if (overrideIso) {
+        dailySelectedDateIso = overrideIso;
+        renderDailyWeekStrip();
+        renderDailyPairCards();
+      }
+
+      const slot = preferredSlot || (dailyCurrentSender === n2 ? 2 : 1);
+      dailyCurrentSender = slot === 2 ? n2 : n1;
+      const b1 = document.getElementById('dailySenderBtn1');
+      const b2 = document.getElementById('dailySenderBtn2');
+      if (b1) b1.classList.toggle('active', slot === 1);
+      if (b2) b2.classList.toggle('active', slot === 2);
+
+      const targetIso = dailySelectedDateIso || todayISO();
+      toggleDailyDateTimeDrawer(false);
+      loadDailyDraftForDateAndSender(targetIso, dailyCurrentSender);
+
+      const modal = document.getElementById('dailyComposerModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const sc = document.getElementById('dailyComposerScroll');
+        if (sc) sc.scrollTop = 0;
       }
     }
 
     function closeDailyComposer() {
-      const card = document.getElementById('dailyComposerCard');
-      if (card) card.classList.add('hidden');
+      const modal = document.getElementById('dailyComposerModal');
+      if (modal) modal.classList.add('hidden');
       dailyEditingEntryId = '';
-    }
-
-    function syncDailyPhotoPreviewUI() {
-      const img = document.getElementById('dailyPhotoPreviewImg');
-      const ph = document.getElementById('dailyPhotoPlaceholder');
-      const rmBtn = document.getElementById('dailyPhotoRemoveBtn');
-      const src = dailyDraftPhotoDataUrl || dailyDraftExistingUrl;
-      if (img && ph) {
-        if (src) {
-          img.src = src;
-          img.classList.remove('hidden');
-          ph.classList.add('hidden');
-          if (rmBtn) rmBtn.classList.remove('hidden');
-        } else {
-          img.src = '';
-          img.classList.add('hidden');
-          ph.classList.remove('hidden');
-          if (rmBtn) rmBtn.classList.add('hidden');
-        }
+      const dailyParent = document.getElementById('dailyModal');
+      if (!dailyParent || dailyParent.classList.contains('hidden')) {
+        document.body.style.overflow = '';
       }
-    }
-
-    async function previewDailyPhoto(input) {
-      const file = input && input.files && input.files[0];
-      if (!file) return;
-      try {
-        dailyDraftPhotoDataUrl = await compressImage(file, 1080, 0.8);
-        syncDailyPhotoPreviewUI();
-      } catch (err) {
-        showToast('Lỗi chọn ảnh: ' + err.message);
-      }
-    }
-
-    function clearDailyPhotoDraft() {
-      dailyDraftPhotoDataUrl = '';
-      dailyDraftExistingUrl = '';
-      const fileInput = document.getElementById('dailyPhotoFile');
-      if (fileInput) fileInput.value = '';
-      syncDailyPhotoPreviewUI();
     }
 
     function selectDailySender(slot) {
@@ -6538,22 +7397,26 @@
       if (b1) b1.classList.toggle('active', slot === 1);
       if (b2) b2.classList.toggle('active', slot === 2);
 
-      // Cập nhật lại trạng thái nút Xóa nếu đang mở composer
-      const composer = document.getElementById('dailyComposerCard');
-      if (composer && !composer.classList.contains('hidden')) {
-        const targetIso = dailySelectedDateIso || todayISO();
-        const existing = getDailyHistory().find(x => (x.isoDate || x.date) === targetIso && x.sender === dailyCurrentSender);
-        dailyEditingEntryId = (existing && existing.id) || '';
-        const delBtn = document.getElementById('dailyDeleteBtn');
-        if (delBtn) delBtn.classList.toggle('hidden', !dailyEditingEntryId);
+      const modal = document.getElementById('dailyComposerModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        const dateVal = (document.getElementById('dailyDateInput') && document.getElementById('dailyDateInput').value) || dailySelectedDateIso || todayISO();
+        loadDailyDraftForDateAndSender(dateVal, dailyCurrentSender);
       }
     }
 
     function selectDailyMood(mood) {
-      dailyCurrentMood = mood;
-      document.querySelectorAll('#dailyMoodGrid .mood-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mood === mood);
+      dailyCurrentMood = mood || '🥰 Hạnh phúc';
+      let matched = false;
+      document.querySelectorAll('#dailyMoodGrid .dl4-mood-card').forEach(btn => {
+        const isMatch = btn.dataset.mood === dailyCurrentMood || (btn.dataset.mood && btn.dataset.mood.includes(dailyCurrentMood.replace(/^\S+\s*/, '')));
+        btn.classList.toggle('active', Boolean(isMatch && !matched));
+        if (isMatch && !matched) {
+          matched = true;
+          dailyCurrentMood = btn.dataset.mood;
+        }
       });
+      const ribEmoji = document.getElementById('dailyRibbonMoodEmoji');
+      if (ribEmoji) ribEmoji.textContent = getMoodEmojiOnly(dailyCurrentMood);
     }
 
     function toggleDailyCheckin(tag) {
@@ -6564,7 +7427,7 @@
     }
 
     function syncDailyCheckinUI() {
-      document.querySelectorAll('#dailyCheckinTags .checkin-chip').forEach(btn => {
+      document.querySelectorAll('#dailyCheckinTags .dl4-topic-pill').forEach(btn => {
         btn.classList.toggle('active', dailySelectedCheckins.includes(btn.dataset.tag));
       });
     }
@@ -6577,10 +7440,26 @@
       el.focus();
     }
 
+    function insertDailySticker(sticker) {
+      const el = document.getElementById('dailyStudioInput');
+      if (!el) return;
+      const start = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
+      const insertText = (start > 0 && el.value[start - 1] !== ' ' ? ' ' : '') + sticker + ' ';
+      if (el.value.length + insertText.length > 500) {
+        showToast('Đã đạt giới hạn 500 ký tự');
+        return;
+      }
+      el.value = el.value.slice(0, start) + insertText + el.value.slice(end);
+      el.focus();
+      el.selectionStart = el.selectionEnd = start + insertText.length;
+      updateDailyCharCount();
+    }
+
     function updateDailyCharCount() {
       const el = document.getElementById('dailyStudioInput');
       const cnt = document.getElementById('dailyCharCount');
-      if (el && cnt) cnt.textContent = `${el.value.length} ký tự`;
+      if (el && cnt) cnt.textContent = `${el.value.length} / 500 ký tự`;
     }
 
     function renderDailyHistory() {
@@ -6591,21 +7470,27 @@
       if (cntBadge) cntBadge.textContent = `${list.length} mục`;
 
       if (list.length === 0) {
-        box.innerHTML = '<div class="v6-card p-5 text-center text-xs text-sub">Chưa có nhật ký Daily nào — bấm "+ Ghi hôm nay" để lưu ảnh &amp; lời nhắn đầu tiên nhé ♥</div>';
+        box.innerHTML = '<div class="v6-card p-5 text-center text-xs text-sub">Chưa có nhật ký Daily nào — bấm "+ Thêm Daily" để lưu ảnh &amp; lời nhắn đầu tiên nhé ♥</div>';
         return;
       }
 
+      const cfg = (appData && appData.config) || {};
+      const n2 = cfg.name_2 || 'Vy';
       box.innerHTML = list.slice(0, 15).map(item => {
         const itemIso = item.isoDate || item.date || '';
         const ddmm = itemIso ? formatVNDate(itemIso).slice(0, 5) : (item.dateLabel || '');
-        const lbKey = item.photo_url
-          ? registerLightboxPayload([{ url: item.photo_url, caption: `${item.sender || 'Daily'} • ${item.note || ''}`, date: itemIso }])
+        const timeChip = item.timeLabel && item.timeLabel !== 'Hôm nay' ? ` • ${item.timeLabel}` : '';
+        const slotNum = item.sender === n2 ? 2 : 1;
+        const photos = parseDailyPhotoUrls(item.photo_url);
+        const lbKey = photos.length
+          ? registerLightboxPayload(photos.map(u => ({ url: u, caption: `${item.sender || 'Daily'} • ${item.note || ''}`, date: itemIso })))
           : '';
         return `
-          <div class="dl2-recent-card">
-            ${item.photo_url ? `
-              <div onclick="openRegisteredLightbox('${lbKey}', 0)" class="w-16 h-16 rounded-2xl overflow-hidden bg-blush/70 border border-line shrink-0 cursor-pointer">
-                <img src="${esc(item.photo_url)}" loading="lazy" alt="Ảnh Daily" class="w-full h-full object-cover" />
+          <div onclick="openDailyComposer(${slotNum}, '${esc(itemIso)}')" class="dl2-recent-card cursor-pointer hover:border-berry transition">
+            ${photos.length ? `
+              <div onclick="event.stopPropagation(); openRegisteredLightbox('${lbKey}', 0)" class="relative w-16 h-16 rounded-2xl overflow-hidden bg-blush/70 border border-line shrink-0 cursor-pointer">
+                <img src="${esc(photos[0])}" loading="lazy" alt="Ảnh Daily" class="w-full h-full object-cover" />
+                ${photos.length > 1 ? `<span class="absolute bottom-1 right-1 px-1 py-0.2 rounded-full bg-black/55 text-white text-[9px] font-bold">+${photos.length - 1}</span>` : ''}
               </div>
             ` : `
               <div class="w-16 h-16 rounded-2xl bg-blush/80 border border-line shrink-0 flex flex-col items-center justify-center">
@@ -6615,10 +7500,10 @@
             `}
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full bg-paper border border-line text-[10px] font-bold text-ink">${esc(ddmm)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-paper border border-line text-[10px] font-bold text-ink">${esc(ddmm + timeChip)}</span>
                 <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark text-[10px] font-bold">${esc(item.mood || '🥰 Hạnh phúc')}</span>
                 <span class="text-[10.5px] font-semibold text-sub ml-auto">♥ ${esc(item.sender || 'Hai đứa')}</span>
-                ${item.id ? `<button type="button" onclick="handleDeleteDaily('${esc(item.id)}')" title="Xóa bài Daily" class="w-5 h-5 rounded-full hover:bg-red-50 text-[10px] text-sub hover:text-red-500 flex items-center justify-center transition">✕</button>` : ''}
+                ${item.id ? `<button type="button" onclick="event.stopPropagation(); handleDeleteDaily('${esc(item.id)}')" title="Xóa bài Daily" class="w-5 h-5 rounded-full hover:bg-red-50 text-[10px] text-sub hover:text-red-500 flex items-center justify-center transition">✕</button>` : ''}
               </div>
               <p class="text-[12.5px] text-ink leading-snug line-clamp-2">${esc(item.note || '')}</p>
               ${(item.checkins && item.checkins.length) ? `<p class="text-[10.5px] text-sub truncate">${esc(item.checkins.join(' • '))}</p>` : ''}
@@ -6659,6 +7544,7 @@
     }
 
     function closeDailyModal() {
+      closeDailyComposer();
       const modal = document.getElementById('dailyModal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
@@ -6690,53 +7576,64 @@
       e.preventDefault();
       const input = document.getElementById('dailyStudioInput');
       const note = (input && input.value.trim()) || '';
-      if (!note && !dailyDraftPhotoDataUrl && !dailyDraftExistingUrl) {
-        showToast('Hãy viết lời nhắn hoặc chọn 1 tấm ảnh hôm nay nhé ♥');
+      if (!note && dailyPhotoItems.length === 0) {
+        showToast('Hãy viết lời nhắn hoặc chọn ít nhất 1 tấm ảnh nhé ♥');
         return;
       }
       const btn = document.getElementById('dailyStudioSaveBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = dailyDraftPhotoDataUrl ? 'Đang tải ảnh...' : 'Đang lưu...';
-      }
+      const lbl = document.getElementById('dailyStudioSaveLabel');
+      const newUploadCount = dailyPhotoItems.filter(x => x.type === 'new').length;
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = newUploadCount > 0 ? `Đang tải ${newUploadCount} ảnh...` : 'Đang lưu...';
 
       try {
-        let finalPhotoUrl = dailyDraftExistingUrl || '';
-        const targetIso = dailySelectedDateIso || todayISO();
+        const pickedDate = (document.getElementById('dailyDateInput') && document.getElementById('dailyDateInput').value) || '';
+        const targetIso = pickedDate || dailySelectedDateIso || todayISO();
+        dailySelectedDateIso = targetIso;
 
-        if (dailyDraftPhotoDataUrl) {
-          const upRes = await apiPost({
-            action: 'uploadImage',
-            pin: currentPin,
-            dataUrl: dailyDraftPhotoDataUrl,
-            fileName: `daily_${targetIso}.jpg`
-          });
-          if (!upRes.ok) throw new Error(upRes.error || 'Tải ảnh Daily thất bại');
-          finalPhotoUrl = upRes.url;
+        const pickedTime = (document.getElementById('dailyTimeInput') && document.getElementById('dailyTimeInput').value) || '';
+        const timeLabel = normalizeDailyTime(pickedTime || nowTimeHHMM());
 
-          const syncAlbumCb = document.getElementById('dailySyncAlbum');
-          if (syncAlbumCb && syncAlbumCb.checked) {
-            const pRes = await apiPost({
-              action: 'addPhoto',
+        const syncAlbumCb = document.getElementById('dailySyncAlbum');
+        const shouldSyncAlbum = Boolean(syncAlbumCb && syncAlbumCb.checked);
+
+        const finalUrls = [];
+        for (let i = 0; i < dailyPhotoItems.length; i++) {
+          const item = dailyPhotoItems[i];
+          if (item.type === 'existing') {
+            finalUrls.push(item.src);
+          } else {
+            if (lbl) lbl.textContent = `Đang tải ảnh ${i + 1}/${dailyPhotoItems.length}...`;
+            const upRes = await apiPost({
+              action: 'uploadImage',
               pin: currentPin,
-              payload: {
-                date: targetIso,
-                image_url: finalPhotoUrl,
-                caption: note ? `Daily (${dailyCurrentSender}): ${note.slice(0, 60)}` : `Góc Daily • ${dailyCurrentSender}`,
-                memory_id: ''
-              }
+              dataUrl: item.src,
+              fileName: `daily_${targetIso}_${i + 1}.jpg`
             });
-            if (pRes && pRes.ok && pRes.photo) {
-              appData.album.unshift(pRes.photo);
+            if (!upRes.ok) throw new Error(upRes.error || 'Tải ảnh Daily thất bại');
+            finalUrls.push(upRes.url);
+
+            if (shouldSyncAlbum) {
+              const pRes = await apiPost({
+                action: 'addPhoto',
+                pin: currentPin,
+                payload: {
+                  date: targetIso,
+                  image_url: upRes.url,
+                  caption: note ? `Daily (${dailyCurrentSender}): ${note.slice(0, 60)}` : `Góc Daily • ${dailyCurrentSender}`,
+                  memory_id: ''
+                }
+              });
+              if (pRes && pRes.ok && pRes.photo) {
+                appData.album.unshift(pRes.photo);
+              }
             }
           }
         }
 
-        if (btn) btn.textContent = 'Đang lưu Daily...';
+        if (lbl) lbl.textContent = 'Đang đăng lời nhắn...';
 
-        const now = new Date();
-        const timeLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
+        const joinedPhotoUrl = finalUrls.join(',');
         const res = await apiPost({
           action: 'saveDaily',
           pin: currentPin,
@@ -6746,7 +7643,7 @@
             sender: dailyCurrentSender,
             mood: dailyCurrentMood,
             note: note,
-            photo_url: finalPhotoUrl,
+            photo_url: joinedPhotoUrl,
             checkins: [...dailySelectedCheckins],
             timeLabel: timeLabel
           }
@@ -6757,24 +7654,57 @@
         if (res.config) {
           appData.config = { ...(appData.config || {}), ...res.config };
         }
+
+        // Nếu bật Ghim lên Màn hình chính -> đồng bộ trực tiếp vào Config
+        const pinHomeCb = document.getElementById('dailyPinHomeToggle');
+        if (pinHomeCb && pinHomeCb.checked) {
+          const pinUpdates = {
+            daily_note: note,
+            daily_mood: dailyCurrentMood,
+            daily_sender: dailyCurrentSender,
+            daily_photo_url: finalUrls[0] || ''
+          };
+          appData.config = { ...(appData.config || {}), ...pinUpdates };
+          try {
+            const cfgRes = await apiPost({ action: 'updateConfig', pin: currentPin, updates: pinUpdates });
+            if (cfgRes && cfgRes.ok && cfgRes.config) {
+              appData.config = { ...appData.config, ...cfgRes.config };
+            }
+          } catch (e) {}
+        }
+
+        // Nếu bật Thông báo ngay cho đối phương
+        const notifyCb = document.getElementById('dailyNotifyPartnerToggle');
+        const cfg = appData.config || {};
+        const partnerName = dailyCurrentSender === (cfg.name_1 || 'Phát') ? (cfg.name_2 || 'Vy') : (cfg.name_1 || 'Phát');
+        if (notifyCb && notifyCb.checked) {
+          pushNotifFeedItem({
+            key: `daily_post_${targetIso}_${Date.now()}`,
+            tag: 'Góc Daily',
+            title: `${dailyCurrentSender} vừa gửi lời nhắn Daily`,
+            body: `${dailyCurrentMood} • ${note || 'Đã thêm ảnh khoảnh khắc mới ♥'}`,
+            dateLabel: `${formatVNDate(targetIso)} • ${timeLabel}`,
+            actionTab: 'daily'
+          });
+          playNotificationChime();
+        }
+
         saveDailyHistory(appData.daily);
+        clearDailyDraftLocal();
         recordServerStamp(res.updated_at);
 
-        dailyDraftPhotoDataUrl = '';
-        dailyDraftExistingUrl = finalPhotoUrl;
+        dailyPhotoItems = finalUrls.map(u => ({ type: 'existing', src: u }));
         closeDailyComposer();
         renderAll();
         renderDailyWeekStrip();
         renderDailyPairCards();
         renderDailyHistory();
-        showToast('Đã lưu Góc Daily hôm nay ♥');
+        showToast(notifyCb && notifyCb.checked ? `Đã đăng Daily & gửi nhắc tới ${partnerName} ♥` : 'Đã đăng Góc Daily thành công ♥');
       } catch (err) {
         showToast('Lỗi: ' + err.message);
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<span>♥</span><span>Lưu Daily</span>';
-        }
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.textContent = dailyEditingEntryId ? 'Cập Nhật Lời Nhắn ♥' : 'Đăng Lời Nhắn ♥';
       }
     }
 
@@ -6952,21 +7882,24 @@
     function getDailyTimelineItems() {
       const hist = getDailyHistory();
       const cfg = (appData && appData.config) || {};
-      const items = hist.map(entry => ({
-        id: `daily_${entry.isoDate}_${entry.sender || 'couple'}`,
-        isDaily: true,
-        isoDate: entry.isoDate || todayISO(),
-        date: entry.isoDate || todayISO(),
-        title: `${entry.mood || '🥰 Hạnh phúc'} • ${entry.sender || 'Hai đứa'}`,
-        sender: entry.sender || 'Hai đứa',
-        mood: entry.mood || '🥰 Hạnh phúc',
-        tag: 'Daily',
-        location: (entry.checkins && entry.checkins.length) ? entry.checkins.join(' • ') : '',
-        content: entry.note || '',
-        cover_url: entry.photo_url || '',
-        gallery_urls: '',
-        ts: entry.ts || 0
-      }));
+      const items = hist.map(entry => {
+        const photos = parseDailyPhotoUrls(entry.photo_url);
+        return {
+          id: `daily_${entry.isoDate}_${entry.sender || 'couple'}`,
+          isDaily: true,
+          isoDate: entry.isoDate || todayISO(),
+          date: entry.isoDate || todayISO(),
+          title: `${entry.mood || '🥰 Hạnh phúc'} • ${entry.sender || 'Hai đứa'}`,
+          sender: entry.sender || 'Hai đứa',
+          mood: entry.mood || '🥰 Hạnh phúc',
+          tag: 'Daily',
+          location: (entry.checkins && entry.checkins.length) ? entry.checkins.join(' • ') : '',
+          content: entry.note || '',
+          cover_url: photos[0] || '',
+          gallery_urls: photos.slice(1).join(','),
+          ts: entry.ts || 0
+        };
+      });
 
       // Fallback to today's config daily_note if history doesn't contain today yet
       if (items.length === 0 && (cfg.daily_note || cfg.daily_photo_url)) {
@@ -7459,18 +8392,22 @@
       const dailyByUrl = new Map();
       dailyHist.forEach(entry => {
         if (entry && entry.photo_url) {
-          dailyByUrl.set(entry.photo_url, entry);
+          parseDailyPhotoUrls(entry.photo_url).forEach(url => {
+            dailyByUrl.set(url, entry);
+          });
         }
       });
-      if (cfg.daily_photo_url && !dailyByUrl.has(cfg.daily_photo_url)) {
-        dailyByUrl.set(cfg.daily_photo_url, {
-          isoDate: todayISO(),
-          sender: cfg.daily_sender || cfg.name_1 || 'Phát',
-          mood: cfg.daily_mood || '🥰 Hạnh phúc',
-          note: cfg.daily_note || '',
-          photo_url: cfg.daily_photo_url
-        });
-      }
+      parseDailyPhotoUrls(cfg.daily_photo_url).forEach(url => {
+        if (!dailyByUrl.has(url)) {
+          dailyByUrl.set(url, {
+            isoDate: todayISO(),
+            sender: cfg.daily_sender || cfg.name_1 || 'Phát',
+            mood: cfg.daily_mood || '🥰 Hạnh phúc',
+            note: cfg.daily_note || '',
+            photo_url: url
+          });
+        }
+      });
 
       const seenUrls = new Set();
       const unified = [];
@@ -10405,6 +11342,7 @@
         else if (!document.getElementById('detailModal').classList.contains('hidden')) closeDetailModal();
         else if (!document.getElementById('letterReadModal').classList.contains('hidden')) closeLetterReadModal();
         else if (!document.getElementById('notifCenterModal').classList.contains('hidden')) closeNotifCenterModal();
+        else if (!document.getElementById('dailyComposerModal').classList.contains('hidden')) closeDailyComposer();
         else if (!document.getElementById('dailyModal').classList.contains('hidden')) closeDailyModal();
         else if (!document.getElementById('ventModal').classList.contains('hidden')) closeVentModal();
         else if (!document.getElementById('foodModal').classList.contains('hidden')) closeFoodModal();
