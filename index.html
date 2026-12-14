@@ -4205,7 +4205,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.11.34';
+    const APP_BUILD_VERSION = '2026.12.13.35';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -9230,6 +9230,9 @@
     }
 
     function openFoodComposer(editId = '') {
+      if (foodViewMode !== 'list') {
+        setFoodViewMode('list');
+      }
       foodEditingId = editId || '';
       const list = getFoodItemsList();
       const existing = editId ? list.find(x => x.id === editId) : null;
@@ -9325,17 +9328,58 @@
       `).join('');
     }
 
-    function quickSaveAiSuggestion(dishName) {
+    async function quickSaveAiSuggestion(dishName) {
       const found = AI_FOOD_DISCOVERY_BANK.find(x => x.name === dishName);
-      openFoodComposer('');
-      if (found) {
-        applyFoodPresetChip(found.name, found.category, found.address, found.price, found.reason);
-        selectFoodStatus('wishlist');
-      } else {
-        document.getElementById('foodNameInput').value = dishName;
-        selectFoodStatus('wishlist');
+      const itemName = (found && found.name) || String(dishName || '').trim();
+      if (!itemName) return;
+
+      const inferred = aiInferFoodDetailsFromName(itemName);
+      const newEntry = {
+        id: 'food_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: itemName,
+        category: (found && found.category) || inferred.category || '🍜 Món chính',
+        address: (found && found.address) || 'Gò Vấp',
+        price: (found && found.price) || inferred.price || '50k - 120k',
+        coords: '',
+        maps_url: '',
+        rating: 5,
+        status: 'wishlist',
+        note: (found && found.reason) || inferred.note || 'Món gợi ý từ AI cho hai đứa ♥',
+        photo_url: '',
+        date: todayISO(),
+        updated_at: new Date().toISOString()
+      };
+
+      // Optimistically update local & appData state so the user sees it immediately
+      const currentList = getFoodItemsList();
+      appData.food = [newEntry, ...currentList];
+      saveFoodItemsLocal(appData.food);
+      renderAll();
+      renderFoodList();
+      showToast(`Đã thêm "${itemName}" vào 📌 Muốn thử ♥`);
+
+      if (currentPin) {
+        try {
+          const res = await apiPost({
+            action: 'saveFoodItem',
+            pin: currentPin,
+            payload: newEntry
+          });
+          if (res && res.ok) {
+            if (Array.isArray(res.food) && res.food.length > 0) {
+              appData.food = res.food;
+              saveFoodItemsLocal(appData.food);
+            }
+            if (res.updated_at) {
+              recordServerStamp(res.updated_at);
+            }
+            renderAll();
+            renderFoodList();
+          }
+        } catch (err) {
+          console.warn('Sync suggestion item failed, kept locally:', err);
+        }
       }
-      showToast('AI đã điền sẵn gợi ý — bấm Lưu quán ăn nhé ♥');
     }
 
     function applyFoodPresetChip(name, category, address, price, note) {
