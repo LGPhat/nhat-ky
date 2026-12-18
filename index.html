@@ -2379,6 +2379,212 @@
       transform: translateX(18px);
     }
 
+
+/* ===== BẢNG THÔNG BÁO MẪU 02: iOS BOTTOM SHEET KÍNH MỜ HỒNG PHẤN ===== */
+    .nc2-backdrop {
+      background: rgba(46, 22, 34, 0.32);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .nc2-sheet {
+      background: linear-gradient(180deg, rgba(255, 250, 252, 0.985) 0%, rgba(255, 243, 248, 0.985) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 -16px 46px rgba(86, 55, 71, 0.22);
+    }
+    .nc2-handle {
+      width: 44px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #f3b1c9;
+      margin: 0 auto;
+    }
+    .nc2-unread-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5px 10px;
+      border-radius: 9999px;
+      background: #fde2ec;
+      color: #b54772;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .nc2-unread-pill-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #f04f7c;
+      border: 2px solid #fff8fb;
+      box-shadow: 0 1px 4px rgba(240, 79, 124, 0.45);
+    }
+    .nc2-top-btn {
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f4d3e1;
+      color: #9f4b6c;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(216, 101, 145, 0.09);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .nc2-top-btn:hover {
+      background: #fff3f8;
+      border-color: var(--pink-main);
+    }
+    .nc2-top-btn:active {
+      transform: scale(0.94);
+    }
+    .nc2-status-card {
+      background: linear-gradient(90deg, #fff5f9 0%, #fffafd 52%, #fff2f7 100%);
+      border: 1px solid #f5d4e2;
+      border-radius: 18px;
+      padding: 9px 11px 9px 14px;
+      box-shadow: 0 4px 14px rgba(216, 101, 145, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nc2-status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .nc2-status-dot.is-on {
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+    }
+    .nc2-status-dot.is-warn {
+      background: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+    }
+    .nc2-status-dot.is-off {
+      background: #ef4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+    }
+    .nc2-status-pill {
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #f4d3e1;
+      color: #a54b6e;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 7px rgba(216, 101, 145, 0.11);
+      flex-shrink: 0;
+      transition: transform 0.13s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .nc2-status-pill:active {
+      transform: scale(0.94);
+    }
+    .nc2-filter-track {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 9999px;
+      background: rgba(247, 228, 236, 0.85);
+      border: 1px solid #f4d5e3;
+      box-shadow: inset 0 1px 2px rgba(216, 101, 145, 0.08);
+      overflow-x: auto;
+    }
+    .nc2-filter-btn {
+      flex: 0 0 auto;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #543343;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f5dae6;
+      box-shadow: 0 1px 4px rgba(86, 55, 71, 0.05);
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .nc2-filter-btn:active {
+      transform: scale(0.95);
+    }
+    .nc2-filter-btn.active {
+      background: linear-gradient(180deg, #fba6c6 0%, #ee82aa 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(238, 130, 170, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .nc2-group-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #8f6f7f;
+      padding: 4px 2px 2px;
+      letter-spacing: -0.01em;
+    }
+    .nc2-item-card {
+      background: #ffffff;
+      border: 1px solid #f6dce7;
+      border-radius: 20px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 16px rgba(216, 101, 145, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .nc2-item-card:hover {
+      border-color: #f3b8cf;
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.11);
+    }
+    .nc2-item-card:active {
+      transform: scale(0.985);
+    }
+    .nc2-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fff2f7 0%, #fde5ef 100%);
+      border: 1px solid #fadce8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nc2-action-pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #fde8f0;
+      color: #a64b70;
+      font-size: 12.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .nc2-item-card:hover .nc2-action-pill {
+      background: #fad6e4;
+    }
+    .nc2-unread-dot {
+      display: inline-block;
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 9999px;
+      background: #f04f7c;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2.5px rgba(240, 79, 124, 0.16);
+    }
+
 </style>
 </head>
 <body>
@@ -4724,29 +4930,65 @@
     </div>
   </div>
 
-  <!-- MODAL BẢNG THÔNG BÁO -->
-  <div id="notifCenterModal" onclick="if(event.target===this) closeNotifCenterModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto border border-line soft-in">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="min-w-0">
-          <h3 class="text-lg font-semibold text-ink">Bảng thông báo</h3>
-          <p id="notifModalPermText" class="text-xs text-sub mt-0.5"></p>
+  <!-- MODAL BẢNG THÔNG BÁO (MẪU 02: iOS BOTTOM SHEET KÍNH MỜ HỒNG PHẤN) -->
+  <div id="notifCenterModal" onclick="if(event.target===this) closeNotifCenterModal()" class="hidden fixed inset-0 z-[58] nc2-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="nc2-sheet w-full sm:max-w-[440px] rounded-t-[32px] sm:rounded-[32px] max-h-[86dvh] flex flex-col overflow-hidden soft-in">
+      <!-- Fixed Top Section: Grab Handle + Header + Push Status + Filter Bar -->
+      <div class="shrink-0 px-4 pt-2.5 pb-3 space-y-3">
+        <!-- Pink Grab Handle -->
+        <div class="nc2-handle"></div>
+
+        <!-- Header Row -->
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <h3 class="text-[20px] font-bold text-[#22121a] tracking-tight leading-none truncate">Bảng thông báo</h3>
+            <span id="notifUnreadBadge" class="hidden nc2-unread-pill shrink-0">
+              <span id="notifUnreadBadgeText">0 mới</span>
+              <span class="nc2-unread-pill-dot"></span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="notifTestPushBtn" onclick="sendTestPushNotificationUI()" class="nc2-top-btn px-3.5">Test</button>
+            <button type="button" onclick="clearNotifHistory()" title="Xóa lịch sử thông báo" aria-label="Xóa lịch sử thông báo" class="nc2-top-btn w-9">
+              <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+            <button type="button" onclick="closeNotifCenterModal()" title="Đóng" aria-label="Đóng" class="nc2-top-btn w-9 text-[#7c5365]">
+              <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="notifTestPushBtn" onclick="sendTestPushNotificationUI()" class="px-2.5 py-1.5 rounded-xl bg-blush text-berryDark text-[11px] font-semibold hover:bg-berry hover:text-white transition">Test</button>
-          <button type="button" onclick="clearNotifHistory()" class="px-2.5 py-1.5 rounded-xl bg-paper border border-line text-[11px] text-sub hover:text-berry">Xóa</button>
-          <button type="button" onclick="closeNotifCenterModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
+
+        <!-- Frosted Push Status Bar -->
+        <div class="nc2-status-card">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span id="notifPushStatusDot" class="nc2-status-dot is-on"></span>
+            <p id="notifModalPermText" class="text-[12.5px] font-medium text-[#3b2230] truncate">Đã kết nối Push iPhone • Phát &amp; Vy</p>
+          </div>
+          <button type="button" id="notifPushActionBtn" onclick="handleNotifPushActionClick()" class="nc2-status-pill">Thử</button>
+        </div>
+
+        <!-- Hidden compatibility container -->
+        <div id="notifEnableBanner" class="hidden"><span id="notifEnableBannerText"></span></div>
+
+        <!-- Segmented Pill Filter Bar -->
+        <div id="notifFilterBar" class="nc2-filter-track no-scrollbar">
+          <button type="button" data-nf="all" onclick="setNotifFilter('all')" class="nc2-filter-btn active">Tất cả</button>
+          <button type="button" data-nf="unread" onclick="setNotifFilter('unread')" class="nc2-filter-btn">Chưa đọc</button>
+          <button type="button" data-nf="letters" onclick="setNotifFilter('letters')" class="nc2-filter-btn">Thư</button>
+          <button type="button" data-nf="daily" onclick="setNotifFilter('daily')" class="nc2-filter-btn">Daily</button>
+          <button type="button" data-nf="food" onclick="setNotifFilter('food')" class="nc2-filter-btn">Ăn uống</button>
         </div>
       </div>
 
-      <div id="notifEnableBanner" class="hidden mb-3 p-3 rounded-2xl bg-paper border border-line flex items-center justify-between gap-2">
-        <span id="notifEnableBannerText" class="text-xs text-sub">Bật thông báo màn hình khóa để nhận ngay khi người thương đăng bài.</span>
-        <button type="button" onclick="enableBrowserNotificationsFromCenter()" class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark">
-          Bật ngay
-        </button>
+      <!-- Scrollable Grouped Notification Cards -->
+      <div class="flex-1 min-h-0 overflow-y-auto px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-0.5">
+        <div id="notifCenterList" class="space-y-3"></div>
       </div>
-
-      <div id="notifCenterList" class="space-y-2.5"></div>
     </div>
   </div>
 
@@ -4829,7 +5071,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.38';
+    const APP_BUILD_VERSION = '2026.12.18.39';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -5304,7 +5546,9 @@
 
     async function sendTestPushNotificationUI() {
       const btn = document.getElementById('notifTestPushBtn');
+      const subBtn = document.getElementById('notifPushActionBtn');
       if (btn) { btn.disabled = true; btn.textContent = '...'; }
+      if (subBtn) { subBtn.disabled = true; }
       try {
         if ('Notification' in window && Notification.permission !== 'granted') {
           await enableBrowserNotificationsFromCenter();
@@ -5332,6 +5576,7 @@
         }
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = 'Test'; }
+        if (subBtn) { subBtn.disabled = false; }
       }
     }
 
@@ -5573,14 +5818,43 @@
       await enableBrowserNotificationsFromCenter();
     }
 
+    let notifCenterFilter = 'all'; // 'all' | 'unread' | 'letters' | 'daily' | 'food'
+    let notifModalSnapshotSeenAt = 0;
+
+    function setNotifFilter(filterKey) {
+      notifCenterFilter = ['all', 'unread', 'letters', 'daily', 'food'].includes(filterKey) ? filterKey : 'all';
+      document.querySelectorAll('#notifFilterBar .nc2-filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nf === notifCenterFilter);
+      });
+      renderNotifCenterModal();
+    }
+
+    function handleNotifPushActionClick() {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        sendTestPushNotificationUI();
+      } else {
+        enableBrowserNotificationsFromCenter();
+      }
+    }
+
     function openNotifCenterModal() {
-      markNotifCenterSeen();
+      notifModalSnapshotSeenAt = getNotifSeenAt();
+      notifCenterFilter = 'all';
+      document.querySelectorAll('#notifFilterBar .nc2-filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nf === 'all');
+      });
       renderNotifCenterModal();
       document.getElementById('notifCenterModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      // Ẩn chấm đỏ trên icon chuông sau khi mở xem
+      const dotEl = document.getElementById('notifDot');
+      if (dotEl) dotEl.classList.add('hidden');
     }
 
     function closeNotifCenterModal() {
+      markNotifCenterSeen();
       document.getElementById('notifCenterModal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     function handleNotifRowAction(actionTab, letterId, openDaily = false) {
@@ -5613,68 +5887,298 @@
       }
     }
 
+    function parseNotifDateTs(row) {
+      if (row && Number(row.createdAt) > 0) return Number(row.createdAt);
+      const lbl = String((row && row.dateLabel) || '').trim();
+      const m = lbl.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m) {
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12, 0, 0).getTime();
+      }
+      return 0;
+    }
+
+    function isNotifRowToday(row) {
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const ts = parseNotifDateTs(row);
+      if (ts >= todayStart) return true;
+      const lbl = String((row && row.dateLabel) || '').trim();
+      const todayVN = formatVNDate(todayISO());
+      return Boolean(lbl && lbl.startsWith(todayVN));
+    }
+
+    function formatNotifTimeLabel(row) {
+      const now = Date.now();
+      const created = Number((row && row.createdAt) || 0);
+      if (created > 0) {
+        const diffMs = Math.max(0, now - created);
+        const diffMin = Math.floor(diffMs / 60000);
+        if (diffMin < 2) return 'Vừa xong';
+        if (diffMin < 60) return `${diffMin} phút trước`;
+        const todayStart = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime();
+        if (created >= todayStart) {
+          const diffHr = Math.floor(diffMin / 60);
+          return `${diffHr} giờ trước`;
+        }
+        const yesterdayStart = todayStart - 86400000;
+        if (created >= yesterdayStart) return 'Hôm qua';
+        const d = new Date(created);
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+      const lbl = String((row && row.dateLabel) || '').trim();
+      const m = lbl.match(/^(\d{2}\/\d{2})\/\d{4}/);
+      if (m) {
+        const todayVN = formatVNDate(todayISO());
+        if (lbl.startsWith(todayVN)) return 'Hôm nay';
+        return m[1];
+      }
+      return lbl || 'Gần đây';
+    }
+
+    function classifyNotifCategory(row) {
+      const tab = String((row && row.actionTab) || '').toLowerCase();
+      const tag = String((row && row.tag) || '').toLowerCase();
+      if (tab === 'daily' || tag.includes('daily')) return 'daily';
+      if (tab === 'letters' || tag.includes('thư')) return 'letters';
+      if (tab === 'food' || tag.includes('ăn')) return 'food';
+      if (tab === 'vent' || tag.includes('xả giận') || tag.includes('làm hòa')) return 'vent';
+      if (tab === 'timeline' || tab === 'album' || tag.includes('kỷ niệm') || tag.includes('ảnh') || tag.includes('năm xưa')) return 'memory';
+      return 'general';
+    }
+
+    function getNotifSquircleSvg(row) {
+      const cat = classifyNotifCategory(row);
+      const titleLower = String((row && row.title) || '').toLowerCase();
+
+      // 1. Daily -> Glossy double pink hearts with golden sparkles
+      if (cat === 'daily') {
+        return `
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="ncHeartBig" x1="8" y1="10" x2="28" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff8fb8"/>
+                <stop offset="55%" stop-color="#f05a94"/>
+                <stop offset="100%" stop-color="#d63f7c"/>
+              </linearGradient>
+              <linearGradient id="ncHeartSm" x1="22" y1="7" x2="34" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff9ec2"/>
+                <stop offset="100%" stop-color="#ee6098"/>
+              </linearGradient>
+            </defs>
+            <path d="M18.5 32.5C18.5 32.5 7 25.2 7 17.5C7 13.7 10 10.8 13.6 10.8C15.9 10.8 17.6 12 18.5 13.5C19.4 12 21.1 10.8 23.4 10.8C27 10.8 30 13.7 30 17.5C30 25.2 18.5 32.5 18.5 32.5Z" fill="url(#ncHeartBig)"/>
+            <ellipse cx="13.2" cy="15.8" rx="2.4" ry="1.3" transform="rotate(-32 13.2 15.8)" fill="#ffffff" fill-opacity="0.55"/>
+            <path d="M29 20.5C29 20.5 23 16.7 23 12.6C23 10.6 24.6 9.1 26.5 9.1C27.7 9.1 28.5 9.7 29 10.5C29.5 9.7 30.3 9.1 31.5 9.1C33.4 9.1 35 10.6 35 12.6C35 16.7 29 20.5 29 20.5Z" fill="url(#ncHeartSm)"/>
+            <path d="M9.5 7L10.5 9.6L13 10.6L10.5 11.6L9.5 14.2L8.5 11.6L6 10.6L8.5 9.6L9.5 7Z" fill="#f7c948"/>
+            <path d="M31.5 24.5L32.3 26.5L34.3 27.3L32.3 28.1L31.5 30.1L30.7 28.1L28.7 27.3L30.7 26.5L31.5 24.5Z" fill="#f7c948"/>
+          </svg>
+        `;
+      }
+
+      // 2. Food / Quán ăn -> Pink map pin & food bowl (or noodle bowl if food-related title)
+      if (cat === 'food' || titleLower.includes('mỳ') || titleLower.includes('mì') || titleLower.includes('lẩu') || titleLower.includes('bún') || titleLower.includes('phở') || titleLower.includes('trà')) {
+        if (cat === 'food') {
+          return `
+            <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+              <path d="M15.5 7C10.8 7 7 10.8 7 15.5C7 21.8 15.5 30.5 15.5 30.5C15.5 30.5 24 21.8 24 15.5C24 10.8 20.2 7 15.5 7Z" fill="#f68fb3" stroke="#9e4b6c" stroke-width="1.4"/>
+              <circle cx="15.5" cy="15.3" r="3.4" fill="#fff7fa"/>
+              <path d="M18.5 23.5H34C33.5 28.5 30.2 31.8 26.2 31.8C22.2 31.8 19 28.5 18.5 23.5Z" fill="#ffe8d6" stroke="#9e4b6c" stroke-width="1.3"/>
+              <circle cx="23.5" cy="22" r="2.3" fill="#8fd18b"/>
+              <circle cx="28" cy="21.5" r="2.2" fill="#f7a072"/>
+              <circle cx="31" cy="22.3" r="1.8" fill="#f47299"/>
+              <path d="M22.5 31.8H30" stroke="#9e4b6c" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
+        return `
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+            <path d="M21 10L33 8M22 13L33.5 11.5" stroke="#9c5a46" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M9 21H31C30.5 27.2 26 31.5 20 31.5C14 31.5 9.5 27.2 9 21Z" fill="#f9d8c4" stroke="#9c5a46" stroke-width="1.4"/>
+            <ellipse cx="20" cy="21" rx="11" ry="3.4" fill="#f59a68" stroke="#9c5a46" stroke-width="1.3"/>
+            <path d="M13 21.2C15 19.6 18 19.6 20 21C22 22.2 25 22 27 20.8" stroke="#ffe7a8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24.5" cy="19.8" r="2" fill="#82c97e"/>
+            <path d="M15.5 31.5H24.5" stroke="#9c5a46" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      // 3. Letters -> Cute sealed pastel pink envelope with heart seal
+      if (cat === 'letters') {
+        return `
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="10.5" width="28" height="19.5" rx="4.5" fill="#ffe8f1" stroke="#b56a88" stroke-width="1.5"/>
+            <path d="M7.5 12L20 22L32.5 12" stroke="#b56a88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.5 28.5L15.5 20.5M32.5 28.5L24.5 20.5" stroke="#dca1b9" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M20 24.4C20 24.4 16.2 22 16.2 19.6C16.2 18.2 17.2 17.2 18.4 17.2C19.2 17.2 19.7 17.6 20 18.2C20.3 17.6 20.8 17.2 21.6 17.2C22.8 17.2 23.8 18.2 23.8 19.6C23.8 22 20 24.4 20 24.4Z" fill="#f06f9e"/>
+          </svg>
+        `;
+      }
+
+      // 4. Vent / Milestone / Memory / Default -> Cute pastel teddy bear
+      return `
+        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <circle cx="12.5" cy="11.5" r="4.2" fill="#e2b49a" stroke="#7c5247" stroke-width="1.3"/>
+          <circle cx="27.5" cy="11.5" r="4.2" fill="#e2b49a" stroke="#7c5247" stroke-width="1.3"/>
+          <circle cx="20" cy="17" r="8.2" fill="#ecc4ac" stroke="#7c5247" stroke-width="1.3"/>
+          <ellipse cx="20" cy="29" rx="7.6" ry="6.2" fill="#ecc4ac" stroke="#7c5247" stroke-width="1.3"/>
+          <circle cx="17.2" cy="16" r="1.1" fill="#5a3848"/>
+          <circle cx="22.8" cy="16" r="1.1" fill="#5a3848"/>
+          <ellipse cx="20" cy="19" rx="2.7" ry="1.9" fill="#fff0e6"/>
+          <circle cx="20" cy="18.3" r="0.9" fill="#5a3848"/>
+          <ellipse cx="14.5" cy="18.2" rx="1.5" ry="0.9" fill="#f38ab0" fill-opacity="0.55"/>
+          <ellipse cx="25.5" cy="18.2" rx="1.5" ry="0.9" fill="#f38ab0" fill-opacity="0.55"/>
+          <path d="M20 31.8C20 31.8 15.8 29.2 15.8 26.8C15.8 25.5 16.8 24.6 18 24.6C18.8 24.6 19.5 25 20 25.7C20.5 25 21.2 24.6 22 24.6C23.2 24.6 24.2 25.5 24.2 26.8C24.2 29.2 20 31.8 20 31.8Z" fill="#f08ab0"/>
+        </svg>
+      `;
+    }
+
     function renderNotifCenterModal() {
       const listEl = document.getElementById('notifCenterList');
       const permEl = document.getElementById('notifModalPermText');
-      const bannerEl = document.getElementById('notifEnableBanner');
-      const bannerTxt = document.getElementById('notifEnableBannerText');
+      const dotEl = document.getElementById('notifPushStatusDot');
+      const actionBtn = document.getElementById('notifPushActionBtn');
+      const unreadBadge = document.getElementById('notifUnreadBadge');
+      const unreadBadgeTxt = document.getElementById('notifUnreadBadgeText');
       if (!listEl) return;
 
-      if (permEl) {
+      const cfg = (appData && appData.config) || {};
+      const coupleLabel = `${cfg.name_1 || 'Phát'} & ${cfg.name_2 || 'Vy'}`;
+
+      // 1. Update frosted Push status bar
+      if (permEl && dotEl && actionBtn) {
+        dotEl.className = 'nc2-status-dot';
         if (!('Notification' in window)) {
+          dotEl.classList.add('is-warn');
           permEl.textContent = (isIosDevice() && !isStandalonePwa())
-            ? 'Mở từ icon Màn hình chính iPhone để bật thông báo đẩy'
-            : 'Bảng nhắc mốc kỷ niệm, thư hẹn mở & hoạt động gần đây';
+            ? `Mở từ Màn hình chính • ${coupleLabel}`
+            : `Thông báo cục bộ • ${coupleLabel}`;
+          actionBtn.textContent = 'Bật';
         } else if (Notification.permission === 'granted') {
-          permEl.textContent = _webPushStatusText || 'Quyền thông báo thiết bị: Đang bật';
+          dotEl.classList.add('is-on');
+          permEl.textContent = _webPushStatusText && _webPushStatusText.includes('cần cài')
+            ? `Đã bật thông báo • ${coupleLabel}`
+            : `Đã kết nối Push iPhone • ${coupleLabel}`;
+          actionBtn.textContent = 'Thử';
         } else if (Notification.permission === 'denied') {
-          permEl.textContent = 'Đang bị chặn — vào Cài đặt iPhone > Thông báo để bật';
+          dotEl.classList.add('is-off');
+          permEl.textContent = 'Đang chặn thông báo • Mở Cài đặt iPhone';
+          actionBtn.textContent = 'Bật';
         } else {
-          permEl.textContent = 'Quyền thông báo thiết bị: Chưa bật';
+          dotEl.classList.add('is-warn');
+          permEl.textContent = `Chưa bật Push iPhone • ${coupleLabel}`;
+          actionBtn.textContent = 'Bật';
         }
       }
 
-      if (bannerEl) {
-        const needEnable = ('Notification' in window) && Notification.permission !== 'granted';
-        bannerEl.classList.toggle('hidden', !needEnable);
-        if (bannerTxt && Notification.permission === 'denied') {
-          bannerTxt.textContent = 'Bạn đã chặn thông báo. Mở Cài đặt iPhone → Thông báo → Nhật Ký Tình Yêu để bật lại.';
-        }
-      }
-
+      // 2. Merge & deduplicate live alerts + shared/local feed (tránh trùng thư đã mở)
       const liveRows = buildLiveNoticeRows();
-      const historyRows = getMergedNotifFeed().filter((h) => !liveRows.some((l) => l.key === h.key));
-      const allRows = [...liveRows, ...historyRows];
+      const liveLetterIds = new Set(liveRows.filter((l) => l.letterId).map((l) => String(l.letterId)));
+      const feedRows = getMergedNotifFeed().filter((h) => {
+        if (liveRows.some((l) => l.key === h.key)) return false;
+        if (h.letterId && liveLetterIds.has(String(h.letterId)) && String(h.tag || '').includes('Thư đã mở')) {
+          return false;
+        }
+        return true;
+      });
 
-      if (allRows.length === 0) {
+      const seenRef = notifModalSnapshotSeenAt || getNotifSeenAt();
+      const myDevId = getOrCreateDeviceId();
+
+      const combined = [
+        ...feedRows.map((row) => ({
+          ...row,
+          isUnread: (Number(row.createdAt || 0) > seenRef) && (!row.senderDeviceId || row.senderDeviceId !== myDevId),
+          isToday: isNotifRowToday(row),
+          sortTs: parseNotifDateTs(row)
+        })),
+        ...liveRows.map((row) => ({
+          ...row,
+          isUnread: seenRef === 0 && (row.tag === 'Thư đã mở' || row.tag === 'Mốc sắp tới'),
+          isToday: isNotifRowToday(row),
+          sortTs: parseNotifDateTs(row)
+        }))
+      ].sort((a, b) => (b.sortTs || 0) - (a.sortTs || 0));
+
+      // 3. Unread pill badge next to title
+      const unreadCount = combined.filter((x) => x.isUnread).length;
+      if (unreadBadge && unreadBadgeTxt) {
+        if (unreadCount > 0) {
+          unreadBadgeTxt.textContent = `${unreadCount} mới`;
+          unreadBadge.classList.remove('hidden');
+        } else {
+          unreadBadge.classList.add('hidden');
+        }
+      }
+
+      // 4. Filter by active pill
+      const filtered = combined.filter((row) => {
+        if (notifCenterFilter === 'unread') return row.isUnread;
+        if (notifCenterFilter === 'letters') return classifyNotifCategory(row) === 'letters';
+        if (notifCenterFilter === 'daily') return classifyNotifCategory(row) === 'daily';
+        if (notifCenterFilter === 'food') return classifyNotifCategory(row) === 'food';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyTitle = notifCenterFilter === 'unread' ? 'Bạn đã đọc hết thông báo ♥' : 'Chưa có thông báo nào';
+        const emptySub = notifCenterFilter === 'unread'
+          ? 'Mọi tin nhắn, thư hẹn mở và cập nhật đều đã được xem.'
+          : 'Khi có Daily mới, thư hẹn mở hoặc quán ăn mới, thông báo sẽ hiện tại đây.';
         listEl.innerHTML = `
-          <div class="p-5 rounded-2xl bg-paper border border-line text-center space-y-1.5">
-            <p class="text-sm font-medium text-ink">Chưa có thông báo mới</p>
-            <p class="text-xs text-sub">Khi có Daily mới, kỷ niệm, thư hẹn mở hoặc món ăn mới từ máy kia, thông báo sẽ hiện tại đây.</p>
+          <div class="rounded-[22px] bg-white/90 border border-line p-6 text-center space-y-1.5 shadow-[0_4px_14px_rgba(216,101,145,0.06)]">
+            <div class="w-12 h-12 rounded-2xl bg-blush mx-auto flex items-center justify-center text-xl mb-1">💌</div>
+            <p class="text-sm font-bold text-ink">${emptyTitle}</p>
+            <p class="text-xs text-sub leading-relaxed">${emptySub}</p>
           </div>
         `;
         return;
       }
 
-      listEl.innerHTML = allRows.map((row) => `
-        <div class="p-3.5 rounded-2xl bg-paper border border-line flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 text-[11px] mb-1">
-              <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark font-medium">${esc(row.tag || 'Thông báo')}</span>
-              <span class="text-sub">${esc(row.dateLabel || '')}</span>
-            </div>
-            <p class="text-sm font-semibold text-ink truncate">${esc(row.title)}</p>
-            <p class="text-xs text-sub mt-0.5 leading-relaxed">${esc(row.body)}</p>
-          </div>
-          ${row.actionTab ? `
-            <button type="button" onclick="handleNotifRowAction('${esc(row.actionTab)}', '${esc(row.letterId || '')}')" class="px-3 py-1.5 rounded-xl bg-surface border border-line text-xs font-medium text-berryDark hover:border-berry shrink-0">
-              ${esc(row.badgeText || 'Xem')}
-            </button>
-          ` : ''}
-        </div>
-      `).join('');
-    }
+      const todayGroup = filtered.filter((x) => x.isToday);
+      const earlierGroup = filtered.filter((x) => !x.isToday);
 
+      const renderCard = (row) => {
+        const cat = classifyNotifCategory(row);
+        const btnLabel = row.badgeText || (cat === 'letters' ? 'Mở thư' : 'Xem');
+        const timeStr = formatNotifTimeLabel(row);
+        const openDailyFlag = cat === 'daily';
+        return `
+          <div onclick="handleNotifRowAction('${esc(row.actionTab || 'home')}', '${esc(row.letterId || '')}', ${openDailyFlag})" class="nc2-item-card">
+            <div class="nc2-icon-box">
+              ${getNotifSquircleSvg(row)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <p class="text-[14px] font-bold text-[#25131c] truncate leading-snug">${esc(row.title)}</p>
+                ${row.isUnread ? '<span class="nc2-unread-dot" title="Chưa đọc"></span>' : ''}
+              </div>
+              <p class="text-[12.5px] text-[#5e4452] line-clamp-2 mt-0.5 leading-snug">${esc(row.body)}</p>
+              <p class="text-[11.5px] text-[#a38594] mt-1 leading-none">${esc(timeStr)}</p>
+            </div>
+            <span class="nc2-action-pill">${esc(btnLabel)}</span>
+          </div>
+        `;
+      };
+
+      let htmlOut = '';
+      if (todayGroup.length > 0) {
+        htmlOut += `
+          <div class="space-y-2.5">
+            <p class="nc2-group-title">Hôm nay</p>
+            ${todayGroup.map(renderCard).join('')}
+          </div>
+        `;
+      }
+      if (earlierGroup.length > 0) {
+        htmlOut += `
+          <div class="space-y-2.5 ${todayGroup.length > 0 ? 'pt-1' : ''}">
+            <p class="nc2-group-title">Trước đó</p>
+            ${earlierGroup.map(renderCard).join('')}
+          </div>
+        `;
+      }
+
+      listEl.innerHTML = htmlOut;
+    }
 
     function playNotificationChime() {
       try {
