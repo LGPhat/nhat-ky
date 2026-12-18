@@ -3134,7 +3134,7 @@
     <div class="pin1-card w-full max-w-[390px] rounded-[36px] px-6 pt-5 pb-6 flex flex-col justify-between soft-in">
       <!-- Top Bar -->
       <div class="flex items-center justify-between gap-2 mb-3">
-        <button type="button" onclick="backToWelcomeFromLock()" title="Quay lại chào mừng" aria-label="Quay lại" class="w-10 h-10 rounded-2xl bg-blush/80 hover:bg-blush text-ink flex items-center justify-center shrink-0 active:scale-95 transition">
+        <button type="button" onclick="backToWelcomeFromLock()" title="Quay lại màn hình bắt đầu" aria-label="Quay lại" class="w-10 h-10 rounded-2xl bg-blush/80 hover:bg-blush text-ink flex items-center justify-center shrink-0 active:scale-95 transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
             <rect x="5" y="10" width="12" height="10" rx="3" stroke="currentColor" stroke-width="1.8"/>
             <path d="M8 10V7.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -5274,7 +5274,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.43';
+    const APP_BUILD_VERSION = '2026.12.18.44';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -7130,19 +7130,39 @@
       });
     }
 
-    let splashNextAction = 'welcome';
+    let splashNextAction = 'lock';
+    let _splashHideTimer = null;
 
     function enterFromSplash() {
       if (splashNextAction === 'app') {
         hideSplashWave();
         enterApp(true);
-      } else if (splashNextAction === 'lock') {
-        showLockScreen();
       } else if (splashNextAction === 'setup') {
         showSetupScreen(false);
-      } else {
+      } else if (splashNextAction === 'welcome') {
         showWelcomeScreen();
+      } else {
+        showLockScreen();
       }
+    }
+
+    function showSplashScreen(statusMsg = 'Chạm "Bắt đầu ngay" để mở khóa ♥') {
+      if (_splashHideTimer) {
+        clearTimeout(_splashHideTimer);
+        _splashHideTimer = null;
+      }
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+
+      syncSplashLoveInfo(statusMsg);
+      const splash = document.getElementById('splashWave');
+      if (splash) {
+        splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      }
+      warmUpBackendForLockScreen();
     }
 
     function syncSplashLoveInfo(statusMsg) {
@@ -7189,10 +7209,15 @@
     function hideSplashWave() {
       const splash = document.getElementById('splashWave');
       if (!splash) return;
+      if (_splashHideTimer) {
+        clearTimeout(_splashHideTimer);
+        _splashHideTimer = null;
+      }
       splash.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => {
+      _splashHideTimer = setTimeout(() => {
         splash.classList.add('hidden');
         splash.classList.remove('opacity-0', 'pointer-events-none');
+        _splashHideTimer = null;
       }, 260);
     }
 
@@ -7245,8 +7270,8 @@
       const errEl = document.getElementById('pinError');
       if (errEl) errEl.textContent = '';
       renderPinCells();
-      document.getElementById('lockScreen').classList.add('hidden');
-      showWelcomeScreen();
+      splashNextAction = 'lock';
+      showSplashScreen('Chạm "Bắt đầu ngay" để mở khóa ♥');
     }
 
     function openSetupFromLock() { showSetupScreen(true); }
@@ -7675,8 +7700,9 @@
       if (goToPinDirect) {
         showLockScreen();
       } else {
-        // Quay về đúng luồng Welcome -> Mã PIN
-        showWelcomeScreen(true);
+        // Quay về đúng luồng Splash -> Mã PIN
+        splashNextAction = 'lock';
+        showSplashScreen('Nhật ký đã khóa • Chạm "Bắt đầu ngay" để mở lại ♥');
       }
     }
 
@@ -7743,9 +7769,9 @@
           return;
         }
 
-        // Mở ngay màn hình Welcome (0ms) -> Mã PIN / Khuôn mặt và làm nóng máy chủ ở nền
-        splashNextAction = 'welcome';
-        showWelcomeScreen(true);
+        // Mở ngay màn hình Splash (0ms) -> Mã PIN / Khuôn mặt và làm nóng máy chủ ở nền
+        splashNextAction = 'lock';
+        showSplashScreen('Chạm "Bắt đầu ngay" để nhập mã PIN ♥');
         return;
       }
 
@@ -7777,8 +7803,8 @@
         return;
       }
 
-      splashNextAction = 'welcome';
-      showWelcomeScreen();
+      splashNextAction = 'lock';
+      syncSplashLoveInfo('Chạm "Bắt đầu ngay" để nhập mã PIN ♥');
     });
 
     function updateNavActive(activeKey) {
