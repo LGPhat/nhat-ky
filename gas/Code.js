@@ -79,6 +79,18 @@ function ensureSchemas_() {
     Daily: {
       headers: ['id', 'date', 'sender', 'mood', 'note', 'photo_url', 'checkins', 'time_label', 'updated_at'],
       rows: []
+    },
+    Food: {
+      headers: ['id', 'name', 'category', 'address', 'price', 'coords', 'maps_url', 'rating', 'status', 'note', 'photo_url', 'date', 'updated_at'],
+      rows: []
+    },
+    Notifications: {
+      headers: ['id', 'tag', 'title', 'body', 'date_label', 'action_tab', 'letter_id', 'sender_device_id', 'created_at'],
+      rows: []
+    },
+    PushSubs: {
+      headers: ['endpoint', 'p256dh', 'auth', 'device_id', 'label', 'user_agent', 'updated_at'],
+      rows: []
     }
   };
 
@@ -94,12 +106,20 @@ function ensureSchemas_() {
         sheet.getRange(2, 1, cfg.rows.length, cfg.headers.length).setValues(cfg.rows);
       }
     } else if (name === 'BucketList') {
-      // Tự động bổ sung cột done_at nếu bảng BucketList cũ chỉ có 4 cột
       const lastCol = sheet.getLastColumn();
       const hdr = sheet.getRange(1, 1, 1, Math.max(lastCol, 1)).getDisplayValues()[0];
       if (hdr.indexOf('done_at') === -1) {
         sheet.getRange(1, hdr.length + 1).setValue('done_at').setFontWeight('bold');
       }
+    } else if (name === 'Food') {
+      const lastCol = sheet.getLastColumn();
+      const hdr = sheet.getRange(1, 1, 1, Math.max(lastCol, 1)).getDisplayValues()[0];
+      ['coords', 'maps_url'].forEach(function (colName) {
+        if (hdr.indexOf(colName) === -1) {
+          hdr.push(colName);
+          sheet.getRange(1, hdr.length).setValue(colName).setFontWeight('bold');
+        }
+      });
     }
   });
 }
@@ -143,7 +163,10 @@ function resetAllData() {
       Album: [['id', 'date', 'image_url', 'caption', 'memory_id']],
       BucketList: [['id', 'title', 'done', 'created_at', 'done_at']],
       Letters: [['id', 'created_at', 'unlock_date', 'title', 'sender', 'content']],
-      Daily: [['id', 'date', 'sender', 'mood', 'note', 'photo_url', 'checkins', 'time_label', 'updated_at']]
+      Daily: [['id', 'date', 'sender', 'mood', 'note', 'photo_url', 'checkins', 'time_label', 'updated_at']],
+      Food: [['id', 'name', 'category', 'address', 'price', 'coords', 'maps_url', 'rating', 'status', 'note', 'photo_url', 'date', 'updated_at']],
+      Notifications: [['id', 'tag', 'title', 'body', 'date_label', 'action_tab', 'letter_id', 'sender_device_id', 'created_at']],
+      PushSubs: [['endpoint', 'p256dh', 'auth', 'device_id', 'label', 'user_agent', 'updated_at']]
     };
 
     Object.keys(schemas).forEach(function (name) {
@@ -375,6 +398,141 @@ function refreshLatestDailyConfig_() {
   });
 }
 
+function parseFoodSheet_() {
+  const rows = sheetToObjects_('Food');
+  return rows.map(function (r) {
+    return {
+      id: r.id || '',
+      name: r.name || '',
+      category: r.category || '🍜 Món chính',
+      address: r.address || '',
+      price: r.price || '',
+      coords: r.coords || '',
+      maps_url: r.maps_url || '',
+      rating: Number(r.rating || 5) || 5,
+      status: r.status || 'tried',
+      note: r.note || '',
+      photo_url: r.photo_url || '',
+      date: r.date || '',
+      updated_at: r.updated_at || ''
+    };
+  }).filter(function (x) { return Boolean(x.id || x.name); }).sort(function (a, b) {
+    return String(b.updated_at || b.date || '').localeCompare(String(a.updated_at || a.date || ''));
+  });
+}
+
+function parseNotificationsSheet_() {
+  const rows = sheetToObjects_('Notifications');
+  return rows.map(function (r) {
+    const ts = Number(r.created_at || 0) || Date.parse(r.created_at || '') || 0;
+    return {
+      id: r.id || '',
+      key: r.id || ('srv_notif_' + ts),
+      tag: r.tag || 'Cập nhật',
+      title: r.title || '',
+      body: r.body || '',
+      dateLabel: r.date_label || '',
+      actionTab: r.action_tab || 'home',
+      letterId: r.letter_id || '',
+      senderDeviceId: r.sender_device_id || '',
+      createdAt: ts
+    };
+  }).filter(function (x) { return Boolean(x.title || x.body); }).sort(function (a, b) {
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  }).slice(0, 50);
+}
+
+function appendSharedNotification_(info) {
+  try {
+    const sheet = SS.getSheetByName('Notifications');
+    if (!sheet) return null;
+    const nowMs = Date.now();
+    const id = 'ntf_' + nowMs + '_' + Math.floor(Math.random() * 1000);
+    const d = new Date();
+    const dateLabel = info.dateLabel || Utilities.formatDate(d, Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm');
+    sheet.appendRow([
+      id,
+      String(info.tag || 'Cập nhật'),
+      String(info.title || ''),
+      String(info.body || ''),
+      String(dateLabel),
+      String(info.actionTab || 'home'),
+      String(info.letterId || ''),
+      String(info.senderDeviceId || ''),
+      String(nowMs)
+    ]);
+    // Giữ tối đa 80 thông báo gần nhất để sheet luôn nhẹ
+    const totalRows = sheet.getLastRow();
+    if (totalRows > 81) {
+      sheet.deleteRows(2, totalRows - 81);
+    }
+    return id;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getPushSubsList_() {
+  const rows = sheetToObjects_('PushSubs');
+  return rows.filter(function (r) {
+    return Boolean(r.endpoint && r.p256dh && r.auth);
+  }).map(function (r) {
+    return {
+      endpoint: String(r.endpoint),
+      keys: {
+        p256dh: String(r.p256dh),
+        auth: String(r.auth)
+      },
+      device_id: String(r.device_id || ''),
+      label: String(r.label || ''),
+      updated_at: String(r.updated_at || '')
+    };
+  });
+}
+
+function upsertPushSub_(payload) {
+  const sheet = SS.getSheetByName('PushSubs');
+  if (!sheet) return false;
+  const endpoint = String(payload.endpoint || '').trim();
+  const keys = payload.keys || {};
+  const p256dh = String(keys.p256dh || payload.p256dh || '').trim();
+  const auth = String(keys.auth || payload.auth || '').trim();
+  const deviceId = String(payload.device_id || '').trim();
+  const label = String(payload.label || '').trim();
+  const ua = String(payload.user_agent || '').slice(0, 180);
+  if (!endpoint || !p256dh || !auth) return false;
+
+  const updatedIso = nowIso_();
+  const rowData = [endpoint, p256dh, auth, deviceId, label, ua, updatedIso];
+  const rows = sheet.getLastRow() >= 2 ? sheet.getDataRange().getDisplayValues() : [];
+
+  for (let i = 1; i < rows.length; i++) {
+    const rEp = String(rows[i][0] || '');
+    const rDev = String(rows[i][3] || '');
+    if (rEp === endpoint || (deviceId && rDev === deviceId)) {
+      sheet.getRange(i + 1, 1, 1, 7).setValues([rowData]);
+      return true;
+    }
+  }
+  sheet.appendRow(rowData);
+  return true;
+}
+
+function deletePushSubByEndpoint_(endpoint) {
+  const sheet = SS.getSheetByName('PushSubs');
+  if (!sheet || sheet.getLastRow() < 2) return false;
+  const target = String(endpoint || '').trim();
+  if (!target) return false;
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getDisplayValues();
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][0] || '').trim() === target) {
+      sheet.deleteRow(i + 2);
+      return true;
+    }
+  }
+  return false;
+}
+
 function buildAppData_() {
   ensureSchemas_();
   migrateLegacyDailyIfNeeded_();
@@ -398,6 +556,8 @@ function buildAppData_() {
     return String(a.unlock_date || '').localeCompare(String(b.unlock_date || ''));
   });
   const daily = parseDailySheet_();
+  const food = parseFoodSheet_();
+  const notifications = parseNotificationsSheet_();
   const config = getConfigObject_();
   const stamp = getServerSyncStamp_();
   config.updated_at = stamp;
@@ -409,7 +569,9 @@ function buildAppData_() {
     album: album,
     bucketList: bucketList,
     letters: letters,
-    daily: daily
+    daily: daily,
+    food: food,
+    notifications: notifications
   };
 }
 
@@ -534,7 +696,9 @@ function doPost(e) {
         album: data.album,
         bucketList: data.bucketList,
         letters: data.letters,
-        daily: data.daily
+        daily: data.daily,
+        food: data.food,
+        notifications: data.notifications
       });
     }
 
@@ -585,6 +749,13 @@ function doPost(e) {
         });
       }
 
+      appendSharedNotification_({
+        tag: 'Kỷ niệm mới',
+        title: payload.title || 'Kỷ niệm mới',
+        body: (payload.date || todayStr_()) + (payload.location ? ' • ' + payload.location : ''),
+        actionTab: 'timeline',
+        senderDeviceId: body.device_id || ''
+      });
       const stamp = touchServerSyncStamp_();
       return jsonOut_({
         ok: true,
@@ -752,6 +923,15 @@ function doPost(e) {
       }
 
       refreshLatestDailyConfig_();
+      if (payload.notify !== false) {
+        appendSharedNotification_({
+          tag: 'Góc Daily',
+          title: (sender || 'Người thương') + ' vừa cập nhật Daily',
+          body: mood + (note ? ' • ' + note.slice(0, 90) : ' • Đã thêm khoảnh khắc mới ♥'),
+          actionTab: 'daily',
+          senderDeviceId: body.device_id || ''
+        });
+      }
       const stamp = touchServerSyncStamp_();
       const dailyList = parseDailySheet_();
       const cfg = getConfigObject_();
@@ -806,6 +986,13 @@ function doPost(e) {
         done_at: ''
       };
       sheet.appendRow([item.id, item.title, 'FALSE', item.created_at, '']);
+      appendSharedNotification_({
+        tag: 'Cùng làm',
+        title: 'Thêm dự định mới: ' + item.title,
+        body: 'Một điều mới hai đứa muốn cùng thực hiện ♥',
+        actionTab: 'bucket',
+        senderDeviceId: body.device_id || ''
+      });
       const stamp = touchServerSyncStamp_();
       return jsonOut_({ ok: true, updated_at: stamp, item: item });
     }
@@ -819,6 +1006,15 @@ function doPost(e) {
           const doneAt = nextDone ? todayStr_() : '';
           sheet.getRange(i + 1, 3).setValue(nextDone ? 'TRUE' : 'FALSE');
           sheet.getRange(i + 1, 5).setValue(doneAt);
+          if (nextDone) {
+            appendSharedNotification_({
+              tag: 'Cùng làm',
+              title: 'Đã hoàn thành: ' + String(rows[i][1] || ''),
+              body: 'Hai đứa vừa đóng dấu ĐÃ LÀM ♥',
+              actionTab: 'bucket',
+              senderDeviceId: body.device_id || ''
+            });
+          }
           const stamp = touchServerSyncStamp_();
           return jsonOut_({ ok: true, updated_at: stamp, done: nextDone, done_at: doneAt });
         }
@@ -860,6 +1056,14 @@ function doPost(e) {
         letter.sender,
         letter.content
       ]);
+      appendSharedNotification_({
+        tag: 'Thư mới',
+        title: letter.title,
+        body: 'Từ ' + (letter.sender || 'người thương') + ' • Hẹn mở ' + letter.unlock_date,
+        actionTab: 'letters',
+        letterId: letter.id,
+        senderDeviceId: body.device_id || ''
+      });
       const stamp = touchServerSyncStamp_();
       return jsonOut_({ ok: true, updated_at: stamp, letter: letter });
     }
@@ -868,6 +1072,122 @@ function doPost(e) {
       const deleted = deleteRowById_('Letters', body.id);
       const stamp = deleted ? touchServerSyncStamp_() : getServerSyncStamp_();
       return jsonOut_({ ok: deleted, updated_at: stamp, error: deleted ? null : 'Không tìm thấy thư' });
+    }
+
+    if (action === 'saveFoodItem') {
+      const payload = body.payload || {};
+      const sheet = SS.getSheetByName('Food');
+      const name = String(payload.name || '').trim();
+      if (!name) return jsonOut_({ ok: false, error: 'Vui lòng nhập tên quán hoặc món ăn' });
+
+      const entryId = String(payload.id || ('food_' + Date.now())).trim();
+      const updatedIso = nowIso_();
+      const hdr = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
+      const fieldMap = {
+        id: entryId,
+        name: name,
+        category: String(payload.category || '🍜 Món chính').trim(),
+        address: String(payload.address || '').trim(),
+        price: String(payload.price || '').trim(),
+        coords: String(payload.coords || '').trim(),
+        maps_url: String(payload.maps_url || '').trim(),
+        rating: String(Number(payload.rating || 5) || 5),
+        status: String(payload.status || 'tried').trim(),
+        note: String(payload.note || '').trim(),
+        photo_url: String(payload.photo_url || '').trim(),
+        date: String(payload.date || todayStr_()).trim(),
+        updated_at: updatedIso
+      };
+      const rowData = hdr.map(function (col) { return fieldMap[col] !== undefined ? fieldMap[col] : ''; });
+
+      const rows = sheet.getLastRow() >= 2 ? sheet.getDataRange().getDisplayValues() : [];
+      let matchRowNum = -1;
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0] || '') === entryId) {
+          matchRowNum = i + 1;
+          break;
+        }
+      }
+
+      if (matchRowNum > 0) {
+        sheet.getRange(matchRowNum, 1, 1, rowData.length).setValues([rowData]);
+      } else {
+        sheet.appendRow(rowData);
+      }
+
+      appendSharedNotification_({
+        tag: 'Ăn uống',
+        title: (matchRowNum > 0 ? 'Cập nhật quán: ' : 'Thêm quán ngon: ') + name,
+        body: fieldMap.category + (fieldMap.address ? ' • ' + fieldMap.address : ''),
+        actionTab: 'food',
+        senderDeviceId: body.device_id || ''
+      });
+
+      const stamp = touchServerSyncStamp_();
+      const foodList = parseFoodSheet_();
+      return jsonOut_({
+        ok: true,
+        updated_at: stamp,
+        food: foodList
+      });
+    }
+
+    if (action === 'deleteFoodItem') {
+      const deleted = deleteRowById_('Food', body.id);
+      const stamp = deleted ? touchServerSyncStamp_() : getServerSyncStamp_();
+      const foodList = parseFoodSheet_();
+      return jsonOut_({
+        ok: deleted,
+        updated_at: stamp,
+        food: foodList,
+        error: deleted ? null : 'Không tìm thấy quán cần xóa'
+      });
+    }
+
+    if (action === 'addNotification') {
+      const payload = body.payload || {};
+      const nid = appendSharedNotification_({
+        tag: payload.tag || 'Thông báo',
+        title: payload.title || '',
+        body: payload.body || '',
+        dateLabel: payload.dateLabel || '',
+        actionTab: payload.actionTab || 'home',
+        letterId: payload.letterId || '',
+        senderDeviceId: body.device_id || payload.senderDeviceId || ''
+      });
+      const stamp = touchServerSyncStamp_();
+      return jsonOut_({
+        ok: true,
+        id: nid,
+        updated_at: stamp,
+        notifications: parseNotificationsSheet_()
+      });
+    }
+
+    if (action === 'clearNotifications') {
+      const sheet = SS.getSheetByName('Notifications');
+      if (sheet && sheet.getLastRow() >= 2) {
+        sheet.deleteRows(2, sheet.getLastRow() - 1);
+      }
+      const stamp = touchServerSyncStamp_();
+      return jsonOut_({ ok: true, updated_at: stamp, notifications: [] });
+    }
+
+    if (action === 'savePushSub') {
+      const saved = upsertPushSub_(body.subscription || body.payload || {});
+      return jsonOut_({ ok: saved, count: getPushSubsList_().length });
+    }
+
+    if (action === 'deletePushSub') {
+      const deleted = deletePushSubByEndpoint_(body.endpoint || '');
+      return jsonOut_({ ok: deleted });
+    }
+
+    if (action === 'getPushSubs') {
+      return jsonOut_({
+        ok: true,
+        subscriptions: getPushSubsList_()
+      });
     }
 
     return jsonOut_({ ok: false, error: 'Action POST không hợp lệ' });

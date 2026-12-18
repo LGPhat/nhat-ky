@@ -2385,6 +2385,16 @@
   <!-- TOAST THÔNG BÁO -->
   <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-lg max-w-[90vw] truncate"></div>
 
+  <!-- BANNER THÔNG BÁO NỔI KHI ĐANG MỞ APP -->
+  <div id="liveNotifBanner" onclick="handleLiveNotifBannerClick()" class="hidden fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[74] w-[min(440px,calc(100vw-24px))] bg-white/95 backdrop-blur-md border-2 border-berry rounded-2xl px-3.5 py-3 shadow-[0_14px_34px_rgba(216,101,145,0.28)] flex items-center gap-3 cursor-pointer soft-in">
+    <div class="w-10 h-10 rounded-2xl bg-blush text-berryDark flex items-center justify-center text-lg shrink-0">💌</div>
+    <div class="min-w-0 flex-1">
+      <p id="liveNotifBannerTitle" class="text-xs font-bold text-berryDark truncate">Có cập nhật mới ♥</p>
+      <p id="liveNotifBannerBody" class="text-[11.5px] text-ink line-clamp-2 mt-0.5 leading-snug"></p>
+    </div>
+    <button type="button" onclick="event.stopPropagation(); hideLiveNotifBanner();" aria-label="Đóng thông báo" class="w-7 h-7 rounded-full bg-blush/80 text-berryDark text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+  </div>
+
   <!-- BANNER CẬP NHẬT GIAO DIỆN MỚI -->
   <div id="updateBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-[65] w-[min(460px,calc(100vw-24px))] bg-surface border border-berry rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-3 soft-in">
     <div class="min-w-0">
@@ -4718,20 +4728,21 @@
   <div id="notifCenterModal" onclick="if(event.target===this) closeNotifCenterModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto border border-line soft-in">
       <div class="flex items-center justify-between gap-2 mb-3">
-        <div>
+        <div class="min-w-0">
           <h3 class="text-lg font-semibold text-ink">Bảng thông báo</h3>
           <p id="notifModalPermText" class="text-xs text-sub mt-0.5"></p>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="clearNotifHistory()" class="px-2.5 py-1.5 rounded-xl bg-paper border border-line text-[11px] text-sub hover:text-berry">Xóa lịch sử</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="notifTestPushBtn" onclick="sendTestPushNotificationUI()" class="px-2.5 py-1.5 rounded-xl bg-blush text-berryDark text-[11px] font-semibold hover:bg-berry hover:text-white transition">Test</button>
+          <button type="button" onclick="clearNotifHistory()" class="px-2.5 py-1.5 rounded-xl bg-paper border border-line text-[11px] text-sub hover:text-berry">Xóa</button>
           <button type="button" onclick="closeNotifCenterModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
         </div>
       </div>
 
       <div id="notifEnableBanner" class="hidden mb-3 p-3 rounded-2xl bg-paper border border-line flex items-center justify-between gap-2">
-        <span class="text-xs text-sub">Chưa bật thông báo thiết bị cho các mốc kỷ niệm & thư hẹn mở.</span>
+        <span id="notifEnableBannerText" class="text-xs text-sub">Bật thông báo màn hình khóa để nhận ngay khi người thương đăng bài.</span>
         <button type="button" onclick="enableBrowserNotificationsFromCenter()" class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium shrink-0 hover:bg-berryDark">
-          Bật quyền
+          Bật ngay
         </button>
       </div>
 
@@ -4818,7 +4829,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.14.37';
+    const APP_BUILD_VERSION = '2026.12.18.38';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -4826,6 +4837,8 @@
     const REMINDER_SENT_KEY = 'phat_vy_love_reminders_sent_v1';
     const NOTIF_FEED_KEY = 'phat_vy_love_notif_feed_v1';
     const NOTIF_SEEN_KEY = 'phat_vy_love_notif_seen_v1';
+    const DEVICE_ID_KEY = 'phat_vy_love_device_id_v1';
+    const PUSH_ENDPOINT_KEY = 'phat_vy_love_push_endpoint_v1';
 
     const THEME_PRESETS = {
       berry: {
@@ -4912,7 +4925,8 @@
       bucketList: [],
       letters: [],
       daily: [],
-      food: []
+      food: [],
+      notifications: []
     };
     let lastServerSyncStamp = '';
     let pendingNotifTarget = null;
@@ -5137,9 +5151,254 @@
       }
     }
 
-    function clearNotifHistory() {
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev_session';
+      }
+    }
+
+    function getSavedPushEndpoint() {
+      try { return localStorage.getItem(PUSH_ENDPOINT_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function setSavedPushEndpoint(ep) {
+      try {
+        if (ep) localStorage.setItem(PUSH_ENDPOINT_KEY, ep);
+        else localStorage.removeItem(PUSH_ENDPOINT_KEY);
+      } catch (e) {}
+    }
+
+    function isIosDevice() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function isStandalonePwa() {
+      return Boolean(window.navigator.standalone) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    }
+
+    let _cachedVapidPublicKey = '';
+    let _vapidChecked = false;
+    let _webPushStatusText = '';
+    let _liveBannerAction = null;
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    async function fetchVapidPublicKey(force = false) {
+      if (_vapidChecked && !force) return _cachedVapidPublicKey;
+      try {
+        const res = await fetch('/api/push', { method: 'GET', cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          _vapidChecked = true;
+          _cachedVapidPublicKey = (data && data.configured && data.publicKey) ? String(data.publicKey).trim() : '';
+          return _cachedVapidPublicKey;
+        }
+      } catch (e) {}
+      _vapidChecked = true;
+      return '';
+    }
+
+    async function ensureWebPushSubscribed(interactive = false) {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        if (isIosDevice() && !isStandalonePwa()) {
+          _webPushStatusText = 'Hãy mở app từ Màn hình chính iPhone để bật thông báo đẩy.';
+        } else {
+          _webPushStatusText = 'Trình duyệt này chưa hỗ trợ Web Push nền.';
+        }
+        updateNotificationUI();
+        return { ok: false, reason: 'unsupported' };
+      }
+
+      if (!('Notification' in window) || Notification.permission !== 'granted') {
+        updateNotificationUI();
+        return { ok: false, reason: 'no_permission' };
+      }
+
+      const publicKey = await fetchVapidPublicKey(interactive);
+      if (!publicKey) {
+        _webPushStatusText = 'Đã cấp quyền máy (cần cài VAPID_PUBLIC_KEY & VAPID_PRIVATE_KEY trên Vercel để báo khi tắt app).';
+        updateNotificationUI();
+        return { ok: false, reason: 'no_vapid' };
+      }
+
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(publicKey)
+          });
+        }
+        if (sub && sub.endpoint) {
+          const subJson = sub.toJSON ? sub.toJSON() : JSON.parse(JSON.stringify(sub));
+          setSavedPushEndpoint(sub.endpoint);
+          if (currentPin) {
+            const cfg = appData.config || {};
+            await apiPost({
+              action: 'savePushSub',
+              pin: currentPin,
+              subscription: {
+                endpoint: subJson.endpoint,
+                keys: subJson.keys || {},
+                device_id: getOrCreateDeviceId(),
+                label: (cfg.name_1 || 'Phát') + ' & ' + (cfg.name_2 || 'Vy'),
+                user_agent: (navigator.userAgent || '').slice(0, 150)
+              }
+            }).catch(() => {});
+          }
+          _webPushStatusText = 'Đã kết nối Push màn hình khóa iPhone ♥';
+          updateNotificationUI();
+          return { ok: true, endpoint: sub.endpoint };
+        }
+      } catch (err) {
+        console.warn('Web Push subscribe error:', err);
+        _webPushStatusText = 'Lỗi đăng ký Push: ' + (err && err.message ? err.message : 'không xác định');
+        updateNotificationUI();
+        return { ok: false, reason: 'error', error: err.message };
+      }
+      return { ok: false, reason: 'unknown' };
+    }
+
+    async function triggerPartnerPushNotification(title, body, data = {}, options = {}) {
+      if (!currentPin) return null;
+      try {
+        const res = await fetch('/api/push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pin: currentPin,
+            title: title || 'Nhật Ký Tình Yêu ♥',
+            body: body || 'Có cập nhật mới từ người thương ♥',
+            tag: options.tag || ('nk-' + Date.now()),
+            data: data || { tab: 'home' },
+            excludeEndpoint: getSavedPushEndpoint(),
+            senderDeviceId: getOrCreateDeviceId(),
+            testSelf: Boolean(options.testSelf)
+          })
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function sendTestPushNotificationUI() {
+      const btn = document.getElementById('notifTestPushBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '...'; }
+      try {
+        if ('Notification' in window && Notification.permission !== 'granted') {
+          await enableBrowserNotificationsFromCenter();
+        }
+        if ('Notification' in window && Notification.permission === 'granted') {
+          const subRes = await ensureWebPushSubscribed(true);
+          if (subRes && subRes.ok) {
+            const pushRes = await triggerPartnerPushNotification(
+              'Test thông báo Nhật Ký Tình Yêu ♥',
+              'Thông báo màn hình khóa đã hoạt động mượt mà!',
+              { tab: 'home' },
+              { testSelf: true, tag: 'nk-test-' + Date.now() }
+            );
+            if (pushRes && pushRes.ok && pushRes.sent > 0) {
+              showToast('Đã gửi Web Push tới máy này ♥');
+              return;
+            }
+          }
+          sendLocalNotification(
+            'Test thông báo trong app ♥',
+            'Thông báo thiết bị đã sẵn sàng!',
+            { tab: 'home' }
+          );
+          showToast('Đã bắn thông báo thử nghiệm');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Test'; }
+      }
+    }
+
+    function showLiveNotifBanner(title, body, data = {}) {
+      const el = document.getElementById('liveNotifBanner');
+      const tEl = document.getElementById('liveNotifBannerTitle');
+      const bEl = document.getElementById('liveNotifBannerBody');
+      if (!el || !tEl || !bEl) return;
+      tEl.textContent = title || 'Có cập nhật mới ♥';
+      bEl.textContent = body || '';
+      _liveBannerAction = data || { tab: 'home' };
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 4800);
+    }
+
+    function hideLiveNotifBanner() {
+      const el = document.getElementById('liveNotifBanner');
+      if (el) el.classList.add('hidden');
+    }
+
+    function handleLiveNotifBannerClick() {
+      hideLiveNotifBanner();
+      if (_liveBannerAction) {
+        handleNotifRowAction(
+          _liveBannerAction.tab || 'home',
+          _liveBannerAction.letterId || '',
+          Boolean(_liveBannerAction.openDaily)
+        );
+      }
+    }
+
+    function getMergedNotifFeed() {
+      const localFeed = getNotifFeed();
+      const serverFeed = Array.isArray(appData.notifications) ? appData.notifications : [];
+      const seenKeys = new Set();
+      const merged = [];
+      [...serverFeed, ...localFeed].forEach((item) => {
+        if (!item) return;
+        const k = item.key || item.id || (item.title + '|' + item.createdAt);
+        if (seenKeys.has(k)) return;
+        seenKeys.add(k);
+        merged.push({
+          key: k,
+          title: item.title || '',
+          body: item.body || '',
+          tag: item.tag || 'Cập nhật',
+          dateLabel: item.dateLabel || '',
+          actionTab: item.actionTab || 'home',
+          letterId: item.letterId || '',
+          senderDeviceId: item.senderDeviceId || '',
+          createdAt: Number(item.createdAt || 0) || 0
+        });
+      });
+      return merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 50);
+    }
+
+    async function clearNotifHistory() {
       saveNotifFeed([]);
+      appData.notifications = [];
       renderNotifCenterModal();
+      updateNotificationUI();
+      if (currentPin) {
+        apiPost({ action: 'clearNotifications', pin: currentPin }).catch(() => {});
+      }
       showToast('Đã xóa lịch sử thông báo');
     }
 
@@ -5240,10 +5499,11 @@
       const statusEl = document.getElementById('notifStatusText');
       const dotEl = document.getElementById('notifDot');
       const liveRows = buildLiveNoticeRows();
-      const feedRows = getNotifFeed();
+      const feedRows = getMergedNotifFeed();
       const seenAt = getNotifSeenAt();
+      const myDevId = getOrCreateDeviceId();
 
-      const hasUnreadFeed = feedRows.some((x) => (x.createdAt || 0) > seenAt);
+      const hasUnreadFeed = feedRows.some((x) => (x.createdAt || 0) > seenAt && (!x.senderDeviceId || x.senderDeviceId !== myDevId));
       const hasTodayLive = liveRows.some((x) => x.tag === 'Thư đã mở' || x.tag === 'Mốc sắp tới');
       const hasAlerts = hasUnreadFeed || (hasTodayLive && seenAt === 0);
 
@@ -5254,33 +5514,43 @@
       if (!statusEl) return;
 
       if (!('Notification' in window)) {
-        statusEl.textContent = 'Trình duyệt này không hỗ trợ thông báo.';
+        statusEl.textContent = (isIosDevice() && !isStandalonePwa())
+          ? 'Thêm ra Màn hình chính iPhone để bật thông báo.'
+          : 'Trình duyệt này không hỗ trợ thông báo.';
         return;
       }
 
       if (Notification.permission === 'granted') {
-        statusEl.textContent = 'Đã bật thông báo (hoạt động tốt khi thêm ra Màn hình chính).';
+        statusEl.textContent = _webPushStatusText || 'Đã bật thông báo trên thiết bị này.';
       } else if (Notification.permission === 'denied') {
-        statusEl.textContent = 'Quyền thông báo đang bị chặn — mở Cài đặt trình duyệt để bật.';
+        statusEl.textContent = 'Quyền thông báo đang bị chặn — mở Cài đặt iPhone > Thông báo để bật.';
       } else {
-        statusEl.textContent = 'Chưa cấp quyền thông báo — chạm "Bật thông báo" để kích hoạt.';
+        statusEl.textContent = 'Chưa cấp quyền thông báo — chạm "Quyền" để kích hoạt.';
       }
     }
 
     async function enableBrowserNotificationsFromCenter() {
       if (!('Notification' in window)) {
-        showToast('Thiết bị/trình duyệt không hỗ trợ thông báo');
+        showToast(isIosDevice() && !isStandalonePwa()
+          ? 'Hãy mở từ icon Màn hình chính iPhone để bật thông báo'
+          : 'Thiết bị/trình duyệt không hỗ trợ thông báo');
         return;
       }
       try {
         const perm = await Notification.requestPermission();
         updateNotificationUI();
-        renderNotifCenterModal();
         if (perm === 'granted') {
           playNotificationChime();
-          showToast('Đã bật quyền thông báo');
+          const subRes = await ensureWebPushSubscribed(true);
+          renderNotifCenterModal();
+          if (subRes && subRes.ok) {
+            showToast('Đã bật thông báo màn hình khóa iPhone ♥');
+          } else {
+            showToast('Đã bật quyền thông báo thiết bị');
+          }
           checkRemindersAndNotify();
         } else {
+          renderNotifCenterModal();
           showToast('Bạn chưa cấp quyền thông báo');
         }
       } catch (err) {
@@ -5290,11 +5560,14 @@
 
     async function requestNotificationPermissionUI() {
       if (!('Notification' in window)) {
-        showToast('Thiết bị/trình duyệt không hỗ trợ thông báo');
+        showToast(isIosDevice() && !isStandalonePwa()
+          ? 'Hãy mở từ icon Màn hình chính iPhone để bật thông báo'
+          : 'Thiết bị/trình duyệt không hỗ trợ thông báo');
         return;
       }
       if (Notification.permission === 'granted') {
-        showToast('Thông báo đã được bật');
+        const subRes = await ensureWebPushSubscribed(true);
+        showToast(subRes && subRes.ok ? 'Push màn hình khóa đã sẵn sàng ♥' : (_webPushStatusText || 'Thông báo đã được bật'));
         return;
       }
       await enableBrowserNotificationsFromCenter();
@@ -5322,6 +5595,11 @@
         openFoodModal();
         return;
       }
+      if (actionTab === 'vent') {
+        switchTab('home');
+        openVentModal();
+        return;
+      }
       if (letterId) {
         const ltr = (appData.letters || []).find((x) => x.id === letterId);
         if (ltr && isLetterUnlocked(ltr.unlock_date)) {
@@ -5339,33 +5617,40 @@
       const listEl = document.getElementById('notifCenterList');
       const permEl = document.getElementById('notifModalPermText');
       const bannerEl = document.getElementById('notifEnableBanner');
+      const bannerTxt = document.getElementById('notifEnableBannerText');
       if (!listEl) return;
 
       if (permEl) {
         if (!('Notification' in window)) {
-          permEl.textContent = 'Bảng nhắc mốc kỷ niệm, thư hẹn mở & hoạt động gần đây';
+          permEl.textContent = (isIosDevice() && !isStandalonePwa())
+            ? 'Mở từ icon Màn hình chính iPhone để bật thông báo đẩy'
+            : 'Bảng nhắc mốc kỷ niệm, thư hẹn mở & hoạt động gần đây';
         } else if (Notification.permission === 'granted') {
-          permEl.textContent = 'Quyền thông báo thiết bị: Đang bật';
+          permEl.textContent = _webPushStatusText || 'Quyền thông báo thiết bị: Đang bật';
         } else if (Notification.permission === 'denied') {
-          permEl.textContent = 'Quyền thông báo thiết bị: Đang bị chặn trong cài đặt trình duyệt';
+          permEl.textContent = 'Đang bị chặn — vào Cài đặt iPhone > Thông báo để bật';
         } else {
           permEl.textContent = 'Quyền thông báo thiết bị: Chưa bật';
         }
       }
 
       if (bannerEl) {
-        bannerEl.classList.toggle('hidden', !('Notification' in window) || Notification.permission === 'granted');
+        const needEnable = ('Notification' in window) && Notification.permission !== 'granted';
+        bannerEl.classList.toggle('hidden', !needEnable);
+        if (bannerTxt && Notification.permission === 'denied') {
+          bannerTxt.textContent = 'Bạn đã chặn thông báo. Mở Cài đặt iPhone → Thông báo → Nhật Ký Tình Yêu để bật lại.';
+        }
       }
 
       const liveRows = buildLiveNoticeRows();
-      const historyRows = getNotifFeed().filter((h) => !liveRows.some((l) => l.key === h.key));
+      const historyRows = getMergedNotifFeed().filter((h) => !liveRows.some((l) => l.key === h.key));
       const allRows = [...liveRows, ...historyRows];
 
       if (allRows.length === 0) {
         listEl.innerHTML = `
           <div class="p-5 rounded-2xl bg-paper border border-line text-center space-y-1.5">
             <p class="text-sm font-medium text-ink">Chưa có thông báo mới</p>
-            <p class="text-xs text-sub">Khi có thư tới ngày mở hoặc mốc kỷ niệm sắp tới, thông báo sẽ hiển thị tại đây.</p>
+            <p class="text-xs text-sub">Khi có Daily mới, kỷ niệm, thư hẹn mở hoặc món ăn mới từ máy kia, thông báo sẽ hiện tại đây.</p>
           </div>
         `;
         return;
@@ -5400,7 +5685,7 @@
           ctx.resume().catch(() => {});
         }
         const now = ctx.currentTime;
-        const notes = [880, 1174.66]; // A5 -> D6 gentle two-tone chime
+        const notes = [880, 1174.66];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -5424,34 +5709,23 @@
 
     function sendLocalNotification(title, body, data = {}) {
       playNotificationChime();
+      showLiveNotifBanner(title, body, data);
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const iconUrl = appearance.iconType === 'image' && appearance.iconValue ? appearance.iconValue : './apple-touch-icon.png';
+      const iconUrl = appearance.iconType === 'image' && appearance.iconValue ? appearance.iconValue : './icon-192.png';
       try {
-        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        if ('serviceWorker' in navigator) {
           navigator.serviceWorker.ready.then((reg) => {
-            reg.showNotification(title, {
-              body,
-              icon: iconUrl,
-              badge: './apple-touch-icon.png',
-              data: data || {}
-            });
-          }).catch(() => {
-            const n = new Notification(title, { body, icon: iconUrl });
-            n.onclick = () => {
-              window.focus();
-              if (data && (data.tab || data.letterId || data.openDaily)) {
-                handleNotifRowAction(data.tab || 'home', data.letterId || '', Boolean(data.openDaily));
-              }
-            };
-          });
-        } else {
-          const n = new Notification(title, { body, icon: iconUrl });
-          n.onclick = () => {
-            window.focus();
-            if (data && (data.tab || data.letterId || data.openDaily)) {
-              handleNotifRowAction(data.tab || 'home', data.letterId || '', Boolean(data.openDaily));
+            if (reg && typeof reg.showNotification === 'function') {
+              return reg.showNotification(title, {
+                body,
+                icon: iconUrl,
+                badge: './icon-192.png',
+                tag: 'nk-local-' + Date.now(),
+                renotify: true,
+                data: data || {}
+              });
             }
-          };
+          }).catch(() => {});
         }
       } catch (e) {}
     }
@@ -5621,19 +5895,27 @@
         }
       });
 
-      document.addEventListener('visibilitychange', async () => {
-        if (document.visibilityState === 'visible') {
-          updateNotificationUI();
-          checkRemindersAndNotify();
-          if (currentPin) checkRemoteSyncAndPull();
-          try {
-            const reg = await navigator.serviceWorker.getRegistration();
-            if (reg) {
-              await reg.update();
-              if (reg.waiting) showUpdateAvailable(reg);
-            }
-          } catch (e) {}
-        }
+      const onResumeApp = async () => {
+        updateNotificationUI();
+        checkRemindersAndNotify();
+        if (currentPin) checkRemoteSyncAndPull();
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            await reg.update();
+            if (reg.waiting) showUpdateAvailable(reg);
+          }
+        } catch (e) {}
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') onResumeApp();
+      });
+      window.addEventListener('pageshow', () => {
+        if (currentPin) onResumeApp();
+      });
+      window.addEventListener('focus', () => {
+        if (currentPin) checkRemoteSyncAndPull();
       });
     }
 
@@ -5704,23 +5986,27 @@
       const lastLtr = (appData.letters && appData.letters.length) ? (appData.letters[appData.letters.length - 1].id + '|' + (appData.letters[appData.letters.length - 1].unlock_date || '')) : '';
       const lastDly = (appData.daily && appData.daily[0]) ? (appData.daily[0].id + '|' + (appData.daily[0].updated_at || '')) : '';
       const lastFd = (appData.food && appData.food[0]) ? (appData.food[0].id + '|' + (appData.food[0].updated_at || '')) : '';
+      const lastNtf = (appData.notifications && appData.notifications[0]) ? (appData.notifications[0].id + '|' + (appData.notifications[0].createdAt || '')) : '';
       const doneBucket = (appData.bucketList || []).filter(i => i.done).length;
       return [
         cfg.updated_at || cfg.last_sync_at || '',
         cfg.daily_note || '',
         cfg.app_primary_color || '',
         cfg.app_icon_value || '',
+        cfg.vent_history_json || '',
         (appData.memories || []).length,
         (appData.album || []).length,
         (appData.letters || []).length,
         (appData.daily || []).length,
         (appData.food || []).length,
+        (appData.notifications || []).length,
         (appData.bucketList || []).length + ':' + doneBucket,
         lastMem,
         lastAlb,
         lastLtr,
         lastDly,
-        lastFd
+        lastFd,
+        lastNtf
       ].join('||');
     }
 
@@ -5767,7 +6053,11 @@
       }
       try {
         const chk = await apiPost({ action: 'checkSync', pin: currentPin });
-        if (!chk || !chk.ok) return;
+        if (!chk || !chk.ok) {
+          // Fallback tự động tải dữ liệu nếu checkSync bị lỗi hoặc backend cũ
+          await syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+          return;
+        }
         const remoteStamp = String(chk.updated_at || '');
         if (!lastServerSyncStamp || (remoteStamp && remoteStamp !== lastServerSyncStamp)) {
           await syncLiveDataFromServer({ showFeedback: false, forceRender: false });
@@ -5777,6 +6067,8 @@
       } catch (e) {
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
           setSyncBadgeState('offline', 'Ngoại tuyến');
+        } else {
+          await syncLiveDataFromServer({ showFeedback: false, forceRender: false });
         }
       }
     }
@@ -5802,6 +6094,7 @@
       const prevDailyMap = new Map((appData.daily || []).map(x => [x.id, x.updated_at || '']));
       const prevFoodMap = new Map((appData.food || []).map(x => [x.id, x.updated_at || '']));
       const prevBucketMap = new Map((appData.bucketList || []).map(x => [x.id, Boolean(x.done)]));
+      const prevVentJson = String((appData.config && appData.config.vent_history_json) || '');
 
       try {
         const res = await apiPost({ action: 'getAppData', pin: currentPin });
@@ -5822,7 +6115,8 @@
           bucketList: res.bucketList || [],
           letters: res.letters || [],
           daily: res.daily || [],
-          food: res.food || []
+          food: Array.isArray(res.food) ? res.food : (appData.food || []),
+          notifications: Array.isArray(res.notifications) ? res.notifications : (appData.notifications || [])
         };
 
         const newMemories = nextData.memories.filter(x => !prevMemIds.has(x.id));
@@ -5862,6 +6156,15 @@
             const foodModalEl = document.getElementById('foodModal');
             if (foodModalEl && !foodModalEl.classList.contains('hidden')) {
               renderFoodList();
+            }
+            const ventModalEl = document.getElementById('ventModal');
+            if (ventModalEl && !ventModalEl.classList.contains('hidden')) {
+              loadVentStateFromSources();
+              renderVentHistory();
+            }
+            const notifModalEl = document.getElementById('notifCenterModal');
+            if (notifModalEl && !notifModalEl.classList.contains('hidden')) {
+              renderNotifCenterModal();
             }
           }
 
@@ -5955,6 +6258,31 @@
               toastParts.push('mục Ăn uống');
             }
 
+            const nextVentJson = String(nextConfig.vent_history_json || '');
+            if (nextVentJson && nextVentJson !== prevVentJson) {
+              try {
+                const parsedVent = JSON.parse(nextVentJson);
+                if (Array.isArray(parsedVent) && parsedVent[0]) {
+                  const v0 = parsedVent[0];
+                  const isPeace = v0.type === 'peace';
+                  pushNotifFeedItem({
+                    key: 'live_sync_vent_' + v0.id,
+                    tag: isPeace ? 'Làm hòa ♥' : 'Xả giận',
+                    title: isPeace ? `${v0.sender || 'Người thương'} đã làm hòa ♥` : `${v0.sender || 'Người thương'} gửi tín hiệu xả giận`,
+                    body: v0.note || '',
+                    dateLabel: v0.dateStr || formatVNDate(todayISO()),
+                    actionTab: 'vent'
+                  });
+                  sendLocalNotification(
+                    isPeace ? 'Hết giận làm hòa rồi ♥' : 'Tín hiệu xả giận 🧸',
+                    `${v0.sender || 'Người thương'}: ${v0.note || ''}`,
+                    { tab: 'vent' }
+                  );
+                  toastParts.push(isPeace ? 'Làm hòa ♥' : 'Xả giận');
+                }
+              } catch (e) {}
+            }
+
             if (toastParts.length > 0) {
               updateNotificationUI();
               showToast('Đã đồng bộ: ' + toastParts.join(', '));
@@ -6012,7 +6340,8 @@
         bucketList: res.bucketList || [],
         letters: res.letters || [],
         daily: res.daily || appData.daily || [],
-        food: res.food || appData.food || []
+        food: Array.isArray(res.food) ? res.food : (appData.food || []),
+        notifications: Array.isArray(res.notifications) ? res.notifications : (appData.notifications || [])
       };
       lastServerSyncStamp = String(stamp);
       loadAppearance();
@@ -6470,6 +6799,11 @@
       updateNavActive(currentNavKey);
       startLiveSyncLoop();
       applyPendingNotifNavigation();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        ensureWebPushSubscribed(false).catch(() => {});
+      } else {
+        fetchVapidPublicKey(false).catch(() => {});
+      }
     }
 
     function lockApp() {
@@ -7633,10 +7967,13 @@
 
         if (lbl) lbl.textContent = 'Đang đăng lời nhắn...';
 
+        const notifyCb = document.getElementById('dailyNotifyPartnerToggle');
+        const shouldNotifyPartner = Boolean(notifyCb && notifyCb.checked);
         const joinedPhotoUrl = finalUrls.join(',');
         const res = await apiPost({
           action: 'saveDaily',
           pin: currentPin,
+          device_id: getOrCreateDeviceId(),
           payload: {
             id: dailyEditingEntryId || '',
             date: targetIso,
@@ -7645,7 +7982,8 @@
             note: note,
             photo_url: joinedPhotoUrl,
             checkins: [...dailySelectedCheckins],
-            timeLabel: timeLabel
+            timeLabel: timeLabel,
+            notify: shouldNotifyPartner
           }
         });
         if (!res.ok) throw new Error(res.error || 'Không thể lưu Daily');
@@ -7655,7 +7993,9 @@
           appData.config = { ...(appData.config || {}), ...res.config };
         }
 
-        // Nếu bật Ghim lên Màn hình chính -> đồng bộ trực tiếp vào Config
+        let latestStamp = res.updated_at || '';
+
+        // Nếu bật Ghim lên Màn hình chính -> đồng bộ trực tiếp vào Config và giữ mốc updated_at mới nhất
         const pinHomeCb = document.getElementById('dailyPinHomeToggle');
         if (pinHomeCb && pinHomeCb.checked) {
           const pinUpdates = {
@@ -7667,31 +8007,34 @@
           appData.config = { ...(appData.config || {}), ...pinUpdates };
           try {
             const cfgRes = await apiPost({ action: 'updateConfig', pin: currentPin, updates: pinUpdates });
-            if (cfgRes && cfgRes.ok && cfgRes.config) {
-              appData.config = { ...appData.config, ...cfgRes.config };
+            if (cfgRes && cfgRes.ok) {
+              if (cfgRes.config) appData.config = { ...appData.config, ...cfgRes.config };
+              if (cfgRes.updated_at) latestStamp = cfgRes.updated_at;
             }
           } catch (e) {}
         }
 
-        // Nếu bật Thông báo ngay cho đối phương
-        const notifyCb = document.getElementById('dailyNotifyPartnerToggle');
+        // Nếu bật Thông báo ngay cho đối phương -> gửi Web Push sang iPhone còn lại
         const cfg = appData.config || {};
         const partnerName = dailyCurrentSender === (cfg.name_1 || 'Phát') ? (cfg.name_2 || 'Vy') : (cfg.name_1 || 'Phát');
-        if (notifyCb && notifyCb.checked) {
+        if (shouldNotifyPartner) {
+          const pushTitle = `${dailyCurrentSender} vừa gửi lời nhắn Daily ♥`;
+          const pushBody = `${dailyCurrentMood} • ${note || 'Đã thêm ảnh khoảnh khắc mới ♥'}`;
           pushNotifFeedItem({
             key: `daily_post_${targetIso}_${Date.now()}`,
             tag: 'Góc Daily',
-            title: `${dailyCurrentSender} vừa gửi lời nhắn Daily`,
-            body: `${dailyCurrentMood} • ${note || 'Đã thêm ảnh khoảnh khắc mới ♥'}`,
+            title: pushTitle,
+            body: pushBody,
             dateLabel: `${formatVNDate(targetIso)} • ${timeLabel}`,
             actionTab: 'daily'
           });
           playNotificationChime();
+          triggerPartnerPushNotification(pushTitle, pushBody, { tab: 'daily', openDaily: true });
         }
 
         saveDailyHistory(appData.daily);
         clearDailyDraftLocal();
-        recordServerStamp(res.updated_at);
+        recordServerStamp(latestStamp || res.updated_at);
 
         dailyPhotoItems = finalUrls.map(u => ({ type: 'existing', src: u }));
         closeDailyComposer();
@@ -9066,13 +9409,17 @@
       btn.innerHTML = '<span>⏳</span><span>Đang lưu...</span>';
 
       try {
+        const ltrSenderVal = document.getElementById('ltrSender').value;
+        const ltrUnlockVal = document.getElementById('ltrUnlockDate').value;
+        const ltrTitleVal = document.getElementById('ltrTitle').value.trim();
         const res = await apiPost({
           action: 'addLetter',
           pin: currentPin,
+          device_id: getOrCreateDeviceId(),
           payload: {
-            sender: document.getElementById('ltrSender').value,
-            unlock_date: document.getElementById('ltrUnlockDate').value,
-            title: document.getElementById('ltrTitle').value.trim(),
+            sender: ltrSenderVal,
+            unlock_date: ltrUnlockVal,
+            title: ltrTitleVal,
             content: document.getElementById('ltrContent').value.trim()
           }
         });
@@ -9083,6 +9430,11 @@
         appData.letters.push(res.letter);
         appData.letters.sort((a, b) => String(a.unlock_date || '').localeCompare(String(b.unlock_date || '')));
         recordServerStamp(res.updated_at);
+        triggerPartnerPushNotification(
+          `${ltrSenderVal || 'Người thương'} vừa gửi thư mới 💌`,
+          `"${ltrTitleVal}" • Hẹn mở ${formatVNDate(ltrUnlockVal)}`,
+          { tab: 'letters', letterId: (res.letter && res.letter.id) || '' }
+        );
 
         e.target.reset();
         closeLetterWriteModal();
@@ -9453,6 +9805,23 @@
         await touchSharedSyncStamp({
           vent_history_json: JSON.stringify(ventHistoryList.slice(0, 12))
         });
+        const isPeace = newItem && newItem.type === 'peace';
+        const vTitle = isPeace
+          ? `${newItem.sender || 'Người thương'} đã làm hòa ♥`
+          : `${newItem.sender || 'Người thương'} gửi tín hiệu xả giận 🧸`;
+        const vBody = (newItem && newItem.note) || '';
+        apiPost({
+          action: 'addNotification',
+          pin: currentPin,
+          device_id: getOrCreateDeviceId(),
+          payload: {
+            tag: isPeace ? 'Làm hòa ♥' : 'Xả giận',
+            title: vTitle,
+            body: vBody,
+            actionTab: 'vent'
+          }
+        }).catch(() => {});
+        triggerPartnerPushNotification(vTitle, vBody, { tab: 'vent' });
       }
     }
 
@@ -10300,6 +10669,7 @@
           const res = await apiPost({
             action: 'saveFoodItem',
             pin: currentPin,
+            device_id: getOrCreateDeviceId(),
             payload: newEntry
           });
           if (res && res.ok) {
@@ -10310,6 +10680,11 @@
             if (res.updated_at) {
               recordServerStamp(res.updated_at);
             }
+            triggerPartnerPushNotification(
+              'Bản Đồ Ăn Uống 🍜',
+              `Vừa thêm vào Muốn thử: ${itemName}`,
+              { tab: 'food' }
+            );
             renderAll();
             renderFoodList();
           }
@@ -10779,6 +11154,7 @@
         const res = await apiPost({
           action: 'saveFoodItem',
           pin: currentPin,
+          device_id: getOrCreateDeviceId(),
           payload: payload
         });
         if (!res.ok) throw new Error(res.error || 'Không thể lưu quán ăn');
@@ -10786,6 +11162,11 @@
         appData.food = res.food || getFoodItemsList();
         saveFoodItemsLocal(appData.food);
         recordServerStamp(res.updated_at);
+        triggerPartnerPushNotification(
+          'Bản Đồ Ăn Uống 🍜',
+          `Vừa lưu quán: ${payload.name}${payload.address ? ' • ' + payload.address : ''}`,
+          { tab: 'food' }
+        );
 
         foodDraftPhotoDataUrl = '';
         foodDraftExistingUrl = '';
@@ -10970,11 +11351,16 @@
           gallery_urls: urls,
           syncAlbum: document.getElementById('memSyncAlbum').checked
         };
-        const res = await apiPost({ action: 'addMemory', pin: currentPin, payload: payload });
+        const res = await apiPost({ action: 'addMemory', pin: currentPin, device_id: getOrCreateDeviceId(), payload: payload });
         if (!res.ok) throw new Error(res.error || 'Lỗi lưu kỷ niệm');
 
         appData.memories.unshift(res.memory);
         appData.memories.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        triggerPartnerPushNotification(
+          'Có kỷ niệm mới ♥',
+          `${payload.title}${payload.location ? ' • ' + payload.location : ''}`,
+          { tab: 'timeline' }
+        );
         if (res.addedPhotos && res.addedPhotos.length > 0) {
           appData.album = [...res.addedPhotos, ...appData.album];
         }
@@ -11020,6 +11406,13 @@
           if (res.updated_at) lastUpd = res.updated_at;
         }
         recordServerStamp(lastUpd || new Date().toISOString());
+        if (urls.length > 0) {
+          triggerPartnerPushNotification(
+            'Có ảnh chung mới 📷',
+            caption ? `${caption} (${urls.length} ảnh)` : `Vừa tải lên ${urls.length} ảnh mới vào Thư viện ♥`,
+            { tab: 'album' }
+          );
+        }
         document.getElementById('photoForm').reset();
         document.getElementById('photoDate').value = todayISO();
         closeAddModal();
@@ -11177,10 +11570,11 @@
       const btn = document.getElementById('bucketAddBtn');
       if (btn) { btn.disabled = true; btn.textContent = '...'; }
       try {
-        const res = await apiPost({ action: 'addBucketItem', pin: currentPin, title: title });
+        const res = await apiPost({ action: 'addBucketItem', pin: currentPin, device_id: getOrCreateDeviceId(), title: title });
         if (res.ok) {
           appData.bucketList.push(res.item);
           recordServerStamp(res.updated_at);
+          triggerPartnerPushNotification('Cùng làm với nhau ♥', `Dự định mới: ${title}`, { tab: 'bucket' });
           input.value = '';
           renderAll();
           showToast('Đã thêm điều muốn làm mới ♥');
@@ -11200,12 +11594,15 @@
       setBucketDoneDateLocal(id, nextDone ? todayISO() : null);
       renderAll();
       try {
-        const res = await apiPost({ action: 'toggleBucketItem', pin: currentPin, id: id });
+        const res = await apiPost({ action: 'toggleBucketItem', pin: currentPin, device_id: getOrCreateDeviceId(), id: id });
         if (res.ok) {
           target.done = res.done;
           target.done_at = res.done_at !== undefined ? res.done_at : (res.done ? todayISO() : '');
           setBucketDoneDateLocal(id, target.done_at || null);
           recordServerStamp(res.updated_at);
+          if (res.done) {
+            triggerPartnerPushNotification('Đóng dấu ĐÃ LÀM ♥', `Hai đứa vừa hoàn thành: ${target.title}`, { tab: 'bucket' });
+          }
           renderAll();
           showToast(res.done ? 'Đóng dấu ĐÃ LÀM ♥' : 'Đã chuyển lại sang Chưa làm');
         }

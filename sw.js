@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v10';
 const STATIC_CACHE = `phat-vy-love-shell-${CACHE_VERSION}`;
 const STATIC_ASSETS = [
   './',
@@ -35,13 +35,47 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// Chạm vào thông báo -> mở lại PWA và điều hướng tới đúng mục (tab / letterId / daily)
+// Nhận Web Push thực tế từ Vercel / APNs khi tắt app hoặc khóa màn hình iPhone
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'Nhật Ký Tình Yêu ♥',
+    body: 'Người thương vừa cập nhật một kỷ niệm mới!',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag: 'nhat-ky-push',
+    data: { tab: 'home' }
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = { ...payload, ...parsed };
+    } catch (e) {
+      try {
+        payload.body = event.data.text() || payload.body;
+      } catch (e2) {}
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title || 'Nhật Ký Tình Yêu ♥', {
+      body: payload.body || '',
+      icon: payload.icon || './icon-192.png',
+      badge: payload.badge || './icon-192.png',
+      tag: payload.tag || ('nhat-ky-' + Date.now()),
+      renotify: true,
+      data: payload.data || { tab: 'home' }
+    })
+  );
+});
+
+// Chạm vào thông báo -> mở lại PWA và điều hướng tới đúng mục
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const data = (event.notification && event.notification.data) || {};
   const tab = data.tab || 'home';
   const letterId = data.letterId || '';
-  const openDaily = Boolean(data.openDaily);
+  const openDaily = Boolean(data.openDaily || tab === 'daily');
 
   const params = new URLSearchParams();
   if (tab) params.set('tab', tab);
@@ -105,7 +139,11 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
 
-  if (req.method !== 'GET' || url.hostname.includes('script.google.com')) {
+  if (
+    req.method !== 'GET' ||
+    url.hostname.includes('script.google.com') ||
+    url.pathname.startsWith('/api/')
+  ) {
     return;
   }
 
