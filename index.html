@@ -5274,7 +5274,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.42';
+    const APP_BUILD_VERSION = '2026.12.18.43';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -7252,8 +7252,13 @@
     function openSetupFromLock() { showSetupScreen(true); }
     function openSetupFromWelcome() { showSetupScreen(true); }
 
-    function showWelcomeScreen() {
-      hideSplashWave();
+    function showWelcomeScreen(instant = false) {
+      if (instant) {
+        const splash = document.getElementById('splashWave');
+        if (splash) splash.classList.add('hidden');
+      } else {
+        hideSplashWave();
+      }
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('hidden');
@@ -7270,6 +7275,7 @@
 
       renderAppIconUI();
       document.getElementById('welcomeScreen').classList.remove('hidden');
+      warmUpBackendForLockScreen();
     }
 
     function continueFromWelcome() {
@@ -7495,7 +7501,7 @@
         if (chk && chk.ok === false) {
           if (currentPin !== pin) return;
           clearVaultPinForFaceId();
-          lockApp();
+          lockApp(true);
           const errEl = document.getElementById('pinError');
           if (errEl) errEl.textContent = chk.error || 'Mã PIN đã thay đổi, vui lòng nhập lại.';
           return;
@@ -7658,7 +7664,7 @@
       }
     }
 
-    function lockApp() {
+    function lockApp(goToPinDirect = false) {
       stopLiveSyncLoop();
       clearTimeout(_deferHydrateTimer);
       closeAllModalsSafe();
@@ -7666,8 +7672,12 @@
       currentPin = '';
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('bottomNav').classList.add('hidden');
-      // Mở thẳng màn hình PIN / Khuôn mặt để mở khóa nhanh chỉ 1 chạm
-      showLockScreen();
+      if (goToPinDirect) {
+        showLockScreen();
+      } else {
+        // Quay về đúng luồng Welcome -> Mã PIN
+        showWelcomeScreen(true);
+      }
     }
 
     async function refreshData(showFeedback = false) {
@@ -7733,9 +7743,9 @@
           return;
         }
 
-        // Vào thẳng màn hình mã PIN & Khuôn mặt (0ms) và làm nóng máy chủ ở nền
-        splashNextAction = 'lock';
-        showLockScreen();
+        // Mở ngay màn hình Welcome (0ms) -> Mã PIN / Khuôn mặt và làm nóng máy chủ ở nền
+        splashNextAction = 'welcome';
+        showWelcomeScreen(true);
         return;
       }
 
@@ -7768,7 +7778,7 @@
       }
 
       splashNextAction = 'welcome';
-      syncSplashLoveInfo('Chạm "Bắt đầu ngay" để tiếp tục');
+      showWelcomeScreen();
     });
 
     function updateNavActive(activeKey) {
