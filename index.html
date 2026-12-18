@@ -2759,6 +2759,177 @@
       box-shadow: 0 0 0 2.5px rgba(240, 79, 124, 0.16);
     }
 
+/* ===== LOCKET CAMERA (LƯU VÀO MỤC DAILY) ===== */
+    .lk-sheet {
+      background:
+        radial-gradient(circle at 16% 12%, rgba(251, 212, 229, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 86% 84%, rgba(253, 224, 236, 0.72) 0%, transparent 48%),
+        linear-gradient(180deg, #fff9fc 0%, #fff1f7 100%);
+    }
+    .lk-frame-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 356px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 38px;
+      padding: 4px;
+      background: linear-gradient(145deg, #fbc2d9 0%, #f08ab0 52%, #fbd4e4 100%);
+      box-shadow: 0 20px 48px rgba(216, 101, 145, 0.24), 0 4px 14px rgba(86, 55, 71, 0.08);
+    }
+    .lk-frame-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #23151d;
+    }
+    .lk-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(30, 14, 24, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.15s ease;
+    }
+    .lk-glass-pill:active {
+      transform: scale(0.93);
+    }
+    .lk-caption-pill {
+      width: 100%;
+      background: rgba(28, 12, 22, 0.56) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      border-radius: 9999px !important;
+      color: #ffffff !important;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      text-align: center;
+      padding: 9px 16px !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    }
+    .lk-caption-pill::placeholder {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 500;
+    }
+    .lk-shutter-outer {
+      width: 80px;
+      height: 80px;
+      border-radius: 9999px;
+      padding: 5px;
+      background: linear-gradient(145deg, #fbb2ce 0%, #ed76a3 55%, #d85a8a 100%);
+      box-shadow: 0 10px 26px rgba(216, 101, 145, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .lk-shutter-outer:active {
+      transform: scale(0.92);
+    }
+    .lk-shutter-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #fff0f6;
+      box-shadow: inset 0 2px 6px rgba(216, 101, 145, 0.14);
+    }
+    .lk-send-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #fa9ec1 0%, #ee74a2 52%, #d85989 100%);
+      color: #ffffff;
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(216, 101, 145, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+    .lk-send-btn:active {
+      transform: scale(0.92);
+    }
+    .lk-send-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .lk-round-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #f4d3e1;
+      color: #7b425b;
+      box-shadow: 0 5px 16px rgba(216, 101, 145, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+      overflow: hidden;
+    }
+    .lk-round-btn:active {
+      transform: scale(0.91);
+    }
+    .lk-mood-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #f4d5e3;
+      color: var(--pink-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lk-mood-pill.active {
+      background: linear-gradient(90deg, #fba6c6 0%, #ee82aa 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(238, 130, 170, 0.34);
+    }
+    .alb1-locket-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 4;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(240, 138, 176, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(52, 22, 36, 0.18);
+      pointer-events: none;
+    }
+    @keyframes lkShutterFlash {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+    .lk-flash-anim {
+      animation: lkShutterFlash 0.26s ease-out forwards;
+    }
+
 </style>
 </head>
 <body>
@@ -3518,7 +3689,7 @@
             <span class="text-berry">☆</span>
             <span>Sự kiện</span>
           </button>
-          <button type="button" onclick="handleAlbumQuickUpload()" title="Tải ảnh mới" aria-label="Tải ảnh mới" class="alb1-cam-btn">
+          <button type="button" onclick="handleAlbumQuickUpload()" title="Chụp Locket lưu vào Daily" aria-label="Chụp Locket lưu vào Daily" class="alb1-cam-btn">
             <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -4216,9 +4387,17 @@
           </div>
         </div>
 
-        <button type="button" onclick="openDailyComposer()" class="px-3.5 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
-          + Thêm Daily
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openLocketModal()" title="Chụp Locket nhanh" aria-label="Chụp Locket nhanh" class="alb1-cam-btn">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+          <button type="button" onclick="openDailyComposer()" class="px-3.5 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+            + Thêm Daily
+          </button>
+        </div>
       </div>
     </div>
 
@@ -4527,6 +4706,187 @@
         </div>
       </div>
     </form>
+  </div>
+
+  <!-- TRANG FULL-SCREEN: LOCKET CAMERA (CHỤP KHOẢNH KHẮC & GỬI THẲNG VÀO MỤC DAILY) -->
+  <div id="locketModal" class="hidden fixed inset-0 z-[66] w-full h-[100dvh] lk-sheet flex flex-col overflow-hidden soft-in">
+    <input id="locketGalleryInput" type="file" accept="image/*" onchange="handleLocketFilePicked(this)" class="hidden" />
+    <input id="locketNativeCamInput" type="file" accept="image/*" capture="environment" onchange="handleLocketFilePicked(this)" class="hidden" />
+
+    <!-- Top Header Bar -->
+    <div class="shrink-0 px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-2.5">
+      <div class="max-w-[440px] mx-auto flex items-center justify-between gap-2">
+        <button type="button" onclick="closeLocketModal()" aria-label="Đóng Locket" class="w-10 h-10 rounded-full bg-white/95 border border-line text-berryDark flex items-center justify-center shadow-xs active:scale-95 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Sender Toggle Pill -->
+        <div class="dl4-seg-wrap">
+          <button type="button" id="locketSenderBtn1" onclick="selectLocketSender(1)" class="dl4-seg-btn active">
+            <span>🐻</span>
+            <span id="locketSenderName1">Phát</span>
+          </button>
+          <button type="button" id="locketSenderBtn2" onclick="selectLocketSender(2)" class="dl4-seg-btn">
+            <span>🐰</span>
+            <span id="locketSenderName2">Vy</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="openDailyFromLocket()" class="h-10 px-3.5 rounded-full bg-white/95 border border-line text-berryDark text-xs font-bold shadow-xs active:scale-95 transition inline-flex items-center gap-1 shrink-0">
+          <span>✨</span>
+          <span>Daily</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Center Stage -->
+    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-2 flex flex-col justify-between">
+      <div class="max-w-[440px] w-full mx-auto flex-1 flex flex-col justify-center gap-4 pb-3">
+
+        <!-- 1:1 Square Locket Viewfinder / Preview -->
+        <div id="locketFrameWrap" class="lk-frame-wrap">
+          <div class="lk-frame-inner">
+            <video id="locketVideo" autoplay playsinline muted class="w-full h-full object-cover transition-transform duration-200"></video>
+            <img id="locketPreviewImg" src="" alt="Ảnh Locket" class="hidden w-full h-full object-cover" />
+            <canvas id="locketCanvas" class="hidden"></canvas>
+            <div id="locketFlashFx" class="hidden pointer-events-none absolute inset-0 bg-white z-20"></div>
+
+            <!-- Live Camera HUD -->
+            <div id="locketLiveHud" class="absolute inset-0 pointer-events-none flex flex-col justify-between p-3.5 z-10">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" id="locketFilterBtn" onclick="cycleLocketFilter()" class="lk-glass-pill pointer-events-auto">
+                  <span>✨</span>
+                  <span id="locketFilterLabel">Gốc</span>
+                </button>
+                <span class="lk-glass-pill">📸 Locket • Daily</span>
+              </div>
+
+              <div class="flex items-center justify-center">
+                <button type="button" id="locketZoomBtn" onclick="cycleLocketZoom()" class="lk-glass-pill pointer-events-auto px-3.5">1x</button>
+              </div>
+            </div>
+
+            <!-- Preview Overlay HUD (Filter switcher + Floating Locket Caption Input) -->
+            <div id="locketPreviewHud" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-between p-3.5 z-10">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="cycleLocketFilter()" class="lk-glass-pill pointer-events-auto">
+                  <span>✨</span>
+                  <span id="locketPreviewFilterLabel">Gốc</span>
+                </button>
+                <span class="lk-glass-pill">✨ Lưu vào Daily</span>
+              </div>
+
+              <div class="pointer-events-auto">
+                <input id="locketCaptionInput" type="text" maxlength="140" placeholder="Thêm lời nhắn Locket..." class="lk-caption-pill" />
+              </div>
+            </div>
+
+            <!-- Graceful Camera Fallback (iOS denied / desktop no cam) -->
+            <div id="locketCameraFallback" class="hidden absolute inset-0 z-15 bg-gradient-to-b from-[#fff7fa] to-[#fde9f2] p-6 flex flex-col items-center justify-center text-center gap-3">
+              <div class="w-16 h-16 rounded-3xl bg-white border border-line shadow-sm flex items-center justify-center text-3xl">📸</div>
+              <div class="space-y-1">
+                <p class="text-sm font-bold text-ink">Chụp khoảnh khắc Locket ♥</p>
+                <p id="locketFallbackText" class="text-xs text-sub leading-relaxed max-w-[240px] mx-auto">Bật quyền camera để chụp trực tiếp, hoặc mở máy ảnh / chọn ảnh từ máy.</p>
+              </div>
+              <div class="flex flex-col gap-2 w-full max-w-[230px] pt-1">
+                <button type="button" onclick="document.getElementById('locketNativeCamInput').click()" class="py-2.5 px-4 rounded-full text-white text-xs font-bold shadow-sm active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">📷 Mở máy ảnh điện thoại</button>
+                <button type="button" onclick="document.getElementById('locketGalleryInput').click()" class="py-2.5 px-4 rounded-full bg-white border border-line text-ink text-xs font-bold active:scale-95 transition">🖼️ Chọn ảnh từ thư viện</button>
+                <button type="button" onclick="startLocketCamera()" class="text-[11px] font-semibold text-berryDark hover:underline pt-0.5">↻ Thử bật lại camera trực tiếp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE MODE CONTROLS -->
+        <div id="locketLiveControls" class="space-y-3.5">
+          <p class="text-center text-xs font-medium text-sub">Chụp nhanh như Locket — ảnh tự động lưu vào mục <strong class="text-berryDark">Daily</strong> ♥</p>
+
+          <div class="flex items-center justify-around max-w-[320px] mx-auto pt-1">
+            <!-- Gallery Pick -->
+            <button type="button" id="locketGalleryBtn" onclick="document.getElementById('locketGalleryInput').click()" title="Chọn ảnh từ thư viện" aria-label="Chọn ảnh từ thư viện" class="lk-round-btn">
+              <span id="locketGalleryBtnInner" class="text-lg">🖼️</span>
+            </button>
+
+            <!-- Iconic Locket Shutter -->
+            <button type="button" id="locketShutterBtn" onclick="captureLocketPhoto()" title="Chụp ảnh Locket" aria-label="Chụp ảnh Locket" class="lk-shutter-outer">
+              <span class="lk-shutter-inner"></span>
+            </button>
+
+            <!-- Flip Front/Back Camera -->
+            <button type="button" onclick="flipLocketCamera()" title="Xoay camera trước/sau" aria-label="Xoay camera" class="lk-round-btn">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PREVIEW / SEND CONTROLS -->
+        <div id="locketPreviewControls" class="hidden space-y-3 soft-in">
+          <!-- Mood Strip -->
+          <div id="locketMoodRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-0.5 py-0.5">
+            <button type="button" data-lk-mood="🥰 Hạnh phúc" onclick="selectLocketMood('🥰 Hạnh phúc')" class="lk-mood-pill active">🥰 Hạnh phúc</button>
+            <button type="button" data-lk-mood="😍 Siêu yêu" onclick="selectLocketMood('😍 Siêu yêu')" class="lk-mood-pill">😍 Siêu yêu</button>
+            <button type="button" data-lk-mood="🥺 Nhớ bé" onclick="selectLocketMood('🥺 Nhớ bé')" class="lk-mood-pill">🥺 Nhớ bé</button>
+            <button type="button" data-lk-mood="🍜 Đang đói" onclick="selectLocketMood('🍜 Đang đói')" class="lk-mood-pill">🍜 Đang đói</button>
+            <button type="button" data-lk-mood="🌸 Bình yên" onclick="selectLocketMood('🌸 Bình yên')" class="lk-mood-pill">🌸 Bình yên</button>
+            <button type="button" data-lk-mood="🧸 Nhõng nhẽo" onclick="selectLocketMood('🧸 Nhõng nhẽo')" class="lk-mood-pill">🧸 Nhõng nhẽo</button>
+          </div>
+
+          <!-- Compact Toggles -->
+          <div class="flex items-center justify-center gap-4 text-[11.5px] font-semibold text-ink">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="locketPinHomeToggle" type="checkbox" checked class="accent-berry" />
+              <span>📌 Ghim Trang chủ</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="locketNotifyToggle" type="checkbox" checked class="accent-berry" />
+              <span>🔔 Báo <span id="locketPartnerLabel">Vy</span></span>
+            </label>
+          </div>
+
+          <!-- 3-Button Send Dock -->
+          <div class="flex items-center justify-around max-w-[320px] mx-auto pt-0.5">
+            <!-- Retake -->
+            <button type="button" onclick="retakeLocketPhoto()" title="Chụp lại" aria-label="Chụp lại" class="lk-round-btn">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <!-- Iconic Send Paper-Plane -->
+            <button type="button" id="locketSendBtn" onclick="handleSendLocketToDaily()" title="Gửi vào mục Daily" aria-label="Gửi vào mục Daily" class="lk-send-btn">
+              <svg class="w-8 h-8 -rotate-6 translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+            </button>
+
+            <!-- Save Copy to Device -->
+            <button type="button" onclick="downloadLocketPreview()" title="Lưu ảnh về máy" aria-label="Lưu ảnh về máy" class="lk-round-btn">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+            </button>
+          </div>
+
+          <p id="locketSendStatusText" class="text-center text-xs font-bold text-berryDark">Chạm máy bay để gửi vào Daily ♥</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Recent Locket / Daily Strip -->
+      <div class="max-w-[440px] w-full mx-auto pt-2 pb-[calc(0.9rem+env(safe-area-inset-bottom))]">
+        <div class="bg-white/90 backdrop-blur-md border border-line rounded-3xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_6px_20px_rgba(216,101,145,0.08)]">
+          <div id="locketRecentThumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0 flex-1"></div>
+          <button type="button" onclick="openAlbumDailyFromLocket()" class="px-3 py-1.5 rounded-full bg-blush text-berryDark text-[11px] font-bold shrink-0 active:scale-95 transition">
+            Ảnh Daily ›
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- TRANG FULL-SCREEN: VIẾT THƯ MỚI (MẪU 02: TRANG GIẤY THƯ TOÀN KHUNG DÁN BĂNG KEO & TEM THƯ) -->
@@ -5274,7 +5634,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.44';
+    const APP_BUILD_VERSION = '2026.12.18.45';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6679,7 +7039,7 @@
     }
 
     function isAnyEditorActive() {
-      const activeIds = ['coupleProfileModal', 'dailyComposerModal', 'dailyComposerCard', 'letterWriteModal', 'addModal', 'detailModal'];
+      const activeIds = ['coupleProfileModal', 'dailyComposerModal', 'dailyComposerCard', 'locketModal', 'letterWriteModal', 'addModal', 'detailModal'];
       return activeIds.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -7611,7 +7971,8 @@
     }
 
     function closeAllModalsSafe() {
-      ['coupleProfileModal', 'dailyComposerModal', 'dailyModal', 'ventModal', 'foodModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
+      if (typeof stopLocketCamera === 'function') stopLocketCamera();
+      ['coupleProfileModal', 'dailyComposerModal', 'dailyModal', 'locketModal', 'ventModal', 'foodModal', 'letterWriteModal', 'addModal', 'detailModal', 'letterReadModal', 'notifCenterModal', 'lightbox'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -9680,12 +10041,549 @@
       setAlbumMode(albumMode === 'group' ? 'all' : 'group');
     }
 
-    function handleAlbumQuickUpload() {
-      if (albumCategory === 'daily') {
-        openDailyModal(true);
-      } else {
-        openAddModal('photo');
+
+    // ===== LOCKET CAMERA MODULE (LƯU THẲNG VÀO DAILY & THƯ VIỆN ẢNH -> DAILY) =====
+    const LOCKET_FILTERS = [
+      { id: 'normal', label: 'Gốc', css: 'none' },
+      { id: 'pastel', label: 'Hồng phấn', css: 'brightness(1.06) contrast(0.95) saturate(1.16) sepia(0.08) hue-rotate(-8deg)' },
+      { id: 'warm', label: 'Ấm áp', css: 'brightness(1.05) contrast(1.03) saturate(1.22) sepia(0.16)' },
+      { id: 'film', label: 'Film', css: 'brightness(1.02) contrast(1.1) saturate(0.88) sepia(0.12)' }
+    ];
+    const LOCKET_ZOOMS = [1, 1.5, 2];
+
+    let locketStream = null;
+    let locketFacingMode = 'user'; // 'user' | 'environment'
+    let locketZoomIdx = 0;
+    let locketFilterIdx = 0;
+    let locketMode = 'live'; // 'live' | 'preview'
+    let locketSender = 'Phát';
+    let locketMood = '🥰 Hạnh phúc';
+    let locketRawSourceImg = null; // HTMLImageElement or canvas dataUrl for re-filtering preview
+    let locketPreviewDataUrl = '';
+    let locketSending = false;
+
+    function syncLocketSenderUI() {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      if (locketSender !== n1 && locketSender !== n2) {
+        locketSender = dailyCurrentSender === n2 ? n2 : n1;
       }
+      const partner = locketSender === n1 ? n2 : n1;
+      const el1 = document.getElementById('locketSenderName1');
+      const el2 = document.getElementById('locketSenderName2');
+      const b1 = document.getElementById('locketSenderBtn1');
+      const b2 = document.getElementById('locketSenderBtn2');
+      const partnerEl = document.getElementById('locketPartnerLabel');
+      if (el1) el1.textContent = n1;
+      if (el2) el2.textContent = n2;
+      if (b1) b1.classList.toggle('active', locketSender === n1);
+      if (b2) b2.classList.toggle('active', locketSender === n2);
+      if (partnerEl) partnerEl.textContent = partner;
+    }
+
+    function selectLocketSender(slot) {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      locketSender = slot === 2 ? n2 : n1;
+      dailyCurrentSender = locketSender;
+      syncLocketSenderUI();
+    }
+
+    function selectLocketMood(mood) {
+      locketMood = mood || '🥰 Hạnh phúc';
+      document.querySelectorAll('#locketMoodRow .lk-mood-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lkMood === locketMood);
+      });
+    }
+
+    function applyLocketVisualStyles() {
+      const video = document.getElementById('locketVideo');
+      const preview = document.getElementById('locketPreviewImg');
+      const f = LOCKET_FILTERS[locketFilterIdx] || LOCKET_FILTERS[0];
+      const z = LOCKET_ZOOMS[locketZoomIdx] || 1;
+
+      const fLbl1 = document.getElementById('locketFilterLabel');
+      const fLbl2 = document.getElementById('locketPreviewFilterLabel');
+      const zBtn = document.getElementById('locketZoomBtn');
+      if (fLbl1) fLbl1.textContent = f.label;
+      if (fLbl2) fLbl2.textContent = f.label;
+      if (zBtn) zBtn.textContent = z + 'x';
+
+      if (video) {
+        const mirror = locketFacingMode === 'user' ? -1 : 1;
+        video.style.transform = `scaleX(${mirror}) scale(${z})`;
+        video.style.filter = f.css;
+      }
+      if (preview) {
+        preview.style.filter = f.css;
+      }
+    }
+
+    function cycleLocketFilter() {
+      locketFilterIdx = (locketFilterIdx + 1) % LOCKET_FILTERS.length;
+      applyLocketVisualStyles();
+    }
+
+    function cycleLocketZoom() {
+      locketZoomIdx = (locketZoomIdx + 1) % LOCKET_ZOOMS.length;
+      applyLocketVisualStyles();
+    }
+
+    function renderLocketRecentStrip() {
+      const thumbsEl = document.getElementById('locketRecentThumbs');
+      const galInner = document.getElementById('locketGalleryBtnInner');
+      const dailyPhotos = getUnifiedAlbumPhotos().filter((p) => p.isDaily);
+
+      if (galInner) {
+        if (dailyPhotos[0] && dailyPhotos[0].image_url) {
+          galInner.innerHTML = `<img src="${esc(dailyPhotos[0].image_url)}" alt="Thư viện" class="w-full h-full object-cover" />`;
+        } else {
+          galInner.textContent = '🖼️';
+        }
+      }
+
+      if (!thumbsEl) return;
+      if (dailyPhotos.length === 0) {
+        thumbsEl.innerHTML = `<span class="text-[11px] text-sub truncate">Chưa có ảnh Daily • Chụp tấm Locket đầu tiên nhé ♥</span>`;
+        return;
+      }
+
+      const topList = dailyPhotos.slice(0, 5);
+      const lbKey = registerLightboxPayload(topList.map((p) => ({
+        id: p.id || '',
+        url: p.image_url,
+        caption: p.caption || '',
+        date: p.date || ''
+      })));
+
+      thumbsEl.innerHTML = topList.map((p, idx) => `
+        <button type="button" onclick="openRegisteredLightbox('${lbKey}', ${idx})" class="relative w-10 h-10 rounded-xl overflow-hidden border border-line shrink-0 bg-blush/60 active:scale-95 transition">
+          <img src="${esc(p.image_url)}" loading="lazy" alt="Daily" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function setLocketStageMode(mode) {
+      locketMode = mode === 'preview' ? 'preview' : 'live';
+      const video = document.getElementById('locketVideo');
+      const preview = document.getElementById('locketPreviewImg');
+      const liveHud = document.getElementById('locketLiveHud');
+      const prevHud = document.getElementById('locketPreviewHud');
+      const liveCtrls = document.getElementById('locketLiveControls');
+      const prevCtrls = document.getElementById('locketPreviewControls');
+      const fallback = document.getElementById('locketCameraFallback');
+
+      const isPrev = locketMode === 'preview';
+      if (video) video.classList.toggle('hidden', isPrev);
+      if (preview) preview.classList.toggle('hidden', !isPrev);
+      if (liveHud) liveHud.classList.toggle('hidden', isPrev);
+      if (prevHud) prevHud.classList.toggle('hidden', !isPrev);
+      if (liveCtrls) liveCtrls.classList.toggle('hidden', isPrev);
+      if (prevCtrls) prevCtrls.classList.toggle('hidden', !isPrev);
+      if (isPrev && fallback) fallback.classList.add('hidden');
+      applyLocketVisualStyles();
+    }
+
+    function stopLocketCamera() {
+      if (locketStream) {
+        try {
+          locketStream.getTracks().forEach((t) => t.stop());
+        } catch (e) {}
+        locketStream = null;
+      }
+      const video = document.getElementById('locketVideo');
+      if (video) {
+        try { video.srcObject = null; } catch (e) {}
+      }
+    }
+
+    async function startLocketCamera() {
+      stopLocketCamera();
+      const fallback = document.getElementById('locketCameraFallback');
+      const fallbackTxt = document.getElementById('locketFallbackText');
+      const video = document.getElementById('locketVideo');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (fallback) fallback.classList.remove('hidden');
+        if (fallbackTxt) fallbackTxt.textContent = 'Trình duyệt chưa hỗ trợ camera trực tiếp — hãy bấm "Mở máy ảnh điện thoại" hoặc chọn ảnh từ thư viện nhé.';
+        return false;
+      }
+
+      if (fallback) fallback.classList.add('hidden');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: locketFacingMode },
+            width: { ideal: 1080 },
+            height: { ideal: 1080 }
+          },
+          audio: false
+        });
+        locketStream = stream;
+        if (video) {
+          video.srcObject = stream;
+          await video.play().catch(() => {});
+        }
+        applyLocketVisualStyles();
+        return true;
+      } catch (err) {
+        if (fallback) fallback.classList.remove('hidden');
+        if (fallbackTxt) {
+          fallbackTxt.textContent = (err && err.name === 'NotAllowedError')
+            ? 'Bạn chưa cấp quyền Camera — mở Cài đặt trình duyệt để bật, hoặc dùng nút Mở máy ảnh điện thoại bên dưới.'
+            : 'Không mở được camera trực tiếp lúc này — bạn vẫn có thể chụp bằng máy ảnh máy hoặc chọn ảnh từ thư viện.';
+        }
+        return false;
+      }
+    }
+
+    function openLocketModal() {
+      locketZoomIdx = 0;
+      locketPreviewDataUrl = '';
+      locketRawSourceImg = null;
+      locketSending = false;
+
+      const capInput = document.getElementById('locketCaptionInput');
+      if (capInput) capInput.value = '';
+      const statusEl = document.getElementById('locketSendStatusText');
+      if (statusEl) statusEl.textContent = 'Chạm máy bay để gửi vào Daily ♥';
+
+      syncLocketSenderUI();
+      selectLocketMood(locketMood || '🥰 Hạnh phúc');
+      renderLocketRecentStrip();
+      setLocketStageMode('live');
+
+      const modal = document.getElementById('locketModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      startLocketCamera();
+    }
+
+    function closeLocketModal() {
+      stopLocketCamera();
+      const modal = document.getElementById('locketModal');
+      if (modal) modal.classList.add('hidden');
+      const dailyParent = document.getElementById('dailyModal');
+      if (!dailyParent || dailyParent.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function openDailyFromLocket() {
+      closeLocketModal();
+      openDailyModal(false);
+    }
+
+    function openAlbumDailyFromLocket() {
+      closeLocketModal();
+      switchTab('album');
+      setAlbumCategory('daily');
+    }
+
+    async function flipLocketCamera() {
+      locketFacingMode = locketFacingMode === 'user' ? 'environment' : 'user';
+      locketZoomIdx = 0;
+      await startLocketCamera();
+    }
+
+    function triggerLocketShutterFlash() {
+      const fx = document.getElementById('locketFlashFx');
+      if (!fx) return;
+      fx.classList.remove('hidden', 'lk-flash-anim');
+      void fx.offsetWidth;
+      fx.classList.add('lk-flash-anim');
+      setTimeout(() => {
+        fx.classList.add('hidden');
+        fx.classList.remove('lk-flash-anim');
+      }, 280);
+    }
+
+    function captureLocketPhoto() {
+      const video = document.getElementById('locketVideo');
+      const canvas = document.getElementById('locketCanvas');
+      if (!video || !canvas || !locketStream || !video.videoWidth || !video.videoHeight) {
+        // Fallback: mở máy ảnh native nếu camera trực tiếp chưa sẵn sàng
+        const nativeCam = document.getElementById('locketNativeCamInput');
+        if (nativeCam) nativeCam.click();
+        return;
+      }
+
+      triggerLocketShutterFlash();
+
+      const size = 1080;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const zoom = LOCKET_ZOOMS[locketZoomIdx] || 1;
+      const baseSquare = Math.min(vw, vh);
+      const cropSize = baseSquare / zoom;
+      const sx = (vw - cropSize) / 2;
+      const sy = (vh - cropSize) / 2;
+
+      ctx.save();
+      if (locketFacingMode === 'user') {
+        ctx.translate(size, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, size, size);
+      ctx.restore();
+
+      const rawUrl = canvas.toDataURL('image/jpeg', 0.9);
+      locketPreviewDataUrl = rawUrl;
+      locketRawSourceImg = rawUrl;
+
+      const preview = document.getElementById('locketPreviewImg');
+      if (preview) preview.src = rawUrl;
+
+      stopLocketCamera();
+      setLocketStageMode('preview');
+    }
+
+    function handleLocketFilePicked(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => showToast('Không đọc được ảnh đã chọn');
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => showToast('File ảnh không hợp lệ');
+        img.onload = () => {
+          const canvas = document.getElementById('locketCanvas');
+          const size = 1080;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+          const rawUrl = canvas.toDataURL('image/jpeg', 0.9);
+          locketPreviewDataUrl = rawUrl;
+          locketRawSourceImg = rawUrl;
+          const preview = document.getElementById('locketPreviewImg');
+          if (preview) preview.src = rawUrl;
+
+          stopLocketCamera();
+          setLocketStageMode('preview');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function buildFilteredLocketDataUrl() {
+      return new Promise((resolve) => {
+        const src = locketRawSourceImg || locketPreviewDataUrl;
+        if (!src) return resolve('');
+        const f = LOCKET_FILTERS[locketFilterIdx] || LOCKET_FILTERS[0];
+        if (!f || f.css === 'none') return resolve(src);
+
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.getElementById('locketCanvas');
+          const size = 1080;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          try { ctx.filter = f.css; } catch (e) {}
+          ctx.drawImage(img, 0, 0, size, size);
+          ctx.filter = 'none';
+          resolve(canvas.toDataURL('image/jpeg', 0.86));
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      });
+    }
+
+    async function downloadLocketPreview() {
+      const dataUrl = await buildFilteredLocketDataUrl();
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `locket_daily_${todayISO()}_${Date.now()}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Đã lưu ảnh Locket về máy ♥');
+    }
+
+    async function retakeLocketPhoto() {
+      locketPreviewDataUrl = '';
+      locketRawSourceImg = null;
+      const capInput = document.getElementById('locketCaptionInput');
+      if (capInput) capInput.value = '';
+      setLocketStageMode('live');
+      await startLocketCamera();
+    }
+
+    async function handleSendLocketToDaily() {
+      if (locketSending || !locketPreviewDataUrl) return;
+      locketSending = true;
+
+      const sendBtn = document.getElementById('locketSendBtn');
+      const statusEl = document.getElementById('locketSendStatusText');
+      if (sendBtn) sendBtn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Đang xử lý & tải ảnh Locket...';
+
+      try {
+        const finalDataUrl = await buildFilteredLocketDataUrl();
+        const targetIso = todayISO();
+        const timeLabel = nowTimeHHMM();
+        const caption = ((document.getElementById('locketCaptionInput') && document.getElementById('locketCaptionInput').value) || '').trim();
+        const shouldPinHome = Boolean(document.getElementById('locketPinHomeToggle') && document.getElementById('locketPinHomeToggle').checked);
+        const shouldNotify = Boolean(document.getElementById('locketNotifyToggle') && document.getElementById('locketNotifyToggle').checked);
+
+        // 1. Upload square Locket photo to Drive
+        const upRes = await apiPost({
+          action: 'uploadImage',
+          pin: currentPin,
+          dataUrl: finalDataUrl,
+          fileName: `locket_daily_${targetIso}_${Date.now()}.jpg`
+        });
+        if (!upRes || !upRes.ok || !upRes.url) {
+          throw new Error((upRes && upRes.error) || 'Tải ảnh Locket thất bại');
+        }
+        const photoUrl = upRes.url;
+
+        if (statusEl) statusEl.textContent = 'Đang lưu vào mục Daily & Thư viện...';
+
+        // 2. Save photo into Album with Locket + Daily prefix so every Locket shot is archived under Daily
+        const albumCaption = caption
+          ? `Locket • Daily (${locketSender}): ${caption}`
+          : `Locket • Daily (${locketSender})`;
+        const pRes = await apiPost({
+          action: 'addPhoto',
+          pin: currentPin,
+          payload: {
+            date: targetIso,
+            image_url: photoUrl,
+            caption: albumCaption,
+            memory_id: ''
+          }
+        });
+        if (pRes && pRes.ok && pRes.photo) {
+          appData.album.unshift(pRes.photo);
+        }
+
+        // 3. Merge into today's Daily row for this sender (prepend new Locket photo, preserve earlier photos up to 4)
+        const hist = getDailyHistory();
+        const existingToday = hist.find((x) => (x.isoDate || x.date) === targetIso && x.sender === locketSender);
+        const prevUrls = existingToday ? parseDailyPhotoUrls(existingToday.photo_url) : [];
+        const mergedUrls = [photoUrl, ...prevUrls.filter((u) => u !== photoUrl)].slice(0, 4);
+        const mergedCheckins = Array.from(new Set([
+          ...(existingToday && Array.isArray(existingToday.checkins) ? existingToday.checkins : []),
+          '📸 Locket',
+          '✨ Góc Daily'
+        ])).slice(0, 6);
+        const dailyNoteText = caption || (existingToday && existingToday.note) || 'Khoảnh khắc Locket mới ♥';
+
+        const dRes = await apiPost({
+          action: 'saveDaily',
+          pin: currentPin,
+          device_id: getOrCreateDeviceId(),
+          payload: {
+            id: (existingToday && existingToday.id) || '',
+            date: targetIso,
+            sender: locketSender,
+            mood: locketMood,
+            note: dailyNoteText,
+            photo_url: mergedUrls.join(','),
+            checkins: mergedCheckins,
+            timeLabel: timeLabel,
+            notify: shouldNotify
+          }
+        });
+        if (!dRes || !dRes.ok) {
+          throw new Error((dRes && dRes.error) || 'Không thể lưu vào Daily');
+        }
+
+        appData.daily = dRes.daily || appData.daily || [];
+        if (dRes.config) {
+          appData.config = { ...(appData.config || {}), ...dRes.config };
+        }
+        let latestStamp = dRes.updated_at || '';
+
+        // 4. Pin onto Home screen Daily card if enabled
+        if (shouldPinHome) {
+          const pinUpdates = {
+            daily_note: dailyNoteText,
+            daily_mood: locketMood,
+            daily_sender: locketSender,
+            daily_photo_url: photoUrl
+          };
+          appData.config = { ...(appData.config || {}), ...pinUpdates };
+          try {
+            const cfgRes = await apiPost({ action: 'updateConfig', pin: currentPin, updates: pinUpdates });
+            if (cfgRes && cfgRes.ok) {
+              if (cfgRes.config) appData.config = { ...appData.config, ...cfgRes.config };
+              if (cfgRes.updated_at) latestStamp = cfgRes.updated_at;
+            }
+          } catch (e) {}
+        }
+
+        // 5. Notify partner
+        const cfg = appData.config || {};
+        const partnerName = locketSender === (cfg.name_1 || 'Phát') ? (cfg.name_2 || 'Vy') : (cfg.name_1 || 'Phát');
+        if (shouldNotify) {
+          const pushTitle = `${locketSender} vừa gửi ảnh Locket ♥`;
+          const pushBody = `${locketMood} • ${caption || 'Chạm để xem khoảnh khắc mới trong Daily ♥'}`;
+          pushNotifFeedItem({
+            key: `locket_daily_${targetIso}_${Date.now()}`,
+            tag: 'Góc Daily',
+            title: pushTitle,
+            body: pushBody,
+            dateLabel: `${formatVNDate(targetIso)} • ${timeLabel}`,
+            actionTab: 'daily'
+          });
+          playNotificationChime();
+          triggerPartnerPushNotification(pushTitle, pushBody, { tab: 'daily', openDaily: true });
+        }
+
+        saveDailyHistory(appData.daily);
+        recordServerStamp(latestStamp || dRes.updated_at);
+        closeLocketModal();
+
+        if (currentTab === 'album') {
+          setAlbumCategory('daily');
+        }
+        renderAll();
+        const dailyModalEl = document.getElementById('dailyModal');
+        if (dailyModalEl && !dailyModalEl.classList.contains('hidden')) {
+          renderDailyWeekStrip();
+          renderDailyPairCards();
+          renderDailyHistory();
+        }
+        showToast(shouldNotify ? `Đã gửi Locket vào Daily & báo ${partnerName} ♥` : 'Đã lưu ảnh Locket vào mục Daily ♥');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Lỗi gửi ảnh — chạm thử lại';
+        showToast('Lỗi gửi Locket: ' + err.message);
+      } finally {
+        locketSending = false;
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      const locketEl = document.getElementById('locketModal');
+      if (!locketEl || locketEl.classList.contains('hidden')) return;
+      if (document.visibilityState === 'hidden') {
+        stopLocketCamera();
+      } else if (locketMode === 'live') {
+        startLocketCamera();
+      }
+    });
+
+    function handleAlbumQuickUpload() {
+      openLocketModal();
     }
 
     function setAlbumTagFilter(tag) {
@@ -9743,8 +10641,9 @@
         seenUrls.add(p.image_url);
         const matchedDaily = dailyByUrl.get(p.image_url) || null;
         const captionStr = String(p.caption || '').trim();
-        const isDailyCaption = /^(daily|góc daily)/i.test(captionStr);
+        const isDailyCaption = /^(daily|góc daily|locket)/i.test(captionStr);
         const isDaily = Boolean(matchedDaily || isDailyCaption);
+        const isLocket = /^locket/i.test(captionStr) || Boolean(matchedDaily && Array.isArray(matchedDaily.checkins) && matchedDaily.checkins.includes('📸 Locket'));
 
         let inferredSender = matchedDaily ? (matchedDaily.sender || '') : '';
         if (!inferredSender && isDailyCaption) {
@@ -9757,6 +10656,7 @@
         unified.push({
           ...p,
           isDaily,
+          isLocket,
           dailySender: inferredSender,
           dailyMood: matchedDaily ? (matchedDaily.mood || '🥰 Hạnh phúc') : (isDaily ? '✨ Daily' : '')
         });
@@ -9773,6 +10673,7 @@
           caption: entry.note ? `Daily (${entry.sender || 'Hai đứa'}): ${entry.note}` : `Góc Daily • ${entry.sender || 'Hai đứa'}`,
           memory_id: '',
           isDaily: true,
+          isLocket: Boolean(Array.isArray(entry.checkins) && entry.checkins.includes('📸 Locket')),
           dailySender: entry.sender || 'Hai đứa',
           dailyMood: entry.mood || '🥰 Hạnh phúc'
         });
@@ -9891,6 +10792,7 @@
       return `
         <div onclick="openAlbumLightbox(${listIdx})" class="alb1-tile ${extraClasses}">
           <img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.caption || 'Ảnh kỷ niệm')}" />
+          ${p.isLocket ? `<span class="alb1-locket-badge">📸 Locket</span>` : ''}
           ${shortDate ? `<span class="alb1-date-chip">${esc(shortDate)}</span>` : ''}
           ${(isFav || alwaysShowHeart) ? `
             <button type="button" onclick="togglePhotoFavorite('${esc(p.image_url)}', event)" title="${isFav ? 'Bỏ yêu thích' : 'Thả tim yêu thích'}" aria-label="Yêu thích" class="alb1-heart-btn ${isFav ? 'is-fav' : ''}">
@@ -10122,8 +11024,11 @@
         } else if (albumCategory === 'daily') {
           container.innerHTML = `
             <div class="alb1-group-card p-6 text-center space-y-2.5">
-              <p class="text-sm text-sub">Chưa có ảnh Daily nào — hãy chụp 1 tấm trong Góc Daily hôm nay nhé ♥</p>
-              <button type="button" onclick="openDailyModal(true)" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Ghi Daily có ảnh</button>
+              <p class="text-sm text-sub">Chưa có ảnh Daily / Locket nào — bấm chụp 1 tấm gửi người thương ngay nhé ♥</p>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="openLocketModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">📸 Chụp Locket</button>
+                <button type="button" onclick="openDailyModal(true)" class="px-4 py-2 rounded-full bg-blush text-berryDark text-xs font-semibold">✨ Góc Daily</button>
+              </div>
             </div>
           `;
         } else {
