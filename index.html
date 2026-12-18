@@ -738,107 +738,264 @@
       transform: scale(0.985);
     }
 
-/* ===== ALBUM TAB - MẪU 06: SCRAPBOOK STICKER COLLAGE PASTEL ===== */
-    .alb6-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(240, 138, 176, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(240, 138, 176, 0.07) 1px, transparent 1px);
-      background-size: 20px 20px;
-      border-radius: 26px;
-    }
-    .alb6-card {
-      position: relative;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 8px 8px 10px;
-      border: 1px solid var(--pink-line);
-      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.09);
-      transition: transform 0.16s ease, border-color 0.16s ease;
-      cursor: pointer;
-    }
-    .alb6-card:active {
-      transform: scale(0.98);
-    }
-    .alb6-card.tilt-a {
-      transform: rotate(-0.8deg);
-    }
-    .alb6-card.tilt-b {
-      transform: rotate(0.8deg);
-    }
-    .alb6-tape-tl {
-      position: absolute;
-      top: -9px;
-      left: 8px;
-      width: 58px;
-      height: 16px;
-      transform: rotate(-16deg);
-      background: linear-gradient(90deg, rgba(249, 207, 224, 0.92) 0%, rgba(254, 232, 241, 0.96) 50%, rgba(249, 207, 224, 0.92) 100%);
-      border-left: 2px dotted rgba(255, 255, 255, 0.85);
-      border-right: 2px dotted rgba(255, 255, 255, 0.85);
-      z-index: 8;
-      pointer-events: none;
-    }
-    .alb6-date-ribbon {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 7;
-      padding: 2px 10px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--pink-mid);
-      color: var(--pink-deep);
-      font-size: 10px;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(86, 55, 71, 0.08);
-      pointer-events: none;
-    }
-    .alb6-sticker-heart {
-      position: absolute;
-      bottom: -7px;
-      left: -6px;
-      z-index: 8;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 1.5px solid var(--pink-mid);
-      color: var(--pink-main);
-      font-size: 12px;
-      display: flex;
+/* ===== ALBUM TAB - MẪU 01: STORY HIGHLIGHT & LƯỚI BENTO THEO THÁNG ===== */
+    .alb1-count-pill {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(216, 101, 145, 0.18);
-      pointer-events: none;
-    }
-    .alb6-sticker-badge {
-      position: absolute;
-      bottom: -8px;
-      right: 6px;
-      z-index: 8;
-      padding: 2px 8px;
+      padding: 3px 11px;
       border-radius: 9999px;
-      background: var(--pink-soft);
-      border: 1.5px dashed var(--pink-main);
-      color: var(--pink-deep);
-      font-size: 9.5px;
+      background: #fde2ec;
+      color: #b54772;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .alb1-event-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f4d3e1;
+      color: #6f3f54;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(216, 101, 145, 0.08);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .alb1-event-btn.is-active {
+      background: #fde6ef;
+      border-color: var(--pink-main);
+      color: #a63d69;
+    }
+    .alb1-event-btn:active {
+      transform: scale(0.95);
+    }
+    .alb1-cam-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #f99bc0 0%, #e96a9b 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(233, 106, 155, 0.36);
+      transition: transform 0.14s ease, filter 0.15s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .alb1-cam-btn:active {
+      transform: scale(0.93);
+    }
+    .alb1-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #5b3748;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f4d8e4;
+      box-shadow: 0 2px 8px rgba(216, 101, 145, 0.06);
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .alb1-cat-pill:active {
+      transform: scale(0.95);
+    }
+    .alb1-cat-pill.active {
+      background: linear-gradient(180deg, #fba6c6 0%, #ee82aa 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(238, 130, 170, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .alb1-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f4d8e4;
+      border-radius: 9999px;
+      padding: 0 10px 0 14px;
+      box-shadow: 0 4px 16px rgba(216, 101, 145, 0.07);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .alb1-search-box:focus-within {
+      border-color: var(--pink-main);
+      box-shadow: 0 4px 18px rgba(238, 130, 170, 0.18);
+    }
+    .alb1-search-input {
+      border: none !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+      padding: 9px 8px !important;
+      font-size: 13.5px !important;
+      color: var(--pink-ink) !important;
+    }
+    .alb1-story-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 76px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .alb1-story-btn:active {
+      transform: scale(0.94);
+    }
+    .alb1-story-ring {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      padding: 2.5px;
+      background: linear-gradient(145deg, #f9b6d0 0%, #f183ae 55%, #f7bfd6 100%);
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.16);
+      transition: all 0.18s ease;
+    }
+    .alb1-story-btn.is-active .alb1-story-ring {
+      background: linear-gradient(135deg, #f778aa 0%, #d84b82 100%);
+      box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px #f08ab0, 0 8px 18px rgba(216, 101, 145, 0.28);
+      transform: translateY(-2px);
+    }
+    .alb1-story-img-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      padding: 2px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .alb1-story-img-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      object-fit: cover;
+      display: block;
+    }
+    .alb1-story-heart-tr {
+      position: absolute;
+      top: -2px;
+      right: 1px;
+      font-size: 12px;
+      line-height: 1;
+      color: #f477a6;
+      text-shadow: 0 0 3px #ffffff, 0 1px 3px rgba(216, 101, 145, 0.35);
       pointer-events: none;
     }
-    .alb6-group-box {
-      position: relative;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 6px;
-      border: 1px solid var(--pink-line);
-      box-shadow: 0 7px 20px rgba(216, 101, 145, 0.07);
+    .alb1-story-heart-br {
+      position: absolute;
+      bottom: 2px;
+      right: -1px;
+      font-size: 9.5px;
+      line-height: 1;
+      color: #f79ac0;
+      text-shadow: 0 0 3px #ffffff;
+      pointer-events: none;
     }
-    .alb6-group-inner {
-      border: 1.5px dashed var(--pink-mid);
-      border-radius: 17px;
-      padding: 18px 12px 12px;
-      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+    .alb1-month-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 6px;
+    }
+    .alb1-bento-hero {
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+    }
+    .alb1-bento-tall {
+      grid-row: span 2;
+      min-height: 214px;
+    }
+    .alb1-tile {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fdeef4;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.11);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .alb1-tile:active {
+      transform: scale(0.975);
+    }
+    .alb1-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .alb1-date-chip {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 4;
+      padding: 2.5px 9px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #4b2b3b;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(52, 22, 36, 0.12);
+      pointer-events: none;
+    }
+    .alb1-heart-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 5;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      color: #e47aa4;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(52, 22, 36, 0.14);
+      transition: transform 0.14s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .alb1-heart-btn.is-fav {
+      background: linear-gradient(145deg, #fb8bb7 0%, #ea5b92 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(234, 91, 146, 0.42);
+    }
+    .alb1-heart-btn:active {
+      transform: scale(1.18);
+    }
+    .alb1-group-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #f5d8e5;
+      border-radius: 24px;
+      padding: 13px;
+      box-shadow: 0 6px 20px rgba(216, 101, 145, 0.08);
     }
 
 /* ===== LETTERS TAB - MẪU 04: LƯỚI 2 CỘT PHONG BÌ GẮN RUY-BĂNG ===== */
@@ -3348,38 +3505,66 @@
       <div id="timelineList" class="tl9-grid-bg space-y-4 py-2"></div>
     </section>
 
-    <!-- TAB 3: ALBUM (MẪU 06: SCRAPBOOK STICKER COLLAGE + TẤT CẢ / KỶ NIỆM / DAILY) -->
+    <!-- TAB 3: ALBUM (MẪU 01: STORY HIGHLIGHT & LƯỚI BENTO THEO THÁNG) -->
     <section id="tab-album" class="tab-view hidden space-y-3.5 soft-in">
+      <!-- Top Header Row -->
       <div class="flex items-center justify-between gap-2 px-0.5">
         <div class="flex items-center gap-2.5 min-w-0">
-          <h1 class="text-2xl font-bold text-ink tracking-tight">Thư viện ảnh</h1>
-          <span id="albumCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-xs font-semibold shrink-0">0 ảnh</span>
+          <h1 class="text-[23px] font-bold text-[#3f2030] tracking-tight leading-none truncate">Thư viện ảnh</h1>
+          <span id="albumCountBadge" class="alb1-count-pill shrink-0">0 ảnh</span>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="albumGroupToggleBtn" onclick="toggleAlbumGroupMode()" title="Đổi kiểu xem theo sự kiện" class="px-3 py-1.5 rounded-full bg-surface border border-line text-ink/85 text-[11px] font-semibold hover:border-berry transition">📂 Sự kiện</button>
-          <button type="button" onclick="handleAlbumQuickUpload()" title="Tải ảnh mới" class="w-9 h-9 rounded-full bg-berry text-white hover:bg-berryDark flex items-center justify-center shadow-xs shrink-0 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="albumGroupToggleBtn" onclick="toggleAlbumGroupMode()" title="Xem theo sự kiện" class="alb1-event-btn">
+            <span class="text-berry">☆</span>
+            <span>Sự kiện</span>
+          </button>
+          <button type="button" onclick="handleAlbumQuickUpload()" title="Tải ảnh mới" aria-label="Tải ảnh mới" class="alb1-cam-btn">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
           </button>
         </div>
       </div>
 
-      <!-- 3-Way Segmented Bar: Tất cả | Kỷ niệm | Daily -->
-      <div id="albumCategoryBar" class="flex bg-blush/70 p-1 rounded-full border border-line gap-1">
-        <button type="button" data-alb-cat="all" onclick="setAlbumCategory('all')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition">♥ Tất cả</button>
-        <button type="button" data-alb-cat="memory" onclick="setAlbumCategory('memory')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">📅 Kỷ niệm</button>
-        <button type="button" data-alb-cat="daily" onclick="setAlbumCategory('daily')" class="flex-1 py-2 text-xs font-semibold rounded-full text-sub transition">✨ Daily</button>
+      <!-- 4-Pill Filter Row: Tất cả | Kỷ niệm | Daily | ♥ Yêu thích -->
+      <div id="albumCategoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button type="button" data-alb-cat="all" onclick="setAlbumCategory('all')" class="alb1-cat-pill active">Tất cả</button>
+        <button type="button" data-alb-cat="memory" onclick="setAlbumCategory('memory')" class="alb1-cat-pill">Kỷ niệm</button>
+        <button type="button" data-alb-cat="daily" onclick="setAlbumCategory('daily')" class="alb1-cat-pill">Daily</button>
+        <button type="button" data-alb-cat="favorites" onclick="setAlbumCategory('favorites')" class="alb1-cat-pill"><span class="text-berry">♥</span><span>Yêu thích</span></button>
       </div>
 
-      <div class="relative">
-        <svg class="w-4 h-4 text-sub absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- Sleek Rounded Search Bar + Filter Drawer Toggle -->
+      <div class="alb1-search-box">
+        <svg class="w-[17px] h-[17px] text-sub shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
-        <input id="albumSearch" oninput="renderAlbum()" type="text" placeholder="Tìm kiếm ảnh, chú thích, daily hoặc sự kiện..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
+        <input id="albumSearch" oninput="renderAlbum()" type="text" placeholder="Tìm kiếm ảnh, chú thích hoặc sự kiện..." class="alb1-search-input flex-1 min-w-0" />
+        <button type="button" id="albumFilterToggleBtn" onclick="toggleAlbumTagDrawer()" title="Bộ lọc nhãn" aria-label="Bộ lọc nhãn" class="w-8 h-8 rounded-full flex items-center justify-center text-berryDark/80 hover:bg-blush/80 transition shrink-0">
+          <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            <circle cx="9" cy="7" r="1.8" fill="currentColor" stroke="none"/>
+            <circle cx="15" cy="12" r="1.8" fill="currentColor" stroke="none"/>
+            <circle cx="11" cy="17" r="1.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
       </div>
 
-      <div id="albumTagFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <!-- Optional Extra Tag Filters (toggled via slider icon) -->
+      <div id="albumTagFilters" class="hidden flex gap-2 overflow-x-auto no-scrollbar pb-0.5 soft-in"></div>
 
-      <div id="albumContainer" class="alb6-grid-bg p-2"></div>
+      <!-- Horizontal Story Highlight Albums -->
+      <div id="albumStoryHighlights" class="flex items-start gap-3 overflow-x-auto no-scrollbar pt-1 pb-0.5 px-0.5"></div>
+
+      <!-- Active Story Filter Chip (shown only when a Story Highlight circle is selected) -->
+      <div id="albumActiveStoryBar" class="hidden flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-white/95 border border-line shadow-2xs text-xs soft-in">
+        <span class="font-semibold text-ink truncate">Đang xem album: <strong id="albumActiveStoryLabel" class="text-berryDark"></strong></span>
+        <button type="button" onclick="clearAlbumStoryHighlight()" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark font-bold text-[11px] shrink-0">Xem tất cả ✕</button>
+      </div>
+
+      <!-- Monthly Bento Gallery / Event Groups Container -->
+      <div id="albumContainer" class="space-y-5 pt-0.5"></div>
     </section>
 
     <!-- TAB 4: THƯ HẸN NGÀY MỞ (MẪU 04: LƯỚI 2 CỘT PHONG BÌ GẮN RUY-BĂNG) -->
@@ -5051,6 +5236,7 @@
     <div class="flex items-center justify-between">
       <span id="lbCounter" class="text-xs text-white/75"></span>
       <div class="flex items-center gap-2">
+        <button type="button" id="lbFavBtn" onclick="toggleCurrentLightboxFav()" title="Yêu thích ảnh này" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm transition">♡</button>
         <button type="button" id="lbEditBtn" onclick="openLightboxEdit()" class="hidden text-xs px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">Sửa</button>
         <button type="button" id="lbDeleteBtn" onclick="deleteCurrentLightboxPhoto()" class="hidden text-xs px-3 py-1.5 rounded-full bg-red-500/85 hover:bg-red-500">Xóa ảnh</button>
         <button type="button" onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">✕</button>
@@ -5088,7 +5274,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.41';
+    const APP_BUILD_VERSION = '2026.12.18.42';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6515,6 +6701,7 @@
         cfg.app_primary_color || '',
         cfg.app_icon_value || '',
         cfg.vent_history_json || '',
+        cfg.fav_photos_json || '',
         (appData.memories || []).length,
         (appData.album || []).length,
         (appData.letters || []).length,
@@ -9364,21 +9551,80 @@
       }
     }
 
+    const FAV_PHOTOS_KEY = 'phat_vy_love_fav_photos_v1';
     let selectedAlbumTag = 'Tất cả';
-    let albumCategory = 'all'; // 'all' | 'memory' | 'daily'
+    let albumCategory = 'all'; // 'all' | 'memory' | 'daily' | 'favorites'
+    let selectedAlbumStoryKey = '';
+    let albumTagDrawerOpen = false;
     let currentRenderedAlbumList = [];
 
+    function getFavoritePhotoSet() {
+      const set = new Set();
+      try {
+        const localArr = JSON.parse(localStorage.getItem(FAV_PHOTOS_KEY) || '[]');
+        if (Array.isArray(localArr)) localArr.forEach((u) => { if (u) set.add(String(u)); });
+      } catch (e) {}
+      try {
+        const cfg = (appData && appData.config) || {};
+        if (cfg.fav_photos_json) {
+          const remoteArr = JSON.parse(cfg.fav_photos_json);
+          if (Array.isArray(remoteArr)) remoteArr.forEach((u) => { if (u) set.add(String(u)); });
+        }
+      } catch (e) {}
+      return set;
+    }
+
+    function isPhotoFavorited(url) {
+      if (!url) return false;
+      return getFavoritePhotoSet().has(String(url));
+    }
+
+    function saveFavoritePhotoSet(setObj) {
+      const arr = Array.from(setObj).slice(0, 300);
+      try {
+        localStorage.setItem(FAV_PHOTOS_KEY, JSON.stringify(arr));
+      } catch (e) {}
+      const jsonStr = JSON.stringify(arr);
+      appData.config = { ...(appData.config || {}), fav_photos_json: jsonStr };
+      saveCache();
+      if (currentPin) {
+        touchSharedSyncStamp({ fav_photos_json: jsonStr });
+      }
+    }
+
+    function togglePhotoFavorite(url, evt) {
+      if (evt) evt.stopPropagation();
+      if (!url) return;
+      const set = getFavoritePhotoSet();
+      const wasFav = set.has(url);
+      if (wasFav) set.delete(url);
+      else set.add(url);
+      saveFavoritePhotoSet(set);
+      renderAlbum();
+      const lbEl = document.getElementById('lightbox');
+      if (lbEl && !lbEl.classList.contains('hidden')) {
+        syncLightboxFavButton();
+      }
+      showToast(wasFav ? 'Đã bỏ khỏi ảnh yêu thích' : 'Đã thả tim vào Yêu thích ♥');
+    }
+
+    function toggleAlbumTagDrawer(forceVal) {
+      albumTagDrawerOpen = typeof forceVal === 'boolean' ? forceVal : !albumTagDrawerOpen;
+      const box = document.getElementById('albumTagFilters');
+      const btn = document.getElementById('albumFilterToggleBtn');
+      if (box) box.classList.toggle('hidden', !albumTagDrawerOpen);
+      if (btn) btn.classList.toggle('bg-blush', albumTagDrawerOpen);
+    }
+
     function setAlbumCategory(cat) {
-      albumCategory = ['all', 'memory', 'daily'].includes(cat) ? cat : 'all';
+      albumCategory = ['all', 'memory', 'daily', 'favorites'].includes(cat) ? cat : 'all';
       selectedAlbumTag = 'Tất cả';
+      selectedAlbumStoryKey = '';
       if (albumCategory === 'daily') {
         albumMode = 'all';
       }
-      document.querySelectorAll('#albumCategoryBar [data-alb-cat]').forEach(btn => {
-        const active = btn.dataset.albCat === albumCategory;
-        btn.className = active
-          ? 'flex-1 py-2 text-xs font-semibold rounded-full bg-berry text-white shadow-sm transition'
-          : 'flex-1 py-2 text-xs font-semibold rounded-full text-sub transition';
+      document.querySelectorAll('#albumCategoryBar [data-alb-cat]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.albCat === albumCategory);
       });
       syncAlbumGroupToggleUI();
       renderAlbum();
@@ -9387,16 +9633,11 @@
     function syncAlbumGroupToggleUI() {
       const btn = document.getElementById('albumGroupToggleBtn');
       if (!btn) return;
-      if (albumCategory === 'daily') {
-        btn.classList.add('hidden');
-        return;
-      }
-      btn.classList.remove('hidden');
       const isGrouped = albumMode === 'group';
-      btn.textContent = isGrouped ? '▦ Lưới ảnh' : '📂 Sự kiện';
-      btn.className = isGrouped
-        ? 'px-3 py-1.5 rounded-full bg-blush border border-berry text-berryDark text-[11px] font-bold transition'
-        : 'px-3 py-1.5 rounded-full bg-surface border border-line text-ink/85 text-[11px] font-semibold hover:border-berry transition';
+      btn.classList.toggle('is-active', isGrouped);
+      btn.innerHTML = isGrouped
+        ? '<span class="text-berry">▦</span><span>Lưới ảnh</span>'
+        : '<span class="text-berry">☆</span><span>Sự kiện</span>';
     }
 
     function toggleAlbumGroupMode() {
@@ -9419,6 +9660,16 @@
     function setAlbumMode(mode) {
       albumMode = mode === 'group' ? 'group' : 'all';
       syncAlbumGroupToggleUI();
+      renderAlbum();
+    }
+
+    function selectAlbumStoryHighlight(storyKey) {
+      selectedAlbumStoryKey = selectedAlbumStoryKey === storyKey ? '' : storyKey;
+      renderAlbum();
+    }
+
+    function clearAlbumStoryHighlight() {
+      selectedAlbumStoryKey = '';
       renderAlbum();
     }
 
@@ -9494,18 +9745,272 @@
       return unified.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     }
 
+    function buildAlbumStoryHighlights(allPhotos, memMap) {
+      const stories = [];
+      const seenKeys = new Set();
+
+      // 1. Real Memory events that have photos
+      const photosByMem = {};
+      allPhotos.forEach((p) => {
+        if (p.memory_id && memMap[p.memory_id]) {
+          if (!photosByMem[p.memory_id]) photosByMem[p.memory_id] = [];
+          photosByMem[p.memory_id].push(p);
+        }
+      });
+
+      Object.keys(photosByMem)
+        .sort((a, b) => String((memMap[b] && memMap[b].date) || '').localeCompare(String((memMap[a] && memMap[a].date) || '')))
+        .slice(0, 6)
+        .forEach((memId) => {
+          const mem = memMap[memId];
+          const cover = (mem && mem.cover_url) || (photosByMem[memId][0] && photosByMem[memId][0].image_url) || '';
+          if (!cover) return;
+          const key = 'mem:' + memId;
+          seenKeys.add(key);
+          stories.push({
+            key,
+            label: (mem && mem.title) || 'Kỷ niệm',
+            cover,
+            count: photosByMem[memId].length
+          });
+        });
+
+      // 2. Góc Daily highlight
+      const dailyPhotos = allPhotos.filter((p) => p.isDaily);
+      if (dailyPhotos.length > 0) {
+        const key = 'daily';
+        seenKeys.add(key);
+        stories.splice(Math.min(2, stories.length), 0, {
+          key,
+          label: 'Góc Daily',
+          cover: dailyPhotos[0].image_url,
+          count: dailyPhotos.length
+        });
+      }
+
+      // 3. Fill with unique Tags or Recent Months if fewer than 4 highlights
+      if (stories.length < 4) {
+        const tagBuckets = {};
+        allPhotos.forEach((p) => {
+          const linked = p.memory_id ? memMap[p.memory_id] : null;
+          const tag = linked && linked.tag ? linked.tag : '';
+          if (tag && !tagBuckets[tag]) tagBuckets[tag] = { cover: p.image_url, count: 0 };
+          if (tag) tagBuckets[tag].count++;
+        });
+        Object.keys(tagBuckets).forEach((tag) => {
+          const key = 'tag:' + tag;
+          if (!seenKeys.has(key) && stories.length < 6) {
+            seenKeys.add(key);
+            stories.push({ key, label: tag, cover: tagBuckets[tag].cover, count: tagBuckets[tag].count });
+          }
+        });
+      }
+
+      if (stories.length < 4) {
+        const monthBuckets = {};
+        allPhotos.forEach((p) => {
+          const ym = String(p.date || '').slice(0, 7);
+          if (/^\d{4}-\d{2}$/.test(ym)) {
+            if (!monthBuckets[ym]) monthBuckets[ym] = { cover: p.image_url, count: 0 };
+            monthBuckets[ym].count++;
+          }
+        });
+        Object.keys(monthBuckets).sort((a, b) => b.localeCompare(a)).forEach((ym) => {
+          const key = 'month:' + ym;
+          if (!seenKeys.has(key) && stories.length < 6) {
+            seenKeys.add(key);
+            const parts = ym.split('-');
+            stories.push({
+              key,
+              label: `Tháng ${parseInt(parts[1], 10)}/${parts[0].slice(2)}`,
+              cover: monthBuckets[ym].cover,
+              count: monthBuckets[ym].count
+            });
+          }
+        });
+      }
+
+      return stories;
+    }
+
+    function formatAlbumMonthHeading(ymKey) {
+      const m = String(ymKey || '').match(/^(\d{4})-(\d{2})$/);
+      if (!m) return 'Khoảnh khắc khác';
+      return `Tháng ${parseInt(m[2], 10)}, ${m[1]}`;
+    }
+
+    function openAlbumMonthLightbox(ymKey) {
+      const idx = currentRenderedAlbumList.findIndex((p) => {
+        const k = /^\d{4}-\d{2}/.test(String(p.date || '')) ? String(p.date).slice(0, 7) : 'other';
+        return k === ymKey;
+      });
+      if (idx !== -1) {
+        openAlbumLightbox(idx);
+      }
+    }
+
+    function renderAlbumPhotoTile(p, listIdx, favSet, extraClasses = '', alwaysShowHeart = false) {
+      const isFav = favSet.has(String(p.image_url || ''));
+      const shortDate = p.date ? formatVNDate(p.date).slice(0, 5) : '';
+      return `
+        <div onclick="openAlbumLightbox(${listIdx})" class="alb1-tile ${extraClasses}">
+          <img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.caption || 'Ảnh kỷ niệm')}" />
+          ${shortDate ? `<span class="alb1-date-chip">${esc(shortDate)}</span>` : ''}
+          ${(isFav || alwaysShowHeart) ? `
+            <button type="button" onclick="togglePhotoFavorite('${esc(p.image_url)}', event)" title="${isFav ? 'Bỏ yêu thích' : 'Thả tim yêu thích'}" aria-label="Yêu thích" class="alb1-heart-btn ${isFav ? 'is-fav' : ''}">
+              ${isFav ? '♥' : '♡'}
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderAlbumMonthBentoGrid(monthItems, monthIdx, favSet) {
+      const n = monthItems.length;
+      if (n === 0) return '';
+
+      // 1 photo -> Wide featured card
+      if (n === 1) {
+        const it = monthItems[0];
+        return `<div>${renderAlbumPhotoTile(it.photo, it.listIdx, favSet, 'aspect-[16/10] w-full', true)}</div>`;
+      }
+
+      // 2 photos -> Balanced 2-column horizontal cards
+      if (n === 2) {
+        return `
+          <div class="grid grid-cols-2 gap-2.5">
+            ${monthItems.map((it, i) => renderAlbumPhotoTile(it.photo, it.listIdx, favSet, 'aspect-[4/3]', i === 0)).join('')}
+          </div>
+        `;
+      }
+
+      // Secondary month with exactly 3 photos -> 3-column square row (như Tháng 11, 2026 trong Mẫu 1)
+      if (n === 3 && monthIdx > 0) {
+        return `
+          <div class="grid grid-cols-3 gap-2.5">
+            ${monthItems.map((it) => renderAlbumPhotoTile(it.photo, it.listIdx, favSet, 'aspect-square', false)).join('')}
+          </div>
+        `;
+      }
+
+      // Bento Hero Block: Left tall vertical card (span 2 rows) + Right 2 stacked cards (như Tháng 12, 2026 trong Mẫu 1)
+      const heroLeft = monthItems[0];
+      const heroRightTop = monthItems[1];
+      const heroRightBot = monthItems[2];
+      const rest = monthItems.slice(3);
+
+      let out = `
+        <div class="alb1-bento-hero">
+          ${renderAlbumPhotoTile(heroLeft.photo, heroLeft.listIdx, favSet, 'alb1-bento-tall', true)}
+          ${renderAlbumPhotoTile(heroRightTop.photo, heroRightTop.listIdx, favSet, 'aspect-[16/10]', false)}
+          ${renderAlbumPhotoTile(heroRightBot.photo, heroRightBot.listIdx, favSet, 'aspect-[16/10]', false)}
+        </div>
+      `;
+
+      // Remaining photos: 2-col wide pair first (như 11/12 & 07/12), then 3-col square rows for the rest
+      if (rest.length > 0) {
+        if (rest.length === 1) {
+          out += `<div class="mt-2.5">${renderAlbumPhotoTile(rest[0].photo, rest[0].listIdx, favSet, 'aspect-[16/9] w-full', false)}</div>`;
+        } else if (rest.length === 2) {
+          out += `
+            <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+              ${rest.map((it) => renderAlbumPhotoTile(it.photo, it.listIdx, favSet, 'aspect-[16/10]', false)).join('')}
+            </div>
+          `;
+        } else {
+          const pairRow = rest.slice(0, 2);
+          const gridRest = rest.slice(2);
+          out += `
+            <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+              ${pairRow.map((it) => renderAlbumPhotoTile(it.photo, it.listIdx, favSet, 'aspect-[16/10]', false)).join('')}
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 mt-2.5">
+              ${gridRest.map((it) => renderAlbumPhotoTile(it.photo, it.listIdx, favSet, 'aspect-square', false)).join('')}
+            </div>
+          `;
+        }
+      }
+
+      return out;
+    }
+
     function renderAlbum() {
       syncAlbumGroupToggleUI();
       const allPhotos = getUnifiedAlbumPhotos();
       const memories = Array.isArray(appData.memories) ? appData.memories : [];
       const memMap = {};
       memories.forEach(m => { memMap[m.id] = m; });
+      const favSet = getFavoritePhotoSet();
 
+      // 1. Render Story Highlights Strip
+      const storyBox = document.getElementById('albumStoryHighlights');
+      const stories = buildAlbumStoryHighlights(allPhotos, memMap);
+      if (selectedAlbumStoryKey && !stories.some((s) => s.key === selectedAlbumStoryKey)) {
+        selectedAlbumStoryKey = '';
+      }
+      if (storyBox) {
+        if (stories.length === 0) {
+          storyBox.classList.add('hidden');
+        } else {
+          storyBox.classList.remove('hidden');
+          storyBox.innerHTML = stories.map((st) => {
+            const active = selectedAlbumStoryKey === st.key;
+            return `
+              <button type="button" onclick="selectAlbumStoryHighlight('${esc(st.key)}')" class="alb1-story-btn ${active ? 'is-active' : ''}">
+                <div class="alb1-story-ring">
+                  <div class="alb1-story-img-wrap">
+                    <img src="${esc(st.cover)}" loading="lazy" alt="${esc(st.label)}" />
+                  </div>
+                  <span class="alb1-story-heart-tr">♥</span>
+                  <span class="alb1-story-heart-br">♥</span>
+                </div>
+                <span class="text-[11.5px] font-semibold ${active ? 'text-berryDark' : 'text-[#553244]'} truncate w-full text-center leading-tight">${esc(st.label)}</span>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      // Active story bar
+      const activeStoryBar = document.getElementById('albumActiveStoryBar');
+      const activeStoryLbl = document.getElementById('albumActiveStoryLabel');
+      if (activeStoryBar && activeStoryLbl) {
+        const curStory = stories.find((s) => s.key === selectedAlbumStoryKey);
+        if (curStory) {
+          activeStoryLbl.textContent = `${curStory.label} (${curStory.count} ảnh)`;
+          activeStoryBar.classList.remove('hidden');
+        } else {
+          activeStoryBar.classList.add('hidden');
+        }
+      }
+
+      // 2. Category filtering
       let categoryPhotos = allPhotos;
       if (albumCategory === 'memory') {
         categoryPhotos = allPhotos.filter(p => !p.isDaily);
       } else if (albumCategory === 'daily') {
         categoryPhotos = allPhotos.filter(p => p.isDaily);
+      } else if (albumCategory === 'favorites') {
+        categoryPhotos = allPhotos.filter(p => favSet.has(String(p.image_url || '')));
+      }
+
+      // Story highlight filtering
+      if (selectedAlbumStoryKey) {
+        if (selectedAlbumStoryKey === 'daily') {
+          categoryPhotos = categoryPhotos.filter(p => p.isDaily);
+        } else if (selectedAlbumStoryKey.startsWith('mem:')) {
+          const targetMemId = selectedAlbumStoryKey.slice(4);
+          categoryPhotos = categoryPhotos.filter(p => String(p.memory_id || '') === targetMemId);
+        } else if (selectedAlbumStoryKey.startsWith('tag:')) {
+          const targetTag = selectedAlbumStoryKey.slice(4);
+          categoryPhotos = categoryPhotos.filter(p => {
+            const linked = p.memory_id ? memMap[p.memory_id] : null;
+            return Boolean(linked && linked.tag === targetTag);
+          });
+        } else if (selectedAlbumStoryKey.startsWith('month:')) {
+          const targetYm = selectedAlbumStoryKey.slice(6);
+          categoryPhotos = categoryPhotos.filter(p => String(p.date || '').startsWith(targetYm));
+        }
       }
 
       const cfg = (appData && appData.config) || {};
@@ -9533,7 +10038,7 @@
           if (active && t === 'Tất cả') prefix = '♥ ';
           else if (albumCategory === 'daily' && t === n1) prefix = '🐻 ';
           else if (albumCategory === 'daily' && t === n2) prefix = '🐰 ';
-          return `<button type="button" onclick="setAlbumTagFilter('${esc(t)}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-xs' : 'bg-surface text-ink/80 border border-line hover:border-berry'}">${prefix}${esc(t)}</button>`;
+          return `<button type="button" onclick="setAlbumTagFilter('${esc(t)}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 transition ${active ? 'bg-berry text-white shadow-xs' : 'bg-white text-ink/80 border border-line hover:border-berry'}">${prefix}${esc(t)}</button>`;
         }).join('');
       }
 
@@ -9569,16 +10074,25 @@
       if (!container) return;
 
       if (filteredPhotos.length === 0) {
-        if (albumCategory === 'daily') {
+        if (albumCategory === 'favorites') {
           container.innerHTML = `
-            <div class="v6-card p-6 text-center space-y-2.5">
+            <div class="alb1-group-card p-6 text-center space-y-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-blush text-berry mx-auto flex items-center justify-center text-xl">♥</div>
+              <p class="text-sm font-bold text-ink">Chưa có ảnh yêu thích nào</p>
+              <p class="text-xs text-sub">Chạm biểu tượng trái tim trên ảnh hoặc trong chế độ xem toàn màn hình để lưu vào mục Yêu thích nhé.</p>
+              <button type="button" onclick="setAlbumCategory('all')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">Xem tất cả ảnh</button>
+            </div>
+          `;
+        } else if (albumCategory === 'daily') {
+          container.innerHTML = `
+            <div class="alb1-group-card p-6 text-center space-y-2.5">
               <p class="text-sm text-sub">Chưa có ảnh Daily nào — hãy chụp 1 tấm trong Góc Daily hôm nay nhé ♥</p>
               <button type="button" onclick="openDailyModal(true)" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Ghi Daily có ảnh</button>
             </div>
           `;
         } else {
           container.innerHTML = `
-            <div class="v6-card p-6 text-center space-y-2.5">
+            <div class="alb1-group-card p-6 text-center space-y-2.5">
               <p class="text-sm text-sub">Chưa có ảnh nào phù hợp trong thư viện.</p>
               <button type="button" onclick="openAddModal('photo')" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Tải ảnh lên</button>
             </div>
@@ -9587,64 +10101,62 @@
         return;
       }
 
-      const stickerBadges = ['CUTE ♥', 'LOVE', 'SWEET', 'YÊU ♥'];
-
+      // 3. Render Monthly Bento Grid (default) OR Event Group Cards
       if (albumMode === 'all' || albumCategory === 'daily') {
-        container.innerHTML = `
-          <div class="columns-2 gap-3.5 space-y-4 pt-1 pb-1">
-            ${filteredPhotos.map((p, idx) => {
-              const tiltClass = idx % 2 === 0 ? 'tilt-a' : 'tilt-b';
-              const showTape = idx % 3 === 0 || p.isDaily;
-              const showStickerBadge = p.isDaily || (idx % 3 === 1);
-              const stickerText = p.isDaily ? '✨ DAILY' : stickerBadges[idx % stickerBadges.length];
-              return `
-                <div onclick="openAlbumLightbox(${idx})" class="break-inside-avoid alb6-card ${tiltClass}">
-                  ${showTape ? `<span class="alb6-tape-tl"></span>` : ''}
-                  ${p.date ? `<span class="alb6-date-ribbon">${formatVNDate(p.date).slice(0, 5)}</span>` : ''}
-                  <div class="rounded-2xl overflow-hidden bg-paper border border-line/60">
-                    <img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.caption)}" class="w-full h-auto object-cover" />
-                  </div>
-                  <div class="px-1 pt-2 pb-0.5 flex items-center justify-between gap-1">
-                    <div class="min-w-0 flex-1">
-                      <p class="text-xs font-bold text-ink truncate">${esc(p.caption || 'Khoảnh khắc của hai đứa')}</p>
-                      <p class="text-[10.5px] text-sub mt-0.5 truncate">${p.date ? formatVNDate(p.date) : ''}${p.isDaily && p.dailySender ? ` • ${esc(p.dailySender)}` : ''}</p>
-                    </div>
-                  </div>
-                  <span class="alb6-sticker-heart">${p.isDaily ? getMoodEmojiOnly(p.dailyMood) : '♥'}</span>
-                  ${showStickerBadge ? `<span class="alb6-sticker-badge">${esc(stickerText)}</span>` : ''}
+        const monthMap = new Map();
+        filteredPhotos.forEach((p, idx) => {
+          const ymKey = /^\d{4}-\d{2}/.test(String(p.date || '')) ? String(p.date).slice(0, 7) : 'other';
+          if (!monthMap.has(ymKey)) monthMap.set(ymKey, []);
+          monthMap.get(ymKey).push({ photo: p, listIdx: idx });
+        });
+
+        const monthKeys = Array.from(monthMap.keys()).sort((a, b) => {
+          if (a === 'other') return 1;
+          if (b === 'other') return -1;
+          return b.localeCompare(a);
+        });
+
+        container.innerHTML = monthKeys.map((ymKey, mIdx) => {
+          const items = monthMap.get(ymKey) || [];
+          return `
+            <div class="space-y-1.5">
+              <div class="alb1-month-hdr">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm leading-none">📍</span>
+                  <h3 class="text-[15.5px] font-bold text-[#3f2030] tracking-tight truncate">${esc(formatAlbumMonthHeading(ymKey))}</h3>
                 </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+                <button type="button" onclick="openAlbumMonthLightbox('${esc(ymKey)}')" class="text-xs font-semibold text-[#c55684] hover:text-berryDark shrink-0">Xem tất cả</button>
+              </div>
+              ${renderAlbumMonthBentoGrid(items, mIdx, favSet)}
+            </div>
+          `;
+        }).join('');
       } else {
         const groups = {};
         filteredPhotos.forEach((p, idx) => {
           const linked = p.memory_id ? memMap[p.memory_id] : null;
-          const gName = p.isDaily ? '✨ Góc Daily' : (linked && linked.title ? linked.title : 'Ảnh lẻ');
+          const gName = p.isDaily ? 'Góc Daily' : (linked && linked.title ? linked.title : 'Ảnh lẻ');
           if (!groups[gName]) groups[gName] = [];
           groups[gName].push({ photo: p, listIdx: idx });
         });
 
-        container.innerHTML = Object.keys(groups).map((gName, gIdx) => `
-          <div class="alb6-group-box mb-5">
-            <span class="hm-ribbon-center">${esc(gName)}</span>
-            ${gIdx % 2 === 0 ? `<span class="alb6-tape-tl"></span>` : ''}
-            <div class="alb6-group-inner">
-              <div class="flex items-center justify-between mb-2.5 px-0.5">
-                <span class="text-[11px] font-medium text-sub">${gName === '✨ Góc Daily' ? 'Ảnh nhật ký mỗi ngày' : 'Khoảnh khắc kỷ niệm'}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-bold shrink-0">♥ ${groups[gName].length} ảnh</span>
+        container.innerHTML = Object.keys(groups).map((gName) => {
+          const gItems = groups[gName];
+          return `
+            <div class="alb1-group-card space-y-2.5">
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm leading-none">${gName === 'Góc Daily' ? '✨' : '📍'}</span>
+                  <h3 class="text-[15px] font-bold text-[#3f2030] truncate">${esc(gName)}</h3>
+                </div>
+                <span class="alb1-count-pill shrink-0">♥ ${gItems.length} ảnh</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                ${groups[gName].map(item => `
-                  <div onclick="openAlbumLightbox(${item.listIdx})" class="aspect-square rounded-2xl overflow-hidden bg-paper border border-line/70 cursor-pointer hover:border-berry transition">
-                    <img src="${esc(item.photo.image_url)}" loading="lazy" class="w-full h-full object-cover" />
-                  </div>
-                `).join('')}
+                ${gItems.map((item) => renderAlbumPhotoTile(item.photo, item.listIdx, favSet, 'aspect-square', false)).join('')}
               </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
     }
 
@@ -9656,7 +10168,7 @@
       document.getElementById('lightbox').classList.remove('hidden');
     }
 
-        const _lbRegistry = new Map();
+    const _lbRegistry = new Map();
     let _lbRegSeq = 0;
 
     function registerLightboxPayload(items) {
@@ -9685,6 +10197,23 @@
       document.getElementById('lightbox').classList.remove('hidden');
     }
 
+    function syncLightboxFavButton() {
+      const favBtn = document.getElementById('lbFavBtn');
+      const item = lightboxItems[lightboxIndex];
+      if (!favBtn || !item) return;
+      const fav = isPhotoFavorited(item.url);
+      favBtn.textContent = fav ? '♥' : '♡';
+      favBtn.className = fav
+        ? 'w-9 h-9 rounded-full bg-berry text-white flex items-center justify-center text-sm shadow-md transition'
+        : 'w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm transition';
+    }
+
+    function toggleCurrentLightboxFav() {
+      const item = lightboxItems[lightboxIndex];
+      if (!item || !item.url) return;
+      togglePhotoFavorite(item.url);
+    }
+
     function renderLightbox() {
       const item = lightboxItems[lightboxIndex];
       if (!item) return;
@@ -9696,6 +10225,7 @@
       const hasAlbumId = Boolean(item.id);
       document.getElementById('lbDeleteBtn').classList.toggle('hidden', !hasAlbumId);
       document.getElementById('lbEditBtn').classList.toggle('hidden', !hasAlbumId);
+      syncLightboxFavButton();
 
       closeLightboxEdit();
     }
