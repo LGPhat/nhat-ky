@@ -3469,7 +3469,7 @@
 
             <!-- Quick Action Floating Buttons on Photo Corner -->
             <div class="absolute top-2 right-2 flex items-center gap-1.5">
-              <button type="button" onclick="openAddModal('photo')" title="Tải ảnh mới" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-line text-berryDark flex items-center justify-center shadow-xs active:scale-95 transition">
+              <button type="button" onclick="openLocketModal()" title="Chụp Locket lưu vào Daily" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-line text-berryDark flex items-center justify-center shadow-xs active:scale-95 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </button>
               <button type="button" onclick="openCoupleProfileModal()" title="Chỉnh sửa thông tin cặp đôi" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-line text-berryDark flex items-center justify-center shadow-xs active:scale-95 transition">
@@ -4287,10 +4287,11 @@
         <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
       </div>
 
-      <div class="flex bg-paper p-1 rounded-2xl border border-line mb-4 gap-1">
-        <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark">Kỷ niệm</button>
-        <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-sub">Thư viện ảnh</button>
-        <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">✨ Daily</button>
+      <div class="flex bg-paper p-1 rounded-2xl border border-line mb-4 gap-1 overflow-x-auto no-scrollbar">
+        <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 px-2 text-xs font-medium rounded-xl bg-blush text-berryDark shrink-0">Kỷ niệm</button>
+        <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 px-2 text-xs font-medium rounded-xl text-sub shrink-0">Tải ảnh</button>
+        <button type="button" onclick="closeAddModal(); openLocketModal();" class="flex-1 py-1.5 px-2 text-xs font-semibold rounded-xl text-berryDark hover:bg-blush/70 transition shrink-0">📸 Locket</button>
+        <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="flex-1 py-1.5 px-2 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition shrink-0">✨ Daily</button>
         <button type="button" onclick="closeAddModal(); openFoodModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🍜 Ăn uống</button>
         <button type="button" onclick="closeAddModal(); openVentModal();" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🧸 Xả giận</button>
       </div>
@@ -4784,7 +4785,7 @@
             </div>
 
             <!-- Graceful Camera Fallback (iOS denied / desktop no cam) -->
-            <div id="locketCameraFallback" class="hidden absolute inset-0 z-15 bg-gradient-to-b from-[#fff7fa] to-[#fde9f2] p-6 flex flex-col items-center justify-center text-center gap-3">
+            <div id="locketCameraFallback" class="hidden absolute inset-0 z-[15] bg-gradient-to-b from-[#fff7fa] to-[#fde9f2] p-6 flex flex-col items-center justify-center text-center gap-3">
               <div class="w-16 h-16 rounded-3xl bg-white border border-line shadow-sm flex items-center justify-center text-3xl">📸</div>
               <div class="space-y-1">
                 <p class="text-sm font-bold text-ink">Chụp khoảnh khắc Locket ♥</p>
@@ -5634,7 +5635,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.45';
+    const APP_BUILD_VERSION = '2026.12.18.46';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
