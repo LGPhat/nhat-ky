@@ -2922,6 +2922,33 @@
       box-shadow: 0 2px 8px rgba(52, 22, 36, 0.18);
       pointer-events: none;
     }
+    .lk-cam-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px;
+      border-radius: 9999px;
+      background: rgba(28, 12, 22, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      gap: 2px;
+    }
+    .lk-cam-switch-btn {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.82);
+      background: transparent;
+      transition: all 0.16s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lk-cam-switch-btn.active {
+      background: linear-gradient(90deg, #fba6c6 0%, #ee74a2 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(238, 116, 162, 0.45);
+    }
     @keyframes lkShutterFlash {
       0% { opacity: 0.92; }
       100% { opacity: 0; }
@@ -4713,6 +4740,7 @@
   <div id="locketModal" class="hidden fixed inset-0 z-[66] w-full h-[100dvh] lk-sheet flex flex-col overflow-hidden soft-in">
     <input id="locketGalleryInput" type="file" accept="image/*" onchange="handleLocketFilePicked(this)" class="hidden" />
     <input id="locketNativeCamInput" type="file" accept="image/*" capture="environment" onchange="handleLocketFilePicked(this)" class="hidden" />
+    <input id="locketNativeFrontCamInput" type="file" accept="image/*" capture="user" onchange="handleLocketFilePicked(this)" class="hidden" />
 
     <!-- Top Header Bar -->
     <div class="shrink-0 px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-2.5">
@@ -4749,22 +4777,25 @@
         <!-- 1:1 Square Locket Viewfinder / Preview -->
         <div id="locketFrameWrap" class="lk-frame-wrap">
           <div class="lk-frame-inner">
-            <video id="locketVideo" autoplay playsinline muted class="w-full h-full object-cover transition-transform duration-200"></video>
+            <video id="locketVideo" autoplay playsinline muted ondblclick="flipLocketCamera()" class="w-full h-full object-cover transition-transform duration-150"></video>
             <img id="locketPreviewImg" src="" alt="Ảnh Locket" class="hidden w-full h-full object-cover" />
             <canvas id="locketCanvas" class="hidden"></canvas>
             <div id="locketFlashFx" class="hidden pointer-events-none absolute inset-0 bg-white z-20"></div>
 
             <!-- Live Camera HUD -->
-            <div id="locketLiveHud" class="absolute inset-0 pointer-events-none flex flex-col justify-between p-3.5 z-10">
+            <div id="locketLiveHud" class="absolute inset-0 pointer-events-none flex flex-col justify-between p-3 z-10">
               <div class="flex items-center justify-between gap-2">
                 <button type="button" id="locketFilterBtn" onclick="cycleLocketFilter()" class="lk-glass-pill pointer-events-auto">
                   <span>✨</span>
                   <span id="locketFilterLabel">Gốc</span>
                 </button>
-                <span class="lk-glass-pill">📸 Locket • Daily</span>
+                <div class="lk-cam-switch pointer-events-auto">
+                  <button type="button" id="locketCamBackBtn" onclick="switchLocketCameraFacing('environment')" class="lk-cam-switch-btn active">📷 Cam sau</button>
+                  <button type="button" id="locketCamFrontBtn" onclick="switchLocketCameraFacing('user')" class="lk-cam-switch-btn">🤳 Cam trước</button>
+                </div>
               </div>
 
-              <div class="flex items-center justify-center">
+              <div class="flex items-center justify-center gap-2">
                 <button type="button" id="locketZoomBtn" onclick="cycleLocketZoom()" class="lk-glass-pill pointer-events-auto px-3.5">1x</button>
               </div>
             </div>
@@ -4785,16 +4816,19 @@
             </div>
 
             <!-- Graceful Camera Fallback (iOS denied / desktop no cam) -->
-            <div id="locketCameraFallback" class="hidden absolute inset-0 z-[15] bg-gradient-to-b from-[#fff7fa] to-[#fde9f2] p-6 flex flex-col items-center justify-center text-center gap-3">
-              <div class="w-16 h-16 rounded-3xl bg-white border border-line shadow-sm flex items-center justify-center text-3xl">📸</div>
+            <div id="locketCameraFallback" class="hidden absolute inset-0 z-[15] bg-gradient-to-b from-[#fff7fa] to-[#fde9f2] p-5 flex flex-col items-center justify-center text-center gap-2.5">
+              <div class="w-14 h-14 rounded-3xl bg-white border border-line shadow-sm flex items-center justify-center text-2xl">📸</div>
               <div class="space-y-1">
                 <p class="text-sm font-bold text-ink">Chụp khoảnh khắc Locket ♥</p>
-                <p id="locketFallbackText" class="text-xs text-sub leading-relaxed max-w-[240px] mx-auto">Bật quyền camera để chụp trực tiếp, hoặc mở máy ảnh / chọn ảnh từ máy.</p>
+                <p id="locketFallbackText" class="text-xs text-sub leading-relaxed max-w-[245px] mx-auto">Bật quyền camera để chụp trực tiếp, hoặc mở Cam sau / Cam trước bên dưới.</p>
               </div>
-              <div class="flex flex-col gap-2 w-full max-w-[230px] pt-1">
-                <button type="button" onclick="document.getElementById('locketNativeCamInput').click()" class="py-2.5 px-4 rounded-full text-white text-xs font-bold shadow-sm active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">📷 Mở máy ảnh điện thoại</button>
+              <div class="flex flex-col gap-2 w-full max-w-[240px] pt-1">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="document.getElementById('locketNativeCamInput').click()" class="py-2.5 px-2.5 rounded-full text-white text-xs font-bold shadow-sm active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">📷 Cam sau</button>
+                  <button type="button" onclick="document.getElementById('locketNativeFrontCamInput').click()" class="py-2.5 px-2.5 rounded-full bg-blush border border-pink-200 text-berryDark text-xs font-bold active:scale-95 transition">🤳 Cam trước</button>
+                </div>
                 <button type="button" onclick="document.getElementById('locketGalleryInput').click()" class="py-2.5 px-4 rounded-full bg-white border border-line text-ink text-xs font-bold active:scale-95 transition">🖼️ Chọn ảnh từ thư viện</button>
-                <button type="button" onclick="startLocketCamera()" class="text-[11px] font-semibold text-berryDark hover:underline pt-0.5">↻ Thử bật lại camera trực tiếp</button>
+                <button type="button" onclick="startLocketCamera(locketFacingMode)" class="text-[11px] font-semibold text-berryDark hover:underline pt-0.5">↻ Thử bật lại camera trực tiếp</button>
               </div>
             </div>
           </div>
@@ -5635,7 +5669,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.46';
+    const APP_BUILD_VERSION = '2026.12.18.47';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -7115,7 +7149,7 @@
     }
 
     async function checkRemoteSyncAndPull() {
-      if (!currentPin || isBackgroundSyncing) return;
+      if (!currentPin || isBackgroundSyncing || (typeof locketPendingUploads !== 'undefined' && locketPendingUploads > 0)) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncBadgeState('offline', 'Ngoại tuyến');
         return;
@@ -10043,7 +10077,7 @@
     }
 
 
-    // ===== LOCKET CAMERA MODULE (LƯU THẲNG VÀO DAILY & THƯ VIỆN ẢNH -> DAILY) =====
+    // ===== LOCKET CAMERA MODULE (CAM SAU + CAM TRƯỚC & UPLOAD SIÊU TỐC VÀO DAILY) =====
     const LOCKET_FILTERS = [
       { id: 'normal', label: 'Gốc', css: 'none' },
       { id: 'pastel', label: 'Hồng phấn', css: 'brightness(1.06) contrast(0.95) saturate(1.16) sepia(0.08) hue-rotate(-8deg)' },
@@ -10051,17 +10085,30 @@
       { id: 'film', label: 'Film', css: 'brightness(1.02) contrast(1.1) saturate(0.88) sepia(0.12)' }
     ];
     const LOCKET_ZOOMS = [1, 1.5, 2];
+    const LOCKET_EXPORT_SIZE = 720;
+    const LOCKET_EXPORT_QUALITY = 0.76;
 
     let locketStream = null;
-    let locketFacingMode = 'user'; // 'user' | 'environment'
+    let locketFacingMode = 'environment'; // Mặc định mở Cam sau ('environment'), đổi nhanh sang Cam trước ('user')
+    let locketActiveDeviceId = '';
+    let locketCamReqSeq = 0;
     let locketZoomIdx = 0;
     let locketFilterIdx = 0;
     let locketMode = 'live'; // 'live' | 'preview'
     let locketSender = 'Phát';
     let locketMood = '🥰 Hạnh phúc';
-    let locketRawSourceImg = null; // HTMLImageElement or canvas dataUrl for re-filtering preview
+    let locketRawSourceImg = null;
     let locketPreviewDataUrl = '';
     let locketSending = false;
+    let locketPendingUploads = 0;
+
+    function syncLocketFacingUI() {
+      const backBtn = document.getElementById('locketCamBackBtn');
+      const frontBtn = document.getElementById('locketCamFrontBtn');
+      const isBack = locketFacingMode === 'environment';
+      if (backBtn) backBtn.classList.toggle('active', isBack);
+      if (frontBtn) frontBtn.classList.toggle('active', !isBack);
+    }
 
     function syncLocketSenderUI() {
       const cfg = (appData && appData.config) || {};
@@ -10111,6 +10158,7 @@
       if (fLbl1) fLbl1.textContent = f.label;
       if (fLbl2) fLbl2.textContent = f.label;
       if (zBtn) zBtn.textContent = z + 'x';
+      syncLocketFacingUI();
 
       if (video) {
         const mirror = locketFacingMode === 'user' ? -1 : 1;
@@ -10200,29 +10248,114 @@
       }
     }
 
-    async function startLocketCamera() {
+    async function acquireCameraStreamForFacing(targetFacing, prevDeviceId) {
+      const wantBack = targetFacing === 'environment';
+      const baseRes = { width: { ideal: 960 }, height: { ideal: 960 } };
+
+      // 1. Thử exact facingMode trước (bắt buộc iPhone / Android chuyển đúng Cam sau hoặc Cam trước)
+      try {
+        return await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: targetFacing }, ...baseRes },
+          audio: false
+        });
+      } catch (e1) {
+        if (e1 && (e1.name === 'NotAllowedError' || e1.name === 'SecurityError')) throw e1;
+      }
+
+      // 2. Fallback theo danh sách deviceId thực tế trên máy
+      try {
+        if (navigator.mediaDevices.enumerateDevices) {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const cams = devices.filter((d) => d.kind === 'videoinput' && d.deviceId);
+          if (cams.length > 0) {
+            const backRx = /back|rear|environment|sau|tr sau|tele|wide/i;
+            const frontRx = /front|user|facetime|trước|selfie/i;
+            let chosen = cams.find((c) => (wantBack ? backRx.test(c.label || '') : frontRx.test(c.label || '')));
+            if (!chosen && prevDeviceId && cams.length > 1) {
+              chosen = cams.find((c) => c.deviceId !== prevDeviceId);
+            }
+            if (chosen) {
+              return await navigator.mediaDevices.getUserMedia({
+                video: { deviceId: { exact: chosen.deviceId }, ...baseRes },
+                audio: false
+              });
+            }
+          }
+        }
+      } catch (e2) {
+        if (e2 && (e2.name === 'NotAllowedError' || e2.name === 'SecurityError')) throw e2;
+      }
+
+      // 3. Fallback ideal facingMode
+      try {
+        return await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: targetFacing }, ...baseRes },
+          audio: false
+        });
+      } catch (e3) {
+        if (e3 && (e3.name === 'NotAllowedError' || e3.name === 'SecurityError')) throw e3;
+      }
+
+      // 4. Fallback cuối cùng (webcam đơn trên máy tính)
+      return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    }
+
+    async function startLocketCamera(requestedFacing, isManualSwitch = false) {
+      const targetFacing = requestedFacing || locketFacingMode || 'environment';
+      const reqId = ++locketCamReqSeq;
+      const prevDeviceId = locketActiveDeviceId;
+      const hadStream = Boolean(locketStream);
+
       stopLocketCamera();
+
       const fallback = document.getElementById('locketCameraFallback');
       const fallbackTxt = document.getElementById('locketFallbackText');
       const video = document.getElementById('locketVideo');
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         if (fallback) fallback.classList.remove('hidden');
-        if (fallbackTxt) fallbackTxt.textContent = 'Trình duyệt chưa hỗ trợ camera trực tiếp — hãy bấm "Mở máy ảnh điện thoại" hoặc chọn ảnh từ thư viện nhé.';
+        if (fallbackTxt) fallbackTxt.textContent = 'Trình duyệt chưa hỗ trợ camera trực tiếp — hãy chọn Cam sau / Cam trước bên dưới nhé.';
         return false;
       }
 
       if (fallback) fallback.classList.add('hidden');
+
+      // Đợi nhẹ 90ms khi đang chuyển giữa Cam trước/sau để phần cứng iPhone kịp nhả cảm biến cũ
+      if (hadStream) {
+        await new Promise((r) => setTimeout(r, 90));
+        if (reqId !== locketCamReqSeq) return false;
+      }
+
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: locketFacingMode },
-            width: { ideal: 1080 },
-            height: { ideal: 1080 }
-          },
-          audio: false
-        });
+        const stream = await acquireCameraStreamForFacing(targetFacing, prevDeviceId);
+        if (reqId !== locketCamReqSeq) {
+          try { stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+          return false;
+        }
+
         locketStream = stream;
+        const track = stream.getVideoTracks && stream.getVideoTracks()[0];
+        if (track) {
+          const st = track.getSettings ? track.getSettings() : {};
+          locketActiveDeviceId = st.deviceId || '';
+          const lbl = String(track.label || '');
+          if (st.facingMode === 'user' || st.facingMode === 'environment') {
+            locketFacingMode = st.facingMode;
+          } else if (/front|user|facetime|trước|selfie/i.test(lbl)) {
+            locketFacingMode = 'user';
+          } else if (/back|rear|environment|sau/i.test(lbl)) {
+            locketFacingMode = 'environment';
+          } else {
+            locketFacingMode = targetFacing;
+          }
+
+          if (isManualSwitch && prevDeviceId && locketActiveDeviceId && prevDeviceId === locketActiveDeviceId) {
+            showToast('Thiết bị này chỉ có 1 camera');
+          }
+        } else {
+          locketFacingMode = targetFacing;
+        }
+
         if (video) {
           video.srcObject = stream;
           await video.play().catch(() => {});
@@ -10230,14 +10363,24 @@
         applyLocketVisualStyles();
         return true;
       } catch (err) {
+        if (reqId !== locketCamReqSeq) return false;
         if (fallback) fallback.classList.remove('hidden');
         if (fallbackTxt) {
           fallbackTxt.textContent = (err && err.name === 'NotAllowedError')
-            ? 'Bạn chưa cấp quyền Camera — mở Cài đặt trình duyệt để bật, hoặc dùng nút Mở máy ảnh điện thoại bên dưới.'
-            : 'Không mở được camera trực tiếp lúc này — bạn vẫn có thể chụp bằng máy ảnh máy hoặc chọn ảnh từ thư viện.';
+            ? 'Bạn chưa cấp quyền Camera — mở Cài đặt trình duyệt để bật, hoặc dùng nút Cam sau / Cam trước bên dưới.'
+            : 'Không mở được camera trực tiếp lúc này — hãy bấm nút Cam sau hoặc Cam trước bên dưới để chụp.';
         }
         return false;
       }
+    }
+
+    async function switchLocketCameraFacing(facing) {
+      const next = facing === 'user' ? 'user' : 'environment';
+      if (locketMode !== 'live') return;
+      locketFacingMode = next;
+      locketZoomIdx = 0;
+      syncLocketFacingUI();
+      await startLocketCamera(next, true);
     }
 
     function openLocketModal() {
@@ -10249,7 +10392,7 @@
       const capInput = document.getElementById('locketCaptionInput');
       if (capInput) capInput.value = '';
       const statusEl = document.getElementById('locketSendStatusText');
-      if (statusEl) statusEl.textContent = 'Chạm máy bay để gửi vào Daily ♥';
+      if (statusEl) statusEl.textContent = 'Chạm máy bay để gửi siêu tốc vào Daily ♥';
 
       syncLocketSenderUI();
       selectLocketMood(locketMood || '🥰 Hạnh phúc');
@@ -10261,10 +10404,11 @@
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       }
-      startLocketCamera();
+      startLocketCamera(locketFacingMode, false);
     }
 
     function closeLocketModal() {
+      locketCamReqSeq++;
       stopLocketCamera();
       const modal = document.getElementById('locketModal');
       if (modal) modal.classList.add('hidden');
@@ -10286,9 +10430,8 @@
     }
 
     async function flipLocketCamera() {
-      locketFacingMode = locketFacingMode === 'user' ? 'environment' : 'user';
-      locketZoomIdx = 0;
-      await startLocketCamera();
+      const nextFacing = locketFacingMode === 'environment' ? 'user' : 'environment';
+      await switchLocketCameraFacing(nextFacing);
     }
 
     function triggerLocketShutterFlash() {
@@ -10300,22 +10443,21 @@
       setTimeout(() => {
         fx.classList.add('hidden');
         fx.classList.remove('lk-flash-anim');
-      }, 280);
+      }, 240);
     }
 
     function captureLocketPhoto() {
       const video = document.getElementById('locketVideo');
       const canvas = document.getElementById('locketCanvas');
       if (!video || !canvas || !locketStream || !video.videoWidth || !video.videoHeight) {
-        // Fallback: mở máy ảnh native nếu camera trực tiếp chưa sẵn sàng
-        const nativeCam = document.getElementById('locketNativeCamInput');
+        const nativeCam = document.getElementById(locketFacingMode === 'user' ? 'locketNativeFrontCamInput' : 'locketNativeCamInput');
         if (nativeCam) nativeCam.click();
         return;
       }
 
       triggerLocketShutterFlash();
 
-      const size = 1080;
+      const size = LOCKET_EXPORT_SIZE;
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
@@ -10336,7 +10478,7 @@
       ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, size, size);
       ctx.restore();
 
-      const rawUrl = canvas.toDataURL('image/jpeg', 0.9);
+      const rawUrl = canvas.toDataURL('image/jpeg', LOCKET_EXPORT_QUALITY);
       locketPreviewDataUrl = rawUrl;
       locketRawSourceImg = rawUrl;
 
@@ -10357,7 +10499,7 @@
         img.onerror = () => showToast('File ảnh không hợp lệ');
         img.onload = () => {
           const canvas = document.getElementById('locketCanvas');
-          const size = 1080;
+          const size = LOCKET_EXPORT_SIZE;
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
@@ -10366,7 +10508,7 @@
           const sy = (img.height - side) / 2;
           ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
 
-          const rawUrl = canvas.toDataURL('image/jpeg', 0.9);
+          const rawUrl = canvas.toDataURL('image/jpeg', LOCKET_EXPORT_QUALITY);
           locketPreviewDataUrl = rawUrl;
           locketRawSourceImg = rawUrl;
           const preview = document.getElementById('locketPreviewImg');
@@ -10391,14 +10533,14 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.getElementById('locketCanvas');
-          const size = 1080;
+          const size = LOCKET_EXPORT_SIZE;
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
           try { ctx.filter = f.css; } catch (e) {}
           ctx.drawImage(img, 0, 0, size, size);
           ctx.filter = 'none';
-          resolve(canvas.toDataURL('image/jpeg', 0.86));
+          resolve(canvas.toDataURL('image/jpeg', LOCKET_EXPORT_QUALITY));
         };
         img.onerror = () => resolve(src);
         img.src = src;
@@ -10423,7 +10565,17 @@
       const capInput = document.getElementById('locketCaptionInput');
       if (capInput) capInput.value = '';
       setLocketStageMode('live');
-      await startLocketCamera();
+      await startLocketCamera(locketFacingMode, false);
+    }
+
+    function refreshOpenDailyAndViews() {
+      renderAll();
+      const dailyModalEl = document.getElementById('dailyModal');
+      if (dailyModalEl && !dailyModalEl.classList.contains('hidden')) {
+        renderDailyWeekStrip();
+        renderDailyPairCards();
+        renderDailyHistory();
+      }
     }
 
     async function handleSendLocketToDaily() {
@@ -10433,144 +10585,182 @@
       const sendBtn = document.getElementById('locketSendBtn');
       const statusEl = document.getElementById('locketSendStatusText');
       if (sendBtn) sendBtn.disabled = true;
-      if (statusEl) statusEl.textContent = 'Đang xử lý & tải ảnh Locket...';
+      if (statusEl) statusEl.textContent = 'Đang gửi vào Daily...';
 
-      try {
-        const finalDataUrl = await buildFilteredLocketDataUrl();
-        const targetIso = todayISO();
-        const timeLabel = nowTimeHHMM();
-        const caption = ((document.getElementById('locketCaptionInput') && document.getElementById('locketCaptionInput').value) || '').trim();
-        const shouldPinHome = Boolean(document.getElementById('locketPinHomeToggle') && document.getElementById('locketPinHomeToggle').checked);
-        const shouldNotify = Boolean(document.getElementById('locketNotifyToggle') && document.getElementById('locketNotifyToggle').checked);
+      const finalDataUrl = await buildFilteredLocketDataUrl();
+      const targetIso = todayISO();
+      const timeLabel = nowTimeHHMM();
+      const senderSnap = locketSender;
+      const moodSnap = locketMood;
+      const caption = ((document.getElementById('locketCaptionInput') && document.getElementById('locketCaptionInput').value) || '').trim();
+      const shouldPinHome = Boolean(document.getElementById('locketPinHomeToggle') && document.getElementById('locketPinHomeToggle').checked);
+      const shouldNotify = Boolean(document.getElementById('locketNotifyToggle') && document.getElementById('locketNotifyToggle').checked);
 
-        // 1. Upload square Locket photo to Drive
-        const upRes = await apiPost({
-          action: 'uploadImage',
-          pin: currentPin,
-          dataUrl: finalDataUrl,
-          fileName: `locket_daily_${targetIso}_${Date.now()}.jpg`
-        });
-        if (!upRes || !upRes.ok || !upRes.url) {
-          throw new Error((upRes && upRes.error) || 'Tải ảnh Locket thất bại');
-        }
-        const photoUrl = upRes.url;
+      const albumCaption = caption
+        ? `Locket • Daily (${senderSnap}): ${caption}`
+        : `Locket • Daily (${senderSnap})`;
 
-        if (statusEl) statusEl.textContent = 'Đang lưu vào mục Daily & Thư viện...';
+      // 1. HIỂN THỊ TỨC THÌ (OPTIMISTIC UI < 50ms): Hiện ngay trong Daily & Ảnh -> Daily, đóng camera không phải chờ!
+      const tempPhotoId = 'tmp_lk_' + Date.now();
+      const tempAlbumItem = {
+        id: tempPhotoId,
+        date: targetIso,
+        image_url: finalDataUrl,
+        caption: albumCaption,
+        memory_id: ''
+      };
+      appData.album = [tempAlbumItem, ...(Array.isArray(appData.album) ? appData.album : [])];
 
-        // 2. Save photo into Album with Locket + Daily prefix so every Locket shot is archived under Daily
-        const albumCaption = caption
-          ? `Locket • Daily (${locketSender}): ${caption}`
-          : `Locket • Daily (${locketSender})`;
-        const pRes = await apiPost({
-          action: 'addPhoto',
-          pin: currentPin,
-          payload: {
-            date: targetIso,
-            image_url: photoUrl,
-            caption: albumCaption,
-            memory_id: ''
-          }
-        });
-        if (pRes && pRes.ok && pRes.photo) {
-          appData.album.unshift(pRes.photo);
-        }
+      const hist = getDailyHistory();
+      const existingToday = hist.find((x) => (x.isoDate || x.date) === targetIso && x.sender === senderSnap);
+      const prevUrls = existingToday ? parseDailyPhotoUrls(existingToday.photo_url) : [];
+      const optimisticUrls = [finalDataUrl, ...prevUrls.filter((u) => u !== finalDataUrl)].slice(0, 4);
+      const mergedCheckins = Array.from(new Set([
+        ...(existingToday && Array.isArray(existingToday.checkins) ? existingToday.checkins : []),
+        '📸 Locket',
+        '✨ Góc Daily'
+      ])).slice(0, 6);
+      const dailyNoteText = caption || (existingToday && existingToday.note) || 'Khoảnh khắc Locket mới ♥';
 
-        // 3. Merge into today's Daily row for this sender (prepend new Locket photo, preserve earlier photos up to 4)
-        const hist = getDailyHistory();
-        const existingToday = hist.find((x) => (x.isoDate || x.date) === targetIso && x.sender === locketSender);
-        const prevUrls = existingToday ? parseDailyPhotoUrls(existingToday.photo_url) : [];
-        const mergedUrls = [photoUrl, ...prevUrls.filter((u) => u !== photoUrl)].slice(0, 4);
-        const mergedCheckins = Array.from(new Set([
-          ...(existingToday && Array.isArray(existingToday.checkins) ? existingToday.checkins : []),
-          '📸 Locket',
-          '✨ Góc Daily'
-        ])).slice(0, 6);
-        const dailyNoteText = caption || (existingToday && existingToday.note) || 'Khoảnh khắc Locket mới ♥';
+      const optimisticDailyEntry = {
+        id: (existingToday && existingToday.id) || ('tmp_dly_' + Date.now()),
+        isoDate: targetIso,
+        date: targetIso,
+        sender: senderSnap,
+        mood: moodSnap,
+        note: dailyNoteText,
+        photo_url: optimisticUrls.join(','),
+        checkins: mergedCheckins,
+        timeLabel: timeLabel,
+        updated_at: new Date().toISOString(),
+        ts: Date.now()
+      };
 
-        const dRes = await apiPost({
-          action: 'saveDaily',
-          pin: currentPin,
-          device_id: getOrCreateDeviceId(),
-          payload: {
-            id: (existingToday && existingToday.id) || '',
-            date: targetIso,
-            sender: locketSender,
-            mood: locketMood,
-            note: dailyNoteText,
-            photo_url: mergedUrls.join(','),
-            checkins: mergedCheckins,
-            timeLabel: timeLabel,
-            notify: shouldNotify
-          }
-        });
-        if (!dRes || !dRes.ok) {
-          throw new Error((dRes && dRes.error) || 'Không thể lưu vào Daily');
-        }
+      const dailyListNext = Array.isArray(appData.daily) ? [...appData.daily] : [];
+      const matchIdx = dailyListNext.findIndex((x) => (x.isoDate || x.date) === targetIso && x.sender === senderSnap);
+      if (matchIdx !== -1) dailyListNext[matchIdx] = optimisticDailyEntry;
+      else dailyListNext.unshift(optimisticDailyEntry);
+      appData.daily = dailyListNext;
 
-        appData.daily = dRes.daily || appData.daily || [];
-        if (dRes.config) {
-          appData.config = { ...(appData.config || {}), ...dRes.config };
-        }
-        let latestStamp = dRes.updated_at || '';
-
-        // 4. Pin onto Home screen Daily card if enabled
-        if (shouldPinHome) {
-          const pinUpdates = {
-            daily_note: dailyNoteText,
-            daily_mood: locketMood,
-            daily_sender: locketSender,
-            daily_photo_url: photoUrl
-          };
-          appData.config = { ...(appData.config || {}), ...pinUpdates };
-          try {
-            const cfgRes = await apiPost({ action: 'updateConfig', pin: currentPin, updates: pinUpdates });
-            if (cfgRes && cfgRes.ok) {
-              if (cfgRes.config) appData.config = { ...appData.config, ...cfgRes.config };
-              if (cfgRes.updated_at) latestStamp = cfgRes.updated_at;
-            }
-          } catch (e) {}
-        }
-
-        // 5. Notify partner
-        const cfg = appData.config || {};
-        const partnerName = locketSender === (cfg.name_1 || 'Phát') ? (cfg.name_2 || 'Vy') : (cfg.name_1 || 'Phát');
-        if (shouldNotify) {
-          const pushTitle = `${locketSender} vừa gửi ảnh Locket ♥`;
-          const pushBody = `${locketMood} • ${caption || 'Chạm để xem khoảnh khắc mới trong Daily ♥'}`;
-          pushNotifFeedItem({
-            key: `locket_daily_${targetIso}_${Date.now()}`,
-            tag: 'Góc Daily',
-            title: pushTitle,
-            body: pushBody,
-            dateLabel: `${formatVNDate(targetIso)} • ${timeLabel}`,
-            actionTab: 'daily'
-          });
-          playNotificationChime();
-          triggerPartnerPushNotification(pushTitle, pushBody, { tab: 'daily', openDaily: true });
-        }
-
-        saveDailyHistory(appData.daily);
-        recordServerStamp(latestStamp || dRes.updated_at);
-        closeLocketModal();
-
-        if (currentTab === 'album') {
-          setAlbumCategory('daily');
-        }
-        renderAll();
-        const dailyModalEl = document.getElementById('dailyModal');
-        if (dailyModalEl && !dailyModalEl.classList.contains('hidden')) {
-          renderDailyWeekStrip();
-          renderDailyPairCards();
-          renderDailyHistory();
-        }
-        showToast(shouldNotify ? `Đã gửi Locket vào Daily & báo ${partnerName} ♥` : 'Đã lưu ảnh Locket vào mục Daily ♥');
-      } catch (err) {
-        if (statusEl) statusEl.textContent = 'Lỗi gửi ảnh — chạm thử lại';
-        showToast('Lỗi gửi Locket: ' + err.message);
-      } finally {
-        locketSending = false;
-        if (sendBtn) sendBtn.disabled = false;
+      if (shouldPinHome) {
+        appData.config = {
+          ...(appData.config || {}),
+          daily_note: dailyNoteText,
+          daily_mood: moodSnap,
+          daily_sender: senderSnap,
+          daily_photo_url: finalDataUrl
+        };
       }
+
+      locketSending = false;
+      if (sendBtn) sendBtn.disabled = false;
+      closeLocketModal();
+
+      if (currentTab === 'album') {
+        setAlbumCategory('daily');
+      }
+      refreshOpenDailyAndViews();
+      setSyncBadgeState('syncing', 'Đang tải Locket...');
+      showToast('Đã chụp xong! Đang đồng bộ ảnh Locket lên đám mây...');
+
+      // 2. TẢI LÊN & ĐỒNG BỘ SONG SONG Ở NỀN (1 lần upload ~70KB + song song addPhoto & saveDaily)
+      locketPendingUploads++;
+      (async () => {
+        try {
+          const upRes = await apiPost({
+            action: 'uploadImage',
+            pin: currentPin,
+            dataUrl: finalDataUrl,
+            fileName: `locket_daily_${targetIso}_${Date.now()}.jpg`
+          });
+          if (!upRes || !upRes.ok || !upRes.url) {
+            throw new Error((upRes && upRes.error) || 'Tải ảnh Locket thất bại');
+          }
+          const photoUrl = upRes.url;
+
+          const realPrevUrls = prevUrls.filter((u) => u && !u.startsWith('data:') && u !== photoUrl);
+          const mergedRealUrls = [photoUrl, ...realPrevUrls].slice(0, 4);
+
+          const [pRes, dRes] = await Promise.all([
+            apiPost({
+              action: 'addPhoto',
+              pin: currentPin,
+              payload: {
+                date: targetIso,
+                image_url: photoUrl,
+                caption: albumCaption,
+                memory_id: ''
+              }
+            }),
+            apiPost({
+              action: 'saveDaily',
+              pin: currentPin,
+              device_id: getOrCreateDeviceId(),
+              payload: {
+                id: (existingToday && existingToday.id && !String(existingToday.id).startsWith('tmp_')) ? existingToday.id : '',
+                date: targetIso,
+                sender: senderSnap,
+                mood: moodSnap,
+                note: dailyNoteText,
+                photo_url: mergedRealUrls.join(','),
+                checkins: mergedCheckins,
+                timeLabel: timeLabel,
+                notify: shouldNotify
+              }
+            })
+          ]);
+
+          if (!dRes || !dRes.ok) {
+            throw new Error((dRes && dRes.error) || 'Không thể lưu vào Daily');
+          }
+
+          // Thay ảnh tạm bằng ảnh thật từ Google Drive
+          const tmpIdx = (appData.album || []).findIndex((p) => p && p.id === tempPhotoId);
+          if (pRes && pRes.ok && pRes.photo) {
+            if (tmpIdx !== -1) appData.album[tmpIdx] = pRes.photo;
+            else appData.album.unshift(pRes.photo);
+          } else if (tmpIdx !== -1) {
+            appData.album[tmpIdx].image_url = photoUrl;
+          }
+
+          if (Array.isArray(dRes.daily)) {
+            appData.daily = dRes.daily;
+          }
+          if (dRes.config) {
+            appData.config = { ...(appData.config || {}), ...dRes.config };
+          }
+
+          const cfg = appData.config || {};
+          const partnerName = senderSnap === (cfg.name_1 || 'Phát') ? (cfg.name_2 || 'Vy') : (cfg.name_1 || 'Phát');
+          if (shouldNotify) {
+            const pushTitle = `${senderSnap} vừa gửi ảnh Locket ♥`;
+            const pushBody = `${moodSnap} • ${caption || 'Chạm để xem khoảnh khắc mới trong Daily ♥'}`;
+            pushNotifFeedItem({
+              key: `locket_daily_${targetIso}_${Date.now()}`,
+              tag: 'Góc Daily',
+              title: pushTitle,
+              body: pushBody,
+              dateLabel: `${formatVNDate(targetIso)} • ${timeLabel}`,
+              actionTab: 'daily'
+            });
+            playNotificationChime();
+            triggerPartnerPushNotification(pushTitle, pushBody, { tab: 'daily', openDaily: true });
+          }
+
+          saveDailyHistory(appData.daily);
+          recordServerStamp(dRes.updated_at || (pRes && pRes.updated_at) || new Date().toISOString());
+          refreshOpenDailyAndViews();
+          showToast(shouldNotify ? `Đã gửi Locket vào Daily & báo ${partnerName} ♥` : 'Đã đồng bộ ảnh Locket vào Daily ♥');
+        } catch (err) {
+          // Hoàn tác mục tạm nếu rớt mạng để tránh lưu nhầm dataUrl nặng vào cache
+          appData.album = (appData.album || []).filter((p) => p && p.id !== tempPhotoId);
+          setSyncBadgeState('error', 'Lỗi tải Locket');
+          refreshOpenDailyAndViews();
+          showToast('Lỗi đồng bộ Locket: ' + err.message);
+        } finally {
+          locketPendingUploads = Math.max(0, locketPendingUploads - 1);
+        }
+      })();
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -10579,7 +10769,7 @@
       if (document.visibilityState === 'hidden') {
         stopLocketCamera();
       } else if (locketMode === 'live') {
-        startLocketCamera();
+        startLocketCamera(locketFacingMode, false);
       }
     });
 
