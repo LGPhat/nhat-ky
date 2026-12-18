@@ -15,6 +15,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -151,6 +153,21 @@
 
     .soft-in {
       animation: fadeUpSoft 0.24s ease-out both;
+    }
+
+    @keyframes bannerDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .banner-drop-in {
+      animation: bannerDropIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .welcome-coral {
@@ -2589,10 +2606,10 @@
 </head>
 <body>
   <!-- TOAST THÔNG BÁO -->
-  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-lg max-w-[90vw] truncate"></div>
+  <div id="toast" class="hidden fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-3 right-3 mx-auto w-fit max-w-[calc(100vw-24px)] z-[70] px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-lg truncate text-center"></div>
 
   <!-- BANNER THÔNG BÁO NỔI KHI ĐANG MỞ APP -->
-  <div id="liveNotifBanner" onclick="handleLiveNotifBannerClick()" class="hidden fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[74] w-[min(440px,calc(100vw-24px))] bg-white/95 backdrop-blur-md border-2 border-berry rounded-2xl px-3.5 py-3 shadow-[0_14px_34px_rgba(216,101,145,0.28)] flex items-center gap-3 cursor-pointer soft-in">
+  <div id="liveNotifBanner" onclick="handleLiveNotifBannerClick()" class="hidden fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-3 right-3 mx-auto max-w-[440px] z-[74] bg-white/96 backdrop-blur-md border-2 border-berry rounded-2xl px-3.5 py-3 shadow-[0_14px_34px_rgba(216,101,145,0.28)] flex items-center gap-3 cursor-pointer banner-drop-in">
     <div class="w-10 h-10 rounded-2xl bg-blush text-berryDark flex items-center justify-center text-lg shrink-0">💌</div>
     <div class="min-w-0 flex-1">
       <p id="liveNotifBannerTitle" class="text-xs font-bold text-berryDark truncate">Có cập nhật mới ♥</p>
@@ -2602,7 +2619,7 @@
   </div>
 
   <!-- BANNER CẬP NHẬT GIAO DIỆN MỚI -->
-  <div id="updateBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-[65] w-[min(460px,calc(100vw-24px))] bg-surface border border-berry rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-3 soft-in">
+  <div id="updateBanner" class="hidden fixed top-[calc(3.5rem+env(safe-area-inset-top))] left-3 right-3 mx-auto max-w-[460px] z-[65] bg-surface border border-berry rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-3 banner-drop-in">
     <div class="min-w-0">
       <p class="text-xs font-semibold text-berryDark">Có phiên bản giao diện mới</p>
       <p class="text-[11px] text-sub truncate">Tải lại để áp dụng cập nhật mới nhất.</p>
@@ -5071,7 +5088,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.39';
+    const APP_BUILD_VERSION = '2026.12.18.41';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6931,7 +6948,9 @@
     function enterFromSplash() {
       if (splashNextAction === 'app') {
         hideSplashWave();
-        enterApp();
+        enterApp(true);
+      } else if (splashNextAction === 'lock') {
+        showLockScreen();
       } else if (splashNextAction === 'setup') {
         showSetupScreen(false);
       } else {
@@ -7197,10 +7216,15 @@
       showPinPlain = false;
       const eye = document.getElementById('pinEyeIcon');
       if (eye) eye.classList.remove('text-berry');
+      isPinUnlockBusy = false;
+      isFaceIdBusy = false;
+      const pinLoadingEl = document.getElementById('pinLoading');
+      if (pinLoadingEl) pinLoadingEl.classList.add('hidden');
       renderPinCells();
       renderAppIconUI();
       updateFaceIdUI();
       document.getElementById('lockScreen').classList.remove('hidden');
+      warmUpBackendForLockScreen();
     }
 
     function togglePinVisibility() {
@@ -7223,31 +7247,127 @@
       });
     }
 
+    let isPinUnlockBusy = false;
+    let _lastWarmUpTs = 0;
+
+    function hasValidCachedAppData() {
+      return Boolean(appData && appData.config && appData.config.start_date);
+    }
+
+    function warmUpBackendForLockScreen() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      const now = Date.now();
+      if (now - _lastWarmUpTs < 45000) return;
+      _lastWarmUpTs = now;
+      apiGet({ action: 'bootstrap' }).then((boot) => {
+        if (boot && boot.ok) {
+          bootstrapMeta = boot;
+        }
+      }).catch(() => {});
+    }
+
     function pressPin(digit) {
-      if (enteredPin.length >= 4) return;
-      document.getElementById('pinError').textContent = '';
+      if (isPinUnlockBusy || enteredPin.length >= 4) return;
+      const errEl = document.getElementById('pinError');
+      if (errEl) errEl.textContent = '';
       enteredPin += digit;
       renderPinCells();
-      if (enteredPin.length === 4) submitPin(enteredPin);
+      if (enteredPin.length === 4) {
+        const pinToCheck = enteredPin;
+        requestAnimationFrame(() => submitPin(pinToCheck));
+      }
     }
 
     function backspacePin() {
+      if (isPinUnlockBusy) return;
       enteredPin = enteredPin.slice(0, -1);
       renderPinCells();
     }
 
     function clearPin() {
+      if (isPinUnlockBusy) return;
       enteredPin = '';
-      document.getElementById('pinError').textContent = '';
+      const errEl = document.getElementById('pinError');
+      if (errEl) errEl.textContent = '';
       renderPinCells();
     }
 
-    async function submitPin(pin) {
-      document.getElementById('pinLoading').classList.remove('hidden');
+    async function verifyAndSyncAfterFastUnlock(pin, prefetchedCheckSync = null) {
+      if (!pin || currentPin !== pin) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncBadgeState('offline', 'Ngoại tuyến');
+        return;
+      }
+      setSyncBadgeState('syncing', 'Đang đồng bộ...');
+      try {
+        const chk = prefetchedCheckSync
+          ? await prefetchedCheckSync
+          : await apiPost({ action: 'checkSync', pin: pin });
+
+        // Nếu PIN bị đổi trên máy khác hoặc bị khóa -> tự khóa ra ngay để bảo mật
+        if (chk && chk.ok === false) {
+          if (currentPin !== pin) return;
+          clearVaultPinForFaceId();
+          lockApp();
+          const errEl = document.getElementById('pinError');
+          if (errEl) errEl.textContent = chk.error || 'Mã PIN đã thay đổi, vui lòng nhập lại.';
+          return;
+        }
+
+        if (chk && chk.ok) {
+          const remoteStamp = String(chk.updated_at || '');
+          if (!lastServerSyncStamp || (remoteStamp && remoteStamp !== lastServerSyncStamp)) {
+            await syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+          } else {
+            setSyncBadgeState('synced', 'Đã đồng bộ');
+          }
+          return;
+        }
+
+        // Fallback nếu backend trả định dạng lạ
+        await syncLiveDataFromServer({ showFeedback: false, forceRender: false });
+      } catch (e) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          setSyncBadgeState('offline', 'Ngoại tuyến');
+        } else {
+          checkRemoteSyncAndPull();
+        }
+      }
+    }
+
+    async function submitPin(pin, options = {}) {
+      if (isPinUnlockBusy) return;
+      if (!/^\d{4}$/.test(pin || '')) return;
+      isPinUnlockBusy = true;
+
+      const errEl = document.getElementById('pinError');
+      const loadEl = document.getElementById('pinLoading');
+      if (errEl) errEl.textContent = '';
+
+      const vaultPin = getVaultPinForFaceId();
+      const canFastUnlock = !options.forceNetwork && hasValidCachedAppData() && Boolean(vaultPin) && vaultPin === pin;
+
+      // ĐƯỜNG NHANH 0ms: Khớp PIN đã xác thực trên máy + có sẵn dữ liệu cache -> Vào app ngay lập tức & đồng bộ ngầm
+      if (canFastUnlock) {
+        currentPin = pin;
+        sessionStorage.setItem(PIN_SESSION_KEY, pin);
+        saveVaultPinForFaceId(pin);
+        enteredPin = '';
+        isPinUnlockBusy = false;
+        enterApp(true);
+        verifyAndSyncAfterFastUnlock(pin, options.prefetchedCheckSync || null);
+        return;
+      }
+
+      // ĐƯỜNG MẠNG: Đăng nhập lần đầu trên máy mới hoặc sau khi đổi mã PIN
+      if (loadEl) {
+        loadEl.textContent = 'Đang xác thực & mở nhật ký...';
+        loadEl.classList.remove('hidden');
+      }
       try {
         const res = await apiPost({ action: 'getAppData', pin: pin });
         if (!res.ok) {
-          document.getElementById('pinError').textContent = res.error || 'Sai mã PIN';
+          if (errEl) errEl.textContent = res.error || 'Sai mã PIN';
           enteredPin = '';
           renderPinCells();
           return;
@@ -7255,17 +7375,16 @@
         currentPin = pin;
         sessionStorage.setItem(PIN_SESSION_KEY, pin);
         saveVaultPinForFaceId(pin);
-        if (isFaceIdEnabledPref() && !getFaceIdCredentialId() && window.PublicKeyCredential && navigator.credentials) {
-          enrollFaceIdPasskey(pin).catch(() => {});
-        }
         applyServerData(res);
-        enterApp();
+        enteredPin = '';
+        enterApp(true);
       } catch (err) {
-        document.getElementById('pinError').textContent = err.message || 'Lỗi kết nối';
+        if (errEl) errEl.textContent = err.message || 'Lỗi kết nối';
         enteredPin = '';
         renderPinCells();
       } finally {
-        document.getElementById('pinLoading').classList.add('hidden');
+        isPinUnlockBusy = false;
+        if (loadEl) loadEl.classList.add('hidden');
       }
     }
 
@@ -7290,8 +7409,34 @@
       }, 120);
     }
 
-    function enterApp() {
-      hideSplashWave();
+    let _tabsHydrated = false;
+    let _deferHydrateTimer = null;
+
+    function renderActiveTabOnly() {
+      if (currentTab === 'timeline') renderTimeline();
+      else if (currentTab === 'album') renderAlbum();
+      else if (currentTab === 'letters') renderLetters();
+      else if (currentTab === 'bucket') renderBucketList();
+      else if (currentTab === 'settings') fillSettingsForm();
+      else renderHome();
+    }
+
+    function hydrateDeferredTabs() {
+      if (_tabsHydrated) return;
+      _tabsHydrated = true;
+      if (currentTab !== 'home') renderHome();
+      if (currentTab !== 'timeline') renderTimeline();
+      if (currentTab !== 'album') renderAlbum();
+      if (currentTab !== 'letters') renderLetters();
+      if (currentTab !== 'bucket') renderBucketList();
+      if (currentTab !== 'settings') fillSettingsForm();
+      fillPhotoMemoryOptions();
+      updateFaceIdUI();
+    }
+
+    function enterApp(fastMode = true) {
+      const splash = document.getElementById('splashWave');
+      if (splash) splash.classList.add('hidden');
       document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
@@ -7299,8 +7444,24 @@
       document.getElementById('bottomNav').classList.remove('hidden');
       applyAppearance();
       updateNotificationUI();
-      renderAll();
-      updateNavActive(currentNavKey);
+
+      if (fastMode) {
+        // Chỉ render ngay tab đang hiển thị (<16ms), các tab ẩn tự dựng sau 35ms để không khựng khung hình
+        _tabsHydrated = false;
+        renderActiveTabOnly();
+        renderAppIconUI();
+        updateNavActive(currentNavKey);
+        clearTimeout(_deferHydrateTimer);
+        requestAnimationFrame(() => {
+          _deferHydrateTimer = setTimeout(() => {
+            hydrateDeferredTabs();
+          }, 35);
+        });
+      } else {
+        renderAll();
+        updateNavActive(currentNavKey);
+      }
+
       startLiveSyncLoop();
       applyPendingNotifNavigation();
       if ('Notification' in window && Notification.permission === 'granted') {
@@ -7312,12 +7473,14 @@
 
     function lockApp() {
       stopLiveSyncLoop();
+      clearTimeout(_deferHydrateTimer);
       closeAllModalsSafe();
       sessionStorage.removeItem(PIN_SESSION_KEY);
       currentPin = '';
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('bottomNav').classList.add('hidden');
-      showWelcomeScreen();
+      // Mở thẳng màn hình PIN / Khuôn mặt để mở khóa nhanh chỉ 1 chạm
+      showLockScreen();
     }
 
     async function refreshData(showFeedback = false) {
@@ -7353,14 +7516,44 @@
 
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
-        try { appData = { ...appData, ...JSON.parse(cached) }; } catch (e) {}
+        try {
+          appData = { ...appData, ...JSON.parse(cached) };
+          if (appData.config && (appData.config.updated_at || appData.config.last_sync_at)) {
+            lastServerSyncStamp = String(appData.config.updated_at || appData.config.last_sync_at);
+          }
+        } catch (e) {}
       }
 
       loadAppearance();
       applyAppearance();
-      syncSplashLoveInfo('Đang kết nối dữ liệu nhật ký...');
       updateNotificationUI();
 
+      // KHỞI ĐỘNG TỨC THÌ 0ms khi máy đã từng thiết lập và có cache: không chờ mạng bootstrap
+      if (hasValidCachedAppData()) {
+        bootstrapMeta = {
+          isSetup: true,
+          name_1: appData.config.name_1 || 'Phát',
+          name_2: appData.config.name_2 || 'Vy',
+          start_date: appData.config.start_date || ''
+        };
+
+        const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
+        if (savedPin) {
+          currentPin = savedPin;
+          splashNextAction = 'app';
+          enterApp(true);
+          verifyAndSyncAfterFastUnlock(savedPin);
+          return;
+        }
+
+        // Vào thẳng màn hình mã PIN & Khuôn mặt (0ms) và làm nóng máy chủ ở nền
+        splashNextAction = 'lock';
+        showLockScreen();
+        return;
+      }
+
+      // Thiết bị mở lần đầu (chưa có cache)
+      syncSplashLoveInfo('Đang kết nối dữ liệu nhật ký...');
       try {
         const boot = await apiGet({ action: 'bootstrap' });
         if (boot && boot.ok) {
@@ -7383,12 +7576,7 @@
       if (savedPin) {
         currentPin = savedPin;
         splashNextAction = 'app';
-        if (cached && appData.config && appData.config.start_date) {
-          enterApp();
-          refreshData(false);
-          return;
-        }
-        submitPin(savedPin);
+        submitPin(savedPin, { forceNetwork: true });
         return;
       }
 
@@ -7407,6 +7595,9 @@
 
     function switchTab(tab, navKey = tab) {
       currentTab = tab;
+      if (!_tabsHydrated) {
+        hydrateDeferredTabs();
+      }
       document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
       const targetTab = document.getElementById('tab-' + tab);
       if (targetTab) targetTab.classList.remove('hidden');
@@ -7420,6 +7611,7 @@
     }
 
     function renderAll() {
+      _tabsHydrated = true;
       renderHome();
       renderTimeline();
       renderAlbum();
@@ -12376,6 +12568,12 @@
       }
     }
 
+    function clearVaultPinForFaceId() {
+      try {
+        localStorage.removeItem(FACE_ID_PIN_KEY);
+      } catch (e) {}
+    }
+
     function bufferToBase64(buf) {
       const bytes = new Uint8Array(buf);
       let bin = '';
@@ -12467,9 +12665,13 @@
       return Boolean(assertion);
     }
 
+    let isFaceIdBusy = false;
+
     async function handleFaceIdUnlock() {
+      if (isFaceIdBusy || isPinUnlockBusy) return;
       const errEl = document.getElementById('pinError');
       const hintEl = document.getElementById('faceIdHint');
+      const btn = document.getElementById('faceIdBtn');
       if (errEl) errEl.textContent = '';
 
       if (!isFaceIdEnabledPref()) {
@@ -12480,29 +12682,34 @@
       const hasCred = Boolean(getFaceIdCredentialId());
       const savedPin = getVaultPinForFaceId() || currentPin;
 
-      if (!hasCred) {
-        if (!/^\d{4}$/.test(savedPin)) {
-          if (hintEl) hintEl.textContent = 'Nhập mã PIN 4 số 1 lần để liên kết mở khóa khuôn mặt cho lần sau.';
-          showToast('Nhập mã PIN 4 số để bật mở khóa khuôn mặt');
-          return;
-        }
-        try {
-          if (hintEl) hintEl.textContent = 'Đang liên kết mở khóa khuôn mặt với mã PIN...';
+      isFaceIdBusy = true;
+      if (btn) btn.disabled = true;
+
+      try {
+        if (!hasCred) {
+          if (!/^\d{4}$/.test(savedPin)) {
+            if (hintEl) hintEl.textContent = 'Nhập mã PIN 4 số 1 lần để liên kết mở khóa khuôn mặt cho lần sau.';
+            showToast('Nhập mã PIN 4 số để bật mở khóa khuôn mặt');
+            return;
+          }
+          if (hintEl) hintEl.textContent = 'Đang liên kết mở khóa khuôn mặt...';
           const res = await enrollFaceIdPasskey(savedPin);
           if (res.ok) {
-            showToast('Đã liên kết mở khóa khuôn mặt thành công');
+            showToast('Đã liên kết mở khóa khuôn mặt thành công ♥');
             enteredPin = savedPin;
             renderPinCells();
             await submitPin(savedPin);
           }
-        } catch (err) {
-          if (errEl) errEl.textContent = 'Không thể thiết lập mở khóa khuôn mặt trên thiết bị này.';
+          return;
         }
-        return;
-      }
 
-      try {
-        if (hintEl) hintEl.textContent = 'Đang xác thực khuôn mặt...';
+        if (hintEl) hintEl.textContent = 'Đang quét khuôn mặt...';
+
+        // Gửi trước checkSync siêu nhẹ song song trong lúc Face ID đang quét (chỉ áp dụng nếu xác thực thành công)
+        const prefetchedCheckSync = (/^\d{4}$/.test(savedPin) && (typeof navigator === 'undefined' || navigator.onLine !== false))
+          ? apiPost({ action: 'checkSync', pin: savedPin }).catch(() => null)
+          : null;
+
         const verified = await verifyFaceIdPasskey();
         if (!verified) {
           if (errEl) errEl.textContent = 'Xác thực khuôn mặt không thành công.';
@@ -12513,12 +12720,15 @@
           if (errEl) errEl.textContent = 'Vui lòng nhập mã PIN 4 số để đồng bộ lại mở khóa khuôn mặt.';
           return;
         }
+
         enteredPin = pin;
         renderPinCells();
-        await submitPin(pin);
+        await submitPin(pin, { prefetchedCheckSync });
       } catch (err) {
         if (errEl) errEl.textContent = 'Đã hủy hoặc không xác thực được khuôn mặt.';
       } finally {
+        isFaceIdBusy = false;
+        if (btn) btn.disabled = false;
         updateFaceIdUI();
       }
     }
