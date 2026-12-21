@@ -1032,11 +1032,11 @@ function doPost(e) {
       const payload = body.payload || {};
       const title = String(payload.title || '').trim();
       const content = String(payload.content || '').trim();
-      const unlockDate = String(payload.unlock_date || '').trim();
+      const unlockDate = String(payload.unlock_date || todayStr_()).trim();
       const sender = String(payload.sender || '').trim();
 
-      if (!title || !content || !unlockDate) {
-        return jsonOut_({ ok: false, error: 'Vui lòng nhập đủ tiêu đề, ngày mở và nội dung thư' });
+      if (!title || !content) {
+        return jsonOut_({ ok: false, error: 'Vui lòng nhập đủ tiêu đề và nội dung tâm sự' });
       }
 
       const sheet = SS.getSheetByName('Letters');
@@ -1057,9 +1057,9 @@ function doPost(e) {
         letter.content
       ]);
       appendSharedNotification_({
-        tag: 'Thư mới',
+        tag: 'Tâm sự mới',
         title: letter.title,
-        body: 'Từ ' + (letter.sender || 'người thương') + ' • Hẹn mở ' + letter.unlock_date,
+        body: 'Từ ' + (letter.sender || 'người thương') + ' • ' + content.slice(0, 90),
         actionTab: 'letters',
         letterId: letter.id,
         senderDeviceId: body.device_id || ''
@@ -1068,10 +1068,51 @@ function doPost(e) {
       return jsonOut_({ ok: true, updated_at: stamp, letter: letter });
     }
 
+    if (action === 'updateLetter') {
+      const payload = body.payload || {};
+      const targetId = String(payload.id || '').trim();
+      if (!targetId) {
+        return jsonOut_({ ok: false, error: 'Thiếu ID tâm sự' });
+      }
+
+      const sheet = SS.getSheetByName('Letters');
+      if (!sheet || sheet.getLastRow() < 2) {
+        return jsonOut_({ ok: false, error: 'Không tìm thấy bảng Letters' });
+      }
+
+      const ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getDisplayValues();
+      for (let i = 0; i < ids.length; i++) {
+        if (String(ids[i][0]) === targetId) {
+          const rowNum = i + 2;
+          const currentRow = sheet.getRange(rowNum, 1, 1, 6).getDisplayValues()[0];
+          const updated = {
+            id: targetId,
+            created_at: currentRow[1],
+            unlock_date: payload.unlock_date !== undefined ? String(payload.unlock_date).trim() : currentRow[2],
+            title: payload.title !== undefined ? String(payload.title).trim() : currentRow[3],
+            sender: payload.sender !== undefined ? String(payload.sender).trim() : currentRow[4],
+            content: payload.content !== undefined ? String(payload.content).trim() : currentRow[5]
+          };
+          if (!updated.title || !updated.content) {
+            return jsonOut_({ ok: false, error: 'Vui lòng nhập đủ tiêu đề và nội dung tâm sự' });
+          }
+          sheet.getRange(rowNum, 3, 1, 4).setValues([[
+            updated.unlock_date,
+            updated.title,
+            updated.sender,
+            updated.content
+          ]]);
+          const stamp = touchServerSyncStamp_();
+          return jsonOut_({ ok: true, updated_at: stamp, letter: updated });
+        }
+      }
+      return jsonOut_({ ok: false, error: 'Không tìm thấy tâm sự' });
+    }
+
     if (action === 'deleteLetter') {
       const deleted = deleteRowById_('Letters', body.id);
       const stamp = deleted ? touchServerSyncStamp_() : getServerSyncStamp_();
-      return jsonOut_({ ok: deleted, updated_at: stamp, error: deleted ? null : 'Không tìm thấy thư' });
+      return jsonOut_({ ok: deleted, updated_at: stamp, error: deleted ? null : 'Không tìm thấy tâm sự' });
     }
 
     if (action === 'saveFoodItem') {
