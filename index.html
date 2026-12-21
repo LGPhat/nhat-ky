@@ -204,18 +204,171 @@
 
     .nav-grid-313 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) 46px repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 52px repeat(3, minmax(0, 1fr));
       align-items: center;
       gap: 2px;
     }
 
     .nav-add-btn {
-      width: 42px;
-      height: 42px;
+      position: relative;
+      width: 46px;
+      height: 46px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
-      box-shadow: 0 6px 16px rgba(201, 79, 123, 0.35);
-      margin: 0 auto;
+      background: linear-gradient(145deg, #fba8c7 0%, var(--pink-main) 48%, var(--pink-deep) 100%);
+      border: 2.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 8px 20px rgba(216, 101, 145, 0.42),
+        0 0 0 4px rgba(240, 138, 176, 0.16),
+        inset 0 2px 4px rgba(255, 255, 255, 0.48);
+      margin: -6px auto 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.18s ease;
+    }
+    .nav-add-btn:active {
+      transform: scale(0.91);
+    }
+    .nav-add-btn svg {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-add-btn.is-open {
+      transform: scale(0.96);
+      box-shadow:
+        0 6px 16px rgba(216, 101, 145, 0.34),
+        0 0 0 5px rgba(240, 138, 176, 0.22);
+    }
+    .nav-add-btn.is-open svg {
+      transform: rotate(45deg);
+    }
+
+    /* ===== QUICK-ADD HUB MODAL (iOS FROSTED PASTEL GLASS) ===== */
+    .add-backdrop {
+      background: rgba(46, 22, 34, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .add-sheet {
+      background: linear-gradient(180deg, rgba(255, 251, 253, 0.985) 0%, rgba(255, 243, 248, 0.985) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 -18px 48px rgba(86, 55, 71, 0.24);
+    }
+    .add-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 13px 13px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 112px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, filter 0.15s ease;
+    }
+    .add-hero-card:active {
+      transform: scale(0.965);
+    }
+    .add-hero-card.is-locket {
+      background: linear-gradient(140deg, #fba7c7 0%, var(--pink-main) 52%, var(--pink-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(216, 101, 145, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+    .add-hero-card.is-daily {
+      background: linear-gradient(145deg, #fff5f9 0%, #fde4ef 58%, #fbd4e5 100%);
+      color: var(--pink-ink);
+      border: 1.5px solid var(--pink-mid);
+      box-shadow: 0 8px 20px rgba(216, 101, 145, 0.12);
+    }
+    .add-hero-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .add-hero-card.is-locket .add-hero-icon {
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(8px);
+    }
+    .add-hero-card.is-daily .add-hero-icon {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 3px 10px rgba(216, 101, 145, 0.14);
+    }
+    .add-tile-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--pink-line);
+      border-radius: 20px;
+      padding: 11px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(216, 101, 145, 0.065);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .add-tile-card:hover {
+      border-color: var(--pink-main);
+      box-shadow: 0 6px 18px rgba(216, 101, 145, 0.12);
+    }
+    .add-tile-card:active {
+      transform: scale(0.965);
+      background: #fff7fa;
+    }
+    .add-tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 8px rgba(216, 101, 145, 0.09);
+    }
+    .add-seg-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(247, 228, 236, 0.85);
+      border: 1px solid #f4d5e3;
+    }
+    .add-seg-btn {
+      padding: 7px 12px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pink-muted);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .add-seg-btn.active {
+      background: #ffffff;
+      color: var(--pink-deep);
+      box-shadow: 0 3px 10px rgba(216, 101, 145, 0.16);
+    }
+    .add-dropzone {
+      border: 1.5px dashed var(--pink-main);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffafd 0%, #fff4f8 100%);
+      padding: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .add-dropzone:active {
+      background: var(--pink-soft);
     }
 
     #appShell {
@@ -1181,6 +1334,83 @@
       font-size: 10px;
       font-weight: 700;
       margin-top: 2px;
+    }
+    .ts-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 5px;
+      border: 1px solid var(--pink-line);
+      box-shadow: 0 8px 22px rgba(216, 101, 145, 0.08);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .ts-card:hover {
+      border-color: var(--pink-main);
+      box-shadow: 0 10px 26px rgba(216, 101, 145, 0.13);
+    }
+    .ts-card:active {
+      transform: scale(0.985);
+    }
+    .ts-card-inner {
+      border: 1.5px dashed var(--pink-mid);
+      border-radius: 17px;
+      padding: 13px 13px 11px;
+      background: linear-gradient(180deg, #fff9fc 0%, #fff4f8 100%);
+    }
+    .ts-card.is-p2 .ts-card-inner {
+      background: linear-gradient(180deg, #fffbf6 0%, #fdf4ea 100%);
+      border-color: #f2d8c2;
+    }
+    .ts-washi {
+      position: absolute;
+      top: -7px;
+      right: 16px;
+      width: 56px;
+      height: 15px;
+      transform: rotate(10deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(249, 198, 219, 0.92),
+        rgba(249, 198, 219, 0.92) 5px,
+        rgba(253, 224, 236, 0.96) 5px,
+        rgba(253, 224, 236, 0.96) 10px
+      );
+      border-left: 1.5px dotted rgba(255, 255, 255, 0.9);
+      border-right: 1.5px dotted rgba(255, 255, 255, 0.9);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .ts-card.is-p2 .ts-washi {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(246, 218, 172, 0.92),
+        rgba(246, 218, 172, 0.92) 5px,
+        rgba(252, 236, 206, 0.96) 5px,
+        rgba(252, 236, 206, 0.96) 10px
+      );
+    }
+    .ts-topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid var(--pink-mid);
+      color: var(--pink-ink);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ts-topic-pill.active {
+      background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(216, 101, 145, 0.28);
     }
 
 /* ===== DAILY (MẪU 02 CÓ ẢNH) & VIẾT THƯ MỚI (MẪU 02 TRANG GIẤY THƯ) ===== */
@@ -3694,20 +3924,20 @@
         </div>
       </div>
 
-      <!-- Card: THƯ HẸN NGÀY MỞ (Matching Scrapbook Style) -->
+      <!-- Card: GÓC TÂM SỰ MỚI NHẤT (Matching Scrapbook Style) -->
       <div id="nextLetterCard" onclick="handleNextLetterClick()" class="hidden hm-ribbon-card !mt-6 cursor-pointer hover:border-berry transition">
-        <span class="hm-ribbon-center">THƯ HẸN NGÀY MỞ</span>
+        <span class="hm-ribbon-center">GÓC TÂM SỰ MỚI NHẤT</span>
         <div class="hm-ribbon-inner flex items-center justify-between gap-3">
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <p id="nextLetterTitle" class="text-sm font-bold text-ink truncate"></p>
             <p id="nextLetterMeta" class="text-xs text-sub truncate mt-0.5"></p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <div class="text-right">
-              <span id="nextLetterDays" class="text-base font-bold text-berryDark">--</span>
-              <span id="nextLetterUnit" class="block text-[10px] text-sub">ngày nữa</span>
+              <span id="nextLetterDays" class="text-sm font-bold text-berryDark">💭</span>
+              <span id="nextLetterUnit" class="block text-[10px] text-sub">mới nhất</span>
             </div>
-            <span id="nextLetterBadge" class="px-3 py-1.5 rounded-full bg-blush text-berryDark text-xs font-semibold">Xem thư</span>
+            <span id="nextLetterBadge" class="px-3 py-1.5 rounded-full bg-berry text-white text-xs font-semibold">Đọc &amp; Reply</span>
           </div>
         </div>
       </div>
@@ -3821,26 +4051,35 @@
       <div id="albumContainer" class="space-y-5 pt-0.5"></div>
     </section>
 
-    <!-- TAB 4: THƯ HẸN NGÀY MỞ (MẪU 04: LƯỚI 2 CỘT PHONG BÌ GẮN RUY-BĂNG) -->
-    <section id="tab-letters" class="tab-view hidden space-y-4 soft-in">
+    <!-- TAB 4: GÓC TÂM SỰ (CHIA SẺ TÂM TƯ & HỒI ÂM HAI CHIỀU) -->
+    <section id="tab-letters" class="tab-view hidden space-y-3.5 soft-in">
       <!-- Top Header -->
       <div class="flex items-center justify-between gap-3 px-0.5 pt-0.5">
         <div class="min-w-0">
-          <h1 class="text-2xl font-bold text-ink tracking-tight leading-tight">Thư hẹn ngày mở</h1>
-          <p id="lettersCountSub" class="text-xs text-sub mt-0.5 truncate">Gửi lời nhắn cho tương lai</p>
+          <h1 class="text-2xl font-bold text-ink tracking-tight leading-tight">Góc Tâm Sự</h1>
+          <p id="lettersCountSub" class="text-xs text-sub mt-0.5 truncate">Nơi hai đứa chia sẻ mọi điều thầm kín</p>
         </div>
-        <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.3)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">+ Viết thư</button>
+        <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.3)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">+ Viết tâm sự</button>
+      </div>
+
+      <!-- Search Box -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-sub absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input id="lettersSearch" oninput="renderLetters()" type="text" placeholder="Tìm tâm sự theo tiêu đề, chủ đề hoặc nội dung..." class="pl-10 pr-4 py-2.5 text-sm rounded-full shadow-[0_4px_16px_rgba(201,79,123,0.06)]" />
       </div>
 
       <!-- Filter Pills -->
       <div id="lettersFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" data-ltr-filter="all" onclick="setLettersFilter('all')" class="ltr4-filter-pill active shrink-0">♥ Tất cả</button>
-        <button type="button" data-ltr-filter="unlocked" onclick="setLettersFilter('unlocked')" class="ltr4-filter-pill shrink-0">✉ Đã mở</button>
-        <button type="button" data-ltr-filter="locked" onclick="setLettersFilter('locked')" class="ltr4-filter-pill shrink-0">🔒 Đang hẹn</button>
+        <button type="button" id="ltrFilterSender1Btn" data-ltr-filter="sender1" onclick="setLettersFilter('sender1')" class="ltr4-filter-pill shrink-0">🐻 Phát</button>
+        <button type="button" id="ltrFilterSender2Btn" data-ltr-filter="sender2" onclick="setLettersFilter('sender2')" class="ltr4-filter-pill shrink-0">🐰 Vy</button>
+        <button type="button" data-ltr-filter="replied" onclick="setLettersFilter('replied')" class="ltr4-filter-pill shrink-0">💬 Có hồi âm</button>
       </div>
 
-      <!-- 2-Column Cute Sealed Envelope Ribbon Grid -->
-      <div id="lettersList" class="pt-1"></div>
+      <!-- Tâm Sự Feed Container -->
+      <div id="lettersList" class="pt-0.5 space-y-3.5"></div>
     </section>
 
     <!-- TAB 5: BUCKET LIST (MẪU 01: SỔ TAY SCRAPBOOK & CON DẤU ĐÃ LÀM ♥) -->
@@ -4101,7 +4340,7 @@
               <div class="w-10 h-10 rounded-2xl bg-blush text-berry flex items-center justify-center text-base shrink-0">🔄</div>
               <div class="min-w-0">
                 <div class="text-sm font-semibold text-ink">Làm mới dữ liệu ngay</div>
-                <p class="text-xs text-sub truncate mt-0.5">Cập nhật kỷ niệm, ảnh, thư &amp; mục cùng làm</p>
+                <p class="text-xs text-sub truncate mt-0.5">Cập nhật kỷ niệm, ảnh, tâm sự &amp; mục cùng làm</p>
               </div>
             </div>
             <span class="text-xs font-semibold text-berryDark shrink-0">Đồng bộ ›</span>
@@ -4160,14 +4399,14 @@
       </button>
 
       <div class="flex items-center justify-center">
-        <button type="button" onclick="openAddModal()" title="Thêm mới" aria-label="Thêm mới" class="nav-add-btn text-white flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <button type="button" id="navAddBtn" onclick="toggleAddModalHub()" title="Thêm mới" aria-label="Thêm mới" class="nav-add-btn text-white flex items-center justify-center shrink-0">
+          <svg id="navAddIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
         </button>
       </div>
 
       <button type="button" onclick="switchTab('letters')" data-nav="letters" class="nav-btn flex flex-col items-center justify-center text-sub">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Thư</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <span class="text-[10px] mt-0.5 font-medium truncate max-w-full">Tâm sự</span>
       </button>
 
       <button type="button" onclick="switchTab('bucket')" data-nav="bucket" class="nav-btn flex flex-col items-center justify-center text-sub">
@@ -4362,92 +4601,218 @@
     </form>
   </div>
 
-  <!-- MODAL THÊM KỶ NIỆM / ẢNH -->
-  <div id="addModal" onclick="if(event.target===this) closeAddModal()" class="hidden fixed inset-0 z-[55] bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] max-h-[88vh] overflow-y-auto overflow-x-hidden border border-line soft-in">
-      <div class="flex items-center justify-between mb-3.5">
-        <h3 class="text-lg font-semibold text-ink">Thêm dữ liệu mới</h3>
-        <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs">✕</button>
+  <!-- MODAL THÊM MỚI (QUICK-ADD HUB KÍNH MỜ HỒNG PHẤN + FORM KỶ NIỆM & TẢI ẢNH) -->
+  <div id="addModal" onclick="if(event.target===this) closeAddModal()" class="hidden fixed inset-0 z-[55] add-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="add-sheet w-full sm:max-w-[440px] rounded-t-[32px] sm:rounded-[32px] max-h-[88dvh] flex flex-col overflow-hidden border border-line soft-in">
+      <!-- Fixed Top Header -->
+      <div class="shrink-0 px-5 pt-2.5 pb-3 border-b border-line/70">
+        <div class="nc2-handle mb-2.5"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" id="addModalBackBtn" onclick="showAddHubView()" aria-label="Quay lại chọn mục" class="hidden w-8 h-8 rounded-full bg-white border border-line text-berryDark flex items-center justify-center shrink-0 shadow-2xs active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <h3 id="addModalTitle" class="text-[19px] font-bold text-ink tracking-tight leading-tight truncate">Thêm khoảnh khắc ✨</h3>
+              <p id="addModalSub" class="text-[11.5px] text-sub truncate mt-0.5">Chọn nhanh mục bạn muốn tạo cùng người thương</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeAddModal()" aria-label="Đóng" class="w-9 h-9 rounded-full bg-white/95 border border-line text-berryDark text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs active:scale-95 transition">✕</button>
+        </div>
       </div>
 
-      <div class="flex bg-paper p-1 rounded-2xl border border-line mb-4 gap-1 overflow-x-auto no-scrollbar">
-        <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="flex-1 py-1.5 px-2 text-xs font-medium rounded-xl bg-blush text-berryDark shrink-0">Kỷ niệm</button>
-        <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="flex-1 py-1.5 px-2 text-xs font-medium rounded-xl text-sub shrink-0">Tải ảnh</button>
-        <button type="button" onclick="closeAddModal(); openLocketModal();" class="flex-1 py-1.5 px-2 text-xs font-semibold rounded-xl text-berryDark hover:bg-blush/70 transition shrink-0">📸 Locket</button>
-        <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="flex-1 py-1.5 px-2 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition shrink-0">✨ Daily</button>
-        <button type="button" onclick="closeAddModal(); openFoodModal(true);" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🍜 Ăn uống</button>
-        <button type="button" onclick="closeAddModal(); openVentModal();" class="flex-1 py-1.5 text-xs font-medium rounded-xl text-berryDark hover:bg-blush/70 transition">🧸 Xả giận</button>
+      <!-- Scrollable Body -->
+      <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 pt-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+
+        <!-- VIEW 1: QUICK-ADD BENTO HUB (8 MỤC ĐẦY ĐỦ) -->
+        <div id="addHubView" class="space-y-3 soft-in">
+          <!-- 2 Hero Highlight Cards: Locket & Daily -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="closeAddModal(); openLocketModal();" class="add-hero-card is-locket">
+              <div class="flex items-center justify-between w-full">
+                <span class="add-hero-icon">📸</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-bold tracking-wide">Siêu nhanh</span>
+              </div>
+              <div>
+                <p class="text-[15px] font-bold leading-snug">Chụp Locket</p>
+                <p class="text-[11px] text-white/90 mt-0.5 leading-snug">Chụp &amp; gửi thẳng vào Daily</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="closeAddModal(); openDailyModal(true);" class="add-hero-card is-daily">
+              <div class="flex items-center justify-between w-full">
+                <span class="add-hero-icon">✨</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/85 text-berryDark text-[10px] font-bold">Hôm nay</span>
+              </div>
+              <div>
+                <p class="text-[15px] font-bold text-ink leading-snug">Đăng Daily</p>
+                <p class="text-[11px] text-sub mt-0.5 leading-snug">Cảm xúc &amp; tối đa 4 ảnh</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- 6 Compact Bento Action Tiles (2x3) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="switchAddForm('memory')" class="add-tile-card">
+              <span class="add-tile-icon" style="background: linear-gradient(145deg, #fff0f6 0%, #fde0ec 100%);">📅</span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-bold text-ink truncate leading-snug">Kỷ niệm</p>
+                <p class="text-[10.5px] text-sub truncate mt-0.5">Lưu mốc &amp; album</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="switchAddForm('photo')" class="add-tile-card">
+              <span class="add-tile-icon" style="background: linear-gradient(145deg, #f3f0ff 0%, #e7dfff 100%);">🖼️</span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-bold text-ink truncate leading-snug">Tải ảnh</p>
+                <p class="text-[10.5px] text-sub truncate mt-0.5">Thêm vào Thư viện</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="closeAddModal(); openLetterModal();" class="add-tile-card">
+              <span class="add-tile-icon" style="background: linear-gradient(145deg, #fff5eb 0%, #fde4ce 100%);">💭</span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-bold text-ink truncate leading-snug">Tâm sự</p>
+                <p class="text-[10.5px] text-sub truncate mt-0.5">Chia sẻ &amp; hồi âm</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="closeAddModal(); openFoodModal(true);" class="add-tile-card">
+              <span class="add-tile-icon" style="background: linear-gradient(145deg, #fff7e8 0%, #fde9c5 100%);">🍜</span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-bold text-ink truncate leading-snug">Ăn uống</p>
+                <p class="text-[10.5px] text-sub truncate mt-0.5">Ghim quán lên bản đồ</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openQuickBucketFromAdd()" class="add-tile-card">
+              <span class="add-tile-icon" style="background: linear-gradient(145deg, #eefbf3 0%, #d5f4e1 100%);">📝</span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-bold text-ink truncate leading-snug">Cùng làm</p>
+                <p class="text-[10.5px] text-sub truncate mt-0.5">Thêm dự định chung</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="closeAddModal(); openVentModal();" class="add-tile-card">
+              <span class="add-tile-icon" style="background: linear-gradient(145deg, #fff0f2 0%, #fddae0 100%);">🧸</span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-bold text-ink truncate leading-snug">Xả giận</p>
+                <p class="text-[10.5px] text-sub truncate mt-0.5">Đấm gấu &amp; làm hòa</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 2: FORM KỶ NIỆM & TẢI ẢNH (CÓ DROPZONE XEM TRƯỚC ẢNH) -->
+        <div id="addFormView" class="hidden space-y-3.5 soft-in">
+          <div class="add-seg-track">
+            <button type="button" id="addTabMemoryBtn" onclick="switchAddForm('memory')" class="add-seg-btn active">📅 Kỷ niệm</button>
+            <button type="button" id="addTabPhotoBtn" onclick="switchAddForm('photo')" class="add-seg-btn">🖼️ Tải ảnh</button>
+          </div>
+
+          <form id="memoryForm" onsubmit="handleAddMemory(event)" class="space-y-3 text-sm">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="min-w-0">
+                <label class="block text-xs font-semibold text-sub mb-1">Ngày kỷ niệm</label>
+                <input id="memDate" type="date" required class="px-3 py-2 text-sm" />
+              </div>
+              <div class="min-w-0">
+                <label class="block text-xs font-semibold text-sub mb-1">Nhãn phân loại</label>
+                <select id="memTag" class="px-3 py-2 text-sm min-h-[44px]">
+                  <option value="Kỷ niệm">♥ Kỷ niệm</option>
+                  <option value="Đi chơi">🎡 Đi chơi</option>
+                  <option value="Ăn uống">🍜 Ăn uống</option>
+                  <option value="Đời thường">🌸 Đời thường</option>
+                  <option value="Du lịch">✈️ Du lịch</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-xs font-semibold text-sub mb-1">Tiêu đề</label>
+              <input id="memTitle" type="text" required placeholder="VD: Buổi đi dạo tối nay cùng nhau..." class="px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-xs font-semibold text-sub mb-1">Địa điểm</label>
+              <input id="memLocation" type="text" placeholder="VD: Đà Lạt, Gò Vấp, quán quen..." class="px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-xs font-semibold text-sub mb-1">Nội dung</label>
+              <textarea id="memContent" rows="3" placeholder="Ghi lại vài dòng cảm xúc của ngày hôm đó..." class="px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-xs font-semibold text-sub mb-1">Ảnh kỷ niệm</label>
+              <label for="memFiles" class="add-dropzone block">
+                <input id="memFiles" type="file" accept="image/*" multiple onchange="previewAddModalFiles('mem', this)" class="hidden" />
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-base shrink-0">📷</span>
+                    <div class="min-w-0">
+                      <p id="memFilesLabel" class="text-xs font-bold text-ink truncate">Chạm để chọn ảnh từ máy</p>
+                      <p class="text-[10.5px] text-sub truncate">Hỗ trợ chọn nhiều ảnh cùng lúc</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-blush text-berryDark text-[11px] font-bold shrink-0">Chọn ảnh</span>
+                </div>
+                <div id="memFilesPreview" class="hidden grid grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-dashed border-pink-200"></div>
+              </label>
+            </div>
+
+            <label class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-line text-xs font-semibold text-ink cursor-pointer">
+              <span>🖼️ Lưu thêm vào Thư viện ảnh</span>
+              <input id="memSyncAlbum" type="checkbox" checked class="accent-berry w-4 h-4" />
+            </label>
+
+            <button id="memSubmitBtn" type="submit" class="dl4-submit-btn">Lưu kỷ niệm ♥</button>
+          </form>
+
+          <form id="photoForm" onsubmit="handleAddPhoto(event)" class="hidden space-y-3 text-sm">
+            <div class="min-w-0">
+              <label class="block text-xs font-semibold text-sub mb-1">Chọn ảnh tải lên *</label>
+              <label for="photoFiles" class="add-dropzone block">
+                <input id="photoFiles" type="file" accept="image/*" multiple required onchange="previewAddModalFiles('photo', this)" class="hidden" />
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-base shrink-0">🖼️</span>
+                    <div class="min-w-0">
+                      <p id="photoFilesLabel" class="text-xs font-bold text-ink truncate">Chạm để chọn ảnh từ thư viện</p>
+                      <p class="text-[10.5px] text-sub truncate">Tự nén nhanh, sắc nét trên iPhone</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-blush text-berryDark text-[11px] font-bold shrink-0">Chọn ảnh</span>
+                </div>
+                <div id="photoFilesPreview" class="hidden grid grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-dashed border-pink-200"></div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="min-w-0">
+                <label class="block text-xs font-semibold text-sub mb-1">Ngày chụp</label>
+                <input id="photoDate" type="date" required class="px-3 py-2 text-sm" />
+              </div>
+              <div class="min-w-0">
+                <label class="block text-xs font-semibold text-sub mb-1">Gắn sự kiện</label>
+                <select id="photoMemoryId" class="px-3 py-2 text-sm min-h-[44px]">
+                  <option value="">Ảnh lẻ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-xs font-semibold text-sub mb-1">Chú thích</label>
+              <input id="photoCaption" type="text" placeholder="Nhập chú thích cho ảnh..." class="px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <button id="photoSubmitBtn" type="submit" class="dl4-submit-btn">Tải lên Thư viện ♥</button>
+          </form>
+        </div>
+
       </div>
-
-      <form id="memoryForm" onsubmit="handleAddMemory(event)" class="space-y-3 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs text-sub mb-1">Ngày</label>
-            <input id="memDate" type="date" required class="px-3 py-2 text-sm" />
-          </div>
-          <div class="min-w-0">
-            <label class="block text-xs text-sub mb-1">Nhãn</label>
-            <select id="memTag" class="px-3 py-2 text-sm">
-              <option value="Kỷ niệm">Kỷ niệm</option>
-              <option value="Đi chơi">Đi chơi</option>
-              <option value="Ăn uống">Ăn uống</option>
-              <option value="Đời thường">Đời thường</option>
-              <option value="Du lịch">Du lịch</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="min-w-0">
-          <label class="block text-xs text-sub mb-1">Tiêu đề</label>
-          <input id="memTitle" type="text" required placeholder="Nhập tiêu đề kỷ niệm..." class="px-3 py-2 text-sm" />
-        </div>
-
-        <div class="min-w-0">
-          <label class="block text-xs text-sub mb-1">Địa điểm</label>
-          <input id="memLocation" type="text" placeholder="Nhập địa điểm..." class="px-3 py-2 text-sm" />
-        </div>
-
-        <div class="min-w-0">
-          <label class="block text-xs text-sub mb-1">Nội dung</label>
-          <textarea id="memContent" rows="3" placeholder="Viết nội dung kỷ niệm..." class="px-3 py-2 text-sm"></textarea>
-        </div>
-
-        <div class="min-w-0">
-          <label class="block text-xs text-sub mb-1">Chọn ảnh từ máy</label>
-          <input id="memFiles" type="file" accept="image/*" multiple class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
-        </div>
-
-        <label class="flex items-center gap-2 text-xs text-sub">
-          <input id="memSyncAlbum" type="checkbox" checked class="accent-berry" />
-          <span>Lưu thêm vào Thư viện ảnh</span>
-        </label>
-
-        <button id="memSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Lưu kỷ niệm</button>
-      </form>
-
-      <form id="photoForm" onsubmit="handleAddPhoto(event)" class="hidden space-y-3 text-sm">
-        <div class="min-w-0">
-          <label class="block text-xs text-sub mb-1">Chọn ảnh</label>
-          <input id="photoFiles" type="file" accept="image/*" multiple required class="block w-full text-xs text-sub file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blush file:text-berryDark file:font-medium" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs text-sub mb-1">Ngày chụp</label>
-            <input id="photoDate" type="date" required class="px-3 py-2 text-sm" />
-          </div>
-          <div class="min-w-0">
-            <label class="block text-xs text-sub mb-1">Gắn sự kiện</label>
-            <select id="photoMemoryId" class="px-3 py-2 text-sm">
-              <option value="">Ảnh lẻ</option>
-            </select>
-          </div>
-        </div>
-        <div class="min-w-0">
-          <label class="block text-xs text-sub mb-1">Chú thích</label>
-          <input id="photoCaption" type="text" placeholder="Chú thích ảnh..." class="px-3 py-2 text-sm" />
-        </div>
-        <button id="photoSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-berry text-white font-medium hover:bg-berryDark transition">Tải lên Thư viện</button>
-      </form>
     </div>
   </div>
 
@@ -4980,16 +5345,17 @@
     </div>
   </div>
 
-  <!-- TRANG FULL-SCREEN: VIẾT THƯ MỚI (MẪU 02: TRANG GIẤY THƯ TOÀN KHUNG DÁN BĂNG KEO & TEM THƯ) -->
+  <!-- TRANG FULL-SCREEN: VIẾT TÂM SỰ MỚI (TRANG GIẤY TÂM SỰ DÁN BĂNG KEO & CHỦ ĐỀ CẢM XÚC) -->
   <div id="letterWriteModal" class="hidden fixed inset-0 z-[60] w-full h-[100dvh] studio-sheet flex flex-col overflow-hidden soft-in">
     <form id="letterWriteForm" onsubmit="handleAddLetter(event)" class="flex flex-col w-full h-full min-h-0">
-      <!-- Hidden native select kept for compatibility -->
+      <!-- Hidden inputs kept for full backend compatibility -->
       <select id="ltrSender" class="hidden">
         <option id="ltrSenderOpt1" value="Phát">Phát</option>
         <option id="ltrSenderOpt2" value="Vy">Vy</option>
       </select>
+      <input id="ltrUnlockDate" type="hidden" />
 
-      <!-- Top Clean Bar: Back | Viết thư mới | Niêm phong -->
+      <!-- Top Clean Bar: Back | Viết tâm sự mới | Gửi tâm sự -->
       <div class="shrink-0 bg-white/88 backdrop-blur-md border-b border-line/80 px-4 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-3">
         <div class="max-w-[460px] mx-auto flex items-center justify-between gap-2.5">
           <button type="button" onclick="closeLetterWriteModal()" aria-label="Quay lại" class="w-9 h-9 rounded-full bg-blush text-berryDark flex items-center justify-center shrink-0 active:scale-95 transition">
@@ -4998,11 +5364,11 @@
             </svg>
           </button>
 
-          <h3 class="text-[18px] font-bold text-ink tracking-tight leading-tight text-center flex-1 truncate">Viết thư mới</h3>
+          <h3 class="text-[18px] font-bold text-ink tracking-tight leading-tight text-center flex-1 truncate">Viết tâm sự mới</h3>
 
           <button id="ltrSubmitBtn" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-xs font-bold shadow-[0_6px_16px_rgba(216,101,145,0.3)] hover:brightness-105 active:scale-95 transition shrink-0" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
             <span id="ltrSealBtnBadge" class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center text-[10px]">♥</span>
-            <span>Niêm phong</span>
+            <span>Gửi tâm sự</span>
           </button>
         </div>
       </div>
@@ -5011,72 +5377,62 @@
       <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden studio-grid-bg px-4 py-4">
         <div class="max-w-[460px] mx-auto space-y-4 text-sm pb-4">
 
-          <!-- Full-Width Romantic Letter Paper Card -->
+          <!-- Full-Width Heart-to-Heart Paper Card -->
           <div id="lw2PaperOuter" class="lw2-paper-outer tone-cream mt-1">
             <span class="lw2-tape-l"></span>
             <span class="lw2-tape-r"></span>
 
             <div class="lw2-paper-inner space-y-3.5">
-              <!-- Top Row: Receiver + Unlock Date (left) & Heart Postage Stamp (right) -->
+              <!-- Top Row: Sender/Receiver + Topic Chips & Cute Stamp -->
               <div class="flex items-start justify-between gap-2">
                 <div class="space-y-2 min-w-0 flex-1">
                   <!-- Gửi đến (tap to swap Phát / Vy) -->
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span id="ltrReceiverIcon" class="text-sm leading-none">🐰</span>
-                    <span class="text-xs font-medium text-sub">Gửi đến:</span>
-                    <button type="button" onclick="toggleLetterSenderSwap()" title="Chạm để đổi người gửi / người nhận" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-xs font-bold hover:bg-berry hover:text-white transition">
+                    <span class="text-xs font-medium text-sub">Tâm sự cùng:</span>
+                    <button type="button" onclick="toggleLetterSenderSwap()" title="Chạm để đổi người viết / người nghe" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-xs font-bold hover:bg-berry hover:text-white transition">
                       <span id="ltrReceiverName">Vy</span>
                       <span>♥</span>
                     </button>
                   </div>
 
-                  <!-- Hẹn mở ngày -->
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-sm leading-none">🗓️</span>
-                    <span class="text-xs font-medium text-sub">Hẹn mở ngày:</span>
-                    <input id="ltrUnlockDate" type="date" required oninput="updateLetterWritePreview()" class="!w-auto !min-h-[30px] !py-0.5 !px-2.5 !rounded-full !bg-blush/85 !border-pink-200 !text-berryDark !text-xs !font-bold" />
-                  </div>
-
-                  <!-- Quick unlock date jumps -->
-                  <div class="flex items-center gap-1 flex-wrap pt-0.5">
-                    <button type="button" onclick="setQuickLetterDate(7)" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 border border-line text-sub hover:text-berryDark">+1 tuần</button>
-                    <button type="button" onclick="setQuickLetterDate(30)" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 border border-line text-sub hover:text-berryDark">+1 tháng</button>
-                    <button type="button" onclick="setQuickLetterDate(180)" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 border border-line text-sub hover:text-berryDark">+6 tháng</button>
-                    <button type="button" onclick="setQuickLetterDate(365)" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 border border-line text-sub hover:text-berryDark">+1 năm</button>
+                  <!-- Chủ đề tâm sự -->
+                  <div id="ltrTopicBar" class="flex items-center gap-1.5 flex-wrap pt-0.5">
+                    <button type="button" data-topic="💭 Tâm sự" onclick="selectLetterTopic('💭 Tâm sự')" class="ts-topic-pill active">💭 Tâm sự</button>
+                    <button type="button" data-topic="💌 Lời thương" onclick="selectLetterTopic('💌 Lời thương')" class="ts-topic-pill">💌 Lời thương</button>
+                    <button type="button" data-topic="🥺 Nỗi lòng" onclick="selectLetterTopic('🥺 Nỗi lòng')" class="ts-topic-pill">🥺 Nỗi lòng</button>
+                    <button type="button" data-topic="🌷 Cảm ơn" onclick="selectLetterTopic('🌷 Cảm ơn')" class="ts-topic-pill">🌷 Cảm ơn</button>
+                    <button type="button" data-topic="🙏 Xin lỗi" onclick="selectLetterTopic('🙏 Xin lỗi')" class="ts-topic-pill">🙏 Xin lỗi</button>
+                    <button type="button" data-topic="✨ Mong ước" onclick="selectLetterTopic('✨ Mong ước')" class="ts-topic-pill">✨ Mong ước</button>
                   </div>
                 </div>
 
-                <!-- Heart Postage Stamp with Wavy Postmark -->
+                <!-- Cute Topic Stamp -->
                 <div class="relative flex items-center shrink-0 pt-0.5">
-                  <svg class="w-8 h-6 text-berry/45 -mr-1.5 pointer-events-none" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                    <path d="M2 6c5-2.5 10 2.5 15 0s10 2.5 15 0"/>
-                    <path d="M2 12c5-2.5 10 2.5 15 0s10 2.5 15 0"/>
-                    <path d="M2 18c5-2.5 10 2.5 15 0s10 2.5 15 0"/>
-                  </svg>
                   <div class="lw2-stamp">
                     <div id="ltrStampHeartBox" class="w-10 h-10 rounded-md flex items-center justify-center mb-1" style="background: #fdeaf1;">
-                      <span id="ltrStampHeartIcon" class="text-xl leading-none" style="color: #f08ab0;">♥</span>
+                      <span id="ltrStampHeartIcon" class="text-xl leading-none" style="color: #f08ab0;">💭</span>
                     </div>
-                    <span id="ltrStampDateText" class="text-[8.5px] font-bold text-sub tracking-tight leading-none">10.12.2026</span>
+                    <span id="ltrStampDateText" class="text-[8.5px] font-bold text-sub tracking-tight leading-none">21.12.2026</span>
                   </div>
                 </div>
               </div>
 
               <!-- Title Input directly on paper -->
               <div>
-                <input id="ltrTitle" type="text" required oninput="updateLetterWritePreview()" placeholder="Tiêu đề lá thư (VD: Thư gửi Valentine năm sau)" class="lw2-title-input" />
+                <input id="ltrTitle" type="text" required oninput="updateLetterWritePreview()" placeholder="Tiêu đề tâm sự (VD: Chuyện hôm nay muốn kể bé nghe)" class="lw2-title-input" />
               </div>
 
               <!-- Spacious Lined Stationery Textarea -->
               <div>
-                <textarea id="ltrContent" rows="9" required oninput="updateLetterWritePreview()" placeholder="Gửi người thương của anh/em,&#10;&#10;Viết những dòng nhắn nhủ ngọt ngào cho ngày mở thư..." class="lw2-lined-textarea"></textarea>
+                <textarea id="ltrContent" rows="9" required oninput="updateLetterWritePreview()" placeholder="Gửi người thương của anh/em,&#10;&#10;Hôm nay trong lòng có chuyện gì vui buồn muốn sẻ chia, cứ viết hết ra đây nha..." class="lw2-lined-textarea"></textarea>
               </div>
 
               <!-- Right-Aligned Signature & Char Counter -->
               <div class="pt-1 space-y-1">
-                <p id="ltrSignaturePreview" class="text-right italic font-bold text-[15px] text-ink pr-1">Thương gửi, Phát ♥</p>
+                <p id="ltrSignaturePreview" class="text-right italic font-bold text-[15px] text-ink pr-1">Tâm sự từ Phát ♥</p>
                 <div class="flex items-center justify-between text-[11px] text-sub pt-1">
-                  <span id="ltrCountdownHint" class="font-semibold text-berryDark">Mở ngay hôm nay</span>
+                  <span id="ltrCountdownHint" class="font-semibold text-berryDark">💭 Đọc &amp; hồi âm ngay</span>
                   <span id="ltrCharCount">0 ký tự</span>
                 </div>
               </div>
@@ -5087,10 +5443,10 @@
 
           <!-- Quick Starter Chips Row -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" onclick="insertLetterStarter('Gửi bé yêu của tương lai,\n\n')" class="quick-date-pill shrink-0">+ Gửi bé yêu ♥</button>
-            <button type="button" onclick="insertLetterStarter('Chúc mừng ngày kỷ niệm thật đặc biệt của tụi mình nhé! ♥\n\n')" class="quick-date-pill shrink-0">+ Kỷ niệm</button>
-            <button type="button" onclick="insertLetterStarter('Chúc người thương luôn bình yên, rạng rỡ và hạnh phúc bên anh/em! 🌸\n\n')" class="quick-date-pill shrink-0">+ Lời chúc</button>
-            <button type="button" onclick="insertLetterStarter('Hẹn đến ngày mở lá thư này, tụi mình sẽ cùng nhau... ✨\n\n')" class="quick-date-pill shrink-0">+ Hẹn tương lai</button>
+            <button type="button" onclick="insertLetterStarter('Hôm nay anh/em muốn tâm sự với người thương một chút...\n\n')" class="quick-date-pill shrink-0">+ Chuyện hôm nay</button>
+            <button type="button" onclick="insertLetterStarter('Cảm ơn người thương thời gian qua đã luôn ở bên và lắng nghe anh/em ♥\n\n')" class="quick-date-pill shrink-0">+ Cảm ơn ♥</button>
+            <button type="button" onclick="insertLetterStarter('Có chuyện nhỏ này giữ trong lòng nãy giờ, anh/em muốn nói thật với bé... 🥺\n\n')" class="quick-date-pill shrink-0">+ Nỗi lòng nhỏ</button>
+            <button type="button" onclick="insertLetterStarter('Điều anh/em mong nhất ở tụi mình thời gian tới là... ✨\n\n')" class="quick-date-pill shrink-0">+ Mong ước ✨</button>
           </div>
 
           <!-- Cute Emoji / Sticker Quick Bar (toggled from toolbar) -->
@@ -5632,7 +5988,7 @@
         <div id="notifFilterBar" class="nc2-filter-track no-scrollbar">
           <button type="button" data-nf="all" onclick="setNotifFilter('all')" class="nc2-filter-btn active">Tất cả</button>
           <button type="button" data-nf="unread" onclick="setNotifFilter('unread')" class="nc2-filter-btn">Chưa đọc</button>
-          <button type="button" data-nf="letters" onclick="setNotifFilter('letters')" class="nc2-filter-btn">Thư</button>
+          <button type="button" data-nf="letters" onclick="setNotifFilter('letters')" class="nc2-filter-btn">Tâm sự</button>
           <button type="button" data-nf="daily" onclick="setNotifFilter('daily')" class="nc2-filter-btn">Daily</button>
           <button type="button" data-nf="food" onclick="setNotifFilter('food')" class="nc2-filter-btn">Ăn uống</button>
         </div>
@@ -5725,7 +6081,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.48';
+    const APP_BUILD_VERSION = '2026.12.18.50';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6306,35 +6662,7 @@
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      const letters = Array.isArray(appData.letters) ? appData.letters : [];
-      letters.forEach((ltr) => {
-        if (!ltr || !ltr.unlock_date) return;
-        const dt = parseLocalDate(ltr.unlock_date);
-        if (!dt) return;
-        const diffDays = Math.ceil((dt - today) / 86400000);
-        if (diffDays <= 0) {
-          rows.push({
-            key: `live_letter_open_${ltr.id}`,
-            tag: 'Thư đã mở',
-            title: ltr.title || 'Thư hẹn ngày mở',
-            body: `Từ ${ltr.sender || 'Hai đứa'} • Đã tới ngày mở (${formatVNDate(ltr.unlock_date)}).`,
-            dateLabel: formatVNDate(ltr.unlock_date),
-            actionTab: 'letters',
-            letterId: ltr.id,
-            badgeText: 'Mở thư'
-          });
-        } else if (diffDays <= 14) {
-          rows.push({
-            key: `live_letter_soon_${ltr.id}`,
-            tag: 'Thư sắp mở',
-            title: ltr.title || 'Thư hẹn ngày mở',
-            body: `Từ ${ltr.sender || 'Hai đứa'} • Còn ${diffDays} ngày nữa tới ngày mở (${formatVNDate(ltr.unlock_date)}).`,
-            dateLabel: formatVNDate(ltr.unlock_date),
-            actionTab: 'letters',
-            badgeText: 'Xem mục Thư'
-          });
-        }
-      });
+      // Tâm sự mở đọc và hồi âm ngay — thông báo được đẩy theo thời gian thực khi gửi mới hoặc hồi âm
 
       const cfg = appData.config || {};
       const nextEventDt = parseLocalDate(cfg.next_event_date);
@@ -6593,7 +6921,7 @@
       const tab = String((row && row.actionTab) || '').toLowerCase();
       const tag = String((row && row.tag) || '').toLowerCase();
       if (tab === 'daily' || tag.includes('daily')) return 'daily';
-      if (tab === 'letters' || tag.includes('thư')) return 'letters';
+      if (tab === 'letters' || tag.includes('tâm sự') || tag.includes('thư') || tag.includes('hồi âm')) return 'letters';
       if (tab === 'food' || tag.includes('ăn')) return 'food';
       if (tab === 'vent' || tag.includes('xả giận') || tag.includes('làm hòa')) return 'vent';
       if (tab === 'timeline' || tab === 'album' || tag.includes('kỷ niệm') || tag.includes('ảnh') || tag.includes('năm xưa')) return 'memory';
@@ -6775,8 +7103,8 @@
       if (filtered.length === 0) {
         const emptyTitle = notifCenterFilter === 'unread' ? 'Bạn đã đọc hết thông báo ♥' : 'Chưa có thông báo nào';
         const emptySub = notifCenterFilter === 'unread'
-          ? 'Mọi tin nhắn, thư hẹn mở và cập nhật đều đã được xem.'
-          : 'Khi có Daily mới, thư hẹn mở hoặc quán ăn mới, thông báo sẽ hiện tại đây.';
+          ? 'Mọi lời nhắn, tâm sự và cập nhật đều đã được xem.'
+          : 'Khi có Daily mới, tâm sự mới hoặc quán ăn mới, thông báo sẽ hiện tại đây.';
         listEl.innerHTML = `
           <div class="rounded-[22px] bg-white/90 border border-line p-6 text-center space-y-1.5 shadow-[0_4px_14px_rgba(216,101,145,0.06)]">
             <div class="w-12 h-12 rounded-2xl bg-blush mx-auto flex items-center justify-center text-xl mb-1">💌</div>
@@ -6792,7 +7120,7 @@
 
       const renderCard = (row) => {
         const cat = classifyNotifCategory(row);
-        const btnLabel = row.badgeText || (cat === 'letters' ? 'Mở thư' : 'Xem');
+        const btnLabel = row.badgeText || (cat === 'letters' ? 'Đọc ngay' : 'Xem');
         const timeStr = formatNotifTimeLabel(row);
         const openDailyFlag = cat === 'daily';
         return `
@@ -6914,29 +7242,7 @@
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const todayStr = todayISO();
 
-      const letters = Array.isArray(appData.letters) ? appData.letters : [];
-      letters.forEach((ltr) => {
-        if (!ltr || !ltr.unlock_date) return;
-        const unlockDt = parseLocalDate(ltr.unlock_date);
-        if (unlockDt && today >= unlockDt) {
-          const reminderKey = `letter_${ltr.id || ltr.title}_${todayStr}`;
-          if (!wasReminderSentToday(reminderKey)) {
-            markReminderSent(reminderKey);
-            const title = 'Thư hẹn ngày mở đã sẵn sàng!';
-            const body = `"${ltr.title || 'Một lá thư'}" từ ${ltr.sender || 'người thương'} đã tới ngày mở rồi.`;
-            pushNotifFeedItem({
-              key: reminderKey,
-              tag: 'Thư đã mở',
-              title: ltr.title || title,
-              body,
-              dateLabel: formatVNDate(todayStr),
-              actionTab: 'letters',
-              letterId: ltr.id || ''
-            });
-            sendLocalNotification(title, body, { tab: 'letters', letterId: ltr.id || '' });
-          }
-        }
-      });
+      // Tâm sự luôn mở tức thì, chỉ nhắc các mốc kỷ niệm sắp tới
 
       const cfg = appData.config || {};
       const nextEventDt = parseLocalDate(cfg.next_event_date);
@@ -7154,6 +7460,7 @@
         cfg.vent_history_json || '',
         cfg.fav_photos_json || '',
         cfg.letter_replies_json || '',
+        cfg.letter_meta_json || '',
         (appData.memories || []).length,
         (appData.album || []).length,
         (appData.letters || []).length,
@@ -7355,15 +7662,15 @@
               const l0 = newLetters[0];
               pushNotifFeedItem({
                 key: 'live_sync_letter_' + l0.id + '_' + Date.now(),
-                tag: 'Thư mới',
-                title: l0.title || 'Có thư mới được gửi',
-                body: `Từ ${l0.sender || 'người thương'} • Hẹn mở ${formatVNDate(l0.unlock_date)}.`,
-                dateLabel: formatVNDate(l0.unlock_date || todayISO()),
+                tag: 'Tâm sự mới',
+                title: l0.title || 'Có tâm sự mới',
+                body: `Từ ${l0.sender || 'người thương'} • ${(l0.content || '').slice(0, 80)}`,
+                dateLabel: formatVNDate(l0.created_at || todayISO()),
                 actionTab: 'letters',
                 letterId: l0.id || ''
               });
-              sendLocalNotification('Có thư mới vừa được gửi ✉', `"${l0.title || 'Thư hẹn ngày mở'}" từ ${l0.sender || 'người thương'}.`, { tab: 'letters', letterId: l0.id || '' });
-              toastParts.push(`${newLetters.length} thư mới`);
+              sendLocalNotification('Có tâm sự mới 💭', `${l0.sender || 'Người thương'}: "${l0.title || 'Góc tâm sự'}"`, { tab: 'letters', letterId: l0.id || '' });
+              toastParts.push(`${newLetters.length} tâm sự mới`);
             }
 
             if (newMemories.length > 0) {
@@ -7471,22 +7778,22 @@
                   });
                   if (latestNewReply) {
                     const matchedLtr = (appData.letters || []).find((x) => x.id === latestLetterId);
-                    const ltrTitle = (matchedLtr && matchedLtr.title) || 'Tâm thư';
+                    const ltrTitle = (matchedLtr && matchedLtr.title) || 'Tâm sự';
                     pushNotifFeedItem({
                       key: 'live_sync_ltr_reply_' + latestNewReply.id,
-                      tag: 'Hồi âm thư',
-                      title: `${latestNewReply.sender || 'Người thương'} vừa hồi âm tâm thư ♥`,
+                      tag: 'Hồi âm tâm sự',
+                      title: `${latestNewReply.sender || 'Người thương'} vừa hồi âm tâm sự ♥`,
                       body: `"${ltrTitle}" • ${latestNewReply.text || ''}`,
                       dateLabel: latestNewReply.dateLabel || formatVNDate(todayISO()),
                       actionTab: 'letters',
                       letterId: latestLetterId
                     });
                     sendLocalNotification(
-                      `${latestNewReply.sender || 'Người thương'} vừa hồi âm tâm thư 💌`,
+                      `${latestNewReply.sender || 'Người thương'} vừa hồi âm tâm sự 💬`,
                       `"${ltrTitle}": ${latestNewReply.text || ''}`,
                       { tab: 'letters', letterId: latestLetterId }
                     );
-                    toastParts.push('Hồi âm thư ♥');
+                    toastParts.push('Hồi âm tâm sự ♥');
                   }
                 }
               } catch (e) {}
@@ -7797,7 +8104,7 @@
       document.getElementById('welcomeCoupleBadge').textContent = couple;
       document.getElementById('welcomeTitle').innerHTML = `Chào mừng<br/>đến với Yêu`;
       document.getElementById('welcomeSubtitle').textContent =
-        `Góc nhỏ của ${couple} • Lưu giữ kỷ niệm & hẹn ngày mở`;
+        `Góc nhỏ của ${couple} • Lưu giữ kỷ niệm & góc tâm sự`;
 
       renderAppIconUI();
       document.getElementById('welcomeScreen').classList.remove('hidden');
@@ -8117,6 +8424,7 @@
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
+      if (typeof setNavAddButtonState === 'function') setNavAddButtonState(false);
       document.body.style.overflow = '';
     }
 
@@ -8468,63 +8776,47 @@
       }
     }
 
+    function sortLettersNewestFirst(list) {
+      return [...(Array.isArray(list) ? list : [])].sort((a, b) => {
+        const dCmp = String(b.created_at || b.unlock_date || '').localeCompare(String(a.created_at || a.unlock_date || ''));
+        if (dCmp !== 0) return dCmp;
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      });
+    }
+
     function renderNextLetter() {
       const card = document.getElementById('nextLetterCard');
       if (!card) return;
 
-      const letters = Array.isArray(appData.letters) ? appData.letters : [];
+      const letters = sortLettersNewestFirst(appData.letters);
       if (letters.length === 0) {
         nextHomeLetterId = '';
         card.classList.add('hidden');
         return;
       }
 
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const upcoming = letters
-        .filter((ltr) => {
-          const dt = parseLocalDate(ltr.unlock_date);
-          return dt && dt >= today;
-        })
-        .sort((a, b) => String(a.unlock_date || '').localeCompare(String(b.unlock_date || '')));
-
-      const targetLetter = upcoming[0] || [...letters].sort((a, b) => String(b.unlock_date || '').localeCompare(String(a.unlock_date || '')))[0];
-      if (!targetLetter) {
-        nextHomeLetterId = '';
-        card.classList.add('hidden');
-        return;
-      }
-
+      const targetLetter = letters[0];
       nextHomeLetterId = targetLetter.id;
-      const targetDate = parseLocalDate(targetLetter.unlock_date);
-      const diffDays = targetDate ? Math.ceil((targetDate - today) / 86400000) : 0;
-      const unlocked = isLetterUnlocked(targetLetter.unlock_date);
+      const meta = typeof getLetterMeta === 'function' ? getLetterMeta(targetLetter.id) : { topic: '💭 Tâm sự' };
+      const replies = typeof getRepliesForLetter === 'function' ? getRepliesForLetter(targetLetter.id) : [];
 
       card.classList.remove('hidden');
-      document.getElementById('nextLetterTitle').textContent = targetLetter.title || 'Thư hẹn ngày mở';
-      document.getElementById('nextLetterMeta').textContent = `Từ ${targetLetter.sender || 'Hai đứa'} • Mở ${formatVNDate(targetLetter.unlock_date)}`;
+      document.getElementById('nextLetterTitle').textContent = targetLetter.title || 'Tâm sự mới';
+      document.getElementById('nextLetterMeta').textContent = `${meta.topic || '💭 Tâm sự'} • Từ ${targetLetter.sender || 'Hai đứa'} • ${formatVNDate(targetLetter.created_at || targetLetter.unlock_date)}`;
 
       const daysEl = document.getElementById('nextLetterDays');
       const unitEl = document.getElementById('nextLetterUnit');
       const badgeEl = document.getElementById('nextLetterBadge');
 
-      if (diffDays > 0) {
-        daysEl.textContent = diffDays;
-        unitEl.textContent = 'ngày nữa';
-        badgeEl.textContent = 'Đang khóa';
-        badgeEl.className = 'px-3 py-1.5 rounded-xl bg-paper border border-line text-sub text-xs font-medium';
-      } else if (diffDays === 0) {
-        daysEl.textContent = 'Hôm nay';
-        unitEl.textContent = 'mở được';
-        badgeEl.textContent = 'Mở thư';
-        badgeEl.className = 'px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium';
+      if (replies.length > 0) {
+        daysEl.textContent = `💬 ${replies.length}`;
+        unitEl.textContent = 'hồi âm';
       } else {
-        daysEl.textContent = 'Đã mở';
-        unitEl.textContent = unlocked ? 'chạm để đọc' : 'sẵn sàng';
-        badgeEl.textContent = 'Mở thư';
-        badgeEl.className = 'px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium';
+        daysEl.textContent = '💭';
+        unitEl.textContent = 'mới nhất';
       }
+      badgeEl.textContent = 'Đọc & Reply';
+      badgeEl.className = 'px-3 py-1.5 rounded-full bg-berry text-white text-xs font-semibold';
     }
 
     function handleNextLetterClick() {
@@ -8533,7 +8825,7 @@
         return;
       }
       const ltr = (appData.letters || []).find((item) => item.id === nextHomeLetterId);
-      if (ltr && isLetterUnlocked(ltr.unlock_date)) {
+      if (ltr) {
         openLetterRead(ltr.id);
         return;
       }
@@ -11553,172 +11845,197 @@
       }
     }
 
-    function isLetterUnlocked(unlockIso) {
-      const target = parseLocalDate(unlockIso);
-      if (!target) return true;
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      return today >= target;
+    const LETTER_META_KEY = 'phat_vy_letter_meta_v1';
+
+    function getLetterMetaMap() {
+      let localMap = {};
+      try {
+        const raw = JSON.parse(localStorage.getItem(LETTER_META_KEY) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) localMap = raw;
+      } catch (e) {}
+
+      let remoteMap = {};
+      try {
+        const cfg = (appData && appData.config) || {};
+        if (cfg.letter_meta_json) {
+          const parsed = JSON.parse(cfg.letter_meta_json);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) remoteMap = parsed;
+        }
+      } catch (e) {}
+
+      return { ...localMap, ...remoteMap };
+    }
+
+    function getLetterMeta(letterId) {
+      const map = getLetterMetaMap();
+      const found = letterId && map[letterId];
+      return {
+        topic: (found && found.topic) || '💭 Tâm sự',
+        paperTone: (found && found.paperTone) || 'pink'
+      };
+    }
+
+    async function saveLetterMetaItem(letterId, metaObj) {
+      if (!letterId) return;
+      const map = getLetterMetaMap();
+      map[letterId] = {
+        topic: (metaObj && metaObj.topic) || '💭 Tâm sự',
+        paperTone: (metaObj && metaObj.paperTone) || 'pink'
+      };
+      const jsonStr = JSON.stringify(map);
+      try {
+        localStorage.setItem(LETTER_META_KEY, jsonStr);
+      } catch (e) {}
+      appData.config = { ...(appData.config || {}), letter_meta_json: jsonStr };
+      saveCache();
+      if (currentPin) {
+        touchSharedSyncStamp({ letter_meta_json: jsonStr }).catch(() => {});
+      }
+    }
+
+    function isLetterUnlocked() {
+      return true;
     }
 
     let selectedLettersFilter = 'all';
 
     function setLettersFilter(mode) {
-      selectedLettersFilter = ['all', 'unlocked', 'locked'].includes(mode) ? mode : 'all';
+      selectedLettersFilter = ['all', 'sender1', 'sender2', 'replied'].includes(mode) ? mode : 'all';
       document.querySelectorAll('#lettersFilterBar .ltr4-filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ltrFilter === selectedLettersFilter);
       });
       renderLetters();
     }
 
-    function getLetterEnvelopeSvg(unlocked, variantIdx) {
-      if (unlocked) {
-        // Cute opened pastel pink envelope with letter & sparkles
-        return `
-          <svg viewBox="0 0 88 70" class="w-[76px] h-[60px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.16)]" fill="none">
-            <path d="M18 28L44 10L70 28V56C70 58.8 67.8 61 65 61H23C20.2 61 18 58.8 18 56V28Z" fill="#fcd8e6" stroke="#8b5a6f" stroke-width="1.6" stroke-linejoin="round"/>
-            <rect x="25" y="18" width="38" height="30" rx="4" fill="#fffdf9" stroke="#8b5a6f" stroke-width="1.4"/>
-            <path d="M31 25H49M31 30H55M31 35H46" stroke="#e4a8c0" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M55 24.5C55 24.5 51.5 22.3 51.5 20.1C51.5 18.8 52.5 17.8 53.7 17.8C54.4 17.8 54.8 18.2 55 18.7C55.2 18.2 55.6 17.8 56.3 17.8C57.5 17.8 58.5 18.8 58.5 20.1C58.5 22.3 55 24.5 55 24.5Z" fill="#f08ab0"/>
-            <path d="M18 28L44 45L70 28" fill="#ffeaf2" stroke="#8b5a6f" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M18 56L37 41M70 56L51 41" stroke="#8b5a6f" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M44 49C44 49 38.5 45.4 38.5 42C38.5 40.1 40 38.7 41.8 38.7C42.9 38.7 43.6 39.3 44 40.1C44.4 39.3 45.1 38.7 46.2 38.7C48 38.7 49.5 40.1 49.5 42C49.5 45.4 44 49 44 49Z" fill="#f08ab0" stroke="#8b5a6f" stroke-width="1.3"/>
-            <path d="M74 16L75.5 19.5L79 21L75.5 22.5L74 26L72.5 22.5L69 21L72.5 19.5L74 16Z" fill="#f395b8"/>
-            <circle cx="13" cy="21" r="2" fill="#f6b2cc"/>
-          </svg>
-        `;
-      }
-
-      const v = variantIdx % 3;
-      if (v === 0) {
-        // Sealed envelope with heart clasp & cute postage stamp
-        return `
-          <svg viewBox="0 0 88 70" class="w-[74px] h-[58px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.14)]" fill="none">
-            <g transform="rotate(-3 44 36)">
-              <rect x="14" y="17" width="60" height="39" rx="7" fill="#ffeef4" stroke="#8b5a6f" stroke-width="1.6"/>
-              <rect x="17.5" y="20.5" width="53" height="32" rx="4.5" stroke="#f0b6cd" stroke-width="1.2" stroke-dasharray="3 3"/>
-              <path d="M15.5 19.5L44 40L72.5 19.5" stroke="#8b5a6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="56" y="22" width="12" height="13" rx="2" fill="#ffffff" stroke="#e5a2bc" stroke-width="1.2"/>
-              <circle cx="62" cy="28.5" r="3" fill="#f8c8da"/>
-              <path d="M44 44.5C44 44.5 37.5 40.4 37.5 36.4C37.5 34.2 39.2 32.5 41.3 32.5C42.6 32.5 43.5 33.2 44 34.2C44.5 33.2 45.4 32.5 46.7 32.5C48.8 32.5 50.5 34.2 50.5 36.4C50.5 40.4 44 44.5 44 44.5Z" fill="#f08ab0" stroke="#8b5a6f" stroke-width="1.4"/>
-            </g>
-          </svg>
-        `;
-      }
-      if (v === 1) {
-        // Sealed envelope with winged pastel wax seal
-        return `
-          <svg viewBox="0 0 88 70" class="w-[74px] h-[58px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.14)]" fill="none">
-            <g transform="rotate(2.5 44 36)">
-              <rect x="14" y="17" width="60" height="39" rx="7" fill="#fde9f2" stroke="#8b5a6f" stroke-width="1.6"/>
-              <path d="M15.5 19.5L44 40L72.5 19.5" stroke="#8b5a6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M36 37C30 35 27 32 25 29C27 36 30 39 36 40" fill="#ffffff" stroke="#8b5a6f" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M52 37C58 35 61 32 63 29C61 36 58 39 52 40" fill="#ffffff" stroke="#8b5a6f" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M40 43L37 52L43 49L44 44M48 43L51 52L45 49L44 44" fill="#f7c8d8" stroke="#8b5a6f" stroke-width="1.2" stroke-linejoin="round"/>
-              <circle cx="44" cy="38" r="7" fill="#f395b8" stroke="#8b5a6f" stroke-width="1.4"/>
-              <path d="M44 41C44 41 40.5 38.8 40.5 36.8C40.5 35.6 41.4 34.8 42.5 34.8C43.2 34.8 43.7 35.2 44 35.7C44.3 35.2 44.8 34.8 45.5 34.8C46.6 34.8 47.5 35.6 47.5 36.8C47.5 38.8 44 41 44 41Z" fill="#ffffff"/>
-            </g>
-          </svg>
-        `;
-      }
-      // Sealed envelope tied with pastel ribbon & sparkles
-      return `
-        <svg viewBox="0 0 88 70" class="w-[74px] h-[58px] drop-shadow-[0_4px_8px_rgba(216,101,145,0.14)]" fill="none">
-          <g transform="rotate(-2 44 36)">
-            <rect x="14" y="18" width="60" height="38" rx="7" fill="#fff2eb" stroke="#8b5a6f" stroke-width="1.6"/>
-            <path d="M15.5 20.5L44 40L72.5 20.5" stroke="#8b5a6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M14 48C26 52 38 48 44 40C50 48 64 52 74 44" stroke="#f08ab0" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M44 43.5C44 43.5 38.5 40 38.5 36.6C38.5 34.8 39.9 33.4 41.7 33.4C42.8 33.4 43.6 34 44 34.8C44.4 34 45.2 33.4 46.3 33.4C48.1 33.4 49.5 34.8 49.5 36.6C49.5 40 44 43.5 44 43.5Z" fill="#f08ab0" stroke="#8b5a6f" stroke-width="1.3"/>
-          </g>
-          <path d="M74 14L75.2 17L78 18.2L75.2 19.4L74 22.4L72.8 19.4L70 18.2L72.8 17L74 14Z" fill="#f08ab0"/>
-          <circle cx="14" cy="54" r="2.2" fill="#f7b9cf"/>
-        </svg>
-      `;
-    }
-
-    function handleLetterCardClick(id, unlocked, unlockDateStr, daysLeft) {
-      if (unlocked) {
-        openLetterRead(id);
-        return;
-      }
-      showToast(`Thư đang niêm phong • Mở ngày ${formatVNDate(unlockDateStr)} (còn ${daysLeft} ngày)`);
+    function handleLetterCardClick(id) {
+      openLetterRead(id);
     }
 
     function renderLetters() {
       const box = document.getElementById('lettersList');
       if (!box) return;
 
-      const allLetters = Array.isArray(appData.letters) ? appData.letters : [];
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const unlockedCount = allLetters.filter(l => isLetterUnlocked(l.unlock_date)).length;
-      const lockedCount = allLetters.length - unlockedCount;
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+
+      const f1 = document.getElementById('ltrFilterSender1Btn');
+      const f2 = document.getElementById('ltrFilterSender2Btn');
+      if (f1) f1.textContent = `🐻 ${n1}`;
+      if (f2) f2.textContent = `🐰 ${n2}`;
+
+      const allLetters = sortLettersNewestFirst(appData.letters);
+      const totalReplies = allLetters.reduce((sum, l) => sum + getRepliesForLetter(l.id).length, 0);
 
       const subEl = document.getElementById('lettersCountSub');
       if (subEl) {
         subEl.textContent = allLetters.length > 0
-          ? `Gửi lời nhắn cho tương lai • ${allLetters.length} lá thư (${unlockedCount} đã mở)`
-          : 'Gửi lời nhắn cho tương lai';
+          ? `Chia sẻ & lắng nghe nhau • ${allLetters.length} tâm sự (${totalReplies} hồi âm)`
+          : 'Nơi hai đứa chia sẻ mọi điều thầm kín';
       }
 
+      const q = ((document.getElementById('lettersSearch') && document.getElementById('lettersSearch').value) || '').trim().toLowerCase();
+
       const filtered = allLetters.filter(ltr => {
-        const unlocked = isLetterUnlocked(ltr.unlock_date);
-        if (selectedLettersFilter === 'unlocked') return unlocked;
-        if (selectedLettersFilter === 'locked') return !unlocked;
-        return true;
+        const replies = getRepliesForLetter(ltr.id);
+        const meta = getLetterMeta(ltr.id);
+        let matchFilter = true;
+        if (selectedLettersFilter === 'sender1') matchFilter = ltr.sender === n1;
+        else if (selectedLettersFilter === 'sender2') matchFilter = ltr.sender === n2;
+        else if (selectedLettersFilter === 'replied') matchFilter = replies.length > 0;
+
+        const matchQ = !q ||
+          String(ltr.title || '').toLowerCase().includes(q) ||
+          String(ltr.content || '').toLowerCase().includes(q) ||
+          String(ltr.sender || '').toLowerCase().includes(q) ||
+          String(meta.topic || '').toLowerCase().includes(q);
+        return matchFilter && matchQ;
       });
 
       if (filtered.length === 0) {
         const emptyMsg = allLetters.length === 0
-          ? 'Chưa có lá thư nào — bấm "+ Viết thư" để gửi lời nhắn cho tương lai.'
-          : 'Không có lá thư nào trong mục lọc này.';
+          ? 'Chưa có tâm sự nào — bấm "+ Viết tâm sự" để sẻ chia cảm xúc cùng người thương nhé ♥'
+          : 'Không tìm thấy tâm sự nào trong mục lọc này.';
         box.innerHTML = `
           <div class="v6-card p-6 text-center space-y-2.5">
-            <p class="text-xs text-sub">${emptyMsg}</p>
-            <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Viết thư ngay</button>
+            <div class="w-12 h-12 rounded-2xl bg-blush mx-auto flex items-center justify-center text-xl">💭</div>
+            <p class="text-xs text-sub leading-relaxed">${emptyMsg}</p>
+            <button type="button" onclick="openLetterModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark">+ Viết tâm sự ngay</button>
           </div>
         `;
         return;
       }
 
-      const tones = ['tone-rose', 'tone-cream', 'tone-rose', 'tone-mauve'];
-      const lockedRibbons = ['rb-coral', 'rb-rose', 'rb-mauve'];
+      box.innerHTML = filtered.map((ltr) => {
+        const isP2 = ltr.sender === n2;
+        const senderIcon = isP2 ? '🐰' : '🐻';
+        const meta = getLetterMeta(ltr.id);
+        const replies = getRepliesForLetter(ltr.id);
+        const latestReply = replies.length > 0 ? replies[replies.length - 1] : null;
+        const dateStr = formatVNDate(ltr.created_at || ltr.unlock_date);
 
-      box.innerHTML = `
-        <div class="grid grid-cols-2 gap-x-3 gap-y-5 pt-2">
-          ${filtered.map((ltr, idx) => {
-            const unlocked = isLetterUnlocked(ltr.unlock_date);
-            const target = parseLocalDate(ltr.unlock_date);
-            const daysLeft = target ? Math.max(0, Math.ceil((target - today) / 86400000)) : 0;
-            const toneClass = unlocked ? 'tone-rose' : tones[idx % tones.length];
-            const ribbonClass = unlocked ? 'rb-open' : lockedRibbons[idx % lockedRibbons.length];
-            const ribbonText = unlocked ? 'ĐÃ MỞ' : `CÒN ${daysLeft} NGÀY`;
-
-            return `
-              <article onclick="handleLetterCardClick('${esc(ltr.id)}', ${unlocked}, '${esc(ltr.unlock_date)}', ${daysLeft})" class="ltr4-card ${toneClass} ${unlocked ? 'is-unlocked' : ''}">
-                <span class="ltr4-ribbon ${ribbonClass}">${ribbonText}</span>
-                <div class="ltr4-card-inner">
-                  <div class="ltr4-env-wrap">
-                    ${getLetterEnvelopeSvg(unlocked, idx)}
-                  </div>
-                  <div class="w-full space-y-1">
-                    <h3 class="text-[13.5px] sm:text-[14px] font-bold text-ink leading-snug line-clamp-2">${esc(ltr.title)}</h3>
-                    <p class="text-[11px] font-medium text-sub">Mở: ${formatVNDate(ltr.unlock_date)}</p>
-                    <p class="text-[10px] font-semibold ${unlocked ? 'text-berryDark' : 'text-sub/80'} truncate">♥ Từ ${esc(ltr.sender || 'Hai đứa')}</p>
-                    ${(unlocked && getRepliesForLetter(ltr.id).length > 0) ? `<span class="ltr-reply-pill-badge">💬 ${getRepliesForLetter(ltr.id).length} hồi âm</span>` : ''}
-                  </div>
+        return `
+          <article onclick="openLetterRead('${esc(ltr.id)}')" class="ts-card ${isP2 ? 'is-p2' : ''}">
+            <span class="ts-washi"></span>
+            <div class="ts-card-inner space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap pr-6">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 border border-line text-[11px] font-bold text-ink shadow-2xs">
+                    <span>${senderIcon}</span>
+                    <span class="truncate max-w-[95px]">${esc(ltr.sender || 'Hai đứa')}</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark text-[10.5px] font-bold shrink-0">${esc(meta.topic)}</span>
                 </div>
-              </article>
-            `;
-          }).join('')}
-        </div>
-      `;
+                <span class="text-[11px] font-medium text-sub shrink-0">${esc(dateStr)}</span>
+              </div>
+
+              <div class="space-y-1">
+                <h3 class="text-[15.5px] font-bold text-ink leading-snug break-words">${esc(ltr.title || 'Tâm sự nhỏ')}</h3>
+                <p class="text-[13px] text-ink/85 leading-relaxed line-clamp-3 whitespace-pre-line break-words">${esc(ltr.content || '')}</p>
+              </div>
+
+              ${latestReply ? `
+                <div class="rounded-xl bg-white/85 border border-line/90 px-3 py-2 flex items-start gap-2">
+                  <span class="text-xs leading-none mt-0.5 shrink-0">${latestReply.sender === n2 ? '🐰' : '🐻'}</span>
+                  <p class="text-[11.5px] text-ink/85 line-clamp-2 leading-snug flex-1 min-w-0">
+                    <strong class="text-berryDark">${esc(latestReply.sender || 'Người thương')}:</strong> ${esc(latestReply.text || '')}
+                  </p>
+                </div>
+              ` : ''}
+
+              <div class="pt-1.5 border-t border-dashed border-pink-200/80 flex items-center justify-between gap-2 text-[11.5px]">
+                <span class="font-semibold ${replies.length > 0 ? 'text-berryDark' : 'text-sub'}">
+                  ${replies.length > 0 ? `💬 ${replies.length} hồi âm` : '💭 Chưa có hồi âm'}
+                </span>
+                <span class="font-bold text-berryDark inline-flex items-center gap-1">
+                  <span>Đọc &amp; Hồi âm</span>
+                  <span>›</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     let lw2CurrentPaperTone = 'cream';
     let lw2CurrentSealMain = '#f08ab0';
     let lw2CurrentSealDeep = '#d86591';
     let lw2SenderSlot = 1;
+    let lw2CurrentTopic = '💭 Tâm sự';
+
+    function selectLetterTopic(topic) {
+      lw2CurrentTopic = topic || '💭 Tâm sự';
+      document.querySelectorAll('#ltrTopicBar .ts-topic-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.topic === lw2CurrentTopic);
+      });
+      const stampIcon = document.getElementById('ltrStampHeartIcon');
+      if (stampIcon) {
+        const emoji = String(lw2CurrentTopic).split(/\s+/)[0] || '💭';
+        stampIcon.textContent = emoji;
+      }
+      updateLetterWritePreview();
+    }
 
     function selectLetterSender(slot) {
       const cfg = (appData && appData.config) || {};
@@ -11732,17 +12049,6 @@
 
     function toggleLetterSenderSwap() {
       selectLetterSender(lw2SenderSlot === 1 ? 2 : 1);
-    }
-
-    function setQuickLetterDate(daysToAdd) {
-      const d = new Date();
-      d.setDate(d.getDate() + daysToAdd);
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      const el = document.getElementById('ltrUnlockDate');
-      if (el) {
-        el.value = iso;
-        updateLetterWritePreview();
-      }
     }
 
     function setLetterPaperTone(tone) {
@@ -11813,7 +12119,7 @@
       const n2 = cfg.name_2 || 'Vy';
       const sender = (document.getElementById('ltrSender') && document.getElementById('ltrSender').value) || n1;
       const receiver = sender === n1 ? n2 : n1;
-      const unlockIso = (document.getElementById('ltrUnlockDate') && document.getElementById('ltrUnlockDate').value) || todayISO();
+      const todayStr = todayISO();
       const content = (document.getElementById('ltrContent') && document.getElementById('ltrContent').value) || '';
 
       const rName = document.getElementById('ltrReceiverName');
@@ -11825,21 +12131,10 @@
 
       if (rName) rName.textContent = receiver;
       if (rIcon) rIcon.textContent = receiver === n2 ? '🐰' : '🐻';
-      if (pSig) pSig.textContent = `Thương gửi, ${sender} ♥`;
+      if (pSig) pSig.textContent = `Tâm sự từ ${sender} ♥`;
       if (pCount) pCount.textContent = `${content.length} ký tự`;
-
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const target = parseLocalDate(unlockIso);
-      const diffDays = target ? Math.ceil((target - today) / 86400000) : 0;
-
-      if (stampDate) {
-        stampDate.textContent = target ? formatVNDate(unlockIso).replace(/\//g, '.') : '--.--.----';
-      }
-      if (hint) {
-        if (diffDays <= 0) hint.textContent = '✉ Có thể mở ngay hôm nay';
-        else hint.textContent = `🔒 Niêm phong • Còn ${diffDays} ngày nữa mở`;
-      }
+      if (stampDate) stampDate.textContent = formatVNDate(todayStr).replace(/\//g, '.');
+      if (hint) hint.textContent = `${lw2CurrentTopic} • Đọc & hồi âm ngay`;
     }
 
     function openLetterModal() {
@@ -11851,9 +12146,11 @@
       if (opt1) { opt1.value = n1; opt1.textContent = n1; }
       if (opt2) { opt2.value = n2; opt2.textContent = n2; }
 
-      document.getElementById('ltrUnlockDate').value = todayISO();
+      const unlockEl = document.getElementById('ltrUnlockDate');
+      if (unlockEl) unlockEl.value = todayISO();
       selectLetterSender(1);
-      setLetterPaperTone('cream');
+      selectLetterTopic('💭 Tâm sự');
+      setLetterPaperTone('pink');
       setLetterSealColor('#f08ab0', '#d86591');
       const emojiDrawer = document.getElementById('lw2EmojiDrawer');
       if (emojiDrawer) emojiDrawer.classList.add('hidden');
@@ -11871,49 +12168,59 @@
       e.preventDefault();
       const btn = document.getElementById('ltrSubmitBtn');
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳</span><span>Đang lưu...</span>';
+      btn.innerHTML = '<span>⏳</span><span>Đang gửi...</span>';
 
       try {
-        const ltrSenderVal = document.getElementById('ltrSender').value;
-        const ltrUnlockVal = document.getElementById('ltrUnlockDate').value;
+        const cfg = (appData && appData.config) || {};
+        const n1 = cfg.name_1 || 'Phát';
+        const n2 = cfg.name_2 || 'Vy';
+        const ltrSenderVal = document.getElementById('ltrSender').value || n1;
+        const partnerName = ltrSenderVal === n1 ? n2 : n1;
+        const ltrDateVal = todayISO();
         const ltrTitleVal = document.getElementById('ltrTitle').value.trim();
+        const ltrContentVal = document.getElementById('ltrContent').value.trim();
+        const topicSnap = lw2CurrentTopic || '💭 Tâm sự';
+        const toneSnap = lw2CurrentPaperTone || 'pink';
+
         const res = await apiPost({
           action: 'addLetter',
           pin: currentPin,
           device_id: getOrCreateDeviceId(),
           payload: {
             sender: ltrSenderVal,
-            unlock_date: ltrUnlockVal,
+            unlock_date: ltrDateVal,
             title: ltrTitleVal,
-            content: document.getElementById('ltrContent').value.trim()
+            content: ltrContentVal
           }
         });
 
-        if (!res.ok) throw new Error(res.error || 'Không thể lưu thư');
+        if (!res.ok) throw new Error(res.error || 'Không thể lưu tâm sự');
 
         appData.letters = appData.letters || [];
-        appData.letters.push(res.letter);
-        appData.letters.sort((a, b) => String(a.unlock_date || '').localeCompare(String(b.unlock_date || '')));
+        appData.letters.unshift(res.letter);
+        if (res.letter && res.letter.id) {
+          await saveLetterMetaItem(res.letter.id, { topic: topicSnap, paperTone: toneSnap });
+        }
         recordServerStamp(res.updated_at);
         triggerPartnerPushNotification(
-          `${ltrSenderVal || 'Người thương'} vừa gửi thư mới 💌`,
-          `"${ltrTitleVal}" • Hẹn mở ${formatVNDate(ltrUnlockVal)}`,
+          `${ltrSenderVal} vừa viết tâm sự mới 💭`,
+          `${topicSnap} • "${ltrTitleVal}"`,
           { tab: 'letters', letterId: (res.letter && res.letter.id) || '' }
         );
 
         e.target.reset();
         closeLetterWriteModal();
         renderAll();
-        showToast('Đã niêm phong & lưu thư hẹn ngày mở ♥');
+        showToast(`Đã gửi tâm sự cho ${partnerName} ♥`);
       } catch (err) {
         showToast('Lỗi: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span id="ltrSealBtnBadge" class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center text-[10px]">♥</span><span>Niêm phong</span>';
+        btn.innerHTML = '<span id="ltrSealBtnBadge" class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center text-[10px]">♥</span><span>Gửi tâm sự</span>';
       }
     }
 
-            const VENT_STATE_KEY = 'phat_vy_vent_state_v1';
+    const VENT_STATE_KEY = 'phat_vy_vent_state_v1';
     let ventHitsCount = 0;
     let ventAngerPct = 85;
     let ventSenderName = 'Phát';
@@ -13789,7 +14096,7 @@
       if (replies.length === 0) {
         listEl.innerHTML = `
           <div class="rounded-2xl bg-paper/80 border border-dashed border-pink-200 px-3.5 py-3 text-center text-xs text-sub">
-            Chưa có hồi âm nào — viết vài dòng đáp lại tâm thư này nhé ♥
+            Chưa có hồi âm nào — viết vài dòng chia sẻ đáp lại người thương nhé ♥
           </div>
         `;
         return;
@@ -13838,7 +14145,7 @@
       const sender = letterReplySenderName || n1;
       const partnerName = sender === n1 ? n2 : n1;
       const ltr = (appData.letters || []).find((x) => x.id === letterId);
-      const ltrTitle = (ltr && ltr.title) || 'Tâm thư';
+      const ltrTitle = (ltr && ltr.title) || 'Tâm sự';
 
       const newReply = {
         id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -13867,14 +14174,14 @@
         renderLetters();
 
         if (currentPin) {
-          const pushTitle = `${sender} vừa hồi âm tâm thư 💌`;
+          const pushTitle = `${sender} vừa hồi âm tâm sự 💬`;
           const pushBody = `"${ltrTitle}": ${text.slice(0, 100)}`;
           apiPost({
             action: 'addNotification',
             pin: currentPin,
             device_id: getOrCreateDeviceId(),
             payload: {
-              tag: 'Hồi âm thư',
+              tag: 'Hồi âm tâm sự',
               title: pushTitle,
               body: pushBody,
               actionTab: 'letters',
@@ -13907,13 +14214,15 @@
 
     function openLetterRead(id) {
       const ltr = (appData.letters || []).find(item => item.id === id);
-      if (!ltr || !isLetterUnlocked(ltr.unlock_date)) return;
+      if (!ltr) return;
 
       currentReadingLetterId = id;
       const cfg = (appData && appData.config) || {};
       const n1 = cfg.name_1 || 'Phát';
       const n2 = cfg.name_2 || 'Vy';
-      // Mặc định chọn người nhận lá thư làm người hồi âm
+      const meta = getLetterMeta(id);
+      const topicEmoji = String(meta.topic || '💭 Tâm sự').split(/\s+/)[0] || '💭';
+      // Mặc định chọn người còn lại làm người hồi âm
       const defaultReplySlot = ltr.sender === n1 ? 2 : 1;
       letterReplySenderName = defaultReplySlot === 2 ? n2 : n1;
 
@@ -13921,31 +14230,34 @@
         <div class="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-2.5 min-w-0">
-              <span class="ltr-wax-seal mt-0.5">♥</span>
+              <span class="ltr-wax-seal mt-0.5">${esc(topicEmoji)}</span>
               <div class="min-w-0">
-                <p class="text-xs text-berry font-semibold">Từ ${esc(ltr.sender || 'Hai đứa')} • Mở ngày ${formatVNDate(ltr.unlock_date)}</p>
-                <h3 class="text-xl font-bold text-ink mt-0.5 leading-snug">${esc(ltr.title)}</h3>
-                <p class="text-[11px] text-sub mt-0.5">Viết ngày ${formatVNDate(ltr.created_at)}</p>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs text-berry font-semibold">Từ ${esc(ltr.sender || 'Hai đứa')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-blush text-berryDark text-[10px] font-bold">${esc(meta.topic)}</span>
+                </div>
+                <h3 class="text-xl font-bold text-ink mt-1 leading-snug break-words">${esc(ltr.title)}</h3>
+                <p class="text-[11px] text-sub mt-0.5">Chia sẻ ngày ${formatVNDate(ltr.created_at || ltr.unlock_date)}</p>
               </div>
             </div>
             <button type="button" onclick="closeLetterReadModal()" class="w-8 h-8 rounded-full bg-blush text-berryDark text-xs shrink-0">✕</button>
           </div>
 
           <div class="ltr-paper-sheet">
-            <p class="text-[15px] text-ink leading-relaxed whitespace-pre-line">${esc(ltr.content)}</p>
+            <p class="text-[15px] text-ink leading-relaxed whitespace-pre-line break-words">${esc(ltr.content)}</p>
             <div class="mt-4 pt-2.5 border-t border-dashed border-pink-200 flex items-center justify-end gap-1.5 text-xs italic text-berryDark">
-              <span>Thương gửi</span>
+              <span>Tâm sự từ</span>
               <span class="font-bold">${esc(ltr.sender || 'Hai đứa')}</span>
               <span>♥</span>
             </div>
           </div>
 
-          <!-- Khu vực Hồi âm tâm thư -->
+          <!-- Khu vực Hồi âm tâm sự -->
           <div class="ltr-reply-section space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <span class="text-sm leading-none">💌</span>
-                <h4 class="text-sm font-bold text-ink">Hồi âm tâm thư</h4>
+                <span class="text-sm leading-none">💬</span>
+                <h4 class="text-sm font-bold text-ink">Hồi âm tâm sự</h4>
               </div>
               <span id="letterReplyCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-bold">0 hồi âm</span>
             </div>
@@ -13968,13 +14280,13 @@
               </div>
 
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <button type="button" onclick="insertLetterReplyChip('Yêu thương nhiều lắm ♥')" class="ltr-reply-chip">Yêu nhiều ♥</button>
-                <button type="button" onclick="insertLetterReplyChip('Đọc mà cảm động quá đi 🥺')" class="ltr-reply-chip">Cảm động quá 🥺</button>
-                <button type="button" onclick="insertLetterReplyChip('Ôm một cái thật chặt nè 🧸')" class="ltr-reply-chip">Ôm một cái 🧸</button>
-                <button type="button" onclick="insertLetterReplyChip('Mãi bên nhau nhé ✨')" class="ltr-reply-chip">Mãi bên nhau ✨</button>
+                <button type="button" onclick="insertLetterReplyChip('Thương nhiều lắm, ôm một cái nha 🧸♥')" class="ltr-reply-chip">Ôm một cái 🧸</button>
+                <button type="button" onclick="insertLetterReplyChip('Cảm ơn vì đã chia sẻ thật lòng với anh/em 🥺')" class="ltr-reply-chip">Cảm ơn đã kể 🥺</button>
+                <button type="button" onclick="insertLetterReplyChip('Anh/em luôn lắng nghe và ở bên bé ♥')" class="ltr-reply-chip">Luôn lắng nghe ♥</button>
+                <button type="button" onclick="insertLetterReplyChip('Tụi mình cùng cố gắng nhé ✨')" class="ltr-reply-chip">Cùng cố gắng ✨</button>
               </div>
 
-              <textarea id="letterReplyInput" rows="2" maxlength="500" placeholder="Viết lời hồi âm cho lá thư này..." class="dl4-textarea"></textarea>
+              <textarea id="letterReplyInput" rows="2" maxlength="500" placeholder="Viết lời hồi âm cho tâm sự này..." class="dl4-textarea"></textarea>
 
               <div class="flex items-center justify-end">
                 <button id="letterReplySubmitBtn" type="submit" class="px-4 py-2 rounded-full text-white text-xs font-bold shadow-[0_5px_14px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
@@ -13985,8 +14297,8 @@
           </div>
 
           <div class="pt-1 flex justify-between items-center">
-            <button type="button" onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa thư</button>
-            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-2 rounded-full bg-blush text-berryDark text-xs font-semibold hover:bg-berry hover:text-white transition">Đóng thư</button>
+            <button type="button" onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa tâm sự</button>
+            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-2 rounded-full bg-blush text-berryDark text-xs font-semibold hover:bg-berry hover:text-white transition">Đóng</button>
           </div>
         </div>
       `;
@@ -14001,7 +14313,7 @@
     }
 
     async function handleDeleteLetter(id) {
-      if (!confirm('Xóa lá thư này?')) return;
+      if (!confirm('Xóa tâm sự này?')) return;
       try {
         const res = await apiPost({ action: 'deleteLetter', pin: currentPin, id: id });
         if (res.ok) {
@@ -14011,35 +14323,138 @@
             delete rMap[id];
             persistLetterRepliesMap(rMap).catch(() => {});
           }
+          const mMap = getLetterMetaMap();
+          if (mMap[id]) {
+            delete mMap[id];
+            const jsonStr = JSON.stringify(mMap);
+            try { localStorage.setItem(LETTER_META_KEY, jsonStr); } catch (e) {}
+            touchSharedSyncStamp({ letter_meta_json: jsonStr }).catch(() => {});
+          }
           recordServerStamp(res.updated_at);
           closeLetterReadModal();
           renderAll();
-          showToast('Đã xóa thư');
+          showToast('Đã xóa tâm sự');
         }
       } catch (err) {
         showToast('Lỗi: ' + err.message);
       }
     }
 
-        function openAddModal(mode = 'memory') {
-      switchAddForm(mode);
-      document.getElementById('addModal').classList.remove('hidden');
+        function setNavAddButtonState(isOpen) {
+      const btn = document.getElementById('navAddBtn');
+      if (btn) btn.classList.toggle('is-open', Boolean(isOpen));
+    }
+
+    function toggleAddModalHub() {
+      const modal = document.getElementById('addModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        closeAddModal();
+      } else {
+        openAddModal('hub');
+      }
+    }
+
+    function showAddHubView() {
+      const hub = document.getElementById('addHubView');
+      const formView = document.getElementById('addFormView');
+      const backBtn = document.getElementById('addModalBackBtn');
+      const titleEl = document.getElementById('addModalTitle');
+      const subEl = document.getElementById('addModalSub');
+      if (hub) hub.classList.remove('hidden');
+      if (formView) formView.classList.add('hidden');
+      if (backBtn) backBtn.classList.add('hidden');
+      if (titleEl) titleEl.textContent = 'Thêm khoảnh khắc ✨';
+      if (subEl) subEl.textContent = 'Chọn nhanh mục bạn muốn tạo cùng người thương';
+    }
+
+    function openAddModal(mode = 'hub') {
+      if (mode === 'memory' || mode === 'photo') {
+        switchAddForm(mode);
+      } else {
+        showAddHubView();
+      }
+      const modal = document.getElementById('addModal');
+      if (modal) modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setNavAddButtonState(true);
     }
 
     function closeAddModal() {
-      document.getElementById('addModal').classList.add('hidden');
+      const modal = document.getElementById('addModal');
+      if (modal) modal.classList.add('hidden');
+      setNavAddButtonState(false);
+      document.body.style.overflow = '';
+    }
+
+    function openQuickBucketFromAdd() {
+      closeAddModal();
+      switchTab('bucket');
+      setTimeout(() => {
+        const inp = document.getElementById('bucketInput');
+        if (inp) {
+          inp.focus();
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 120);
+    }
+
+    function resetAddModalFilePreviews() {
+      ['mem', 'photo'].forEach((prefix) => {
+        const box = document.getElementById(prefix + 'FilesPreview');
+        const lbl = document.getElementById(prefix + 'FilesLabel');
+        if (box) {
+          box.innerHTML = '';
+          box.classList.add('hidden');
+        }
+        if (lbl) {
+          lbl.textContent = prefix === 'mem' ? 'Chạm để chọn ảnh từ máy' : 'Chạm để chọn ảnh từ thư viện';
+        }
+      });
+    }
+
+    function previewAddModalFiles(prefix, input) {
+      const files = Array.from((input && input.files) || []);
+      const box = document.getElementById(prefix + 'FilesPreview');
+      const lbl = document.getElementById(prefix + 'FilesLabel');
+      if (!box || !lbl) return;
+
+      if (files.length === 0) {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+        lbl.textContent = prefix === 'mem' ? 'Chạm để chọn ảnh từ máy' : 'Chạm để chọn ảnh từ thư viện';
+        return;
+      }
+
+      lbl.textContent = `Đã chọn ${files.length} ảnh ♥`;
+      box.innerHTML = '';
+      box.classList.remove('hidden');
+
+      files.slice(0, 8).forEach((file) => {
+        const url = URL.createObjectURL(file);
+        const wrap = document.createElement('div');
+        wrap.className = 'aspect-square rounded-xl overflow-hidden border border-line bg-white shadow-2xs';
+        wrap.innerHTML = `<img src="${url}" alt="Xem trước" class="w-full h-full object-cover" onload="URL.revokeObjectURL(this.src)" />`;
+        box.appendChild(wrap);
+      });
     }
 
     function switchAddForm(mode) {
       const isMem = mode === 'memory';
+      const hub = document.getElementById('addHubView');
+      const formView = document.getElementById('addFormView');
+      const backBtn = document.getElementById('addModalBackBtn');
+      const titleEl = document.getElementById('addModalTitle');
+      const subEl = document.getElementById('addModalSub');
+      if (hub) hub.classList.add('hidden');
+      if (formView) formView.classList.remove('hidden');
+      if (backBtn) backBtn.classList.remove('hidden');
+      if (titleEl) titleEl.textContent = isMem ? 'Lưu kỷ niệm mới 📅' : 'Tải ảnh vào thư viện 🖼️';
+      if (subEl) subEl.textContent = isMem ? 'Ghi lại cột mốc đáng nhớ của hai đứa' : 'Thêm ảnh đẹp vào album chung';
+
       document.getElementById('memoryForm').classList.toggle('hidden', !isMem);
       document.getElementById('photoForm').classList.toggle('hidden', isMem);
-      document.getElementById('addTabMemoryBtn').className = isMem
-        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark'
-        : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub';
-      document.getElementById('addTabPhotoBtn').className = !isMem
-        ? 'flex-1 py-1.5 text-xs font-medium rounded-xl bg-blush text-berryDark'
-        : 'flex-1 py-1.5 text-xs font-medium rounded-xl text-sub';
+      document.getElementById('addTabMemoryBtn').classList.toggle('active', isMem);
+      document.getElementById('addTabPhotoBtn').classList.toggle('active', !isMem);
     }
 
     function fillPhotoMemoryOptions() {
@@ -14105,6 +14520,7 @@
         document.getElementById('memoryForm').reset();
         document.getElementById('memDate').value = todayISO();
         document.getElementById('memSyncAlbum').checked = true;
+        resetAddModalFilePreviews();
         closeAddModal();
         renderAll();
         switchTab('timeline');
@@ -14113,7 +14529,7 @@
         showToast('Lỗi: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Lưu kỷ niệm';
+        btn.textContent = 'Lưu kỷ niệm ♥';
       }
     }
 
@@ -14152,6 +14568,7 @@
         }
         document.getElementById('photoForm').reset();
         document.getElementById('photoDate').value = todayISO();
+        resetAddModalFilePreviews();
         closeAddModal();
         renderAll();
         switchTab('album');
@@ -14160,7 +14577,7 @@
         showToast('Lỗi: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Tải lên Thư viện';
+        btn.textContent = 'Tải lên Thư viện ♥';
       }
     }
 
