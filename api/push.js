@@ -103,7 +103,9 @@ module.exports = async function handler(req, res) {
       icon: './icon-192.png',
       badge: './icon-192.png',
       tag: String(body.tag || 'nhat-ky-' + Date.now()),
-      data: body.data || { tab: 'home' }
+      silent: false,
+      vibrate: [180, 90, 220],
+      data: Object.assign({ tab: 'home', playChime: true }, body.data || {})
     });
 
     let sent = 0;

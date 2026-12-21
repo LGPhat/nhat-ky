@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v11';
+const CACHE_VERSION = 'v12';
 const STATIC_CACHE = `phat-vy-love-shell-${CACHE_VERSION}`;
 const STATIC_ASSETS = [
   './',
@@ -58,14 +58,23 @@ self.addEventListener('push', (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(payload.title || 'Nhật Ký Tình Yêu ♥', {
-      body: payload.body || '',
-      icon: payload.icon || './icon-192.png',
-      badge: payload.badge || './icon-192.png',
-      tag: payload.tag || ('nhat-ky-' + Date.now()),
-      renotify: true,
-      data: payload.data || { tab: 'home' }
-    })
+    (async () => {
+      try {
+        if (self.navigator && typeof self.navigator.setAppBadge === 'function') {
+          await self.navigator.setAppBadge(1);
+        }
+      } catch (e) {}
+      await self.registration.showNotification(payload.title || 'Nhật Ký Tình Yêu ♥', {
+        body: payload.body || '',
+        icon: payload.icon || './icon-192.png',
+        badge: './icon-192.png',
+        tag: payload.tag || ('nhat-ky-' + Date.now()),
+        renotify: true,
+        silent: false,
+        vibrate: [180, 90, 220],
+        data: Object.assign({ tab: 'home', playChime: true }, payload.data || {})
+      });
+    })()
   );
 });
 
@@ -84,7 +93,13 @@ self.addEventListener('notificationclick', (event) => {
   const targetUrl = new URL('./' + (params.toString() ? '?' + params.toString() : ''), self.location.origin).href;
 
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+    (async () => {
+      try {
+        if (self.navigator && typeof self.navigator.clearAppBadge === 'function') {
+          await self.navigator.clearAppBadge();
+        }
+      } catch (e) {}
+      const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clientList) {
         if (client.url && client.url.startsWith(self.location.origin) && 'focus' in client) {
           client.postMessage({
@@ -100,7 +115,7 @@ self.addEventListener('notificationclick', (event) => {
         return self.clients.openWindow(targetUrl);
       }
       return undefined;
-    })
+    })()
   );
 });
 
