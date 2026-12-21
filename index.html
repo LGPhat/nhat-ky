@@ -6081,7 +6081,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.50';
+    const APP_BUILD_VERSION = '2026.12.18.51';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6089,6 +6089,7 @@
     const REMINDER_SENT_KEY = 'phat_vy_love_reminders_sent_v1';
     const NOTIF_FEED_KEY = 'phat_vy_love_notif_feed_v1';
     const NOTIF_SEEN_KEY = 'phat_vy_love_notif_seen_v1';
+    const NOTIF_PURGE_KEY = 'phat_vy_love_notif_purge_v51';
     const DEVICE_ID_KEY = 'phat_vy_love_device_id_v1';
     const PUSH_ENDPOINT_KEY = 'phat_vy_love_push_endpoint_v1';
 
@@ -6621,14 +6622,43 @@
       }
     }
 
+    function purgeStaleNotificationsIfNeeded() {
+      try {
+        const cfg = (appData && appData.config) || {};
+        const clearedAt = Number(cfg.notif_cleared_at || 0) || 0;
+        const didV51Purge = localStorage.getItem(NOTIF_PURGE_KEY) === '1';
+
+        if (!didV51Purge) {
+          saveNotifFeed([]);
+          localStorage.removeItem(REMINDER_SENT_KEY);
+          localStorage.setItem(NOTIF_SEEN_KEY, String(Date.now()));
+          localStorage.setItem(NOTIF_PURGE_KEY, '1');
+          return;
+        }
+
+        if (clearedAt > 0) {
+          const localFeed = getNotifFeed();
+          const kept = localFeed.filter((x) => Number((x && x.createdAt) || 0) > clearedAt);
+          if (kept.length !== localFeed.length) {
+            saveNotifFeed(kept);
+          }
+        }
+      } catch (e) {}
+    }
+
     function getMergedNotifFeed() {
+      purgeStaleNotificationsIfNeeded();
+      const cfg = (appData && appData.config) || {};
+      const clearedAt = Number(cfg.notif_cleared_at || 0) || 0;
       const localFeed = getNotifFeed();
       const serverFeed = Array.isArray(appData.notifications) ? appData.notifications : [];
       const seenKeys = new Set();
       const merged = [];
       [...serverFeed, ...localFeed].forEach((item) => {
         if (!item) return;
-        const k = item.key || item.id || (item.title + '|' + item.createdAt);
+        const createdTs = Number(item.createdAt || 0) || 0;
+        if (clearedAt > 0 && createdTs > 0 && createdTs <= clearedAt) return;
+        const k = item.key || item.id || (item.title + '|' + createdTs);
         if (seenKeys.has(k)) return;
         seenKeys.add(k);
         merged.push({
@@ -6640,70 +6670,35 @@
           actionTab: item.actionTab || 'home',
           letterId: item.letterId || '',
           senderDeviceId: item.senderDeviceId || '',
-          createdAt: Number(item.createdAt || 0) || 0
+          createdAt: createdTs
         });
       });
       return merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 50);
     }
 
     async function clearNotifHistory() {
+      const nowTs = Date.now();
       saveNotifFeed([]);
+      try {
+        localStorage.removeItem(REMINDER_SENT_KEY);
+        localStorage.setItem(NOTIF_SEEN_KEY, String(nowTs));
+        localStorage.setItem(NOTIF_PURGE_KEY, '1');
+      } catch (e) {}
       appData.notifications = [];
+      appData.config = { ...(appData.config || {}), notif_cleared_at: String(nowTs) };
+      saveCache();
       renderNotifCenterModal();
       updateNotificationUI();
       if (currentPin) {
         apiPost({ action: 'clearNotifications', pin: currentPin }).catch(() => {});
+        touchSharedSyncStamp({ notif_cleared_at: String(nowTs) }).catch(() => {});
       }
-      showToast('Đã xóa lịch sử thông báo');
+      showToast('Đã xóa sạch toàn bộ thông báo');
     }
 
     function buildLiveNoticeRows() {
-      const rows = [];
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      // Tâm sự mở đọc và hồi âm ngay — thông báo được đẩy theo thời gian thực khi gửi mới hoặc hồi âm
-
-      const cfg = appData.config || {};
-      const nextEventDt = parseLocalDate(cfg.next_event_date);
-      if (nextEventDt) {
-        const diffDays = Math.ceil((nextEventDt - today) / 86400000);
-        if (diffDays >= 0 && diffDays <= 14) {
-          const eventTitle = cfg.next_event_title || 'Mốc kỷ niệm';
-          rows.push({
-            key: `live_event_${cfg.next_event_date}_${eventTitle}`,
-            tag: 'Mốc sắp tới',
-            title: eventTitle,
-            body: diffDays === 0
-              ? `Hôm nay chính là ngày "${eventTitle}"!`
-              : `Còn ${diffDays} ngày nữa là tới ngày ${formatVNDate(cfg.next_event_date)}.`,
-            dateLabel: formatVNDate(cfg.next_event_date),
-            actionTab: 'home',
-            badgeText: 'Trang chủ'
-          });
-        }
-      }
-
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      const y = now.getFullYear();
-      (appData.memories || []).forEach((mem) => {
-        const dt = parseLocalDate(mem.date);
-        if (dt && dt.getDate() === d && (dt.getMonth() + 1) === m && dt.getFullYear() < y) {
-          const yearsAgo = y - dt.getFullYear();
-          rows.push({
-            key: `live_otd_${mem.id}_${y}`,
-            tag: 'Năm xưa',
-            title: mem.title || 'Kỷ niệm năm xưa',
-            body: `${yearsAgo} năm trước vào ngày ${formatVNDate(mem.date)}.`,
-            dateLabel: formatVNDate(mem.date),
-            actionTab: 'timeline',
-            badgeText: 'Kỷ niệm'
-          });
-        }
-      });
-
-      return rows;
+      // Không ghim thông báo cố định trong bảng thông báo; chỉ hiện thông báo thực tế và có thể xóa sạch hoàn toàn
+      return [];
     }
 
     function getNotifSeenAt() {
@@ -6731,8 +6726,7 @@
       const myDevId = getOrCreateDeviceId();
 
       const hasUnreadFeed = feedRows.some((x) => (x.createdAt || 0) > seenAt && (!x.senderDeviceId || x.senderDeviceId !== myDevId));
-      const hasTodayLive = liveRows.some((x) => x.tag === 'Thư đã mở' || x.tag === 'Mốc sắp tới');
-      const hasAlerts = hasUnreadFeed || (hasTodayLive && seenAt === 0);
+      const hasAlerts = hasUnreadFeed;
 
       if (dotEl) {
         dotEl.classList.toggle('hidden', !hasAlerts);
@@ -7051,34 +7045,17 @@
         }
       }
 
-      // 2. Merge & deduplicate live alerts + shared/local feed (tránh trùng thư đã mở)
-      const liveRows = buildLiveNoticeRows();
-      const liveLetterIds = new Set(liveRows.filter((l) => l.letterId).map((l) => String(l.letterId)));
-      const feedRows = getMergedNotifFeed().filter((h) => {
-        if (liveRows.some((l) => l.key === h.key)) return false;
-        if (h.letterId && liveLetterIds.has(String(h.letterId)) && String(h.tag || '').includes('Thư đã mở')) {
-          return false;
-        }
-        return true;
-      });
-
+      // 2. Lấy danh sách thông báo thực tế (không còn thông báo cố định/cũ)
+      const feedRows = getMergedNotifFeed();
       const seenRef = notifModalSnapshotSeenAt || getNotifSeenAt();
       const myDevId = getOrCreateDeviceId();
 
-      const combined = [
-        ...feedRows.map((row) => ({
-          ...row,
-          isUnread: (Number(row.createdAt || 0) > seenRef) && (!row.senderDeviceId || row.senderDeviceId !== myDevId),
-          isToday: isNotifRowToday(row),
-          sortTs: parseNotifDateTs(row)
-        })),
-        ...liveRows.map((row) => ({
-          ...row,
-          isUnread: seenRef === 0 && (row.tag === 'Thư đã mở' || row.tag === 'Mốc sắp tới'),
-          isToday: isNotifRowToday(row),
-          sortTs: parseNotifDateTs(row)
-        }))
-      ].sort((a, b) => (b.sortTs || 0) - (a.sortTs || 0));
+      const combined = feedRows.map((row) => ({
+        ...row,
+        isUnread: (Number(row.createdAt || 0) > seenRef) && (!row.senderDeviceId || row.senderDeviceId !== myDevId),
+        isToday: isNotifRowToday(row),
+        sortTs: parseNotifDateTs(row)
+      })).sort((a, b) => (b.sortTs || 0) - (a.sortTs || 0));
 
       // 3. Unread pill badge next to title
       const unreadCount = combined.filter((x) => x.isUnread).length;
@@ -7461,6 +7438,7 @@
         cfg.fav_photos_json || '',
         cfg.letter_replies_json || '',
         cfg.letter_meta_json || '',
+        cfg.notif_cleared_at || '',
         (appData.memories || []).length,
         (appData.album || []).length,
         (appData.letters || []).length,
