@@ -1126,6 +1126,62 @@
       padding: 16px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
+    .ltr-reply-section {
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      border-radius: 20px;
+      padding: 13px;
+      box-shadow: 0 5px 16px rgba(216, 101, 145, 0.06);
+    }
+    .ltr-reply-bubble {
+      position: relative;
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--pink-line);
+      transition: border-color 0.15s ease;
+    }
+    .ltr-reply-bubble.is-p1 {
+      background: linear-gradient(180deg, #fff7fa 0%, #fdeef4 100%);
+      border-color: #f6d4e2;
+    }
+    .ltr-reply-bubble.is-p2 {
+      background: linear-gradient(180deg, #fffaf4 0%, #fdf3e7 100%);
+      border-color: #f3dfca;
+    }
+    .ltr-reply-chip {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #fff8fb;
+      border: 1px solid var(--pink-mid);
+      color: var(--pink-ink);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ltr-reply-chip:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-main);
+      color: var(--pink-deep);
+    }
+    .ltr-reply-chip:active {
+      transform: scale(0.94);
+    }
+    .ltr-reply-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #fde4ef;
+      color: var(--pink-deep);
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
 
 /* ===== DAILY (MẪU 02 CÓ ẢNH) & VIẾT THƯ MỚI (MẪU 02 TRANG GIẤY THƯ) ===== */
     .studio-sheet {
@@ -5669,7 +5725,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.47';
+    const APP_BUILD_VERSION = '2026.12.18.48';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -7097,6 +7153,7 @@
         cfg.app_icon_value || '',
         cfg.vent_history_json || '',
         cfg.fav_photos_json || '',
+        cfg.letter_replies_json || '',
         (appData.memories || []).length,
         (appData.album || []).length,
         (appData.letters || []).length,
@@ -7198,6 +7255,7 @@
       const prevFoodMap = new Map((appData.food || []).map(x => [x.id, x.updated_at || '']));
       const prevBucketMap = new Map((appData.bucketList || []).map(x => [x.id, Boolean(x.done)]));
       const prevVentJson = String((appData.config && appData.config.vent_history_json) || '');
+      const prevLetterRepliesJson = String((appData.config && appData.config.letter_replies_json) || '');
 
       try {
         const res = await apiPost({ action: 'getAppData', pin: currentPin });
@@ -7268,6 +7326,10 @@
             const notifModalEl = document.getElementById('notifCenterModal');
             if (notifModalEl && !notifModalEl.classList.contains('hidden')) {
               renderNotifCenterModal();
+            }
+            const ltrReadEl = document.getElementById('letterReadModal');
+            if (ltrReadEl && !ltrReadEl.classList.contains('hidden') && currentReadingLetterId) {
+              renderLetterRepliesThread(currentReadingLetterId);
             }
           }
 
@@ -7382,6 +7444,50 @@
                     { tab: 'vent' }
                   );
                   toastParts.push(isPeace ? 'Làm hòa ♥' : 'Xả giận');
+                }
+              } catch (e) {}
+            }
+
+            const nextRepliesJson = String(nextConfig.letter_replies_json || '');
+            if (nextRepliesJson && nextRepliesJson !== prevLetterRepliesJson) {
+              try {
+                const prevMap = prevLetterRepliesJson ? JSON.parse(prevLetterRepliesJson) : {};
+                const nextMap = JSON.parse(nextRepliesJson);
+                if (nextMap && typeof nextMap === 'object') {
+                  let latestNewReply = null;
+                  let latestLetterId = '';
+                  Object.keys(nextMap).forEach((lid) => {
+                    const prevArr = Array.isArray(prevMap[lid]) ? prevMap[lid] : [];
+                    const prevIds = new Set(prevArr.map((r) => r && r.id));
+                    const nextArr = Array.isArray(nextMap[lid]) ? nextMap[lid] : [];
+                    nextArr.forEach((r) => {
+                      if (r && r.id && !prevIds.has(r.id)) {
+                        if (!latestNewReply || (r.createdAt || 0) >= (latestNewReply.createdAt || 0)) {
+                          latestNewReply = r;
+                          latestLetterId = lid;
+                        }
+                      }
+                    });
+                  });
+                  if (latestNewReply) {
+                    const matchedLtr = (appData.letters || []).find((x) => x.id === latestLetterId);
+                    const ltrTitle = (matchedLtr && matchedLtr.title) || 'Tâm thư';
+                    pushNotifFeedItem({
+                      key: 'live_sync_ltr_reply_' + latestNewReply.id,
+                      tag: 'Hồi âm thư',
+                      title: `${latestNewReply.sender || 'Người thương'} vừa hồi âm tâm thư ♥`,
+                      body: `"${ltrTitle}" • ${latestNewReply.text || ''}`,
+                      dateLabel: latestNewReply.dateLabel || formatVNDate(todayISO()),
+                      actionTab: 'letters',
+                      letterId: latestLetterId
+                    });
+                    sendLocalNotification(
+                      `${latestNewReply.sender || 'Người thương'} vừa hồi âm tâm thư 💌`,
+                      `"${ltrTitle}": ${latestNewReply.text || ''}`,
+                      { tab: 'letters', letterId: latestLetterId }
+                    );
+                    toastParts.push('Hồi âm thư ♥');
+                  }
                 }
               } catch (e) {}
             }
@@ -11599,6 +11705,7 @@
                     <h3 class="text-[13.5px] sm:text-[14px] font-bold text-ink leading-snug line-clamp-2">${esc(ltr.title)}</h3>
                     <p class="text-[11px] font-medium text-sub">Mở: ${formatVNDate(ltr.unlock_date)}</p>
                     <p class="text-[10px] font-semibold ${unlocked ? 'text-berryDark' : 'text-sub/80'} truncate">♥ Từ ${esc(ltr.sender || 'Hai đứa')}</p>
+                    ${(unlocked && getRepliesForLetter(ltr.id).length > 0) ? `<span class="ltr-reply-pill-badge">💬 ${getRepliesForLetter(ltr.id).length} hồi âm</span>` : ''}
                   </div>
                 </div>
               </article>
@@ -13586,12 +13693,232 @@
       }
     }
 
+    const LETTER_REPLIES_KEY = 'phat_vy_letter_replies_v1';
+    let currentReadingLetterId = '';
+    let letterReplySenderName = '';
+
+    function getLetterRepliesMap() {
+      let localMap = {};
+      try {
+        const raw = JSON.parse(localStorage.getItem(LETTER_REPLIES_KEY) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) localMap = raw;
+      } catch (e) {}
+
+      let remoteMap = {};
+      try {
+        const cfg = (appData && appData.config) || {};
+        if (cfg.letter_replies_json) {
+          const parsed = JSON.parse(cfg.letter_replies_json);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) remoteMap = parsed;
+        }
+      } catch (e) {}
+
+      const merged = {};
+      const allIds = new Set([...Object.keys(localMap), ...Object.keys(remoteMap)]);
+      allIds.forEach((lid) => {
+        const seen = new Set();
+        const combined = [
+          ...(Array.isArray(remoteMap[lid]) ? remoteMap[lid] : []),
+          ...(Array.isArray(localMap[lid]) ? localMap[lid] : [])
+        ].filter((r) => {
+          if (!r || !r.id || seen.has(r.id)) return false;
+          seen.add(r.id);
+          return true;
+        }).sort((a, b) => (Number(a.createdAt || 0) - Number(b.createdAt || 0)));
+        if (combined.length > 0) merged[lid] = combined;
+      });
+      return merged;
+    }
+
+    function getRepliesForLetter(letterId) {
+      if (!letterId) return [];
+      const map = getLetterRepliesMap();
+      return Array.isArray(map[letterId]) ? map[letterId] : [];
+    }
+
+    async function persistLetterRepliesMap(mapObj) {
+      // Giữ gọn tối đa 30 hồi âm mới nhất mỗi thư để tối ưu tốc độ đồng bộ
+      const cleaned = {};
+      Object.keys(mapObj || {}).forEach((lid) => {
+        const arr = Array.isArray(mapObj[lid]) ? mapObj[lid].slice(-30) : [];
+        if (arr.length > 0) cleaned[lid] = arr;
+      });
+      const jsonStr = JSON.stringify(cleaned);
+      try {
+        localStorage.setItem(LETTER_REPLIES_KEY, jsonStr);
+      } catch (e) {}
+      appData.config = { ...(appData.config || {}), letter_replies_json: jsonStr };
+      saveCache();
+      if (currentPin) {
+        await touchSharedSyncStamp({ letter_replies_json: jsonStr });
+      }
+    }
+
+    function selectLetterReplySender(slot) {
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      letterReplySenderName = slot === 2 ? n2 : n1;
+      const b1 = document.getElementById('ltrReplySenderBtn1');
+      const b2 = document.getElementById('ltrReplySenderBtn2');
+      if (b1) b1.classList.toggle('active', slot === 1);
+      if (b2) b2.classList.toggle('active', slot === 2);
+    }
+
+    function insertLetterReplyChip(text) {
+      const el = document.getElementById('letterReplyInput');
+      if (!el) return;
+      const cur = el.value.trim();
+      el.value = cur ? `${cur} ${text}` : text;
+      el.focus();
+    }
+
+    function renderLetterRepliesThread(letterId) {
+      const listEl = document.getElementById('letterReplyThreadList');
+      const countEl = document.getElementById('letterReplyCountBadge');
+      if (!listEl) return;
+
+      const cfg = (appData && appData.config) || {};
+      const n2 = cfg.name_2 || 'Vy';
+      const replies = getRepliesForLetter(letterId);
+
+      if (countEl) {
+        countEl.textContent = `${replies.length} hồi âm`;
+      }
+
+      if (replies.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-paper/80 border border-dashed border-pink-200 px-3.5 py-3 text-center text-xs text-sub">
+            Chưa có hồi âm nào — viết vài dòng đáp lại tâm thư này nhé ♥
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = replies.map((r) => {
+        const isP2 = r.sender === n2;
+        const icon = isP2 ? '🐰' : '🐻';
+        const timeText = r.dateLabel
+          ? `${r.dateLabel}${r.timeLabel ? ' • ' + r.timeLabel : ''}`
+          : (r.timeLabel || '');
+        return `
+          <div class="ltr-reply-bubble ${isP2 ? 'is-p2' : 'is-p1'} space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-xs leading-none">${icon}</span>
+                <span class="text-xs font-bold text-ink truncate">${esc(r.sender || 'Hai đứa')}</span>
+                ${timeText ? `<span class="text-[10.5px] text-sub shrink-0">${esc(timeText)}</span>` : ''}
+              </div>
+              <button type="button" onclick="handleDeleteLetterReply('${esc(letterId)}', '${esc(r.id)}')" title="Xóa hồi âm" aria-label="Xóa hồi âm" class="w-5 h-5 rounded-full hover:bg-white/80 text-[10px] text-sub hover:text-red-500 flex items-center justify-center shrink-0 transition">✕</button>
+            </div>
+            <p class="text-[13.5px] text-ink leading-relaxed whitespace-pre-line break-words">${esc(r.text || '')}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleSendLetterReply(e, letterId) {
+      e.preventDefault();
+      const input = document.getElementById('letterReplyInput');
+      const text = (input && input.value.trim()) || '';
+      if (!text) {
+        showToast('Hãy viết vài dòng hồi âm trước khi gửi nhé ♥');
+        return;
+      }
+
+      const btn = document.getElementById('letterReplySubmitBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Đang gửi...';
+      }
+
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      const sender = letterReplySenderName || n1;
+      const partnerName = sender === n1 ? n2 : n1;
+      const ltr = (appData.letters || []).find((x) => x.id === letterId);
+      const ltrTitle = (ltr && ltr.title) || 'Tâm thư';
+
+      const newReply = {
+        id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        sender: sender,
+        text: text,
+        dateLabel: formatVNDate(todayISO()).slice(0, 5),
+        timeLabel: nowTimeHHMM(),
+        createdAt: Date.now()
+      };
+
+      // 1. Optimistic UI: hiện ngay hồi âm trong luồng & xóa ô nhập
+      const map = getLetterRepliesMap();
+      const list = Array.isArray(map[letterId]) ? [...map[letterId]] : [];
+      list.push(newReply);
+      map[letterId] = list;
+
+      if (input) input.value = '';
+      renderLetterRepliesThread(letterId);
+      const threadBox = document.getElementById('letterReplyThreadList');
+      if (threadBox) {
+        threadBox.lastElementChild && threadBox.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      try {
+        await persistLetterRepliesMap(map);
+        renderLetters();
+
+        if (currentPin) {
+          const pushTitle = `${sender} vừa hồi âm tâm thư 💌`;
+          const pushBody = `"${ltrTitle}": ${text.slice(0, 100)}`;
+          apiPost({
+            action: 'addNotification',
+            pin: currentPin,
+            device_id: getOrCreateDeviceId(),
+            payload: {
+              tag: 'Hồi âm thư',
+              title: pushTitle,
+              body: pushBody,
+              actionTab: 'letters',
+              letterId: letterId
+            }
+          }).catch(() => {});
+          triggerPartnerPushNotification(pushTitle, pushBody, { tab: 'letters', letterId: letterId });
+        }
+        showToast(`Đã gửi hồi âm & báo cho ${partnerName} ♥`);
+      } catch (err) {
+        showToast('Lỗi đồng bộ hồi âm: ' + err.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Gửi hồi âm ♥';
+        }
+      }
+    }
+
+    async function handleDeleteLetterReply(letterId, replyId) {
+      if (!confirm('Xóa hồi âm này?')) return;
+      const map = getLetterRepliesMap();
+      const prevArr = Array.isArray(map[letterId]) ? map[letterId] : [];
+      map[letterId] = prevArr.filter((r) => r && r.id !== replyId);
+      renderLetterRepliesThread(letterId);
+      await persistLetterRepliesMap(map);
+      renderLetters();
+      showToast('Đã xóa hồi âm');
+    }
+
     function openLetterRead(id) {
       const ltr = (appData.letters || []).find(item => item.id === id);
       if (!ltr || !isLetterUnlocked(ltr.unlock_date)) return;
 
+      currentReadingLetterId = id;
+      const cfg = (appData && appData.config) || {};
+      const n1 = cfg.name_1 || 'Phát';
+      const n2 = cfg.name_2 || 'Vy';
+      // Mặc định chọn người nhận lá thư làm người hồi âm
+      const defaultReplySlot = ltr.sender === n1 ? 2 : 1;
+      letterReplySenderName = defaultReplySlot === 2 ? n2 : n1;
+
       document.getElementById('letterReadContent').innerHTML = `
-        <div class="p-5 space-y-4">
+        <div class="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-2.5 min-w-0">
               <span class="ltr-wax-seal mt-0.5">♥</span>
@@ -13613,16 +13940,63 @@
             </div>
           </div>
 
+          <!-- Khu vực Hồi âm tâm thư -->
+          <div class="ltr-reply-section space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm leading-none">💌</span>
+                <h4 class="text-sm font-bold text-ink">Hồi âm tâm thư</h4>
+              </div>
+              <span id="letterReplyCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-berryDark text-[11px] font-bold">0 hồi âm</span>
+            </div>
+
+            <div id="letterReplyThreadList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+
+            <form onsubmit="handleSendLetterReply(event, '${esc(ltr.id)}')" class="pt-2 border-t border-dashed border-pink-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11.5px] font-semibold text-sub">Người hồi âm:</span>
+                <div class="dl4-seg-wrap">
+                  <button type="button" id="ltrReplySenderBtn1" onclick="selectLetterReplySender(1)" class="dl4-seg-btn ${defaultReplySlot === 1 ? 'active' : ''}">
+                    <span>🐻</span>
+                    <span>${esc(n1)}</span>
+                  </button>
+                  <button type="button" id="ltrReplySenderBtn2" onclick="selectLetterReplySender(2)" class="dl4-seg-btn ${defaultReplySlot === 2 ? 'active' : ''}">
+                    <span>🐰</span>
+                    <span>${esc(n2)}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" onclick="insertLetterReplyChip('Yêu thương nhiều lắm ♥')" class="ltr-reply-chip">Yêu nhiều ♥</button>
+                <button type="button" onclick="insertLetterReplyChip('Đọc mà cảm động quá đi 🥺')" class="ltr-reply-chip">Cảm động quá 🥺</button>
+                <button type="button" onclick="insertLetterReplyChip('Ôm một cái thật chặt nè 🧸')" class="ltr-reply-chip">Ôm một cái 🧸</button>
+                <button type="button" onclick="insertLetterReplyChip('Mãi bên nhau nhé ✨')" class="ltr-reply-chip">Mãi bên nhau ✨</button>
+              </div>
+
+              <textarea id="letterReplyInput" rows="2" maxlength="500" placeholder="Viết lời hồi âm cho lá thư này..." class="dl4-textarea"></textarea>
+
+              <div class="flex items-center justify-end">
+                <button id="letterReplySubmitBtn" type="submit" class="px-4 py-2 rounded-full text-white text-xs font-bold shadow-[0_5px_14px_rgba(216,101,145,0.28)] hover:brightness-105 active:scale-95 transition" style="background: linear-gradient(90deg, var(--pink-main) 0%, var(--pink-deep) 100%);">
+                  Gửi hồi âm ♥
+                </button>
+              </div>
+            </form>
+          </div>
+
           <div class="pt-1 flex justify-between items-center">
             <button type="button" onclick="handleDeleteLetter('${esc(ltr.id)}')" class="text-xs text-red-500 hover:underline">Xóa thư</button>
-            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-2 rounded-full bg-berry text-white text-xs font-semibold hover:bg-berryDark transition">Đóng thư</button>
+            <button type="button" onclick="closeLetterReadModal()" class="px-4 py-2 rounded-full bg-blush text-berryDark text-xs font-semibold hover:bg-berry hover:text-white transition">Đóng thư</button>
           </div>
         </div>
       `;
+
+      renderLetterRepliesThread(id);
       document.getElementById('letterReadModal').classList.remove('hidden');
     }
 
     function closeLetterReadModal() {
+      currentReadingLetterId = '';
       document.getElementById('letterReadModal').classList.add('hidden');
     }
 
@@ -13632,6 +14006,11 @@
         const res = await apiPost({ action: 'deleteLetter', pin: currentPin, id: id });
         if (res.ok) {
           appData.letters = (appData.letters || []).filter(item => item.id !== id);
+          const rMap = getLetterRepliesMap();
+          if (rMap[id]) {
+            delete rMap[id];
+            persistLetterRepliesMap(rMap).catch(() => {});
+          }
           recordServerStamp(res.updated_at);
           closeLetterReadModal();
           renderAll();
