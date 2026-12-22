@@ -5975,7 +5975,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.56';
+    const APP_BUILD_VERSION = '2026.12.18.57';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -8644,10 +8644,31 @@
         return;
       }
 
-      // Thiết bị mở lần đầu (chưa có cache)
+      // Thiết bị mở lần đầu (chưa có cache) — có timeout 5s để không bao giờ treo Splash
       syncSplashLoveInfo('Đang kết nối dữ liệu nhật ký...');
+      const bootFallbackTimer = setTimeout(() => {
+        if (splashNextAction === 'lock' || splashNextAction === 'setup') {
+          const st = document.getElementById('splashStatusText');
+          if (st && st.textContent.includes('Đang kết nối')) {
+            splashNextAction = 'lock';
+            syncSplashLoveInfo('Kết nối hơi chậm — chạm "Bắt đầu ngay" để mở khóa PIN ♥');
+          }
+        }
+      }, 5000);
+
       try {
-        const boot = await apiGet({ action: 'bootstrap' });
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const abortId = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        const url = new URL(API_URL);
+        url.searchParams.set('action', 'bootstrap');
+        const res = await fetch(url.toString(), {
+          method: 'GET',
+          signal: controller ? controller.signal : undefined
+        });
+        if (abortId) clearTimeout(abortId);
+        clearTimeout(bootFallbackTimer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const boot = await res.json();
         if (boot && boot.ok) {
           bootstrapMeta = boot;
           syncSplashLoveInfo('Sẵn sàng mở trang nhật ký của hai đứa');
@@ -8657,10 +8678,15 @@
             splashNextAction = 'setup';
             return;
           }
+        } else {
+          splashNextAction = 'lock';
+          syncSplashLoveInfo('Chạm "Bắt đầu ngay" để nhập mã PIN ♥');
+          return;
         }
       } catch (e) {
-        splashNextAction = 'setup';
-        syncSplashLoveInfo('Chạm "Bắt đầu ngay" để thiết lập');
+        clearTimeout(bootFallbackTimer);
+        splashNextAction = 'lock';
+        syncSplashLoveInfo('Không tải được dữ liệu tự động — chạm "Bắt đầu ngay" để mở PIN ♥');
         return;
       }
 
@@ -8674,7 +8700,6 @@
 
       splashNextAction = 'lock';
       syncSplashLoveInfo('Chạm "Bắt đầu ngay" để nhập mã PIN ♥');
-    });
 
     function updateNavActive(activeKey) {
       currentNavKey = activeKey;
