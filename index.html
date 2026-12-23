@@ -11,6 +11,9 @@
   <meta name="apple-mobile-web-app-title" content="Nhật Ký Yêu" />
   <meta name="mobile-web-app-capable" content="yes">
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="./icon-192.png" />
+  <link id="favicon16Link" rel="icon" type="image/png" sizes="16x16" href="./icon-192.png" />
+  <link id="shortcutIconLink" rel="shortcut icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3066,162 +3069,155 @@
     }
 
 
-/* ===== FULL SEASONAL UI THEME: NOEL & TET (v62) ===== */
+/* ===== FULL SEASONAL UI THEME + CHIBI STICKERS: NOEL & TET (v63) ===== */
 body.season-noel {
-  --pink-bg: #fff5f5;
-  --pink-soft: #fde8e8;
-  --pink-mid: #f3b5b5;
-  --pink-main: #c83e4d;
-  --pink-deep: #8e1e2b;
-  --pink-ink: #352224;
-  --pink-muted: #7f5d61;
-  --pink-line: #f0d0d0;
+  --pink-bg: #fff3f5 !important;
+  --pink-soft: #fde2e7 !important;
+  --pink-mid: #f3a6b6 !important;
+  --pink-main: #c83e4d !important;
+  --pink-deep: #8e1e2b !important;
+  --pink-ink: #382126 !important;
+  --pink-muted: #845963 !important;
+  --pink-line: #f2c7d0 !important;
   --season-accent: #1e6b45;
-  --season-gold: #d9a036;
-  background-color: #fff5f5;
+  --season-gold: #e5a93c;
+  background-color: #fff3f5 !important;
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(200, 62, 77, 0.08) 0%, transparent 36%),
-    radial-gradient(circle at 88% 12%, rgba(30, 107, 69, 0.08) 0%, transparent 38%),
-    radial-gradient(circle at 50% 96%, rgba(217, 160, 54, 0.09) 0%, transparent 40%);
-  background-attachment: fixed;
+    radial-gradient(circle at 10% 10%, rgba(200, 62, 77, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 90% 14%, rgba(30, 107, 69, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(229, 169, 60, 0.16) 0%, transparent 44%) !important;
+  background-attachment: fixed !important;
 }
 
 body.season-tet {
-  --pink-bg: #fff7ed;
-  --pink-soft: #ffedd5;
-  --pink-mid: #f6ba7a;
-  --pink-main: #c81e1e;
-  --pink-deep: #991b1b;
-  --pink-ink: #3f1814;
-  --pink-muted: #8c5342;
-  --pink-line: #f9d4a6;
+  --pink-bg: #fff6ea !important;
+  --pink-soft: #ffe8cc !important;
+  --pink-mid: #f5b36b !important;
+  --pink-main: #c81e1e !important;
+  --pink-deep: #991b1b !important;
+  --pink-ink: #3f1814 !important;
+  --pink-muted: #8c5342 !important;
+  --pink-line: #f8cfa0 !important;
   --season-accent: #d97706;
   --season-gold: #f59e0b;
-  background-color: #fff7ed;
+  background-color: #fff6ea !important;
   background-image:
-    radial-gradient(circle at 10% 8%, rgba(200, 30, 30, 0.09) 0%, transparent 36%),
-    radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.12) 0%, transparent 38%),
-    radial-gradient(circle at 50% 96%, rgba(200, 30, 30, 0.07) 0%, transparent 42%);
-  background-attachment: fixed;
+    radial-gradient(circle at 10% 10%, rgba(200, 30, 30, 0.13) 0%, transparent 38%),
+    radial-gradient(circle at 90% 12%, rgba(245, 158, 11, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(200, 30, 30, 0.10) 0%, transparent 44%) !important;
+  background-attachment: fixed !important;
 }
 
-/* Header & Cards restyled to Noel */
+#seasonalChibiLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.chibi-sticker {
+  position: fixed;
+  width: 66px;
+  height: 66px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(142, 30, 43, 0.14), 0 0 0 1.5px rgba(200, 62, 77, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.chibi-sticker .chibi-face {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.08));
+}
+.chibi-sticker .chibi-tag {
+  margin-top: 2px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 1px 5px;
+  border-radius: 9999px;
+  background: #fde8ec;
+  color: #8e1e2b;
+}
+body.season-tet .chibi-sticker {
+  box-shadow: 0 8px 20px rgba(153, 27, 27, 0.15), 0 0 0 1.5px rgba(217, 119, 6, 0.25);
+}
+body.season-tet .chibi-sticker .chibi-tag {
+  background: #ffedd5;
+  color: #991b1b;
+}
+.chibi-sticker.pos-tl { top: 68px; left: 10px; transform: rotate(-11deg); }
+.chibi-sticker.pos-tr { top: 76px; right: 10px; transform: rotate(10deg); }
+.chibi-sticker.pos-ml { top: 44%; left: 8px; transform: rotate(-7deg); opacity: 0.85; }
+.chibi-sticker.pos-mr { top: 56%; right: 8px; transform: rotate(9deg); opacity: 0.85; }
+.chibi-sticker.pos-bl { bottom: 104px; left: 12px; transform: rotate(8deg); }
+.chibi-sticker.pos-br { bottom: 108px; right: 12px; transform: rotate(-9deg); }
+
 body.season-noel header {
-  background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(253,232,232,0.92) 100%);
-  border: 1px solid #f0c4c4;
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(253,226,231,0.94) 100%) !important;
+  border: 1.5px solid #ebb8c4 !important;
   border-radius: 22px;
   padding: 8px 10px;
-  box-shadow: 0 8px 20px rgba(142, 30, 43, 0.08);
+  box-shadow: 0 8px 20px rgba(142, 30, 43, 0.1);
 }
 body.season-noel #headerAppIconBox {
   background: linear-gradient(135deg, #c83e4d 0%, #1e6b45 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 10px rgba(30, 107, 69, 0.25);
 }
 body.season-noel .hm-polaroid {
-  border-color: #e8c0c0;
-  box-shadow: 0 14px 34px rgba(142, 30, 43, 0.14), 0 0 0 3px rgba(30, 107, 69, 0.06);
+  border-color: #e6b4be !important;
+  box-shadow: 0 14px 34px rgba(142, 30, 43, 0.16), 0 0 0 3px rgba(30, 107, 69, 0.08) !important;
 }
 body.season-noel .hm-tape {
-  background: repeating-linear-gradient(
-    -45deg,
-    #c83e4d,
-    #c83e4d 8px,
-    #1e6b45 8px,
-    #1e6b45 16px
-  );
-  color: #ffffff;
-  border-color: rgba(255,255,255,0.7);
+  background: repeating-linear-gradient(-45deg, #c83e4d, #c83e4d 8px, #1e6b45 8px, #1e6b45 16px) !important;
+  color: #ffffff !important;
 }
 body.season-noel .hm-ribbon-center {
-  background: linear-gradient(90deg, #1e6b45 0%, #c83e4d 55%, #8e1e2b 100%);
-  box-shadow: 0 5px 14px rgba(142, 30, 43, 0.28);
-}
-body.season-noel .hm-ribbon-inner,
-body.season-noel .hm-stat-inner,
-body.season-noel .v6-card {
-  border-color: rgba(30, 107, 69, 0.22);
+  background: linear-gradient(90deg, #1e6b45 0%, #c83e4d 55%, #8e1e2b 100%) !important;
 }
 body.season-noel #bottomNav {
-  background: rgba(255, 250, 250, 0.96);
-  border-color: #e7c2c2;
-  box-shadow: 0 12px 30px rgba(142, 30, 43, 0.14);
+  background: rgba(255, 248, 250, 0.96) !important;
+  border-color: #e6b8c2 !important;
 }
 body.season-noel .nav-add-btn {
-  background: linear-gradient(145deg, #d9534f 0%, #c83e4d 52%, #1e6b45 100%);
-  box-shadow: 0 8px 20px rgba(200, 62, 77, 0.4), 0 0 0 4px rgba(30, 107, 69, 0.14);
+  background: linear-gradient(145deg, #e05a68 0%, #c83e4d 52%, #1e6b45 100%) !important;
 }
 body.season-noel .pin1-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fff4f4 68%, #eef7f2 100%);
-  border-color: #f0c9c9;
-  box-shadow: 0 22px 54px rgba(142, 30, 43, 0.16);
-}
-body.season-noel .pin1-key {
-  background: #f9e6e6;
-  color: #352224;
-}
-body.season-noel .pin1-cell.filled {
-  background: #e6f4ec;
-  border-color: #1e6b45;
-  color: #1e6b45;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f4 65%, #eaf7f0 100%) !important;
+  border-color: #eebec8 !important;
 }
 
-/* Header & Cards restyled to Tet */
 body.season-tet header {
-  background: linear-gradient(135deg, rgba(255,250,235,0.96) 0%, rgba(254,226,226,0.92) 100%);
-  border: 1px solid #f6c478;
+  background: linear-gradient(135deg, rgba(255,250,235,0.96) 0%, rgba(254,226,226,0.92) 100%) !important;
+  border: 1.5px solid #f4be6b !important;
   border-radius: 22px;
   padding: 8px 10px;
-  box-shadow: 0 8px 20px rgba(153, 27, 27, 0.1);
 }
 body.season-tet #headerAppIconBox {
   background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%) !important;
   color: #fff7ed !important;
-  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.28);
 }
 body.season-tet .hm-polaroid {
-  border-color: #f5b963;
-  box-shadow: 0 14px 34px rgba(153, 27, 27, 0.14), 0 0 0 3px rgba(245, 158, 11, 0.14);
-}
-body.season-tet .hm-tape {
-  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #f59e0b 100%);
-  color: #fef3c7;
-  border-color: rgba(255,255,255,0.8);
+  border-color: #f3b55c !important;
 }
 body.season-tet .hm-ribbon-center {
-  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 55%, #d97706 100%);
-  box-shadow: 0 5px 14px rgba(185, 28, 28, 0.28);
-}
-body.season-tet .hm-ribbon-inner,
-body.season-tet .hm-stat-inner,
-body.season-tet .v6-card {
-  border-color: rgba(217, 119, 6, 0.34);
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 55%, #d97706 100%) !important;
 }
 body.season-tet #bottomNav {
-  background: rgba(255, 250, 242, 0.96);
-  border-color: #f5c781;
-  box-shadow: 0 12px 30px rgba(153, 27, 27, 0.14);
+  background: rgba(255, 249, 240, 0.96) !important;
+  border-color: #f3c176 !important;
 }
 body.season-tet .nav-add-btn {
-  background: linear-gradient(145deg, #f59e0b 0%, #dc2626 55%, #991b1b 100%);
-  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4), 0 0 0 4px rgba(245, 158, 11, 0.2);
-}
-body.season-tet .pin1-card {
-  background: linear-gradient(180deg, #fffdf7 0%, #fff2e0 65%, #fee2e2 100%);
-  border-color: #f5c478;
-  box-shadow: 0 22px 54px rgba(153, 27, 27, 0.16);
-}
-body.season-tet .pin1-key {
-  background: #ffedd5;
-  color: #451a1a;
-}
-body.season-tet .pin1-cell.filled {
-  background: #fee2e2;
-  border-color: #d97706;
-  color: #b91c1c;
+  background: linear-gradient(145deg, #f59e0b 0%, #dc2626 55%, #991b1b 100%) !important;
 }
 
-/* Top Seasonal Banner Card (clean static festive header, no heavy falling overlay) */
 .season-top-card {
   display: flex;
   align-items: center;
@@ -3248,32 +3244,21 @@ body.season-tet .season-top-card {
   border-radius: 9999px;
   font-size: 10px;
   font-weight: 800;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.24);
   color: #ffffff;
   white-space: nowrap;
 }
-/* Festive Garland Strip */
 .season-garland {
   height: 10px;
   border-radius: 9999px;
   margin-top: 6px;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 body.season-noel .season-garland {
-  background: repeating-linear-gradient(
-    90deg,
-    #1e6b45 0px, #1e6b45 14px,
-    #c83e4d 14px, #c83e4d 28px,
-    #f6c959 28px, #f6c959 38px
-  );
+  background: repeating-linear-gradient(90deg, #1e6b45 0px, #1e6b45 14px, #c83e4d 14px, #c83e4d 28px, #f6c959 28px, #f6c959 38px);
 }
 body.season-tet .season-garland {
-  background: repeating-linear-gradient(
-    90deg,
-    #b91c1c 0px, #b91c1c 18px,
-    #f59e0b 18px, #f59e0b 32px,
-    #fef08a 32px, #fef08a 38px
-  );
+  background: repeating-linear-gradient(90deg, #b91c1c 0px, #b91c1c 18px, #f59e0b 18px, #f59e0b 32px, #fef08a 32px, #fef08a 38px);
 }
 
 </style>
@@ -6186,7 +6171,7 @@ body.season-tet .season-garland {
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.62';
+    const APP_BUILD_VERSION = '2026.12.18.64';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -6374,6 +6359,14 @@ body.season-tet .season-garland {
       root.setProperty('--pink-ink', ink);
       root.setProperty('--pink-muted', muted);
       root.setProperty('--pink-line', line);
+
+      const activeSeason = document.body.classList.contains('season-noel')
+        ? 'noel'
+        : (document.body.classList.contains('season-tet') ? 'tet' : '');
+      if (activeSeason) {
+        applySeasonalTheme(activeSeason);
+        return;
+      }
 
       const metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) metaTheme.setAttribute('content', bg);
@@ -16117,7 +16110,7 @@ body.season-tet .season-garland {
       syncSettingsDesignUI();
     };
 
-/* ===== FULL SEASONAL UI THEME (NOEL & TET + SPLASH, v62) ===== */
+/* ===== FULL SEASONAL UI THEME + CHIBI STICKERS (v63) ===== */
 const SEASON_OVERRIDE_KEY = 'phat_vy_season_override_v1';
 const TET_RANGES = [
   { start: '2026-02-08', end: '2026-02-26' },
@@ -16125,8 +16118,26 @@ const TET_RANGES = [
   { start: '2028-01-16', end: '2028-02-05' }
 ];
 const SPLASH_DEFAULT_BG = "radial-gradient(circle at 18% 18%, #fbd7e6 0%, transparent 48%), radial-gradient(circle at 86% 24%, #ffe5f0 0%, transparent 52%), radial-gradient(circle at 22% 84%, #fad4e5 0%, transparent 50%), linear-gradient(160deg, #fff7fa 0%, #fdeef5 52%, #fbdce9 100%)";
-const SPLASH_NOEL_BG = "radial-gradient(circle at 16% 16%, #fecaca 0%, transparent 46%), radial-gradient(circle at 86% 20%, #bbf7d0 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fde68a 0%, transparent 46%), linear-gradient(160deg, #fff5f5 0%, #fee2e2 48%, #dcfce7 100%)";
-const SPLASH_TET_BG = "radial-gradient(circle at 16% 16%, #fde68a 0%, transparent 46%), radial-gradient(circle at 86% 20%, #fecaca 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fed7aa 0%, transparent 46%), linear-gradient(160deg, #fff8eb 0%, #ffedd5 48%, #fee2e2 100%)";
+const SPLASH_NOEL_BG = "radial-gradient(circle at 16% 16%, #fecdd3 0%, transparent 46%), radial-gradient(circle at 86% 20%, #bbf7d0 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fde68a 0%, transparent 46%), linear-gradient(160deg, #fff3f5 0%, #fde2e7 48%, #dcfce7 100%)";
+const SPLASH_TET_BG = "radial-gradient(circle at 16% 16%, #fde68a 0%, transparent 46%), radial-gradient(circle at 86% 20%, #fecaca 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fed7aa 0%, transparent 46%), linear-gradient(160deg, #fff6ea 0%, #ffedd5 48%, #fee2e2 100%)";
+
+const NOEL_CHIBI_STICKERS = [
+  { pos: 'pos-tl', face: '🎅', tag: 'Santa' },
+  { pos: 'pos-tr', face: '🦌', tag: 'Rudolph' },
+  { pos: 'pos-ml', face: '🎄', tag: 'Noel' },
+  { pos: 'pos-mr', face: '⛄', tag: 'Snowy' },
+  { pos: 'pos-bl', face: '🧸', tag: 'Gift' },
+  { pos: 'pos-br', face: '🔔', tag: 'Chime' }
+];
+
+const TET_CHIBI_STICKERS = [
+  { pos: 'pos-tl', face: '🧧', tag: 'Lì xì' },
+  { pos: 'pos-tr', face: '🏮', tag: 'Đèn lồng' },
+  { pos: 'pos-ml', face: '🌸', tag: 'Hoa đào' },
+  { pos: 'pos-mr', face: '🌼', tag: 'Hoa mai' },
+  { pos: 'pos-bl', face: '🦁', tag: 'Múa lân' },
+  { pos: 'pos-br', face: '🍊', tag: 'Cát tường' }
+];
 
 function detectCurrentSeason() {
   try {
@@ -16143,6 +16154,26 @@ function detectCurrentSeason() {
   return 'off';
 }
 
+function renderChibiStickerLayer(mode) {
+  let layer = document.getElementById('seasonalChibiLayer');
+  if (mode === 'off') {
+    if (layer) layer.remove();
+    return;
+  }
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'seasonalChibiLayer';
+    document.body.appendChild(layer);
+  }
+  const list = mode === 'tet' ? TET_CHIBI_STICKERS : NOEL_CHIBI_STICKERS;
+  layer.innerHTML = list.map((s) => `
+    <div class="chibi-sticker ${s.pos}">
+      <span class="chibi-face">${s.face}</span>
+      <span class="chibi-tag">${s.tag}</span>
+    </div>
+  `).join('');
+}
+
 function applySeasonalSplash(mode) {
   const splash = document.getElementById('splashWave');
   const titleEl = document.getElementById('splashCoupleTitle');
@@ -16151,12 +16182,12 @@ function applySeasonalSplash(mode) {
 
   if (mode === 'noel') {
     splash.style.background = SPLASH_NOEL_BG;
-    if (titleEl) titleEl.innerHTML = 'Giáng sinh an lành,<br/>ấm áp bên nhau. 🎄';
-    if (sinceEl) sinceEl.innerHTML = 'Chúc hai đứa một mùa Noel<br/>tràn ngập niềm vui và yêu thương.';
+    if (titleEl) titleEl.innerHTML = 'Giáng sinh an lành,<br/>ấm áp bên nhau. 🎅🎄';
+    if (sinceEl) sinceEl.innerHTML = 'Chúc hai đứa một mùa Noel<br/>nhiều sticker chibi &amp; yêu thương.';
   } else if (mode === 'tet') {
     splash.style.background = SPLASH_TET_BG;
-    if (titleEl) titleEl.innerHTML = 'Chúc mừng năm mới,<br/>vạn sự như ý. 🧧';
-    if (sinceEl) sinceEl.innerHTML = 'Xuân mới bình an, sung túc,<br/>cùng nhau viết thêm thật nhiều kỷ niệm.';
+    if (titleEl) titleEl.innerHTML = 'Chúc mừng năm mới,<br/>vạn sự như ý. 🧧🌸';
+    if (sinceEl) sinceEl.innerHTML = 'Xuân mới bình an, sung túc,<br/>cùng nhau đón thêm thật nhiều kỷ niệm.';
   } else {
     splash.style.background = SPLASH_DEFAULT_BG;
     if (titleEl) titleEl.innerHTML = 'Góc nhỏ lưu giữ<br/>yêu thương.';
@@ -16183,8 +16214,8 @@ function injectSeasonalBanner(mode) {
     wrap.innerHTML = `
       <div class="season-top-card">
         <div class="min-w-0">
-          <p class="truncate text-[13px] font-bold">🎄 Giáng Sinh An Lành</p>
-          <p class="text-[10.5px] opacity-90 font-normal truncate">Giao diện lễ hội Noel • Đỏ thông &amp; Vàng ấm</p>
+          <p class="truncate text-[13px] font-bold">🎅 Giáng Sinh Chibi • Ấm Áp Bên Nhau</p>
+          <p class="text-[10.5px] opacity-90 font-normal truncate">Nền Noel đỏ-xanh + bộ sticker chibi dễ thương</p>
         </div>
         <span class="season-top-tag">NOEL</span>
       </div>
@@ -16194,8 +16225,8 @@ function injectSeasonalBanner(mode) {
     wrap.innerHTML = `
       <div class="season-top-card">
         <div class="min-w-0">
-          <p class="truncate text-[13px] font-bold">🧧 Chúc Mừng Năm Mới</p>
-          <p class="text-[10.5px] opacity-90 font-normal truncate">Giao diện Tết • Đỏ son &amp; Vàng mai</p>
+          <p class="truncate text-[13px] font-bold">🧧 Tết Chibi • Vạn Sự Như Ý</p>
+          <p class="text-[10.5px] opacity-90 font-normal truncate">Nền Tết đỏ-vàng + bộ sticker chibi đầu xuân</p>
         </div>
         <span class="season-top-tag">TẾT</span>
       </div>
@@ -16205,25 +16236,49 @@ function injectSeasonalBanner(mode) {
   homeTab.prepend(wrap);
 }
 
+function applySeasonalFaviconFolder(mode) {
+  const folder = mode === 'noel' ? 'noel' : (mode === 'tet' ? 'tet' : '');
+  const v = typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : 'v64';
+  const f32 = document.getElementById('faviconLink');
+  const f16 = document.getElementById('favicon16Link');
+  const fico = document.getElementById('shortcutIconLink');
+  const apple = document.getElementById('appleTouchIconLink');
+  if (folder) {
+    if (f32) f32.href = `./favicon/${folder}/favicon-32x32.png?v=${v}`;
+    if (f16) f16.href = `./favicon/${folder}/favicon-16x16.png?v=${v}`;
+    if (fico) fico.href = `./favicon/${folder}/favicon.ico?v=${v}`;
+    const hasCustomIcon = typeof appearance !== 'undefined' && appearance.iconType === 'image' && appearance.iconValue;
+    if (apple && !hasCustomIcon) {
+      apple.href = `./favicon/${folder}/apple-touch-icon.png?v=${v}`;
+    }
+  } else {
+    if (f32) f32.href = `./icon-192.png?v=${v}`;
+    if (f16) f16.href = `./icon-192.png?v=${v}`;
+    if (fico) fico.href = `./icon-192.png?v=${v}`;
+    const hasCustomIcon = typeof appearance !== 'undefined' && appearance.iconType === 'image' && appearance.iconValue;
+    if (apple && !hasCustomIcon) {
+      apple.href = `./apple-touch-icon.png?v=${v}`;
+    }
+  }
+}
+
 function applySeasonalTheme(forceMode = '') {
   const mode = forceMode || detectCurrentSeason();
   document.body.classList.remove('season-noel', 'season-tet');
 
-  // Clean up any leftover falling particle layer from v61
-  const oldLayer = document.getElementById('seasonalOverlay');
-  if (oldLayer) oldLayer.remove();
-
   const metaTheme = document.getElementById('metaThemeColor');
   if (mode === 'noel') {
     document.body.classList.add('season-noel');
-    if (metaTheme) metaTheme.setAttribute('content', '#fff5f5');
+    if (metaTheme) metaTheme.setAttribute('content', '#fff3f5');
   } else if (mode === 'tet') {
     document.body.classList.add('season-tet');
-    if (metaTheme) metaTheme.setAttribute('content', '#fff7ed');
+    if (metaTheme) metaTheme.setAttribute('content', '#fff6ea');
   }
 
+  renderChibiStickerLayer(mode);
   injectSeasonalBanner(mode);
   applySeasonalSplash(mode);
+  applySeasonalFaviconFolder(mode);
 }
 
 function setSeasonalModeOverride(mode) {
@@ -16234,10 +16289,10 @@ function setSeasonalModeOverride(mode) {
   applySeasonalTheme();
 }
 
-const _origSyncSplashLoveInfoV62 = typeof syncSplashLoveInfo === 'function' ? syncSplashLoveInfo : null;
-if (_origSyncSplashLoveInfoV62) {
+const _origSyncSplashLoveInfoV63 = typeof syncSplashLoveInfo === 'function' ? syncSplashLoveInfo : null;
+if (_origSyncSplashLoveInfoV63) {
   syncSplashLoveInfo = function (statusMsg) {
-    _origSyncSplashLoveInfoV62(statusMsg);
+    _origSyncSplashLoveInfoV63(statusMsg);
     applySeasonalSplash(detectCurrentSeason());
   };
 }
