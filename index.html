@@ -10,10 +10,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Nhật Ký Yêu" />
   <meta name="mobile-web-app-capable" content="yes">
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="./favicon/default/favicon-32x32.png" />
-  <link id="favicon16Link" rel="icon" type="image/png" sizes="16x16" href="./favicon/default/favicon-16x16.png" />
-  <link id="shortcutIconLink" rel="shortcut icon" href="./favicon/default/favicon.ico" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="/favicon/default/favicon-32x32.png" />
+  <link id="favicon16Link" rel="icon" type="image/png" sizes="16x16" href="/favicon/default/favicon-16x16.png" />
+  <link id="shortcutIconLink" rel="shortcut icon" href="/favicon/default/favicon.ico" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -6171,7 +6171,7 @@ body.season-tet .season-garland {
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.65';
+    const APP_BUILD_VERSION = '2026.12.18.66';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -16236,29 +16236,38 @@ function injectSeasonalBanner(mode) {
   homeTab.prepend(wrap);
 }
 
+let _lastAppliedFaviconKey = '';
+
 function applySeasonalFaviconFolder(mode) {
-  const folder = mode === 'noel' ? 'noel' : (mode === 'tet' ? 'tet' : '');
-  const v = typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : 'v64';
-  const f32 = document.getElementById('faviconLink');
-  const f16 = document.getElementById('favicon16Link');
-  const fico = document.getElementById('shortcutIconLink');
+  const folder = mode === 'noel' ? 'noel' : (mode === 'tet' ? 'tet' : 'default');
+  const v = typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : 'v66';
+  const key = `${folder}:${v}`;
+  if (_lastAppliedFaviconKey === key) return;
+  _lastAppliedFaviconKey = key;
+
+  const png32 = `/favicon/${folder}/favicon-32x32.png?v=${encodeURIComponent(v)}`;
+  const png16 = `/favicon/${folder}/favicon-16x16.png?v=${encodeURIComponent(v)}`;
+  const ico = `/favicon/${folder}/favicon.ico?v=${encodeURIComponent(v)}`;
+
+  document.querySelectorAll('link[rel~="icon"], link[rel="shortcut icon"]').forEach((el) => el.remove());
+
+  const makeLink = (rel, href, sizes, type) => {
+    const el = document.createElement('link');
+    el.rel = rel;
+    if (type) el.type = type;
+    if (sizes) el.sizes = sizes;
+    el.href = href;
+    document.head.appendChild(el);
+  };
+
+  makeLink('icon', png32, '32x32', 'image/png');
+  makeLink('icon', png16, '16x16', 'image/png');
+  makeLink('shortcut icon', ico, '', 'image/x-icon');
+
   const apple = document.getElementById('appleTouchIconLink');
-  if (folder) {
-    if (f32) f32.href = `./favicon/${folder}/favicon-32x32.png?v=${v}`;
-    if (f16) f16.href = `./favicon/${folder}/favicon-16x16.png?v=${v}`;
-    if (fico) fico.href = `./favicon/${folder}/favicon.ico?v=${v}`;
-    const hasCustomIcon = typeof appearance !== 'undefined' && appearance.iconType === 'image' && appearance.iconValue;
-    if (apple && !hasCustomIcon) {
-      apple.href = `./favicon/${folder}/apple-touch-icon.png?v=${v}`;
-    }
-  } else {
-    if (f32) f32.href = `./favicon/default/favicon-32x32.png?v=${v}`;
-    if (f16) f16.href = `./favicon/default/favicon-16x16.png?v=${v}`;
-    if (fico) fico.href = `./favicon/default/favicon.ico?v=${v}`;
-    const hasCustomIcon = typeof appearance !== 'undefined' && appearance.iconType === 'image' && appearance.iconValue;
-    if (apple && !hasCustomIcon) {
-      apple.href = `./favicon/default/apple-touch-icon.png?v=${v}`;
-    }
+  const hasCustomIcon = typeof appearance !== 'undefined' && appearance.iconType === 'image' && appearance.iconValue;
+  if (apple && !hasCustomIcon) {
+    apple.href = `/favicon/${folder}/apple-touch-icon.png?v=${encodeURIComponent(v)}`;
   }
 }
 
