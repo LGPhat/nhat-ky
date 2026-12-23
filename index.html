@@ -3066,60 +3066,214 @@
     }
 
 
-/* ===== SEASONAL THEME: NOEL & TET (AUTO + SPLASH + OVERRIDE) ===== */
+/* ===== FULL SEASONAL UI THEME: NOEL & TET (v62) ===== */
 body.season-noel {
   --pink-bg: #fff5f5;
   --pink-soft: #fde8e8;
-  --pink-mid: #f5b8b8;
+  --pink-mid: #f3b5b5;
   --pink-main: #c83e4d;
-  --pink-deep: #9e2a37;
-  --pink-ink: #3c2628;
-  --pink-muted: #8a6468;
-  --pink-line: #f3d2d2;
+  --pink-deep: #8e1e2b;
+  --pink-ink: #352224;
+  --pink-muted: #7f5d61;
+  --pink-line: #f0d0d0;
+  --season-accent: #1e6b45;
+  --season-gold: #d9a036;
+  background-color: #fff5f5;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(200, 62, 77, 0.08) 0%, transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(30, 107, 69, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 50% 96%, rgba(217, 160, 54, 0.09) 0%, transparent 40%);
+  background-attachment: fixed;
 }
+
 body.season-tet {
-  --pink-bg: #fff8f0;
+  --pink-bg: #fff7ed;
   --pink-soft: #ffedd5;
-  --pink-mid: #fdba74;
-  --pink-main: #dc2626;
-  --pink-deep: #b91c1c;
-  --pink-ink: #451a1a;
-  --pink-muted: #9a5a4a;
-  --pink-line: #fed7aa;
+  --pink-mid: #f6ba7a;
+  --pink-main: #c81e1e;
+  --pink-deep: #991b1b;
+  --pink-ink: #3f1814;
+  --pink-muted: #8c5342;
+  --pink-line: #f9d4a6;
+  --season-accent: #d97706;
+  --season-gold: #f59e0b;
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(200, 30, 30, 0.09) 0%, transparent 36%),
+    radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.12) 0%, transparent 38%),
+    radial-gradient(circle at 50% 96%, rgba(200, 30, 30, 0.07) 0%, transparent 42%);
+  background-attachment: fixed;
 }
-#seasonalOverlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 45;
+
+/* Header & Cards restyled to Noel */
+body.season-noel header {
+  background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(253,232,232,0.92) 100%);
+  border: 1px solid #f0c4c4;
+  border-radius: 22px;
+  padding: 8px 10px;
+  box-shadow: 0 8px 20px rgba(142, 30, 43, 0.08);
 }
-.season-flake {
-  position: absolute;
-  top: -32px;
-  font-size: 16px;
-  opacity: 0.82;
-  user-select: none;
-  will-change: transform;
-  animation: seasonFall linear infinite;
+body.season-noel #headerAppIconBox {
+  background: linear-gradient(135deg, #c83e4d 0%, #1e6b45 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(30, 107, 69, 0.25);
 }
-@keyframes seasonFall {
-  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.9; }
-  50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
-  100% { transform: translateY(108vh) translateX(-12px) rotate(360deg); opacity: 0.15; }
+body.season-noel .hm-polaroid {
+  border-color: #e8c0c0;
+  box-shadow: 0 14px 34px rgba(142, 30, 43, 0.14), 0 0 0 3px rgba(30, 107, 69, 0.06);
 }
-.season-banner-pill {
-  display: inline-flex;
+body.season-noel .hm-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    #c83e4d,
+    #c83e4d 8px,
+    #1e6b45 8px,
+    #1e6b45 16px
+  );
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.7);
+}
+body.season-noel .hm-ribbon-center {
+  background: linear-gradient(90deg, #1e6b45 0%, #c83e4d 55%, #8e1e2b 100%);
+  box-shadow: 0 5px 14px rgba(142, 30, 43, 0.28);
+}
+body.season-noel .hm-ribbon-inner,
+body.season-noel .hm-stat-inner,
+body.season-noel .v6-card {
+  border-color: rgba(30, 107, 69, 0.22);
+}
+body.season-noel #bottomNav {
+  background: rgba(255, 250, 250, 0.96);
+  border-color: #e7c2c2;
+  box-shadow: 0 12px 30px rgba(142, 30, 43, 0.14);
+}
+body.season-noel .nav-add-btn {
+  background: linear-gradient(145deg, #d9534f 0%, #c83e4d 52%, #1e6b45 100%);
+  box-shadow: 0 8px 20px rgba(200, 62, 77, 0.4), 0 0 0 4px rgba(30, 107, 69, 0.14);
+}
+body.season-noel .pin1-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f4 68%, #eef7f2 100%);
+  border-color: #f0c9c9;
+  box-shadow: 0 22px 54px rgba(142, 30, 43, 0.16);
+}
+body.season-noel .pin1-key {
+  background: #f9e6e6;
+  color: #352224;
+}
+body.season-noel .pin1-cell.filled {
+  background: #e6f4ec;
+  border-color: #1e6b45;
+  color: #1e6b45;
+}
+
+/* Header & Cards restyled to Tet */
+body.season-tet header {
+  background: linear-gradient(135deg, rgba(255,250,235,0.96) 0%, rgba(254,226,226,0.92) 100%);
+  border: 1px solid #f6c478;
+  border-radius: 22px;
+  padding: 8px 10px;
+  box-shadow: 0 8px 20px rgba(153, 27, 27, 0.1);
+}
+body.season-tet #headerAppIconBox {
+  background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%) !important;
+  color: #fff7ed !important;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.28);
+}
+body.season-tet .hm-polaroid {
+  border-color: #f5b963;
+  box-shadow: 0 14px 34px rgba(153, 27, 27, 0.14), 0 0 0 3px rgba(245, 158, 11, 0.14);
+}
+body.season-tet .hm-tape {
+  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #f59e0b 100%);
+  color: #fef3c7;
+  border-color: rgba(255,255,255,0.8);
+}
+body.season-tet .hm-ribbon-center {
+  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 55%, #d97706 100%);
+  box-shadow: 0 5px 14px rgba(185, 28, 28, 0.28);
+}
+body.season-tet .hm-ribbon-inner,
+body.season-tet .hm-stat-inner,
+body.season-tet .v6-card {
+  border-color: rgba(217, 119, 6, 0.34);
+}
+body.season-tet #bottomNav {
+  background: rgba(255, 250, 242, 0.96);
+  border-color: #f5c781;
+  box-shadow: 0 12px 30px rgba(153, 27, 27, 0.14);
+}
+body.season-tet .nav-add-btn {
+  background: linear-gradient(145deg, #f59e0b 0%, #dc2626 55%, #991b1b 100%);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4), 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+body.season-tet .pin1-card {
+  background: linear-gradient(180deg, #fffdf7 0%, #fff2e0 65%, #fee2e2 100%);
+  border-color: #f5c478;
+  box-shadow: 0 22px 54px rgba(153, 27, 27, 0.16);
+}
+body.season-tet .pin1-key {
+  background: #ffedd5;
+  color: #451a1a;
+}
+body.season-tet .pin1-cell.filled {
+  background: #fee2e2;
+  border-color: #d97706;
+  color: #b91c1c;
+}
+
+/* Top Seasonal Banner Card (clean static festive header, no heavy falling overlay) */
+.season-top-card {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  margin-bottom: 4px;
+  font-size: 12px;
   font-weight: 700;
-  background: var(--pink-soft);
-  color: var(--pink-deep);
-  border: 1px solid var(--pink-mid);
-  margin-bottom: 8px;
+}
+body.season-noel .season-top-card {
+  background: linear-gradient(120deg, #1e6b45 0%, #2b8357 45%, #c83e4d 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(30, 107, 69, 0.22);
+}
+body.season-tet .season-top-card {
+  background: linear-gradient(120deg, #991b1b 0%, #dc2626 55%, #d97706 100%);
+  color: #fef3c7;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.24);
+}
+.season-top-tag {
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  white-space: nowrap;
+}
+/* Festive Garland Strip */
+.season-garland {
+  height: 10px;
+  border-radius: 9999px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+body.season-noel .season-garland {
+  background: repeating-linear-gradient(
+    90deg,
+    #1e6b45 0px, #1e6b45 14px,
+    #c83e4d 14px, #c83e4d 28px,
+    #f6c959 28px, #f6c959 38px
+  );
+}
+body.season-tet .season-garland {
+  background: repeating-linear-gradient(
+    90deg,
+    #b91c1c 0px, #b91c1c 18px,
+    #f59e0b 18px, #f59e0b 32px,
+    #fef08a 32px, #fef08a 38px
+  );
 }
 
 </style>
@@ -6032,7 +6186,7 @@ body.season-tet {
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.61';
+    const APP_BUILD_VERSION = '2026.12.18.62';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -15963,7 +16117,7 @@ body.season-tet {
       syncSettingsDesignUI();
     };
 
-/* ===== SEASONAL AUTO THEME (NOEL & TET + SPLASH) ===== */
+/* ===== FULL SEASONAL UI THEME (NOEL & TET + SPLASH, v62) ===== */
 const SEASON_OVERRIDE_KEY = 'phat_vy_season_override_v1';
 const TET_RANGES = [
   { start: '2026-02-08', end: '2026-02-26' },
@@ -15971,8 +16125,8 @@ const TET_RANGES = [
   { start: '2028-01-16', end: '2028-02-05' }
 ];
 const SPLASH_DEFAULT_BG = "radial-gradient(circle at 18% 18%, #fbd7e6 0%, transparent 48%), radial-gradient(circle at 86% 24%, #ffe5f0 0%, transparent 52%), radial-gradient(circle at 22% 84%, #fad4e5 0%, transparent 50%), linear-gradient(160deg, #fff7fa 0%, #fdeef5 52%, #fbdce9 100%)";
-const SPLASH_NOEL_BG = "radial-gradient(circle at 18% 18%, #fecdd3 0%, transparent 48%), radial-gradient(circle at 86% 24%, #bbf7d0 0%, transparent 52%), radial-gradient(circle at 22% 84%, #fde68a 0%, transparent 50%), linear-gradient(160deg, #fff5f5 0%, #fee2e2 52%, #dcfce7 100%)";
-const SPLASH_TET_BG = "radial-gradient(circle at 18% 18%, #fde68a 0%, transparent 48%), radial-gradient(circle at 86% 24%, #fecaca 0%, transparent 52%), radial-gradient(circle at 22% 84%, #fed7aa 0%, transparent 50%), linear-gradient(160deg, #fff8f0 0%, #ffedd5 52%, #fee2e2 100%)";
+const SPLASH_NOEL_BG = "radial-gradient(circle at 16% 16%, #fecaca 0%, transparent 46%), radial-gradient(circle at 86% 20%, #bbf7d0 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fde68a 0%, transparent 46%), linear-gradient(160deg, #fff5f5 0%, #fee2e2 48%, #dcfce7 100%)";
+const SPLASH_TET_BG = "radial-gradient(circle at 16% 16%, #fde68a 0%, transparent 46%), radial-gradient(circle at 86% 20%, #fecaca 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fed7aa 0%, transparent 46%), linear-gradient(160deg, #fff8eb 0%, #ffedd5 48%, #fee2e2 100%)";
 
 function detectCurrentSeason() {
   try {
@@ -15989,34 +16143,6 @@ function detectCurrentSeason() {
   return 'off';
 }
 
-function renderSeasonalParticles(season) {
-  let layer = document.getElementById('seasonalOverlay');
-  if (season === 'off') {
-    if (layer) layer.remove();
-    return;
-  }
-  if (!layer) {
-    layer = document.createElement('div');
-    layer.id = 'seasonalOverlay';
-    document.body.appendChild(layer);
-  }
-  layer.innerHTML = '';
-  const glyphs = season === 'noel'
-    ? ['❄️', '❅', '✨', '🎄', '❄️']
-    : ['🌸', '🌼', '✨', '🧧', '🌸'];
-  const count = 18;
-  for (let i = 0; i < count; i++) {
-    const el = document.createElement('span');
-    el.className = 'season-flake';
-    el.textContent = glyphs[i % glyphs.length];
-    el.style.left = `${(i * 100) / count + (Math.random() * 4 - 2)}%`;
-    el.style.fontSize = `${12 + Math.floor(Math.random() * 10)}px`;
-    el.style.animationDuration = `${7 + Math.random() * 7}s`;
-    el.style.animationDelay = `${-Math.random() * 10}s`;
-    layer.appendChild(el);
-  }
-}
-
 function applySeasonalSplash(mode) {
   const splash = document.getElementById('splashWave');
   const titleEl = document.getElementById('splashCoupleTitle');
@@ -16026,11 +16152,11 @@ function applySeasonalSplash(mode) {
   if (mode === 'noel') {
     splash.style.background = SPLASH_NOEL_BG;
     if (titleEl) titleEl.innerHTML = 'Giáng sinh an lành,<br/>ấm áp bên nhau. 🎄';
-    if (sinceEl) sinceEl.innerHTML = 'Tuyết rơi nhẹ ngoài hiên,<br/>chúc hai đứa một mùa Noel thật bình yên.';
+    if (sinceEl) sinceEl.innerHTML = 'Chúc hai đứa một mùa Noel<br/>tràn ngập niềm vui và yêu thương.';
   } else if (mode === 'tet') {
     splash.style.background = SPLASH_TET_BG;
     if (titleEl) titleEl.innerHTML = 'Chúc mừng năm mới,<br/>vạn sự như ý. 🧧';
-    if (sinceEl) sinceEl.innerHTML = 'Hoa đào nở rộ đầu xuân,<br/>cùng nhau đón thêm một năm rực rỡ.';
+    if (sinceEl) sinceEl.innerHTML = 'Xuân mới bình an, sung túc,<br/>cùng nhau viết thêm thật nhiều kỷ niệm.';
   } else {
     splash.style.background = SPLASH_DEFAULT_BG;
     if (titleEl) titleEl.innerHTML = 'Góc nhỏ lưu giữ<br/>yêu thương.';
@@ -16043,36 +16169,60 @@ function applySeasonalSplash(mode) {
   }
 }
 
-function injectSeasonalPill(text) {
+function injectSeasonalBanner(mode) {
+  const existing = document.getElementById('seasonalBannerWrap');
+  if (existing) existing.remove();
+  if (mode === 'off') return;
+
   const homeTab = document.getElementById('tab-home');
   if (!homeTab) return;
-  const pill = document.createElement('div');
-  pill.id = 'seasonalGreetingPill';
-  pill.className = 'flex justify-center';
-  pill.innerHTML = `<span class="season-banner-pill">${text}</span>`;
-  homeTab.prepend(pill);
+
+  const wrap = document.createElement('div');
+  wrap.id = 'seasonalBannerWrap';
+  if (mode === 'noel') {
+    wrap.innerHTML = `
+      <div class="season-top-card">
+        <div class="min-w-0">
+          <p class="truncate text-[13px] font-bold">🎄 Giáng Sinh An Lành</p>
+          <p class="text-[10.5px] opacity-90 font-normal truncate">Giao diện lễ hội Noel • Đỏ thông &amp; Vàng ấm</p>
+        </div>
+        <span class="season-top-tag">NOEL</span>
+      </div>
+      <div class="season-garland"></div>
+    `;
+  } else if (mode === 'tet') {
+    wrap.innerHTML = `
+      <div class="season-top-card">
+        <div class="min-w-0">
+          <p class="truncate text-[13px] font-bold">🧧 Chúc Mừng Năm Mới</p>
+          <p class="text-[10.5px] opacity-90 font-normal truncate">Giao diện Tết • Đỏ son &amp; Vàng mai</p>
+        </div>
+        <span class="season-top-tag">TẾT</span>
+      </div>
+      <div class="season-garland"></div>
+    `;
+  }
+  homeTab.prepend(wrap);
 }
 
 function applySeasonalTheme(forceMode = '') {
   const mode = forceMode || detectCurrentSeason();
   document.body.classList.remove('season-noel', 'season-tet');
-  const metaTheme = document.getElementById('metaThemeColor');
-  const existingPill = document.getElementById('seasonalGreetingPill');
-  if (existingPill) existingPill.remove();
 
+  // Clean up any leftover falling particle layer from v61
+  const oldLayer = document.getElementById('seasonalOverlay');
+  if (oldLayer) oldLayer.remove();
+
+  const metaTheme = document.getElementById('metaThemeColor');
   if (mode === 'noel') {
     document.body.classList.add('season-noel');
     if (metaTheme) metaTheme.setAttribute('content', '#fff5f5');
-    renderSeasonalParticles('noel');
-    injectSeasonalPill('🎄 Giáng sinh an lành • Ấm áp bên nhau');
   } else if (mode === 'tet') {
     document.body.classList.add('season-tet');
-    if (metaTheme) metaTheme.setAttribute('content', '#fff8f0');
-    renderSeasonalParticles('tet');
-    injectSeasonalPill('🧧 Chúc mừng năm mới • An khang bên nhau');
-  } else {
-    renderSeasonalParticles('off');
+    if (metaTheme) metaTheme.setAttribute('content', '#fff7ed');
   }
+
+  injectSeasonalBanner(mode);
   applySeasonalSplash(mode);
 }
 
@@ -16084,10 +16234,10 @@ function setSeasonalModeOverride(mode) {
   applySeasonalTheme();
 }
 
-const _origSyncSplashLoveInfo = typeof syncSplashLoveInfo === 'function' ? syncSplashLoveInfo : null;
-if (_origSyncSplashLoveInfo) {
+const _origSyncSplashLoveInfoV62 = typeof syncSplashLoveInfo === 'function' ? syncSplashLoveInfo : null;
+if (_origSyncSplashLoveInfoV62) {
   syncSplashLoveInfo = function (statusMsg) {
-    _origSyncSplashLoveInfo(statusMsg);
+    _origSyncSplashLoveInfoV62(statusMsg);
     applySeasonalSplash(detectCurrentSeason());
   };
 }
