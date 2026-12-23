@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-title" content="Nhật Ký Yêu" />
   <meta name="mobile-web-app-capable" content="yes">
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="./icon-192.png" />
-  <link id="favicon16Link" rel="icon" type="image/png" sizes="16x16" href="./icon-192.png" />
-  <link id="shortcutIconLink" rel="shortcut icon" href="./icon-192.png" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="./favicon/default/favicon-32x32.png" />
+  <link id="favicon16Link" rel="icon" type="image/png" sizes="16x16" href="./favicon/default/favicon-16x16.png" />
+  <link id="shortcutIconLink" rel="shortcut icon" href="./favicon/default/favicon.ico" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -6171,7 +6171,7 @@ body.season-tet .season-garland {
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyn3nBkbuckTtPbbgDGYJvMeQVw937zBh2OzldYXIK6mT5Wcm4m3XlZPKES5VDr-kGrMw/exec';
-    const APP_BUILD_VERSION = '2026.12.18.64';
+    const APP_BUILD_VERSION = '2026.12.18.65';
 
     const CACHE_KEY = 'phat_vy_love_full_cache_v1';
     const PIN_SESSION_KEY = 'phat_vy_love_full_pin_v1';
@@ -16252,12 +16252,12 @@ function applySeasonalFaviconFolder(mode) {
       apple.href = `./favicon/${folder}/apple-touch-icon.png?v=${v}`;
     }
   } else {
-    if (f32) f32.href = `./icon-192.png?v=${v}`;
-    if (f16) f16.href = `./icon-192.png?v=${v}`;
-    if (fico) fico.href = `./icon-192.png?v=${v}`;
+    if (f32) f32.href = `./favicon/default/favicon-32x32.png?v=${v}`;
+    if (f16) f16.href = `./favicon/default/favicon-16x16.png?v=${v}`;
+    if (fico) fico.href = `./favicon/default/favicon.ico?v=${v}`;
     const hasCustomIcon = typeof appearance !== 'undefined' && appearance.iconType === 'image' && appearance.iconValue;
     if (apple && !hasCustomIcon) {
-      apple.href = `./apple-touch-icon.png?v=${v}`;
+      apple.href = `./favicon/default/apple-touch-icon.png?v=${v}`;
     }
   }
 }
