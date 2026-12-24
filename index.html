@@ -14,7 +14,7 @@
   <link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="/favicon/default/favicon-32x32.png" />
   <link id="favicon16Link" rel="icon" type="image/png" sizes="16x16" href="/favicon/default/favicon-16x16.png" />
   <link id="shortcutIconLink" rel="shortcut icon" href="/favicon/default/favicon.ico" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="/api/manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" crossorigin />
@@ -3259,6 +3259,53 @@ body.season-noel .season-garland {
 }
 body.season-tet .season-garland {
   background: repeating-linear-gradient(90deg, #b91c1c 0px, #b91c1c 18px, #f59e0b 18px, #f59e0b 32px, #fef08a 32px, #fef08a 38px);
+}
+
+
+/* ===== BACKGROUND CHIBI NOEL & TET ===== */
+
+/* Nền chính của App khi bật mùa Noel / Tết */
+body.season-noel {
+  background-image:
+    linear-gradient(180deg, rgba(255, 243, 245, 0.72) 0%, rgba(255, 243, 245, 0.88) 100%),
+    url('./assets/bg/noel-chibi-splash.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+body.season-tet {
+  background-image:
+    linear-gradient(180deg, rgba(255, 246, 234, 0.72) 0%, rgba(255, 246, 234, 0.88) 100%),
+    url('./assets/bg/tet-chibi-splash.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Màn hình mã PIN (#lockScreen) */
+body.season-noel #lockScreen {
+  background-image: url('./assets/bg/noel-chibi-pin.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+body.season-tet #lockScreen {
+  background-image: url('./assets/bg/tet-chibi-pin.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Làm dịu thẻ nhập PIN để hài hòa với khung kính mờ trên nền */
+body.season-noel .pin1-card,
+body.season-tet .pin1-card {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 </style>
