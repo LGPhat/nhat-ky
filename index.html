@@ -3308,6 +3308,31 @@ body.season-tet .pin1-card {
   -webkit-backdrop-filter: blur(12px) !important;
 }
 
+
+    /* Seasonal splash background override (high specificity & early paint) */
+    body.season-noel #splashWave {
+      background:
+        linear-gradient(180deg, rgba(255, 243, 245, 0.32) 0%, rgba(253, 226, 231, 0.25) 55%, rgba(220, 252, 231, 0.35) 100%),
+        url('/assets/bg/noel-chibi-splash.png') center / cover no-repeat,
+        radial-gradient(circle at 16% 16%, #fecdd3 0%, transparent 46%),
+        radial-gradient(circle at 86% 20%, #bbf7d0 0%, transparent 48%),
+        linear-gradient(160deg, #fff3f5 0%, #fde2e7 48%, #dcfce7 100%) !important;
+    }
+    body.season-tet #splashWave {
+      background:
+        linear-gradient(180deg, rgba(255, 246, 234, 0.30) 0%, rgba(255, 237, 213, 0.25) 55%, rgba(254, 226, 226, 0.35) 100%),
+        url('/assets/bg/tet-chibi-splash.png') center / cover no-repeat,
+        radial-gradient(circle at 16% 16%, #fde68a 0%, transparent 46%),
+        radial-gradient(circle at 86% 20%, #fecaca 0%, transparent 48%),
+        linear-gradient(160deg, #fff6ea 0%, #ffedd5 48%, #fee2e2 100%) !important;
+    }
+    body.season-default #splashWave {
+      background:
+        radial-gradient(circle at 18% 18%, #fbd7e6 0%, transparent 48%),
+        radial-gradient(circle at 86% 24%, #ffe5f0 0%, transparent 52%),
+        radial-gradient(circle at 22% 84%, #fad4e5 0%, transparent 50%),
+        linear-gradient(160deg, #fff7fa 0%, #fdeef5 52%, #fbdce9 100%) !important;
+    }
 </style>
 </head>
 <body>
@@ -16165,8 +16190,8 @@ const TET_RANGES = [
   { start: '2028-01-16', end: '2028-02-05' }
 ];
 const SPLASH_DEFAULT_BG = "radial-gradient(circle at 18% 18%, #fbd7e6 0%, transparent 48%), radial-gradient(circle at 86% 24%, #ffe5f0 0%, transparent 52%), radial-gradient(circle at 22% 84%, #fad4e5 0%, transparent 50%), linear-gradient(160deg, #fff7fa 0%, #fdeef5 52%, #fbdce9 100%)";
-const SPLASH_NOEL_BG = "radial-gradient(circle at 16% 16%, #fecdd3 0%, transparent 46%), radial-gradient(circle at 86% 20%, #bbf7d0 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fde68a 0%, transparent 46%), linear-gradient(160deg, #fff3f5 0%, #fde2e7 48%, #dcfce7 100%)";
-const SPLASH_TET_BG = "radial-gradient(circle at 16% 16%, #fde68a 0%, transparent 46%), radial-gradient(circle at 86% 20%, #fecaca 0%, transparent 48%), radial-gradient(circle at 20% 86%, #fed7aa 0%, transparent 46%), linear-gradient(160deg, #fff6ea 0%, #ffedd5 48%, #fee2e2 100%)";
+const SPLASH_NOEL_BG = "linear-gradient(180deg, rgba(255,243,245,0.32) 0%, rgba(253,226,231,0.25) 55%, rgba(220,252,231,0.35) 100%), url('/assets/bg/noel-chibi-splash.png') center / cover no-repeat, radial-gradient(circle at 16% 16%, #fecdd3 0%, transparent 46%), radial-gradient(circle at 86% 20%, #bbf7d0 0%, transparent 48%), linear-gradient(160deg, #fff3f5 0%, #fde2e7 48%, #dcfce7 100%)";
+const SPLASH_TET_BG = "linear-gradient(180deg, rgba(255,246,234,0.30) 0%, rgba(255,237,213,0.25) 55%, rgba(254,226,226,0.35) 100%), url('/assets/bg/tet-chibi-splash.png') center / cover no-repeat, radial-gradient(circle at 16% 16%, #fde68a 0%, transparent 46%), radial-gradient(circle at 86% 20%, #fecaca 0%, transparent 48%), linear-gradient(160deg, #fff6ea 0%, #ffedd5 48%, #fee2e2 100%)";
 
 const NOEL_CHIBI_STICKERS = [
   { pos: 'pos-tl', face: '🎅', tag: 'Santa' },
@@ -16273,16 +16298,20 @@ function applySeasonalSplash(mode) {
   const sinceEl = document.getElementById('splashSinceText');
   if (!splash) return;
 
+  document.body.classList.remove('season-noel', 'season-tet', 'season-default');
   if (mode === 'noel') {
-    splash.style.background = SPLASH_NOEL_BG;
+    document.body.classList.add('season-noel');
+    splash.style.setProperty('background', SPLASH_NOEL_BG, 'important');
     if (titleEl) titleEl.innerHTML = 'Giáng sinh an lành,<br/>ấm áp bên nhau. 🎅🎄';
     if (sinceEl) sinceEl.innerHTML = 'Chúc hai đứa một mùa Noel<br/>nhiều sticker chibi &amp; yêu thương.';
   } else if (mode === 'tet') {
-    splash.style.background = SPLASH_TET_BG;
+    document.body.classList.add('season-tet');
+    splash.style.setProperty('background', SPLASH_TET_BG, 'important');
     if (titleEl) titleEl.innerHTML = 'Chúc mừng năm mới,<br/>vạn sự như ý. 🧧🌸';
     if (sinceEl) sinceEl.innerHTML = 'Xuân mới bình an, sung túc,<br/>cùng nhau đón thêm thật nhiều kỷ niệm.';
   } else {
-    splash.style.background = SPLASH_DEFAULT_BG;
+    document.body.classList.add('season-default');
+    splash.style.setProperty('background', SPLASH_DEFAULT_BG, 'important');
     if (titleEl) titleEl.innerHTML = 'Góc nhỏ lưu giữ<br/>yêu thương.';
     const sd = (appData.config && appData.config.start_date) || bootstrapMeta.start_date || '';
     if (sinceEl) {
