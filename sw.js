@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v26';
+const CACHE_VERSION = 'v27';
 const STATIC_CACHE = `phat-vy-love-shell-${CACHE_VERSION}`;
 const STATIC_ASSETS = [
   './',

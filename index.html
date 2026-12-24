@@ -16186,18 +16186,64 @@ const TET_CHIBI_STICKERS = [
   { pos: 'pos-br', face: '🍊', tag: 'Cát tường' }
 ];
 
+function getVietnamDateParts(now = new Date()) {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    const [y, m, d] = fmt.format(now).split('-').map(Number);
+    return { y, m, d };
+  } catch (e) {
+    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  }
+}
+
+const TET_LUNAR_NEW_YEAR_DATES = {
+  2025: [1, 29],
+  2026: [2, 17],
+  2027: [2, 6],
+  2028: [1, 26],
+  2029: [2, 13],
+  2030: [2, 3],
+  2031: [1, 23],
+  2032: [2, 11],
+  2033: [1, 31],
+  2034: [2, 19],
+  2035: [2, 8],
+  2036: [1, 28],
+  2037: [2, 15],
+  2038: [2, 4],
+  2039: [1, 24],
+  2040: [2, 12]
+};
+
+function isTetSeasonVN(now = new Date()) {
+  const { y, m, d } = getVietnamDateParts(now);
+  const tet = TET_LUNAR_NEW_YEAR_DATES[y];
+  if (!tet) return false;
+  const todayMs = Date.UTC(y, m - 1, d);
+  const tetMs = Date.UTC(y, tet[0] - 1, tet[1]);
+  const diffDays = Math.round((todayMs - tetMs) / 86400000);
+  // Từ 23 tháng Chạp (7 ngày trước Mùng 1 Tết) đến hết Mùng 7 Tết
+  return diffDays >= -7 && diffDays <= 7;
+}
+
 function detectCurrentSeason() {
   try {
     const ov = localStorage.getItem(SEASON_OVERRIDE_KEY);
-    if (ov === 'noel' || ov === 'tet' || ov === 'off') return ov;
+    if (ov === 'noel' || ov === 'tet' || ov === 'off' || ov === 'default') {
+      return ov === 'default' ? 'off' : ov;
+    }
   } catch (e) {}
   const now = new Date();
-  const y = now.getFullYear();
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
-  const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  if (m === 12 && d >= 15 && d <= 27) return 'noel';
-  if (TET_RANGES.some((r) => iso >= r.start && iso <= r.end)) return 'tet';
+  const { m, d } = getVietnamDateParts(now);
+  // Noel theo lịch dương hiện tại (giờ VN): 10/12 - 26/12
+  if (m === 12 && d >= 10 && d <= 26) return 'noel';
+  // Tết theo lịch âm hiện tại (giờ VN): 23 tháng Chạp -> hết Mùng 7
+  if (isTetSeasonVN(now)) return 'tet';
   return 'off';
 }
 
@@ -16320,7 +16366,7 @@ function applySeasonalFaviconFolder(mode) {
 
 function applySeasonalTheme(forceMode = '') {
   const mode = forceMode || detectCurrentSeason();
-  document.body.classList.remove('season-noel', 'season-tet');
+  document.body.classList.remove('season-noel', 'season-tet', 'season-default');
 
   const metaTheme = document.getElementById('metaThemeColor');
   if (mode === 'noel') {
@@ -16329,6 +16375,9 @@ function applySeasonalTheme(forceMode = '') {
   } else if (mode === 'tet') {
     document.body.classList.add('season-tet');
     if (metaTheme) metaTheme.setAttribute('content', '#fff6ea');
+  } else {
+    document.body.classList.add('season-default');
+    if (metaTheme) metaTheme.setAttribute('content', '#fff6f9');
   }
 
   renderChibiStickerLayer(mode);
